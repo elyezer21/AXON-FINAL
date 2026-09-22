@@ -1,0 +1,1211 @@
+<title>AXON prototipo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --papel:#F6F2EA; --campo:#FCFCFC; --linea:#E4DDCF; --tinta:#2D251C; --tenue:#8B8B8B;
+  --activo:#374F9D; --alerta:#A9241E; --alerta-suave:#F2E6DE;
+  --mesa:#E6DECF; --papel-claro:#FBF8F2; --borde-campo:#CFC5B3; --texto-2:#5E554A;
+  --serif:Georgia,'Times New Roman',serif;
+  --mono:ui-monospace,'SF Mono',Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--mesa);color:var(--tinta);font-family:var(--serif);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--activo);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+.mono{font-family:var(--mono)}
+.tenue{color:var(--tenue)}
+.rojo{color:var(--alerta)}
+
+/* ——— escenario ——— */
+.stage{height:100%;display:flex;justify-content:center;align-items:center;gap:36px;padding-inline:24px;padding-block:24px}
+.device{width:420px;max-width:100%;height:min(880px,100%);background:var(--papel);border:1px solid var(--borde-campo);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 70px -40px rgba(45,37,28,.45);position:relative}
+.screen{flex:1;overflow-y:auto;padding:6px 22px 30px;display:flex;flex-direction:column;gap:14px}
+.screen>*{flex-shrink:0}
+
+/* ——— barras ——— */
+.barra{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 22px 10px;font-family:var(--mono);font-size:12px;color:var(--texto-2)}
+.barra .marca{letter-spacing:.35em}
+.barra .enlace{justify-self:end}
+.enlace{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;font-family:var(--mono);font-size:12.5px;color:inherit}
+.enlace.rojo{color:var(--alerta)}
+.nav{display:flex;justify-content:space-between;border-top:1.5px solid var(--tinta);padding:0 14px env(safe-area-inset-bottom,0px);background:var(--papel)}
+.nav button{background:none;border:0;padding:13px 2px 14px;font-family:var(--serif);font-size:14.5px;color:var(--texto-2)}
+.nav button[aria-current="page"]{color:var(--tinta);font-weight:700;box-shadow:inset 0 2px 0 var(--tinta)}
+.pro-bar{display:flex;align-items:center;gap:10px;background:var(--tinta);color:var(--papel);padding:16px 20px;font-family:var(--mono);font-size:12.5px}
+.pro-bar .marca-pro{font-weight:700;letter-spacing:.06em}
+.pro-bar .pro-quien{color:#B8AD9B;font-size:11px;flex:1}
+.pro-bar button{background:none;border:1px solid #8C8070;color:var(--papel);font-family:var(--mono);font-size:12px;padding:5px 10px;border-radius:2px}
+
+/* ——— tipografía de contenido ——— */
+.titulo-fila{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px}
+.titulo-fila h1,.h1{font-size:32px;line-height:1.1}
+.titulo-fila .mono{font-size:12.5px;white-space:nowrap}
+.seccion{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--tenue);margin-top:8px}
+.seccion i{flex:1;border-top:1px solid var(--linea)}
+.nota{font-family:var(--mono);font-size:11.5px;color:var(--tenue);line-height:1.6}
+.separador{border-top:1px dashed var(--borde-campo);margin-block:6px}
+.volver{align-self:flex-start;background:none;border:0;padding:4px 0;font-family:var(--mono);font-size:13px;color:var(--texto-2)}
+
+/* ——— formularios ——— */
+form{display:flex;flex-direction:column;gap:14px}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo>span{font-family:var(--mono);font-size:12px;color:var(--tenue)}
+.campo input,select{width:100%;padding:14px 16px;background:var(--campo);border:1px solid var(--borde-campo);border-radius:2px;font-family:var(--mono);font-size:17px}
+.campo input[aria-invalid="true"]{border-color:var(--alerta);box-shadow:inset 3px 0 0 var(--alerta)}
+select{font-family:var(--serif);font-size:16px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--tinta) 50%),linear-gradient(135deg,var(--tinta) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.btn{display:block;width:100%;padding:15px 16px;background:var(--tinta);color:var(--papel);border:1px solid var(--tinta);border-radius:2px;font-family:var(--serif);font-weight:700;font-size:16.5px;text-align:center}
+.btn.sec{background:transparent;color:var(--tinta)}
+.btn.alerta{background:var(--alerta);border-color:var(--alerta);color:#fff}
+.btn.alerta-borde{background:transparent;border-color:var(--alerta);color:var(--alerta)}
+.btn.izq{text-align:left;font-weight:400;padding:15px 18px}
+.btn.corto{width:auto;align-self:flex-start;padding-inline:26px}
+.btn:active{transform:translateY(1px)}
+.fila-botones{display:flex;gap:10px;flex-wrap:wrap}
+.fila-botones .btn{flex:1 1 140px}
+
+/* ——— avisos ——— */
+.aviso{border:1px solid var(--tinta);padding:16px 18px;background:var(--papel-claro);display:flex;flex-direction:column;gap:8px}
+.aviso strong{font-size:17px}
+.aviso.punteado{border-style:dashed;border-color:var(--tenue)}
+.aviso.alerta{background:var(--alerta-suave);border-color:var(--alerta);border-left-width:4px}
+.aviso.alerta>strong{color:var(--alerta)}
+.aviso ul{margin:0;padding-left:18px}
+.aviso-pro{border:1px solid var(--tinta);border-left:5px solid var(--tinta);padding:16px 18px;background:var(--papel-claro);font-size:17px;line-height:1.5}
+.flash{font-family:var(--mono);font-size:12.5px;background:var(--alerta-suave);padding:10px 12px;border-left:3px solid var(--alerta)}
+
+/* ——— login ——— */
+.screen.login{padding-top:30px}
+.logo{width:50px;height:46px}
+.titulo-axon{font-size:40px;letter-spacing:.01em;margin-top:4px}
+.lema{font-size:20px;line-height:1.4}
+.empuja{margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:24px}
+.device.pro-login{background:var(--tinta);color:var(--papel)}
+.device.pro-login .campo>span,.device.pro-login .nota{color:#A99E8C}
+.device.pro-login .campo input{background:#3A3027;border-color:#5C5041;color:var(--papel)}
+.device.pro-login .btn{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+.device.pro-login .aviso.alerta{background:#4A2320;border-color:#D0584F;color:var(--papel)}
+.device.pro-login .aviso.alerta>strong{color:#F2A49C}
+.device.pro-login .flash{background:#4A2320;border-color:#D0584F}
+.etiqueta-pro{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:#A99E8C;border:1px solid #5C5041;align-self:flex-start;padding:4px 10px;margin-top:18px}
+.pro-titulo{font-size:28px;line-height:1.2}
+
+/* ——— cartilla ——— */
+.grupo{display:flex;flex-direction:column}
+.reg{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--linea);padding:18px 0;color:inherit}
+.reg h3{font-size:23px;line-height:1.2}
+.reg:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.meta{font-family:var(--mono);font-size:12.5px;color:var(--texto-2);margin-top:6px}
+.proc{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;padding:3px 9px;margin-top:10px;border-radius:1px}
+.proc.doc{border:1px solid var(--tinta);background:#EAE2D4;color:var(--tinta)}
+.proc.auto{border:1px dashed var(--tenue);color:var(--tenue);font-style:italic}
+.vacio{border:1px dashed var(--borde-campo);padding:26px 20px;display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.vacio h2{font-size:24px}
+
+/* ——— detalle y visor ——— */
+.visor{margin-inline:-22px;background:#D8CEBC;padding:24px 22px;min-height:330px;display:grid;place-items:center}
+.visor.pdf{background:#CCC2B1}
+.visor.error{background:var(--papel);padding-block:8px;min-height:0}
+.cargando{display:flex;flex-direction:column;align-items:center;gap:12px}
+.barra-carga{width:160px;height:3px;background:linear-gradient(90deg,transparent,var(--tinta),transparent);background-size:200% 100%;animation:carga 1.1s linear infinite}
+@keyframes carga{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.barra-carga{animation:none;background:var(--tinta)}}
+.hoja{background:#FDFBF6;width:min(300px,100%);padding:20px 20px 16px;position:relative;font-size:12px;color:#3B342B}
+.foto .hoja{transform:rotate(-2deg);box-shadow:0 14px 26px -12px rgba(45,37,28,.55),0 0 0 1px rgba(45,37,28,.06)}
+.foto{position:relative;margin:0}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.28),transparent 45%,rgba(45,37,28,.08));pointer-events:none;transform:rotate(-2deg)}
+.hoja-inst{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#6F665A;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #E5DDCD;padding-bottom:8px}
+.hoja-tit{font-size:17px;font-weight:700;margin:12px 0 10px}
+.hoja-dato{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted #D9D0BF;padding:5px 0;font-size:11.5px}
+.hoja-dato span:last-child{font-family:var(--mono);font-size:10.5px;text-align:right}
+.hoja-lineas span{display:block;height:5px;background:#ECE5D8;margin:8px 0}
+.hoja-lineas span:nth-child(2){width:84%}.hoja-lineas span:nth-child(3){width:62%}
+.hoja-firma{margin-top:22px;width:55%;border-top:1px solid #6F665A;font-family:var(--mono);font-size:9px;color:#6F665A;padding-top:3px}
+.sello{position:absolute;right:16px;bottom:30px;width:64px;height:64px;border:2px solid rgba(55,79,157,.55);border-radius:50%;color:rgba(55,79,157,.75);font-family:var(--mono);font-size:7.5px;display:grid;place-items:center;text-align:center;transform:rotate(-14deg);padding:6px;line-height:1.2}
+.hoja-pie{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:#9A907F;margin-top:14px}
+.pdf-marco{display:flex;flex-direction:column;gap:10px;width:min(300px,100%)}
+.pdf-marco .hoja{width:100%;min-height:360px;box-shadow:0 2px 0 rgba(45,37,28,.12),0 12px 24px -14px rgba(45,37,28,.5)}
+.pdf-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--texto-2)}
+.reg-titulo{font-size:28px;line-height:1.15;margin-top:4px}
+.reg-sub{font-size:18px;color:var(--texto-2)}
+.filas{margin:0;border-top:1px solid var(--linea)}
+.filas div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--linea)}
+.filas dt{font-family:var(--mono);font-size:12px;color:var(--tenue);padding-top:2px}
+.filas dd{margin:0}
+.acciones-enlace{display:flex;gap:22px}
+
+/* ——— compartir ——— */
+.cat{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--linea);cursor:pointer}
+.cat input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--tinta);flex:none}
+.cat .cat-n{display:block;font-size:18px}
+.cat .mono{font-size:12px}
+.cat.apagada .cat-n{color:var(--tenue)}
+.fuera{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.fuera li{color:var(--texto-2);text-decoration:line-through;text-decoration-color:var(--borde-campo)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--tinta)}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;text-align:center;padding:12px 4px;font-family:var(--mono);font-size:13px;border-left:1px solid var(--tinta)}
+.seg label:first-child span{border-left:0}
+.seg input:checked+span{background:var(--tinta);color:var(--papel)}
+.seg input:focus-visible+span{outline:2px solid var(--activo);outline-offset:-4px}
+
+/* ——— código ——— */
+.codigo-grande{font-family:var(--mono);font-size:clamp(34px,11vw,46px);font-weight:700;letter-spacing:.14em;text-align:center;border:2px solid var(--tinta);padding:24px 8px;background:var(--papel-claro)}
+.centro{text-align:center}
+.franja{display:flex;justify-content:space-between;gap:10px;background:var(--activo);color:#fff;padding:12px 16px;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.franja.vencido{background:transparent;color:var(--tenue);border:1px dashed var(--tenue)}
+.franja.revocado{background:transparent;color:var(--alerta);border:1px solid var(--alerta)}
+.lista-cats{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:18px}
+.lista-cats li::before{content:"■ ";font-size:11px;vertical-align:2px}
+
+/* ——— permisos ——— */
+.permiso{border:1px solid var(--activo);padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--papel-claro)}
+.permiso.vencido{border:1px dashed var(--tenue);background:transparent}
+.permiso.revocado{border-color:var(--alerta);background:transparent}
+.permiso-top{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:12.5px}
+.permiso.activo .estado{color:var(--activo)}
+.permiso.vencido .estado{color:var(--tenue)}
+.permiso.revocado .estado{color:var(--alerta)}
+.permiso-top .codigo{font-weight:700;letter-spacing:.08em}
+.permiso-quien{font-size:17px}
+.pequeño{font-family:var(--mono);font-size:12px;color:var(--texto-2)}
+.permiso .enlace{align-self:flex-start;margin-top:4px}
+
+/* ——— emergencia ——— */
+.em-item{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--linea);cursor:pointer}
+.em-item input{width:22px;height:22px;accent-color:var(--alerta);flex:none;margin-top:2px}
+.em-item .mono{font-size:12px;color:var(--tenue);display:block}
+.em-item .dato{font-size:18px}
+
+/* ——— actividad ——— */
+.ev{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--linea)}
+.ev-marca{font-size:15px;line-height:1.5}
+.ev-marca.pro{color:var(--tinta)}
+.ev-marca.denegado{color:var(--alerta)}
+.ev-marca.emergencia{color:var(--alerta)}
+.ev .mono{font-size:12px;margin-top:4px}
+
+/* ——— profesional ——— */
+.pro-titulo-canje{font-size:27px;line-height:1.2;margin-top:14px}
+.campo-codigo{width:100%;padding:18px 10px;text-align:center;font-family:var(--mono);font-size:30px;letter-spacing:.22em;text-transform:uppercase;background:var(--campo);border:1.5px solid var(--tinta);border-radius:2px}
+.campo-codigo::placeholder{color:#C4BAA8;letter-spacing:.1em}
+.pac-band{margin:-6px -22px 0;padding:18px 22px;background:#EEE8DC;border-bottom:1px solid var(--linea);display:flex;flex-direction:column;gap:8px}
+.pac-band h1{font-size:26px}
+.pac-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pac-meta .mono{font-size:12.5px}
+.chip-tiempo{font-family:var(--mono);font-size:12.5px;color:var(--activo);border:1.5px solid var(--activo);padding:3px 10px;font-variant-numeric:tabular-nums}
+.reg-pro{padding:14px 0;border-bottom:1px solid var(--linea);display:flex;flex-direction:column;gap:4px}
+.reg-pro h3{font-size:22px}
+.reg-pro .det{font-size:17px;color:var(--texto-2)}
+.fila-proc{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fila-proc .proc{margin-top:6px}
+.fila-proc .enlace{margin-top:6px}
+.sub-cat{font-family:var(--mono);font-size:12.5px;color:var(--texto-2);border-bottom:1px solid var(--linea);padding-bottom:6px}
+.pedir{display:flex;flex-direction:column;gap:8px}
+.estado-http{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--alerta)}
+
+/* ——— toast ——— */
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(380px,calc(100% - 32px));background:var(--tinta);color:var(--papel);font-family:var(--mono);font-size:12.5px;padding:12px 14px;border-radius:2px;z-index:80;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+
+/* ——— guía de demostración ——— */
+.guia{width:340px;height:min(880px,100%);overflow-y:auto;font-family:var(--mono);font-size:12px;color:var(--tinta);display:flex;flex-direction:column;gap:18px;padding-right:4px}
+.guia h2{font-family:var(--serif);font-size:22px}
+.guia h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-2);margin-bottom:8px;font-weight:400}
+.guia p{line-height:1.55}
+.guia ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;line-height:1.45}
+.guia .cred{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--borde-campo)}
+.guia .cred b{font-family:var(--serif);font-size:14px}
+.guia button.g{background:var(--papel);border:1px solid var(--tinta);padding:6px 9px;font-family:var(--mono);font-size:11.5px;border-radius:2px;text-align:left}
+.guia button.g[aria-pressed="true"]{background:var(--tinta);color:var(--papel)}
+.guia .botonera{display:flex;flex-wrap:wrap;gap:6px}
+.guia pre{margin:0;background:var(--tinta);color:#E9E1D3;padding:10px 12px;font-size:10.5px;line-height:1.45;max-height:240px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.guia .estado-linea{background:var(--papel);border:1px solid var(--borde-campo);padding:8px 10px;line-height:1.6}
+.cerrar-guia,.btn-guia{display:none}
+@media (max-width:899px){
+  .stage{gap:0}
+  .guia{display:none}
+  .guia.abierta{display:flex;position:fixed;inset:auto 0 0 0;width:auto;height:auto;max-height:82%;background:var(--mesa);padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));z-index:90;border-top:2px solid var(--tinta);box-shadow:0 -20px 40px -10px rgba(0,0,0,.3)}
+  .cerrar-guia{display:block;align-self:flex-end;background:var(--tinta);color:var(--papel);border:0;padding:6px 12px;font-family:var(--mono);font-size:12px}
+  .btn-guia{display:block;position:fixed;right:0;top:38%;writing-mode:vertical-rl;background:var(--tinta);color:var(--papel);border:0;font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:12px 6px;z-index:70;border-radius:3px 0 0 3px}
+}
+@media (max-width:520px){
+  .stage{padding:0}
+  .device{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
+  .nav button{font-size:13.5px}
+}
+</style>
+
+<div class="stage">
+  <div class="device" id="device" data-testid="app"></div>
+
+  <aside class="guia" id="guia" aria-label="guía de la demostración">
+    <button class="cerrar-guia" data-a="guia-cerrar">cerrar ✕</button>
+    <div>
+      <h2>Guía de la demostración</h2>
+      <p class="tenue" style="margin-top:6px">Prototipo navegable de AXON · fase 1. Datos sintéticos. Todo corre en este navegador: la capa «servidor» filtra antes de pintar la vista.</p>
+    </div>
+    <section>
+      <h3>credenciales</h3>
+      <div class="cred"><span><b>Ana Cedeño</b><br>8-912-2043 · axon1234</span><button class="g" data-a="cred" data-v="ana">usar</button></div>
+      <div class="cred"><span><b>Dra. Rivera</b><br>MED-4471 · axon1234</span><button class="g" data-a="cred" data-v="rivera">usar</button></div>
+      <div class="cred"><span><b>Dr. Solís</b><br>MED-2210 · axon1234</span><button class="g" data-a="cred" data-v="solis">usar</button></div>
+    </section>
+    <section>
+      <h3>recorrido de aceptación</h3>
+      <ol>
+        <li>Ana entra con su cédula y ve su cartilla con las procedencias.</li>
+        <li>Abre un registro y ve el documento original.</li>
+        <li>Comparte solo medicamentos y alergias, por 2 horas.</li>
+        <li>La Dra. Rivera entra con su idoneidad: no ve ninguna cartilla.</li>
+        <li>Canjea el código y ve medicamentos y alergias.</li>
+        <li>Pide vacunas y recibe la denegación explicada.</li>
+        <li>Ana revoca el permiso (desde Permisos).</li>
+        <li>La Dra. Rivera recarga y ya no ve nada.</li>
+        <li>Ana abre Actividad y encuentra los eventos, incluido el denegado.</li>
+      </ol>
+      <p class="tenue" style="margin-top:8px">Tip: abre el prototipo en dos pestañas del mismo navegador, una con Ana y otra con la Dra. Rivera. Se sincronizan solas.</p>
+    </section>
+    <div id="guia-dinamica" style="display:flex;flex-direction:column;gap:18px"></div>
+  </aside>
+  <button class="btn-guia" data-a="guia-abrir" aria-controls="guia">guía demo</button>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ================= datos sintéticos (docs/ESPEC.md §8) ================= */
+const CATS = [
+  { k:'DIAGNOSTICOS', n:'diagnósticos y antecedentes', t:'diagnosticos' },
+  { k:'MEDICAMENTOS', n:'medicamentos y alergias',     t:'medicamentos' },
+  { k:'LABORATORIOS', n:'laboratorios y estudios',     t:'laboratorios' },
+  { k:'VACUNAS',      n:'vacunas',                     t:'vacunas' },
+  { k:'OTROS',        n:'otros documentos',            t:'otros' },
+];
+const CAT = Object.fromEntries(CATS.map(c => [c.k, c]));
+const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ234679';
+const PROPOSITOS = ['Consulta general', 'Entrega de resultados', 'Control', 'Otro'];
+const DURACIONES = [[15, '15 min'], [120, '2 horas'], [1440, '24 horas']];
+const SESION_MS = 15 * 60e3;
+
+const PACIENTES = [
+  { id:1, cedula:'8-912-2043', nombre:'Ana Cedeño', nacimiento:'1992-03-14', clave:'axon1234' },
+  { id:2, cedula:'8-730-1188', nombre:'Carlos Mendoza', nacimiento:'1979-06-02', clave:'otra-clave-9' },
+];
+const PROFESIONALES = [
+  { id:1, idoneidad:'MED-4471', nombre:'Dra. Rivera', institucion:'Clínica del Este', clave:'axon1234' },
+  { id:2, idoneidad:'MED-2210', nombre:'Dr. Solís', institucion:'Laboratorio Santa Ana', clave:'axon1234' },
+];
+const REGISTROS = [
+  { id:1, paciente_id:1, categoria:'DIAGNOSTICOS', titulo:'Control prenatal, semana 24', detalle:'Evolución normal para la semana 24', fecha:'2026-08-11', institucion:'Policlínica Villa Esperanza',
+    contenido:[['Semana de gestación','24'],['Altura uterina','24 cm'],['Frecuencia cardiaca fetal','142 lpm'],['Presión arterial','110/70 mmHg']] },
+  { id:2, paciente_id:1, categoria:'DIAGNOSTICOS', titulo:'Dolor lumbar recurrente', detalle:'Molestia al estar sentada mucho tiempo', fecha:'2026-05-20', institucion:null },
+  { id:3, paciente_id:1, categoria:'MEDICAMENTOS', titulo:'Losartán 50 mg', detalle:'Una tableta al día, en la mañana', fecha:'2026-01-15', institucion:'Clínica del Este',
+    contenido:[['Rx','Losartán potásico 50 mg'],['Dosis','1 tableta vía oral c/24 h'],['Cantidad','30 tabletas'],['Duración','tratamiento continuo']] },
+  { id:4, paciente_id:1, categoria:'MEDICAMENTOS', titulo:'Penicilina, alergia', detalle:'Erupción en la piel tras la dosis', fecha:'2024-03-08', institucion:'Centro de Salud de Chilibre',
+    contenido:[['Reacción','alérgica a penicilina'],['Manifestación','erupción cutánea'],['Indicación','evitar betalactámicos']] },
+  { id:5, paciente_id:1, categoria:'LABORATORIOS', titulo:'Hemograma completo', detalle:'Todo dentro de rango', fecha:'2025-12-04', institucion:'Laboratorio Santa Ana',
+    contenido:[['Hemoglobina','13.2 g/dL · 12.0–15.5'],['Hematocrito','39.8 % · 36–46'],['Leucocitos','6.8 ×10³/µL · 4.5–11.0'],['Plaquetas','245 ×10³/µL · 150–400']] },
+  { id:6, paciente_id:1, categoria:'VACUNAS', titulo:'Influenza, dosis anual', detalle:'Dosis aplicada en el brazo izquierdo', fecha:'2026-09-02', institucion:'Policlínica Villa Esperanza',
+    contenido:[['Vacuna','influenza estacional 2026'],['Lote','SX-2291'],['Vía','0.5 mL intramuscular']] },
+  { id:7, paciente_id:1, categoria:'OTROS', titulo:'Constancia de atención', detalle:'Consulta general, sin incapacidad', fecha:'2026-07-10', institucion:'Clínica del Este' },
+  { id:8, paciente_id:2, categoria:'MEDICAMENTOS', titulo:'Metformina 850 mg', detalle:'Registro de otro paciente', fecha:'2026-02-01', institucion:'Hospital Santo Tomás' },
+];
+// Los documentos se piden por un id opaco; nunca por el id del registro.
+const DOCUMENTOS = [
+  { id:'b41e07c2-9a3d-4f6e-8c15-2d7a90e4f3b1', registro_id:1, tipo:'imagen' },
+  { id:'5f2c8d91-e7b0-4a36-9d42-81c6f0a2b7e5', registro_id:3, tipo:'pdf' },
+  { id:'e9a07b3f-2c64-4d18-b5e1-6f3d92c80a47', registro_id:4, tipo:'imagen' },
+  { id:'3c7d1e58-f0a9-42b6-87d3-a15e6b9c2f04', registro_id:5, tipo:'pdf' },
+  { id:'0d6f9a2e-4b81-4c7d-a3e9-c52f18b7d6a0', registro_id:6, tipo:'imagen' },
+];
+const EMERGENCIA_ITEMS = [
+  ['alergias', 'alergias graves', 'Penicilina: erupción en la piel'],
+  ['medicamentos', 'medicamentos críticos', 'Losartán 50 mg, una tableta al día'],
+  ['condicion', 'condición relevante', 'Embarazo, semana 24'],
+  ['sangre', 'grupo sanguíneo', 'O positivo'],
+  ['contacto', 'contacto de emergencia', 'Luis Cedeño · hermano · 6123-4567'],
+];
+
+/* ================= estado persistente ================= */
+const CLAVE = 'axon-prototipo-v1';
+const CLAVE_SES = 'axon-sesion-v1';
+function semilla() {
+  const t0 = Date.now(), H = 3600e3, D = 24 * H, M = 60e3;
+  return {
+    offset: 0, fallaDocs: false, vacia: false, intentos: [],
+    emergencia: ['alergias', 'medicamentos', 'contacto'],
+    sig: { permiso: 3, evento: 6 },
+    permisos: [
+      { id:1, paciente_id:1, codigo:'R4T-67B', alcance:['LABORATORIOS'], proposito:'Entrega de resultados',
+        creado_en:t0-3*D, vence_en:t0-3*D+2*H, estado:'ACTIVO', profesional_id:2, canjeado_en:t0-3*D+20*M },
+      { id:2, paciente_id:1, codigo:'KWZ-3HP', alcance:['MEDICAMENTOS','VACUNAS'], proposito:'Control',
+        creado_en:t0-D, vence_en:t0, estado:'REVOCADO', profesional_id:null, canjeado_en:null },
+    ],
+    bitacora: [
+      { id:1, paciente_id:1, tipo:'PERMISO_CREADO', profesional_id:null, permiso_id:1, categorias:['LABORATORIOS'], detalle:'Generaste el código R4T-67B para laboratorios y estudios', creado_en:t0-3*D },
+      { id:2, paciente_id:1, tipo:'PERMISO_CANJEADO', profesional_id:2, permiso_id:1, categorias:[], detalle:'Canjeó el código R4T-67B', creado_en:t0-3*D+20*M },
+      { id:3, paciente_id:1, tipo:'CONSULTA', profesional_id:2, permiso_id:1, categorias:['LABORATORIOS'], detalle:'Vio laboratorios y estudios con R4T-67B', creado_en:t0-3*D+21*M },
+      { id:4, paciente_id:1, tipo:'PERMISO_CREADO', profesional_id:null, permiso_id:2, categorias:['MEDICAMENTOS','VACUNAS'], detalle:'Generaste el código KWZ-3HP para medicamentos y alergias y vacunas', creado_en:t0-D },
+      { id:5, paciente_id:1, tipo:'PERMISO_REVOCADO', profesional_id:null, permiso_id:2, categorias:[], detalle:'Revocaste el código KWZ-3HP antes de que alguien lo usara', creado_en:t0-D+30*M },
+    ],
+  };
+}
+// El almacenamiento del navegador puede no existir (ventana privada, visor embebido):
+// hasta nombrarlo puede lanzar, así que todo acceso va dentro del try.
+// En la versión Spring esto desaparece: el estado vive en PostgreSQL y la sesión en la cookie.
+function leer(clave, tipo) { try { const t = window[tipo].getItem(clave); return t ? JSON.parse(t) : null; } catch (e) { return null; } }
+function escribir(clave, tipo, v) { try { v == null ? window[tipo].removeItem(clave) : window[tipo].setItem(clave, JSON.stringify(v)); } catch (e) {} }
+let S = leer(CLAVE, 'localStorage') || semilla();
+let sesion = leer(CLAVE_SES, 'sessionStorage'); // por pestaña: dos pestañas, dos personas
+let flash = null;
+function guardar() { escribir(CLAVE, 'localStorage', S); escribir(CLAVE_SES, 'sessionStorage', sesion); }
+const ahora = () => Date.now() + S.offset;
+
+/* ================= utilidades ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const MESES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const mesAnio = f => { const [y, m] = f.split('-'); return `${MESES[+m - 1]} ${y}`; };
+const fechaLarga = f => { const [y, m, d] = f.split('-'); return `${+d} de ${MESES[+m - 1]} de ${y}`; };
+const plural = n => n === 1 ? '1 registro' : `${n} registros`;
+const listaCats = ks => { const n = ks.map(k => CAT[k].n); return n.length < 2 ? (n[0] || 'nada') : n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1]; };
+const pad = n => String(n).padStart(2, '0');
+const hora = () => { const d = new Date(ahora()); return `${d.getHours()}:${pad(d.getMinutes())}`; };
+const horaCorta = d => d.toLocaleTimeString('es-PA', { hour:'numeric', minute:'2-digit' });
+function reloj(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? `${h}:${pad(m)}:${pad(x)}` : `${pad(m)}:${pad(x)}`; }
+function corto(ms) { const t = Math.max(0, Math.ceil(ms / 60e3)); const h = Math.floor(t / 60), m = t % 60; return h ? `${h} h ${m} min` : `${m} min`; }
+function cuando(ts) {
+  const n = ahora(), d = new Date(ts), hoy = new Date(n), dif = n - ts;
+  if (dif < 60e3) return 'ahora mismo';
+  if (dif < 3600e3) return `hace ${Math.floor(dif / 60e3)} min`;
+  if (d.toDateString() === hoy.toDateString()) return `hoy ${horaCorta(d)}`;
+  const ayer = new Date(n - 864e5);
+  if (d.toDateString() === ayer.toDateString()) return `ayer ${horaCorta(d)}`;
+  return `${d.getDate()} ${MESES_C[d.getMonth()]}, ${horaCorta(d)}`;
+}
+function edad(nac) { const n = new Date(ahora()), b = new Date(nac + 'T12:00'); let e = n.getFullYear() - b.getFullYear(); if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) e--; return e; }
+const LOGO = '<svg class="logo" viewBox="0 0 50 46" aria-hidden="true"><path d="M1 1H30V13H49V45H1Z" fill="#FCFCFC" stroke="#2D251C" stroke-width="1.6"/></svg>';
+
+/* ================= «servidor» =================
+   Única puerta a los datos. Valida sesión, rol, titularidad y permiso vigente
+   ANTES de devolver nada; las vistas solo pintan lo que reciben.
+   PROVISIONAL: cada método lleva el nombre de su ruta de docs/ESPEC.md §3 y se
+   reemplaza 1:1 por un controlador Spring + servicio. Las claves en claro, la
+   sesión en sessionStorage y el reloj simulado son solo del prototipo. */
+class HttpError extends Error { constructor(estado) { super(String(estado)); this.estado = estado; } }
+let ultima = null;
+const responde = (ruta, estado, cuerpo) => { ultima = { ruta, estado, cuerpo }; return cuerpo; };
+
+function sesionViva() {
+  if (!sesion) return false;
+  if (Date.now() - sesion.ultima > SESION_MS) { sesion = null; flash = 'Tu sesión expiró. Vuelve a entrar.'; guardar(); return false; }
+  return true;
+}
+function exige(rol, ruta) {
+  if (!sesionViva()) { responde(ruta, '302 → ' + (rol === 'PACIENTE' ? '/' : '/pro'), null); throw new HttpError(302); }
+  if (sesion.rol !== rol) { responde(ruta, '403 Forbidden', null); throw new HttpError(403); }
+  sesion.ultima = Date.now(); guardar();
+}
+function no(ruta) { responde(ruta, '404 Not Found', null); throw new HttpError(404); }
+function estadoPermiso(p) { if (p.estado === 'REVOCADO') return 'REVOCADO'; if (ahora() >= p.vence_en) return 'VENCIDO'; return 'ACTIVO'; }
+function docDe(regId) { return DOCUMENTOS.find(d => d.registro_id === regId) || null; }
+function vistaRegistro(r) {
+  const d = docDe(r.id);
+  return { id:r.id, categoria:r.categoria, titulo:r.titulo, detalle:r.detalle, fecha:r.fecha, institucion:r.institucion,
+    procedencia: d ? 'CON_DOCUMENTO' : 'AUTODECLARADO', documento: d ? { id:d.id, tipo:d.tipo } : null };
+}
+function anota(ev) { S.bitacora.push({ id:S.sig.evento++, profesional_id:null, permiso_id:null, categorias:[], creado_en:ahora(), ...ev }); }
+function registrosDe(pid) { return S.vacia && pid === 1 ? [] : REGISTROS.filter(r => r.paciente_id === pid); }
+const ordenFecha = (a, b) => b.fecha.localeCompare(a.fecha);
+
+const srv = {
+  loginPaciente(cedula, clave) {
+    const ruta = 'POST /login';
+    const p = PACIENTES.find(x => x.cedula === cedula && x.clave === clave);
+    if (!p) { S.intentos.unshift({ cuando:Date.now(), puerta:'paciente', usuario:cedula }); guardar(); responde(ruta, '401 · credenciales inválidas', { error:'La cédula o la clave no coinciden' }); return false; }
+    sesion = { rol:'PACIENTE', id:p.id, ultima:Date.now() }; guardar();
+    responde(ruta, '302 → /cartilla', null); return true;
+  },
+  loginPro(idoneidad, clave) {
+    const ruta = 'POST /pro/login';
+    const p = PROFESIONALES.find(x => x.idoneidad === idoneidad && x.clave === clave);
+    if (!p) { S.intentos.unshift({ cuando:Date.now(), puerta:'profesional', usuario:idoneidad }); guardar(); responde(ruta, '401 · credenciales inválidas', { error:'La idoneidad o la clave no coinciden' }); return false; }
+    sesion = { rol:'PROFESIONAL', id:p.id, ultima:Date.now() }; guardar();
+    responde(ruta, '302 → /pro/canjear', null); return true;
+  },
+  logout() { const r = sesion?.rol === 'PROFESIONAL' ? '/pro' : '/'; sesion = null; guardar(); responde('POST /logout', '302 → ' + r, null); },
+
+  cartilla() {
+    const ruta = 'GET /cartilla'; exige('PACIENTE', ruta);
+    const regs = registrosDe(sesion.id);
+    const grupos = CATS.map(c => ({ categoria:c.k, registros:regs.filter(r => r.categoria === c.k).sort(ordenFecha).map(vistaRegistro) })).filter(g => g.registros.length);
+    return responde(ruta, '200 OK', { total:regs.length, grupos });
+  },
+  registro(id) {
+    const ruta = `GET /cartilla/${id}`; exige('PACIENTE', ruta);
+    const r = registrosDe(sesion.id).find(x => x.id === id);
+    if (!r) no(ruta); // 404 y no 403: no se confirma que el registro exista
+    return responde(ruta, '200 OK', vistaRegistro(r));
+  },
+  documento(docId) {
+    const ruta = `GET /documento/${docId}`;
+    if (!sesionViva()) { responde(ruta, '302 → /', null); throw new HttpError(302); }
+    const d = DOCUMENTOS.find(x => x.id === docId);
+    const r = d && REGISTROS.find(x => x.id === d.registro_id);
+    if (!r) no(ruta);
+    let permiso = null;
+    if (sesion.rol === 'PACIENTE') { if (r.paciente_id !== sesion.id || (S.vacia && r.paciente_id === 1)) no(ruta); }
+    else {
+      permiso = S.permisos.find(p => p.profesional_id === sesion.id && p.paciente_id === r.paciente_id && estadoPermiso(p) === 'ACTIVO' && p.alcance.includes(r.categoria));
+      if (!permiso) no(ruta);
+    }
+    if (S.fallaDocs) { responde(ruta, 'sin respuesta · error de red', null); throw new HttpError(0); }
+    if (permiso) { anota({ paciente_id:r.paciente_id, tipo:'CONSULTA', profesional_id:sesion.id, permiso_id:permiso.id, categorias:[r.categoria], detalle:`Abrió el documento de «${r.titulo}»` }); guardar(); }
+    return responde(ruta, '200 OK · ' + (d.tipo === 'pdf' ? 'application/pdf' : 'image/jpeg'), { tipo:d.tipo, titulo:r.titulo, institucion:r.institucion, fecha:r.fecha, categoria:r.categoria, contenido:r.contenido || [] });
+  },
+  conteos() {
+    const ruta = 'GET /compartir'; exige('PACIENTE', ruta);
+    const regs = registrosDe(sesion.id);
+    return responde(ruta, '200 OK', Object.fromEntries(CATS.map(c => [c.k, regs.filter(r => r.categoria === c.k).length])));
+  },
+  crearPermiso(cats, minutos, proposito) {
+    const ruta = 'POST /compartir'; exige('PACIENTE', ruta);
+    if (!cats.length || cats.some(c => !CAT[c])) { responde(ruta, '400 · falta alcance', null); throw new HttpError(400); }
+    if (!DURACIONES.some(([m]) => m === minutos) || !PROPOSITOS.includes(proposito)) { responde(ruta, '400', null); throw new HttpError(400); }
+    let codigo; do { codigo = generaCodigo(); } while (S.permisos.some(p => p.codigo === codigo));
+    const t = ahora();
+    const p = { id:S.sig.permiso++, paciente_id:sesion.id, codigo, alcance:CATS.map(c => c.k).filter(k => cats.includes(k)), proposito, creado_en:t, vence_en:t + minutos * 60e3, estado:'ACTIVO', profesional_id:null, canjeado_en:null };
+    S.permisos.push(p);
+    anota({ paciente_id:sesion.id, tipo:'PERMISO_CREADO', permiso_id:p.id, categorias:p.alcance, detalle:`Generaste el código ${codigo} para ${listaCats(p.alcance)}` });
+    guardar();
+    responde(ruta, `303 → /compartir/${p.id}`, { id:p.id, codigo });
+    return p.id;
+  },
+  permiso(id) {
+    const ruta = `GET /compartir/${id}`; exige('PACIENTE', ruta);
+    const p = S.permisos.find(x => x.id === id && x.paciente_id === sesion.id);
+    if (!p) no(ruta);
+    return responde(ruta, '200 OK', vistaPermiso(p));
+  },
+  permisos() {
+    const ruta = 'GET /permisos'; exige('PACIENTE', ruta);
+    return responde(ruta, '200 OK', S.permisos.filter(p => p.paciente_id === sesion.id).sort((a, b) => b.creado_en - a.creado_en).map(vistaPermiso));
+  },
+  revocar(id) {
+    const ruta = `POST /permisos/${id}/revocar`; exige('PACIENTE', ruta);
+    const p = S.permisos.find(x => x.id === id && x.paciente_id === sesion.id);
+    if (!p) no(ruta);
+    if (estadoPermiso(p) !== 'ACTIVO') { responde(ruta, '409 · ya no está activo', null); return false; }
+    p.estado = 'REVOCADO';
+    anota({ paciente_id:sesion.id, tipo:'PERMISO_REVOCADO', permiso_id:p.id, categorias:p.alcance, detalle:`Revocaste el código ${p.codigo}` });
+    guardar(); responde(ruta, '303 → /permisos', null); return true;
+  },
+  actividad() {
+    const ruta = 'GET /actividad'; exige('PACIENTE', ruta);
+    return responde(ruta, '200 OK', S.bitacora.filter(e => e.paciente_id === sesion.id).sort((a, b) => b.creado_en - a.creado_en || b.id - a.id));
+  },
+  emergencia(nuevo) {
+    const ruta = nuevo ? 'POST /emergencia' : 'GET /emergencia'; exige('PACIENTE', ruta);
+    if (nuevo) { S.emergencia = nuevo.filter(k => EMERGENCIA_ITEMS.some(i => i[0] === k)); guardar(); }
+    return responde(ruta, '200 OK', S.emergencia);
+  },
+
+  canjear(texto) {
+    const ruta = 'POST /pro/canjear'; exige('PROFESIONAL', ruta);
+    const norm = String(texto).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!norm.length) { responde(ruta, '422 · falta el código', null); return { error:'VACIO' }; }
+    if (norm.length !== 6) { responde(ruta, '422 · código incompleto', null); return { error:'INCOMPLETO', n:norm.length }; }
+    const codigo = norm.slice(0, 3) + '-' + norm.slice(3);
+    const p = [...norm].every(c => ALFABETO.includes(c)) && S.permisos.find(x => x.codigo === codigo);
+    if (!p) { responde(ruta, '404 · código inexistente', { error:'INVALIDO' }); return { error:'INVALIDO' }; }
+    const est = estadoPermiso(p);
+    const deniega = (motivo, estado) => {
+      anota({ paciente_id:p.paciente_id, tipo:'CONSULTA_DENEGADA', profesional_id:sesion.id, permiso_id:p.id, detalle:`Intentó usar el código ${p.codigo}, ${motivo}` });
+      guardar(); responde(ruta, estado, { error:est }); };
+    if (est === 'REVOCADO') { deniega('que revocaste', '410 · revocado'); return { error:'REVOCADO' }; }
+    if (est === 'VENCIDO') { deniega('que ya había vencido', '410 · vencido'); return { error:'VENCIDO' }; }
+    if (p.profesional_id && p.profesional_id !== sesion.id) { deniega('que ya había canjeado otro profesional', '409 · canjeado por otro'); return { error:'YA_CANJEADO' }; }
+    if (!p.profesional_id) {
+      p.profesional_id = sesion.id; p.canjeado_en = ahora();
+      anota({ paciente_id:p.paciente_id, tipo:'PERMISO_CANJEADO', profesional_id:sesion.id, permiso_id:p.id, detalle:`Canjeó el código ${p.codigo}` });
+      guardar();
+    }
+    responde(ruta, `303 → /pro/consulta/${p.id}`, null);
+    return { id:p.id };
+  },
+  consulta(id, registrar) {
+    const ruta = `GET /pro/consulta/${id}`; exige('PROFESIONAL', ruta);
+    const p = S.permisos.find(x => x.id === id && x.profesional_id === sesion.id);
+    if (!p) no(ruta);
+    const est = estadoPermiso(p);
+    if (est !== 'ACTIVO') return responde(ruta, '410 · ' + est.toLowerCase(), { estado:est });
+    const pac = PACIENTES.find(x => x.id === p.paciente_id);
+    const regs = registrosDe(pac.id).filter(r => p.alcance.includes(r.categoria)).sort(ordenFecha).map(vistaRegistro);
+    if (registrar) { anota({ paciente_id:pac.id, tipo:'CONSULTA', profesional_id:sesion.id, permiso_id:p.id, categorias:p.alcance, detalle:`Vio ${listaCats(p.alcance)} con ${p.codigo}` }); guardar(); }
+    return responde(ruta, '200 OK', {
+      estado:est, permisoId:p.id, paciente:{ nombre:pac.nombre, edad:edad(pac.nacimiento) }, proposito:p.proposito, vence_en:p.vence_en,
+      autorizadas:p.alcance, registros:regs,
+      pedibles:CATS.map(c => c.k).filter(k => !p.alcance.includes(k)), // solo los nombres del enum, sin conteos ni datos
+    });
+  },
+  registroPro(permisoId, regId) {
+    const ruta = `GET /pro/consulta/${permisoId}`; exige('PROFESIONAL', ruta);
+    const p = S.permisos.find(x => x.id === permisoId && x.profesional_id === sesion.id);
+    if (!p || estadoPermiso(p) !== 'ACTIVO') no(ruta);
+    const r = registrosDe(p.paciente_id).find(x => x.id === regId && p.alcance.includes(x.categoria));
+    if (!r) no(ruta);
+    return responde(ruta, '200 OK', vistaRegistro(r));
+  },
+  pedir(permisoId, cat, registrar) {
+    const ruta = `GET /pro/consulta/${permisoId}/${cat}`; exige('PROFESIONAL', ruta);
+    const p = S.permisos.find(x => x.id === permisoId && x.profesional_id === sesion.id);
+    if (!p || !CAT[cat]) no(ruta);
+    const est = estadoPermiso(p);
+    if (est !== 'ACTIVO') return responde(ruta, '410 · ' + est.toLowerCase(), { estado:est });
+    if (p.alcance.includes(cat)) return responde(ruta, '200 OK', { estado:est, dentro:true });
+    if (registrar) {
+      anota({ paciente_id:p.paciente_id, tipo:'CONSULTA_DENEGADA', profesional_id:sesion.id, permiso_id:p.id, categorias:[cat], detalle:`Pidió ${CAT[cat].n}, que no está en el permiso ${p.codigo}` });
+      guardar();
+    }
+    return responde(ruta, '403 · fuera del alcance', { estado:est, categoria:cat, autorizadas:p.alcance });
+  },
+};
+function vistaPermiso(p) {
+  const pro = PROFESIONALES.find(x => x.id === p.profesional_id);
+  return { id:p.id, codigo:p.codigo, alcance:p.alcance, proposito:p.proposito, creado_en:p.creado_en, vence_en:p.vence_en,
+    estado:estadoPermiso(p), canjeado_por: pro ? { nombre:pro.nombre, institucion:pro.institucion } : null };
+}
+function generaCodigo() {
+  const a = new Uint32Array(6); crypto.getRandomValues(a);
+  const c = [...a].map(n => ALFABETO[n % ALFABETO.length]).join('');
+  return c.slice(0, 3) + '-' + c.slice(3);
+}
+
+/* ================= piezas de vista ================= */
+const NAV = [['cartilla','Cartilla'],['compartir','Compartir'],['permisos','Permisos'],['emergencia','Emergencia'],['actividad','Actividad']];
+function P(activo, contenido, despues) {
+  return { clase:'paciente', despues, html:`
+    <header class="barra"><span data-reloj>${hora()}</span><span class="marca">axon</span><button class="enlace" data-a="salir" data-testid="boton-cambiar-sesion">cambiar de sesión</button></header>
+    <main class="screen" id="pantalla">${contenido}</main>
+    <nav class="nav" aria-label="principal">${NAV.map(([k, n]) => `<button data-a="ir" data-v="${k}" data-testid="nav-${k}" ${k === activo ? 'aria-current="page"' : ''}>${n}</button>`).join('')}</nav>` };
+}
+function PRO(contenido, despues) {
+  const yo = PROFESIONALES.find(x => x.id === sesion?.id) || {};
+  return { clase:'pro', despues, html:`
+    <header class="pro-bar"><span class="marca-pro">axon · profesional</span><span class="pro-quien">${esc(yo.nombre)} · ${esc(yo.idoneidad)}</span><button data-a="salir" data-testid="boton-salir">salir</button></header>
+    <main class="screen" id="pantalla">${contenido}</main>` };
+}
+function proc(r) {
+  return r.procedencia === 'CON_DOCUMENTO'
+    ? `<span class="proc doc" data-testid="procedencia-${r.id}" data-valor="con-documento">■ con documento · ${r.documento.tipo}</span>`
+    : `<span class="proc auto" data-testid="procedencia-${r.id}" data-valor="autodeclarado">□ lo dijo la paciente</span>`;
+}
+const cuenta = (vence, fmt) => `<span data-vence="${vence}" data-fmt="${fmt}">${fmt === 'reloj' ? reloj(vence - ahora()) : corto(vence - ahora())}</span>`;
+function faltan(titulo, items, testid) {
+  return `<div class="aviso alerta" role="alert" data-testid="${testid}"><strong>${titulo}</strong>${items.length > 1 ? `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>` : `<p>${items[0]}</p>`}</div>`;
+}
+function mensajeCodigo(error, n) {
+  const M = {
+    INVALIDO:   ['alerta-codigo-invalido', 'Ese código no existe', 'Revise los seis caracteres con la paciente. No hay O ni I ni números 0, 1, 5 y 8 para evitar confusiones.'],
+    VENCIDO:    ['alerta-codigo-vencido', 'Ese código ya venció', 'Pídale a la paciente que genere uno nuevo desde Compartir.'],
+    REVOCADO:   ['alerta-codigo-revocado', 'La paciente cerró este acceso', 'El permiso fue revocado. Si lo necesita, pídale uno nuevo.'],
+    YA_CANJEADO:['alerta-codigo-ya-canjeado', 'Ese código ya lo canjeó otro profesional', 'Cada código queda ligado a una sola cuenta. Pídale a la paciente uno nuevo para usted.'],
+    VACIO:      ['alerta-falta-codigo', 'Falta el código', 'Teclee los seis caracteres que le dictó la paciente.'],
+    INCOMPLETO: ['alerta-codigo-incompleto', 'Al código le faltan caracteres', `Son seis y lleva ${n}. Revíselo con la paciente.`],
+  }[error];
+  return M ? `<div class="aviso alerta" role="alert" data-testid="${M[0]}"><strong>${M[1]}</strong><p>${M[2]}</p></div>` : '';
+}
+
+/* documento sintético, dibujado */
+function dibujaDoc(d) {
+  const inst = esc(d.institucion || 'Sin institución anotada');
+  const datos = d.contenido.map(([k, v]) => `<div class="hoja-dato"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
+  if (d.tipo === 'pdf') return `
+    <div class="pdf-marco" data-testid="documento-pdf">
+      <div class="hoja">
+        <div class="hoja-inst"><span>${inst}</span><span>${esc(d.fecha)}</span></div>
+        <div class="hoja-tit">${esc(d.titulo)}</div>
+        <div class="hoja-dato"><span>Paciente</span><span>A. Cedeño · 8-912-2043</span></div>
+        ${datos}
+        <div class="hoja-lineas" style="margin-top:14px"><span></span><span></span><span></span></div>
+        <div class="hoja-firma">firma y sello del médico</div>
+        <div class="hoja-pie">documento sintético · sin valor médico</div>
+      </div>
+      <div class="pdf-meta"><span>pdf · página 1 de 1</span><span></span></div>
+    </div>`;
+  return `
+    <figure class="foto" data-testid="documento-imagen">
+      <div class="hoja">
+        <div class="hoja-inst"><span>${inst}</span></div>
+        <div class="hoja-tit">${esc(d.titulo)}</div>
+        ${datos}
+        <div class="hoja-lineas"><span></span><span></span><span></span></div>
+        <div class="sello">${inst.split(' ').slice(0, 3).join(' ')}</div>
+        <div class="hoja-pie">documento sintético · sin valor médico</div>
+      </div>
+    </figure>`;
+}
+let turnoDoc = 0;
+function cargaDoc() {
+  const visor = $('#visor'); if (!visor) return;
+  const t = ++turnoDoc;
+  visor.className = 'visor' + (visor.dataset.tipo === 'pdf' ? ' pdf' : '');
+  visor.innerHTML = `<div class="cargando" data-testid="documento-cargando"><span class="barra-carga"></span><span class="mono tenue" style="font-size:12px">cargando el documento…</span></div>`;
+  setTimeout(() => {
+    if (t !== turnoDoc || !document.body.contains(visor)) return;
+    try { visor.innerHTML = dibujaDoc(srv.documento(visor.dataset.doc)); }
+    catch (e) {
+      if (!(e instanceof HttpError)) throw e;
+      if (e.estado === 302) return render();
+      visor.className = 'visor error';
+      visor.innerHTML = e.estado === 0
+        ? `<div class="aviso" role="alert" data-testid="alerta-documento-no-cargo" style="width:100%"><strong>El documento no cargó</strong><p>El registro y sus datos están intactos. Puede ser tu conexión: vuelve a intentar.</p><button class="btn" data-a="reintentar" data-testid="boton-reintentar">Volver a intentar</button></div>`
+        : `<div class="aviso punteado" style="width:100%"><strong>Este documento ya no está disponible</strong></div>`;
+    }
+    guia();
+  }, 650);
+}
+function visorDoc(r) {
+  return `<div class="visor${r.documento.tipo === 'pdf' ? ' pdf' : ''}" id="visor" data-doc="${r.documento.id}" data-tipo="${r.documento.tipo}" data-testid="visor-documento"></div>`;
+}
+
+/* ================= vistas ================= */
+const B = { cats:new Set(), dur:120, prop:'Consulta general' }; // borrador de Compartir
+const VISTAS = {
+  login(p) {
+    const f = flash; flash = null;
+    return { clase:'login', html:`
+      <header class="barra"><span data-reloj>${hora()}</span><span class="marca">axon</span><span></span></header>
+      <main class="screen login" id="pantalla">
+        ${LOGO}
+        <h1 class="titulo-axon">AXON</h1>
+        <p class="lema">Tus documentos médicos, en tu teléfono. Tú decides quién los ve y por cuánto tiempo.</p>
+        ${f ? `<p class="flash" role="status">${esc(f)}</p>` : ''}
+        ${p.faltan ? faltan('Para entrar nos falta:', p.faltan, 'alerta-faltan-datos') : ''}
+        ${p.mal ? `<div class="aviso alerta" role="alert" data-testid="alerta-credenciales"><strong>No pudimos abrir tu cartilla</strong><p>La cédula o la clave no coinciden. Revisa los dos datos.</p></div>` : ''}
+        <form data-f="login" novalidate>
+          <label class="campo"><span>cédula</span><input id="cedula" name="cedula" data-testid="campo-cedula" autocomplete="username" placeholder="8-912-2043" value="${esc(p.cedula || '')}" ${p.errCedula ? 'aria-invalid="true"' : ''}></label>
+          <label class="campo"><span>clave</span><input id="clave" name="clave" type="password" data-testid="campo-clave" autocomplete="current-password" value="${esc(p.clave || '')}" ${p.errClave ? 'aria-invalid="true"' : ''}></label>
+          <button class="btn" data-testid="boton-entrar">Entrar</button>
+        </form>
+        <div class="empuja">
+          <div class="separador"></div>
+          <p>¿Eres médico y te dieron un código?</p>
+          <button class="btn sec corto" data-a="ir" data-v="pro-login" data-testid="boton-entrar-profesional">Entrar como profesional</button>
+        </div>
+      </main>` };
+  },
+
+  cartilla() {
+    const d = srv.cartilla();
+    if (!d.total) return P('cartilla', `
+      <div class="titulo-fila"><h1>Mi cartilla</h1><span class="mono tenue">0 registros</span></div>
+      <div class="vacio" data-testid="cartilla-vacia">
+        <h2>Empieza por un papel</h2>
+        <p>Toma la foto de una receta, un resultado o una constancia. Queda guardado aquí, con su fecha y de dónde vino.</p>
+        <button class="btn" data-a="fase2" data-v="agregar" data-testid="boton-agregar">Fotografiar el primer papel</button>
+      </div>`);
+    return P('cartilla', `
+      <div class="titulo-fila"><h1>Mi cartilla</h1><span class="mono tenue" data-testid="conteo-registros">${plural(d.total)}</span></div>
+      ${d.grupos.map(g => `
+        <section class="grupo" data-testid="grupo-${CAT[g.categoria].t}">
+          <div class="seccion"><span>${CAT[g.categoria].n}</span><i></i><span>${plural(g.registros.length)}</span></div>
+          ${g.registros.map(r => `
+            <button class="reg" data-a="registro" data-v="${r.id}" data-testid="registro-${r.id}">
+              <h3>${esc(r.titulo)}</h3>
+              <div class="meta">${mesAnio(r.fecha)} · ${esc(r.institucion || 'Sin institución anotada')}</div>
+              ${proc(r)}
+            </button>`).join('')}
+        </section>`).join('')}`);
+  },
+
+  registro(p) {
+    const r = srv.registro(p.id);
+    const doc = r.documento ? visorDoc(r) : `
+      <div class="aviso punteado" data-testid="aviso-sin-documento">
+        <strong>Sin documento</strong>
+        <p>Lo escribiste tú, sin adjuntar el papel. El médico lo verá marcado así. Si tienes el documento, adjúntalo.</p>
+        <button class="btn sec" data-a="fase2" data-v="agregar" data-testid="boton-fotografiar">Fotografiar el papel</button>
+      </div>`;
+    return P('cartilla', `
+      <button class="volver" data-a="ir" data-v="cartilla" data-testid="enlace-volver">← mi cartilla</button>
+      ${doc}
+      <h1 class="reg-titulo">${esc(r.titulo)}</h1>
+      <p class="reg-sub">${esc(r.detalle)}</p>
+      <dl class="filas">
+        <div><dt>categoría</dt><dd>${cap(CAT[r.categoria].n)}</dd></div>
+        <div><dt>fecha</dt><dd>${fechaLarga(r.fecha)}</dd></div>
+        <div><dt>institución</dt><dd>${esc(r.institucion || 'Sin institución anotada')}</dd></div>
+        <div><dt>procedencia</dt><dd data-testid="procedencia-${r.id}" data-valor="${r.documento ? 'con-documento' : 'autodeclarado'}">${r.documento ? `Con documento · ${r.documento.tipo}` : 'Lo dijo la paciente, sin documento'}</dd></div>
+      </dl>
+      <p class="nota">el documento se abre dentro de este registro y de tu sesión · no tiene dirección propia que se pueda compartir</p>
+      <div class="acciones-enlace">
+        <button class="enlace" data-a="fase2" data-v="corregir" data-testid="enlace-corregir">corregir</button>
+        <button class="enlace rojo" data-a="fase2" data-v="eliminar" data-testid="enlace-eliminar">eliminar</button>
+      </div>`, r.documento ? cargaDoc : null);
+  },
+
+  compartir(p) {
+    const conteos = srv.conteos();
+    const fuera = CATS.filter(c => !B.cats.has(c.k));
+    return P('compartir', `
+      <h1 class="h1" style="margin-top:10px">¿Qué le vas a mostrar?</h1>
+      ${p.faltan ? faltan('Para crear el código nos falta:', ['Al menos una categoría que quieras mostrar.'], 'alerta-sin-categorias') : ''}
+      <form data-f="compartir" novalidate>
+        <div>
+          ${CATS.map(c => `
+            <label class="cat ${B.cats.has(c.k) ? '' : 'apagada'}" data-testid="categoria-${c.t}">
+              <input type="checkbox" id="cat-${c.t}" value="${c.k}" data-cambia="cat" ${B.cats.has(c.k) ? 'checked' : ''}>
+              <span><span class="cat-n">${cap(c.n)}</span><span class="mono tenue">${plural(conteos[c.k])}</span></span>
+            </label>`).join('')}
+        </div>
+        <div class="seccion"><span>queda fuera</span><i></i></div>
+        <div data-testid="queda-fuera">
+          ${fuera.length ? `<ul class="fuera">${fuera.map(c => `<li>${cap(c.n)}</li>`).join('')}</ul><p style="margin-top:8px">El médico no lo ve ni sabe que existe.</p>` : `<p class="tenue">Nada: el médico verá toda tu cartilla.</p>`}
+        </div>
+        <div class="seccion"><span>por cuánto tiempo</span><i></i></div>
+        <div class="seg" role="radiogroup" aria-label="por cuánto tiempo">
+          ${DURACIONES.map(([m, n]) => `<label data-testid="vigencia-${m}"><input type="radio" name="dur" id="dur-${m}" value="${m}" data-cambia="dur" ${B.dur === m ? 'checked' : ''}><span>${n}</span></label>`).join('')}
+        </div>
+        <div class="seccion"><span>para qué</span><i></i></div>
+        <select id="proposito" data-cambia="prop" data-testid="campo-proposito" aria-label="para qué">
+          ${PROPOSITOS.map(x => `<option ${B.prop === x ? 'selected' : ''}>${x}</option>`).join('')}
+        </select>
+        <button class="btn" data-testid="boton-crear-codigo">Crear el código</button>
+      </form>`);
+  },
+
+  codigo(p) {
+    const d = srv.permiso(p.id);
+    const fuera = CATS.map(c => c.k).filter(k => !d.alcance.includes(k));
+    const franja = {
+      ACTIVO:   `<div class="franja" data-testid="estado-permiso-activo"><span>● Permiso activo</span>${cuenta(d.vence_en, 'reloj')}</div>`,
+      VENCIDO:  `<div class="franja vencido" data-testid="estado-permiso-vencido"><span>○ vencido</span><span>ya no sirve</span></div>`,
+      REVOCADO: `<div class="franja revocado" data-testid="estado-permiso-revocado"><span>☒ revocado por ti</span><span>ya no sirve</span></div>`,
+    }[d.estado];
+    return P('compartir', `
+      <div class="titulo-fila"><h1>Dicta este código</h1><span class="mono tenue">${esc(d.proposito)}</span></div>
+      <div class="codigo-grande" data-testid="codigo-generado">${d.codigo}</div>
+      <p class="nota centro">${d.codigo} · el médico lo teclea en su cuenta profesional</p>
+      ${franja}
+      <div class="seccion"><span>podrá ver</span><i></i></div>
+      <ul class="lista-cats" data-testid="podra-ver">${d.alcance.map(k => `<li>${cap(CAT[k].n)}</li>`).join('')}</ul>
+      <p data-testid="queda-fuera"><span class="mono tenue" style="font-size:12.5px">Queda fuera:</span> ${fuera.length ? fuera.map(k => cap(CAT[k].n)).join(', ') : 'nada'}</p>
+      ${p.confirmar ? confirmaRevocar(d) : `
+      <div class="fila-botones">
+        <button class="btn sec" data-a="ir" data-v="permisos" data-testid="boton-ver-permisos">Ver mis permisos</button>
+        ${d.estado === 'ACTIVO' ? `<button class="btn alerta" data-a="pedir-revocar" data-v="${d.id}" data-testid="boton-revocar">Revocar este permiso</button>` : ''}
+      </div>`}`);
+  },
+
+  permisos(p) {
+    const lista = srv.permisos();
+    const marca = d => ({
+      ACTIVO:`● activo · ${cuenta(d.vence_en, 'corto')}`, VENCIDO:'○ vencido', REVOCADO:'☒ revocado por ti' }[d.estado]);
+    return P('permisos', `
+      <div class="titulo-fila"><h1>Permisos</h1><span class="mono tenue">${lista.length}</span></div>
+      ${lista.length ? '' : `<div class="vacio"><p>Todavía no has compartido nada.</p><button class="btn" data-a="ir" data-v="compartir">Compartir</button></div>`}
+      ${lista.map(d => `
+        <article class="permiso ${d.estado.toLowerCase()}" data-testid="permiso-${d.id}">
+          <div class="permiso-top"><span class="estado" data-testid="estado-permiso-${d.estado.toLowerCase()}">${marca(d)}</span><span class="codigo">${d.codigo}</span></div>
+          <p class="permiso-quien">${d.canjeado_por ? `Canjeado por ${esc(d.canjeado_por.nombre)} · ${esc(d.canjeado_por.institucion)}` : 'Sin canjear'}</p>
+          <p class="pequeño">Alcance: ${listaCats(d.alcance)}</p>
+          <p class="pequeño tenue">${esc(d.proposito)} · generado ${cuando(d.creado_en)}</p>
+          ${d.estado === 'ACTIVO' ? (p.confirmar === d.id ? confirmaRevocar(d) : `<button class="enlace rojo" data-a="pedir-revocar" data-v="${d.id}" data-testid="boton-revocar-${d.id}">Revocar ahora</button>`) : ''}
+        </article>`).join('')}`);
+  },
+
+  emergencia() {
+    const marcados = srv.emergencia();
+    const sel = EMERGENCIA_ITEMS.filter(i => marcados.includes(i[0]));
+    return P('emergencia', `
+      <h1 class="h1" style="margin-top:10px">Ficha de emergencia</h1>
+      <p>Si llegas a una urgencia y no puedes hablar, esto es <strong>lo único</strong> que un médico podrá ver, sin código de por medio. Lo eliges tú, línea por línea.</p>
+      <div>
+        ${EMERGENCIA_ITEMS.map(([k, et, dato]) => `
+          <label class="em-item" data-testid="emergencia-${k}">
+            <input type="checkbox" id="em-${k}" value="${k}" data-cambia="em" ${marcados.includes(k) ? 'checked' : ''}>
+            <span><span class="mono">${et}</span><span class="dato">${esc(dato)}</span></span>
+          </label>`).join('')}
+      </div>
+      <div class="aviso ${sel.length ? '' : 'punteado'}" data-testid="resumen-emergencia">
+        ${sel.length
+          ? `<p>En urgencias se verán <strong>${sel.map(i => i[1]).join(', ')}</strong> y nada más: ni tus documentos, ni tu bitácora, ni el resto de la cartilla.</p>`
+          : `<p>En urgencias no se verá nada: la ficha está vacía.</p>`}
+        <p class="nota"><em>cada apertura queda registrada en Actividad y te llega una notificación</em></p>
+      </div>
+      <p class="nota">fase 2 · la apertura por parte del profesional todavía no está habilitada</p>`);
+  },
+
+  actividad() {
+    const ev = srv.actividad();
+    const TIPO = { PERMISO_CREADO:'tú', PERMISO_REVOCADO:'tú', REGISTRO_ELIMINADO:'tú', PERMISO_CANJEADO:'canje', CONSULTA:'consulta autorizada', CONSULTA_DENEGADA:'consulta denegada', SOLICITUD_AMPLIACION:'solicitud de ampliación', EMERGENCIA:'acceso de emergencia' };
+    return P('actividad', `
+      <div style="margin-top:10px"><h1 class="h1">Actividad</h1><p class="mono tenue" style="font-size:12.5px;margin-top:6px">no se puede editar ni borrar · ${ev.length} entradas</p></div>
+      <div>
+        ${ev.map(e => {
+          const pro = PROFESIONALES.find(x => x.id === e.profesional_id);
+          const clase = e.tipo === 'EMERGENCIA' ? 'emergencia' : e.tipo === 'CONSULTA_DENEGADA' ? 'denegado' : pro ? 'pro' : 'propio';
+          const m = { emergencia:'◆', denegado:'■', pro:'■', propio:'○' }[clase];
+          return `
+          <article class="ev" data-testid="evento-${e.id}" data-tipo="${e.tipo}">
+            <span class="ev-marca ${clase}" aria-hidden="true">${m}</span>
+            <div>
+              <p><strong class="${clase === 'emergencia' ? 'rojo' : ''}">${pro ? `${esc(pro.nombre)} · ${esc(pro.institucion)}` : 'Tú'}</strong> · ${esc(e.detalle)}</p>
+              <p class="mono tenue">${cuando(e.creado_en)} · ${TIPO[e.tipo]}</p>
+            </div>
+          </article>`; }).join('')}
+      </div>`);
+  },
+
+  'pro-login'(p) {
+    const f = flash; flash = null;
+    return { clase:'pro-login', html:`
+      <header class="barra" style="color:#A99E8C"><span data-reloj>${hora()}</span><span class="marca">axon</span><span></span></header>
+      <main class="screen" id="pantalla">
+        <span class="etiqueta-pro">acceso profesional</span>
+        <h1 class="pro-titulo">Entra con tu cuenta y canjea el código del paciente.</h1>
+        <p style="font-size:17px;color:#D9CFBF">Tener cuenta no te da acceso a ninguna cartilla. El acceso lo abre el paciente, un código a la vez.</p>
+        ${f ? `<p class="flash" role="status">${esc(f)}</p>` : ''}
+        ${p.faltan ? faltan('Para entrar nos falta:', p.faltan, 'alerta-faltan-datos') : ''}
+        ${p.mal ? `<div class="aviso alerta" role="alert" data-testid="alerta-credenciales"><strong>No pudimos abrir tu cuenta</strong><p>La idoneidad o la clave no coinciden. Revisa los dos datos.</p></div>` : ''}
+        <form data-f="pro-login" novalidate>
+          <label class="campo"><span>idoneidad</span><input id="idoneidad" name="idoneidad" data-testid="campo-idoneidad" autocomplete="username" placeholder="MED-4471" autocapitalize="characters" value="${esc(p.idoneidad || '')}" ${p.errId ? 'aria-invalid="true"' : ''}></label>
+          <label class="campo"><span>clave</span><input id="clave-pro" name="clave" type="password" data-testid="campo-clave" autocomplete="current-password" value="${esc(p.clave || '')}" ${p.errClave ? 'aria-invalid="true"' : ''}></label>
+          <button class="btn" data-testid="boton-entrar">Entrar</button>
+        </form>
+        <div class="empuja"><button class="enlace" style="align-self:flex-start;color:#D9CFBF" data-a="ir" data-v="login" data-testid="enlace-soy-paciente">soy paciente, no médico</button></div>
+      </main>` };
+  },
+
+  canjear(p) {
+    return PRO(`
+      <h1 class="pro-titulo-canje">Teclea el código del paciente</h1>
+      <p>Seis caracteres, sin distinguir mayúsculas. Solo verás lo que ese código autorice, mientras esté vigente.</p>
+      ${mensajeCodigo(p.error, p.n)}
+      <form data-f="canjear" novalidate>
+        <input id="codigo" name="codigo" class="campo-codigo" data-testid="campo-codigo" aria-label="código del paciente" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="7" placeholder="— — — - — — —" value="${esc(p.valor || '')}">
+        <button class="btn" data-testid="boton-canjear">Canjear</button>
+      </form>
+      <p class="nota">aquí no hay buscador de pacientes, ni historial, ni sugerencias · esta pantalla está vacía a propósito</p>
+      <div class="empuja" style="padding-top:10px"><div class="separador"></div>
+        <button class="btn alerta" data-a="fase2" data-v="emergencia-pro" data-testid="boton-emergencia">Paciente inconsciente · ficha de emergencia</button>
+      </div>`);
+  },
+
+  consulta(p) {
+    const d = srv.consulta(p.id, p.registrar); p.registrar = false;
+    if (d.estado !== 'ACTIVO') return PRO(`${mensajeCodigo(d.estado)}<button class="btn" data-a="ir" data-v="canjear" data-testid="boton-volver-canjear">Canjear otro código</button>`);
+    return PRO(`
+      <div class="pac-band">
+        <h1 data-testid="paciente-nombre">${esc(d.paciente.nombre)} · ${d.paciente.edad} años</h1>
+        <div class="pac-meta"><span class="mono tenue">${esc(d.proposito.toLowerCase())}</span><span class="chip-tiempo" data-testid="tiempo-restante">● quedan ${cuenta(d.vence_en, 'reloj')}</span></div>
+      </div>
+      <div class="aviso-pro" data-testid="aviso-no-expediente">Esta cartilla contiene <strong>lo que la paciente registró</strong>. No es un expediente clínico completo: la ausencia de un dato no significa ausencia de la condición.</div>
+      <div class="seccion"><span>autorizado por la paciente</span><i></i></div>
+      ${d.autorizadas.map(k => {
+        const regs = d.registros.filter(r => r.categoria === k);
+        return `<section data-testid="grupo-${CAT[k].t}"><p class="sub-cat">${CAT[k].n}</p>
+          ${regs.length ? regs.map(r => `
+            <article class="reg-pro" data-testid="registro-${r.id}">
+              <h3>${esc(r.titulo)}</h3>
+              <p class="det">${esc(r.detalle)}</p>
+              <div class="meta">${mesAnio(r.fecha)} · ${esc(r.institucion || 'Sin institución anotada')}</div>
+              <div class="fila-proc">${proc(r)}${r.documento ? `<button class="enlace" data-a="pro-doc" data-v="${r.id}" data-testid="abrir-documento-${r.id}">abrir el documento</button>` : ''}</div>
+            </article>`).join('') : `<p class="tenue" style="padding:10px 0">La paciente no tiene registros en esta categoría.</p>`}
+        </section>`; }).join('')}
+      <div class="separador" style="margin-top:10px"></div>
+      <p style="font-size:17px">¿Necesita algo que no está aquí? Pídaselo a la paciente.</p>
+      <div class="pedir">${d.pedibles.map(k => `<button class="btn sec izq" data-a="pedir" data-v="${k}" data-testid="boton-pedir-${CAT[k].t}">Pedir ${CAT[k].n}</button>`).join('')}</div>`);
+  },
+
+  'pro-doc'(p) {
+    const r = srv.registroPro(p.permiso, p.id);
+    return PRO(`
+      <button class="volver" data-a="volver-consulta" data-testid="enlace-volver">← volver a lo autorizado</button>
+      ${visorDoc(r)}
+      <h1 class="reg-titulo">${esc(r.titulo)}</h1>
+      <p class="reg-sub">${esc(r.detalle)}</p>
+      <div class="meta">${mesAnio(r.fecha)} · ${esc(r.institucion || 'Sin institución anotada')}</div>
+      <div>${proc(r)}</div>
+      <p class="nota">el documento se sirve dentro de esta consulta y mientras el permiso esté vigente · no tiene dirección propia</p>`, cargaDoc);
+  },
+
+  fuera(p) {
+    const d = srv.pedir(p.permiso, p.cat, p.registrar); p.registrar = false;
+    if (d.estado !== 'ACTIVO') return PRO(`${mensajeCodigo(d.estado)}<button class="btn" data-a="ir" data-v="canjear">Canjear otro código</button>`);
+    if (d.dentro) { R = { name:'consulta', p:{ id:p.permiso } }; return VISTAS.consulta(R.p); }
+    const n = CAT[p.cat].n;
+    return PRO(`
+      <div class="aviso alerta" role="alert" data-testid="alerta-fuera-de-alcance" style="margin-top:12px">
+        <strong style="font-size:20px">${cap(n)} no está en este permiso</strong>
+        <p>La paciente no incluyó esta categoría en el código que le dio. No es una falla del sistema: es el sistema haciendo su trabajo.</p>
+      </div>
+      <div class="seccion"><span>lo que sí autorizó</span><i></i></div>
+      <ul class="lista-cats">${d.autorizadas.map(k => `<li>${cap(CAT[k].n)}</li>`).join('')}</ul>
+      <div class="aviso punteado"><p>Pídale que agregue <strong>${n}</strong> desde su teléfono: entra a Compartir, marca la categoría y el permiso se amplía con el mismo código.</p></div>
+      <p class="nota"><em>este intento quedó anotado en la actividad de la paciente</em></p>
+      <button class="btn" data-a="volver-consulta" data-testid="boton-volver-autorizado">Volver a lo autorizado</button>`);
+  },
+};
+function confirmaRevocar(d) {
+  return `<div class="aviso alerta" data-testid="confirmar-revocar">
+    <strong>¿Revocar ${d.codigo}?</strong>
+    <p>Ese código deja de servir de inmediato. La bitácora no se borra: lo que ya se consultó sigue anotado en Actividad.</p>
+    <div class="fila-botones">
+      <button class="btn alerta" data-a="revocar" data-v="${d.id}" data-testid="boton-confirmar-revocar">Sí, revocar</button>
+      <button class="btn sec" data-a="cancelar-revocar">Cancelar</button>
+    </div></div>`;
+}
+
+/* ================= enrutador ================= */
+const RUTAS = {
+  login:{ rol:null, ruta:'GET /' }, 'pro-login':{ rol:null, ruta:'GET /pro' },
+  cartilla:{ rol:'PACIENTE', ruta:'GET /cartilla' }, registro:{ rol:'PACIENTE', ruta:p => `GET /cartilla/${p.id}` },
+  compartir:{ rol:'PACIENTE', ruta:'GET /compartir' }, codigo:{ rol:'PACIENTE', ruta:p => `GET /compartir/${p.id}` },
+  permisos:{ rol:'PACIENTE', ruta:'GET /permisos' }, emergencia:{ rol:'PACIENTE', ruta:'GET /emergencia' },
+  actividad:{ rol:'PACIENTE', ruta:'GET /actividad' },
+  canjear:{ rol:'PROFESIONAL', ruta:'GET /pro/canjear' }, consulta:{ rol:'PROFESIONAL', ruta:p => `GET /pro/consulta/${p.id}` },
+  'pro-doc':{ rol:'PROFESIONAL', ruta:p => `GET /pro/consulta/${p.permiso}` }, fuera:{ rol:'PROFESIONAL', ruta:p => `GET /pro/consulta/${p.permiso}/${p.cat}` },
+};
+let R = { name: sesion ? (sesion.rol === 'PACIENTE' ? 'cartilla' : 'canjear') : 'login', p:{} };
+let prevName = null;
+const rutaDe = () => { const r = RUTAS[R.name].ruta; return typeof r === 'function' ? r(R.p) : r; };
+function go(name, p = {}) { R = { name, p }; render(); }
+function render() {
+  const def = RUTAS[R.name];
+  if (def.rol && !sesionViva()) { // sin sesión: redirige y no pinta nada del contenido
+    responde(rutaDe(), '302 → ' + (def.rol === 'PACIENTE' ? '/' : '/pro'), null);
+    R = { name: def.rol === 'PACIENTE' ? 'login' : 'pro-login', p:{} };
+  } else if (def.rol && sesion.rol !== def.rol) {
+    responde(rutaDe(), '403 Forbidden', null);
+    return pinta(prohibido());
+  }
+  try { pinta(VISTAS[R.name](R.p)); }
+  catch (e) {
+    if (!(e instanceof HttpError)) throw e;
+    if (e.estado === 302) return render();
+    pinta(e.estado === 404 ? noExiste() : prohibido());
+  }
+}
+function prohibido() {
+  if (sesion?.rol === 'PROFESIONAL') return PRO(`
+    <p class="estado-http" style="margin-top:14px">403 · sin acceso</p>
+    <h1 class="pro-titulo-canje">Esta cuenta no abre cartillas</h1>
+    <p>Tener cuenta profesional no da acceso a nada. El acceso lo abre la paciente, un código a la vez.</p>
+    <button class="btn" data-a="ir" data-v="canjear">Ir a canjear un código</button>`);
+  return P('', `
+    <p class="estado-http" style="margin-top:14px">403 · sin acceso</p>
+    <h1 class="h1">Esta página es del acceso profesional</h1>
+    <p>Con una cuenta de paciente no se canjean códigos.</p>
+    <button class="btn" data-a="ir" data-v="cartilla">Volver a mi cartilla</button>`);
+}
+function noExiste() {
+  const html = `
+    <p class="estado-http" style="margin-top:14px">404</p>
+    <h1 class="h1">No hay nada en esta dirección</h1>
+    <p>Puede que el enlace esté mal escrito.</p>`;
+  return sesion?.rol === 'PROFESIONAL'
+    ? PRO(html + `<button class="btn" data-a="ir" data-v="canjear">Ir a canjear</button>`)
+    : P('', html + `<button class="btn" data-a="ir" data-v="cartilla">Volver a mi cartilla</button>`);
+}
+function pinta(v) {
+  const dev = $('#device');
+  const mismo = prevName === R.name;
+  const sc = mismo ? (dev.querySelector('.screen')?.scrollTop || 0) : 0;
+  const foco = mismo ? document.activeElement?.id : null;
+  dev.className = 'device ' + v.clase;
+  dev.innerHTML = v.html;
+  const scr = dev.querySelector('.screen'); if (scr) scr.scrollTop = sc;
+  if (foco) document.getElementById(foco)?.focus({ preventScroll:true });
+  prevName = R.name;
+  if (v.despues) v.despues();
+  guia();
+}
+
+/* ================= acciones ================= */
+function toast(t) {
+  const el = $('#toast'); el.textContent = t; el.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 3800);
+}
+const FASE2 = {
+  agregar:'Agregar un registro con foto o pdf llega en la fase 2 (HU-03).',
+  corregir:'Corregir un registro llega en la fase 2 (HU-05).',
+  eliminar:'Eliminar un registro llega en la fase 2 (HU-05).',
+  'emergencia-pro':'La ficha de emergencia del profesional llega en la fase 2 (HU-12). Falta resolver la decisión pendiente 1.',
+};
+const CRED = {
+  ana:['login', { cedula:'8-912-2043', clave:'axon1234' }],
+  rivera:['pro-login', { idoneidad:'MED-4471', clave:'axon1234' }],
+  solis:['pro-login', { idoneidad:'MED-2210', clave:'axon1234' }],
+};
+const ACCIONES = {
+  ir: v => go(v),
+  registro: v => go('registro', { id:+v }),
+  salir: () => { const pro = sesion?.rol === 'PROFESIONAL'; srv.logout(); B.cats.clear(); go(pro ? 'pro-login' : 'login'); },
+  fase2: v => toast(FASE2[v]),
+  reintentar: () => cargaDoc(),
+  'pedir-revocar': v => { R.p = { ...R.p, confirmar:+v }; render(); },
+  'cancelar-revocar': () => { R.p = { ...R.p, confirmar:null }; render(); },
+  revocar: v => {
+    const d = S.permisos.find(x => x.id === +v);
+    if (srv.revocar(+v)) toast(`Revocado. ${d.codigo} ya no sirve; la bitácora se conserva.`);
+    R.p = { ...R.p, confirmar:null }; render();
+  },
+  'pro-doc': v => go('pro-doc', { permiso:R.p.id, id:+v }),
+  pedir: v => go('fuera', { permiso:R.p.id, cat:v, registrar:true }),
+  'volver-consulta': () => go('consulta', { id:R.p.permiso, registrar:true }),
+  // guía
+  cred: v => { if (sesion) srv.logout(); go(CRED[v][0], { ...CRED[v][1] }); cerrarGuia(); },
+  'probar-cartilla': () => { go('cartilla'); cerrarGuia(); },
+  'probar-canjear': () => { go('canjear'); cerrarGuia(); },
+  'probar-ajeno': () => { go('registro', { id:8 }); cerrarGuia(); },
+  'probar-doc': () => {
+    try { srv.documento('9e1f4c2a-7b3d-4a8e-b6c0-5d2f1a9e8c73'); }
+    catch (e) { if (e.estado === 302) { render(); } toast(e.estado === 404 ? '404 · esa dirección de documento no existe' : 'Sin sesión: redirige al ingreso'); }
+    guia();
+  },
+  'sin-sesion': () => { sesion = null; guardar(); go('cartilla'); cerrarGuia(); },
+  expirar: () => { if (!sesion) return toast('No hay sesión abierta.'); sesion.ultima = 0; guardar(); render(); cerrarGuia(); },
+  reloj: v => { S.offset = v === '0' ? 0 : S.offset + 3600e3; guardar(); render(); toast(S.offset ? `Reloj adelantado ${S.offset / 3600e3} h` : 'Reloj en la hora real'); },
+  'falla-docs': () => { S.fallaDocs = !S.fallaDocs; guardar(); render(); },
+  vacia: () => { S.vacia = !S.vacia; guardar(); render(); },
+  recargar: () => { R.p.registrar = R.name === 'consulta' ? false : R.p.registrar; render(); toast('Pantalla recargada'); },
+  reiniciar: () => { S = semilla(); sesion = null; B.cats.clear(); guardar(); go('login'); toast('Demo reiniciada con los datos sembrados.'); },
+  'guia-abrir': () => $('#guia').classList.add('abierta'),
+  'guia-cerrar': cerrarGuia,
+};
+function cerrarGuia() { $('#guia').classList.remove('abierta'); }
+
+const FORMULARIOS = {
+  login(f) {
+    const cedula = f.cedula.value.trim(), clave = f.clave.value;
+    const falta = [];
+    if (!cedula) falta.push('La cédula, con sus guiones: por ejemplo 8-912-2043.');
+    else if (!/^(\d{1,2}|PE|E|N)-\d{1,4}-\d{1,6}$/i.test(cedula)) falta.push('La cédula completa, con sus guiones: por ejemplo 8-912-2043.');
+    if (!clave) falta.push('La clave.');
+    if (falta.length) return go('login', { faltan:falta, cedula, errCedula:falta.some(x => x.startsWith('La cédula')), errClave:!clave });
+    if (!srv.loginPaciente(cedula, clave)) return go('login', { mal:true, cedula });
+    go('cartilla');
+  },
+  'pro-login'(f) {
+    const idoneidad = f.idoneidad.value.trim().toUpperCase(), clave = f.clave.value;
+    const falta = [];
+    if (!idoneidad) falta.push('La idoneidad: por ejemplo MED-4471.');
+    else if (!/^[A-Z]{3}-\d{4}$/.test(idoneidad)) falta.push('La idoneidad completa, con su prefijo: por ejemplo MED-4471.');
+    if (!clave) falta.push('La clave.');
+    if (falta.length) return go('pro-login', { faltan:falta, idoneidad, errId:falta.some(x => x.startsWith('La idoneidad')), errClave:!clave });
+    if (!srv.loginPro(idoneidad, clave)) return go('pro-login', { mal:true, idoneidad });
+    go('canjear');
+  },
+  compartir() {
+    if (!B.cats.size) return go('compartir', { faltan:true });
+    const id = srv.crearPermiso([...B.cats], B.dur, B.prop);
+    B.cats.clear(); B.dur = 120; B.prop = 'Consulta general';
+    go('codigo', { id });
+  },
+  canjear(f) {
+    const valor = f.codigo.value;
+    const r = srv.canjear(valor);
+    if (r.error) return go('canjear', { error:r.error, n:r.n, valor });
+    go('consulta', { id:r.id, registrar:true });
+  },
+};
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  e.preventDefault();
+  const f = ACCIONES[b.dataset.a]; if (f) f(b.dataset.v, b);
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = FORMULARIOS[e.target.dataset.f]; if (f) f(e.target);
+});
+document.addEventListener('change', e => {
+  const t = e.target, k = t.dataset.cambia; if (!k) return;
+  if (k === 'cat') { t.checked ? B.cats.add(t.value) : B.cats.delete(t.value); R.p = {}; }
+  if (k === 'dur') B.dur = +t.value;
+  if (k === 'prop') B.prop = t.value;
+  if (k === 'em') { const s = new Set(S.emergencia); t.checked ? s.add(t.value) : s.delete(t.value); srv.emergencia([...s]); }
+  render();
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'codigo') return;
+  const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  e.target.value = v.length > 3 ? v.slice(0, 3) + '-' + v.slice(3) : v;
+});
+window.addEventListener('storage', e => {
+  if (e.key !== CLAVE) return;
+  const d = leer(CLAVE, 'localStorage'); if (!d) return;
+  S = d; render();
+});
+
+/* reloj: contadores vivos y vencimiento sin intervención */
+setInterval(() => {
+  let vencio = false;
+  document.querySelectorAll('[data-vence]').forEach(el => {
+    const ms = +el.dataset.vence - ahora();
+    el.textContent = el.dataset.fmt === 'reloj' ? reloj(ms) : corto(ms);
+    if (ms <= 0) vencio = true;
+  });
+  document.querySelectorAll('[data-reloj]').forEach(el => { el.textContent = hora(); });
+  if (vencio) render();
+}, 1000);
+
+/* ================= guía: estado vivo ================= */
+function guia() {
+  const g = $('#guia-dinamica'); if (!g) return;
+  const quien = !sesion ? 'sin sesión'
+    : sesion.rol === 'PACIENTE' ? `${PACIENTES.find(x => x.id === sesion.id).nombre} · PACIENTE`
+    : `${PROFESIONALES.find(x => x.id === sesion.id).nombre} · PROFESIONAL`;
+  const cuerpo = ultima ? JSON.stringify(ultima.cuerpo, null, 1) : '';
+  g.innerHTML = `
+    <section>
+      <h3>ahora mismo</h3>
+      <p class="estado-linea">sesión: <b>${esc(quien)}</b><br>pantalla: ${esc(rutaDe())}${S.offset ? `<br>reloj adelantado: ${S.offset / 3600e3} h` : ''}</p>
+    </section>
+    <section>
+      <h3>última respuesta del «servidor»</h3>
+      <pre data-testid="respuesta-servidor">${ultima ? esc(`${ultima.ruta}\n→ ${ultima.estado}${cuerpo && cuerpo !== 'null' ? '\n\n' + (cuerpo.length > 1600 ? cuerpo.slice(0, 1600) + '\n…' : cuerpo) : ''}`) : '—'}</pre>
+      <p class="tenue" style="margin-top:6px">Lo que no está aquí no llegó a la vista. En una consulta de medicamentos no viaja ni un registro de laboratorios.</p>
+    </section>
+    <section>
+      <h3>pruebas de control de acceso</h3>
+      <div class="botonera">
+        <button class="g" data-a="sin-sesion">pedir /cartilla sin sesión</button>
+        <button class="g" data-a="probar-cartilla">pedir /cartilla con esta sesión</button>
+        <button class="g" data-a="probar-canjear">pedir /pro/canjear con esta sesión</button>
+        <button class="g" data-a="probar-ajeno">pedir /cartilla/8 (de otro paciente)</button>
+        <button class="g" data-a="probar-doc">adivinar /documento/{uuid}</button>
+        <button class="g" data-a="expirar">expirar mi sesión</button>
+      </div>
+    </section>
+    <section>
+      <h3>escenarios</h3>
+      <div class="botonera">
+        <button class="g" data-a="reloj" data-v="1">adelantar el reloj 1 h</button>
+        <button class="g" data-a="reloj" data-v="0" ${S.offset ? '' : 'disabled'}>volver a la hora real</button>
+        <button class="g" data-a="falla-docs" aria-pressed="${S.fallaDocs}">documentos que no cargan</button>
+        <button class="g" data-a="vacia" aria-pressed="${S.vacia}">cartilla vacía</button>
+        <button class="g" data-a="recargar">recargar la pantalla</button>
+        <button class="g" data-a="reiniciar">reiniciar la demo</button>
+      </div>
+    </section>
+    <section>
+      <h3>intentos fallidos registrados · ${S.intentos.length}</h3>
+      ${S.intentos.length ? `<ol style="list-style:none;padding:0">${S.intentos.slice(0, 5).map(i => `<li>${new Date(i.cuando).toLocaleTimeString('es-PA')} · ${i.puerta} · ${esc(i.usuario || '(vacío)')}</li>`).join('')}</ol>` : '<p class="tenue">ninguno todavía</p>'}
+    </section>`;
+}
+
+render();
+})();
+</script>
