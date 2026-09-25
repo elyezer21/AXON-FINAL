@@ -3,8 +3,50 @@
 Cartilla médica digital controlada por el paciente. Proyecto académico, UTP, grupo 1SF142.
 
 **Lee este archivo completo al inicio de cada sesión. No leas nada más hasta saber qué hito toca.**
-El estado actual está en `PROGRESS.md`. El plan está en `PLAN.md`. La especificación está en
-`docs/ESPEC.md`.
+**Meta de esta entrega:** que HU-01, HU-02, HU-04, HU-07 y HU-08 queden funcionando de verdad.
+Todo lo demás es secundario.
+
+| Archivo | Qué contiene | Cuándo se lee |
+|---|---|---|
+| `PROGRESS.md` | Dónde quedó todo | Al abrir sesión, siempre |
+| `PLAN.md` | Los hitos y su verificación | Al abrir sesión, siempre |
+| `docs/ESPEC.md` | Modelo, rutas, requisitos, datos sembrados | Cuando toque el backend |
+| `docs/CRITERIOS.md` | Criterios de aceptación y casos de prueba | Antes de dar un hito por hecho |
+| `docs/UI.md` | Paleta, tipografía y los textos exactos de cada pantalla | Cuando toque una vista |
+| `docs/pantallas/` | Capturas del diseño | Solo las del hito actual |
+| `docs/BACKLOG.md` | PB con puntos, responsable, hito, CP y estado | Al abrir y al cerrar un PB |
+| `docs/DECISIONES.md` | Decisiones tomadas (DEC) y pendientes (P) | Antes de interpretar algo que ESPEC no define |
+| `docs/CAMBIOS.md` | Cambios de requisitos (CR-13 en adelante) | Cuando algo cambie un RF, HU, criterio o CP |
+| `docs/sprints/SPRINT-N.md` | Compromiso, registro de sesiones y cierre del sprint | Al cerrar una sesión |
+| `docs/HERRAMIENTAS.md` | Qué usa cada rol y cómo | Cuando falte una herramienta |
+| `docs/entregas/` | Documentos entregados de cada sprint (docx) | Solo si el usuario lo pide |
+
+Las capturas son imágenes y cada una cuesta contexto. `PLAN.md` dice cuáles necesita cada hito;
+no abras otras. El docx de entregas es pesado: la información que necesitas ya está en los `.md`.
+
+### Skills y agentes del proyecto
+
+| | Cuándo |
+|---|---|
+| `/abrir-sesion` | Al empezar. Orienta, pregunta PB y rama, no toca nada |
+| `/cerrar-hito` | Al terminar un hito o PB: verificación, criterios, acceso, registros, commit |
+| `/abrir-pr` | Para mandar la rama a revisión |
+| `/registrar-decision` | Cada vez que se elige entre alternativas o se interpreta algo no definido |
+| `/cerrar-sprint` | Al cierre del sprint: tablas para el documento de entrega |
+| agente `guardian-acceso` | Revisa el diff contra la regla de acceso y los RS. Lo lanza `/cerrar-hito` |
+| agente `verificador-criterios` | Verifica un hito contra `CRITERIOS.md`. Lo lanza `/cerrar-hito` |
+
+---
+
+## Repositorios
+
+- `hernansolano/axon-team`, **privado**, es `origin`. Todo el trabajo va aquí.
+- `hernansolano/axon`, **público**, lo arma `scripts/publicar.sh` con `git archive`, sin historial y
+  sin lo marcado `export-ignore` en `.gitattributes`. Nunca se hace push directo ahí.
+- **Todo archivo privado nuevo** (interno del equipo, agéntico, con datos del equipo) se marca
+  `export-ignore` en el mismo commit que lo crea.
+- **Ningún secreto entra a ningún repo**, ni al privado. Van en `.env` (ignorado) o en los secretos
+  del CI. En el repo solo va `.env.example` con los nombres.
 
 ---
 
@@ -56,8 +98,19 @@ Ejemplos: `data-testid="campo-cedula"`, `data-testid="boton-canjear"`,
 `data-testid="registro-3"`, `data-testid="alerta-fuera-de-alcance"`.
 
 **Commits.** Uno por hito, en español, imperativo: `agrega canje de permiso y vista profesional`.
+Siempre en una rama `pb-NN-nombre-corto`; a `main` solo se entra por pull request revisado por otra
+persona del equipo.
+
+**Nunca firmes un commit.** No agregues `Co-Authored-By`, ni `Generated with Claude Code`, ni
+`Claude-Session`, ni ninguna otra línea de atribución de herramienta ni de otra persona, ni en
+commits ni en pull requests. `githooks/commit-msg` las quita y `githooks/pre-push` rechaza commits de
+otro autor, pero no los uses como excusa: no las escribas, y nunca uses `--no-verify`. El autor de
+todo commit y todo push es el estudiante configurado en `git config`.
 
 **Mensajes de error.** Nombran el dato que falta. Nunca "campos obligatorios".
+
+**Los textos de la interfaz salen de `docs/UI.md` tal cual.** No los reescribas ni los mejores.
+Varios son parte del cumplimiento de un requisito y su redacción está decidida.
 
 **Nada de datos reales.** Todo el contenido de prueba es sintético.
 
@@ -65,8 +118,9 @@ Ejemplos: `data-testid="campo-cedula"`, `data-testid="boton-canjear"`,
 
 ## Cómo trabajar en este repo (importante para no gastar contexto)
 
-1. **Un hito por sesión.** Al terminar, actualiza `PROGRESS.md`, haz commit, y cierra. No arranques
-   el siguiente hito en la misma sesión.
+1. **Un hito por sesión.** Empieza con `/abrir-sesion` y termina con `/cerrar-hito`, que actualiza
+   `PROGRESS.md`, `docs/BACKLOG.md` y el registro del sprint, y hace el commit. No arranques el
+   siguiente hito en la misma sesión.
 2. **No leas archivos completos para orientarte.** Usa `grep`/`rg` con el símbolo que buscas.
    `docs/ESPEC.md` es la fuente de verdad; no hace falta releer el PDF de diseño.
 3. **Antes de escribir código, di en dos líneas qué vas a tocar.** Si son más de cinco archivos,
@@ -74,8 +128,8 @@ Ejemplos: `data-testid="campo-cedula"`, `data-testid="boton-canjear"`,
 4. **Al cerrar un hito, ejecuta su comando de verificación** (está en `PLAN.md`). Si falla, arréglalo
    antes de dar el hito por hecho.
 5. **No refactorices lo que ya pasó su verificación** salvo que el hito actual lo exija.
-6. **No inventes requisitos.** Si algo no está en `docs/ESPEC.md`, anótalo en `PROGRESS.md` bajo
-   "Decisiones pendientes" y sigue con lo que sí está definido.
+6. **No inventes requisitos.** Si algo no está en `docs/ESPEC.md`, anótalo como pendiente en
+   `docs/DECISIONES.md` (`/registrar-decision`) y sigue con lo que sí está definido.
 
 ---
 

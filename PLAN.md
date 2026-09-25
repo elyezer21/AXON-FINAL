@@ -1,92 +1,105 @@
 # AXON · Plan de implementación
 
-Diez hitos. **Uno por sesión.** Cada uno termina con su comando de verificación en verde, un commit
-y `PROGRESS.md` actualizado.
+## Meta
 
-Si un hito se está alargando, no lo partas por tu cuenta: anótalo en `PROGRESS.md` y detente.
+**Al cerrar la fase 1 tienen que quedar cinco historias funcionando de verdad**, no maquetadas:
+
+| Historia | Qué demuestra |
+|---|---|
+| HU-01 | Solo la paciente abre su cartilla |
+| HU-02 | El profesional entra con cuenta propia, y eso no le da acceso a nada |
+| HU-04 | La cartilla organizada, con la procedencia visible |
+| HU-07 | Autorizar por categorías y por tiempo |
+| HU-08 | Canjear, ver solo lo autorizado, y recibir la denegación explicada |
+
+Esas cinco sostienen el argumento entero del producto. HU-10, la bitácora, se suma en H5 y es la que
+cierra la demostración.
+
+**Lo que se deja para después, y por qué.** HU-03, subir un documento, es la pieza más pesada del
+proyecto: captura de cámara, subida multiparte, validación de tipo, almacenamiento con nombre
+opaco. Y no demuestra nada que el jurado no vea ya con los registros sembrados. Va en la fase 2.
+
+Los documentos de los registros sembrados **sí se sirven** desde H2, por el endpoint controlado. Lo
+que se difiere es crear registros nuevos, no leerlos.
 
 ---
+
+## Cómo se trabaja
+
+**Un hito por sesión.** Cada uno termina con su verificación en verde, un commit y `PROGRESS.md`
+actualizado. Si un hito se alarga, anótalo en `PROGRESS.md` y detente; no lo partas por tu cuenta.
+
+Antes de cada hito, abre solo las capturas de `docs/pantallas/` que ese hito necesita. Están
+listadas en cada uno.
+
+---
+
+# Fase 1 · Las historias funcionales
 
 ## H0 · Esqueleto
 
 Proyecto Maven con Spring Boot 3, Java 21, Thymeleaf, Spring Security, PostgreSQL y Flyway.
-Una página de salud en `/salud` que devuelva la versión. Migración `V1__esquema_inicial.sql` con
-todas las tablas de `docs/ESPEC.md`. Perfil `dev` con la base local.
+Página `/salud` que devuelva la versión. Migración `V1__esquema_inicial.sql` con las siete tablas de
+`docs/ESPEC.md`. Perfil `dev` apuntando a la base local. Variables CSS de `docs/UI.md` en una hoja
+base, y las dos pilas tipográficas.
 
 **Verificación**
 
 ```
-mvn clean test && mvn spring-boot:run   # /salud responde 200
-psql -d axon -c "\dt"                   # aparecen las siete tablas
+mvn clean test
+mvn spring-boot:run        # /salud responde 200
+psql -U axon -d axon -c "\dt"
 ```
 
 ---
 
-## H1 · Identidad
+## H1 · Identidad · HU-01 y HU-02
 
-Login de paciente por cédula y clave. Login de profesional por idoneidad y clave. Dos roles
-separados en Spring Security. Cierre de sesión. Registro de intentos fallidos. Carga inicial de
-los datos sintéticos de la sección 8 de la especificación.
+Pantallas: `01-login-paciente.png`, `14-login-medico.png`.
 
-Las dos pantallas de ingreso se ven distintas: la del profesional usa fondo oscuro.
+Login de paciente por cédula, login de profesional por idoneidad. Dos roles separados. Cierre de
+sesión. Registro de intentos fallidos. Carga de los datos sintéticos de la sección 8 de la
+especificación, incluidos los siete registros de Ana y sus archivos de ejemplo.
+
+Las dos pantallas se ven distintas: la del profesional usa fondo `--tinta`.
 
 **Verificación**
 
-- Sin sesión, `/cartilla` redirige al login y no filtra contenido.
-- Un profesional autenticado que entra a `/cartilla` recibe 403.
-- Un paciente autenticado que entra a `/pro/canjear` recibe 403.
+- Sin sesión, `/cartilla` redirige y no filtra nada del contenido.
+- Un profesional autenticado en `/cartilla` recibe 403.
+- Un paciente autenticado en `/pro/canjear` recibe 403.
+- Credenciales malas no dicen cuál de los dos datos falló.
 - Sesión expirada deja de dar acceso.
 
 ---
 
-## H2 · Cartilla
+## H2 · Cartilla · HU-04
 
-Modelo de registro, listado agrupado por categoría y ordenado por fecha descendente, detalle del
-registro. Estado vacío de la cartilla. Etiqueta de procedencia con el trazo correcto.
+Pantallas: `02-cartilla.png`, `03-registro-foto.png`, `04-registro-pdf.png`,
+`05-documento-no-carga.png`, `06-registro-sin-documento.png`.
 
-**Verificación**
+Listado agrupado por categoría y ordenado por fecha descendente. Detalle del registro. Etiqueta de
+procedencia con el trazo correcto. Endpoint `/documento/{id}` que valida titularidad. Visor con sus
+tres estados: cargando, error con reintento, y sin documento.
 
-- Ana ve sus siete registros agrupados en cinco categorías.
-- Un paciente no puede abrir `/cartilla/{id}` de un registro ajeno: 404, no 403.
-  Un 403 confirmaría que el registro existe.
-
----
-
-## H3 · Documentos
-
-Carga de imagen o PDF. Almacenamiento en disco con nombre UUID, fuera del directorio público.
-Controlador `/documento/{id}` que valida titularidad o permiso vigente. Visor con sus tres estados:
-carga, error con botón de reintentar, y ausencia de documento.
-
-`procedencia` se deriva al guardar.
+`procedencia` se deriva de la existencia del documento; no se escribe a mano.
 
 **Verificación**
 
-- Adivinar `/documento/{otro-uuid}` devuelve 404.
-- Un profesional sin permiso vigente que pide un documento recibe 404.
-- Borrar el archivo del disco a mano deja el registro visible y muestra el estado de error.
+- Ana ve sus siete registros en cinco grupos.
+- Pedir `/cartilla/{id}` de un registro ajeno devuelve **404, no 403**. Un 403 confirmaría que el
+  registro existe.
+- Adivinar `/documento/{uuid}` devuelve 404.
+- Borrar a mano el archivo del disco deja el registro visible con el estado de error.
 
 ---
 
-## H4 · Corregir y eliminar
+## H3 · Permisos · HU-07 y HU-09
 
-Edición de categoría, fecha y origen. Eliminación con confirmación. Al eliminar se borra el
-documento pero se inserta un evento `REGISTRO_ELIMINADO` en la bitácora y no se toca ningún evento
-anterior.
-
-**Verificación**
-
-```
-mvn test -Dtest=RegistroServiceTest
-```
-Debe incluir una prueba que compruebe que el conteo de filas de `bitacora` no disminuye tras borrar.
-
----
-
-## H5 · Permisos
+Pantallas: `09-compartir.png`, `10-codigo.png`, `11-permisos.png`.
 
 Selección de categorías y vigencia. Generador de código con el alfabeto de la especificación.
-Pantalla del código. Lista de permisos con los estados activo, vencido y revocado. Revocación
+Pantalla del código con el contador corriendo. Lista de permisos con los tres estados. Revocación
 inmediata.
 
 **Verificación**
@@ -94,99 +107,113 @@ inmediata.
 ```
 mvn test -Dtest=CodigoGeneratorTest
 ```
-Debe comprobar que en diez mil códigos generados no aparece ninguna `I`, `O`, `0`, `1`, `5` ni `8`.
 
-- Un permiso con `vence_en` en el pasado se muestra como vencido sin intervención.
+Esa prueba (CP-16) comprueba que en diez mil códigos no aparece ninguna `I`, `O`, `0`, `1`, `5` ni `8`.
+
+- Un permiso con `vence_en` en el pasado se muestra vencido sin que nada lo actualice en la base.
 - Revocar deja el código inservible de inmediato.
+- La pantalla de compartir muestra qué queda fuera, no solo qué entra.
 
 ---
 
-## H6 · Canje y consulta profesional
+## H4 · Canje y consulta · HU-08
 
-Canje del código. Vinculación al profesional autenticado. Vista con las categorías autorizadas.
-Tres mensajes distintos para código inválido, vencido y revocado. Denegación explicada al pedir una
-categoría fuera del alcance. Botón de solicitar ampliación.
+Pantallas: `15-canjear.png`, `16-codigo-invalido.png`, `17-consulta.png`, `18-fuera-permiso.png`.
 
-Aviso visible de que la cartilla no es un expediente clínico completo.
+**Este es el hito que demuestra el producto.** Si algo se va a hacer bien, es este.
+
+Canje del código, vinculación al profesional autenticado, vista con las categorías autorizadas.
+Tres mensajes distintos para inválido, vencido y revocado. Denegación explicada al pedir una
+categoría fuera del alcance, con el botón de solicitar ampliación. Aviso de que la cartilla no es un
+expediente completo.
 
 **Verificación**
 
-- Un permiso de `MEDICAMENTOS` no expone ningún dato de `LABORATORIOS`, ni siquiera en el HTML
-  servido. Compruébalo con `curl` y `grep`, no mirando la pantalla.
+- Un permiso de `MEDICAMENTOS` no expone ni un byte de `LABORATORIOS`. Compruébalo con `curl` sobre
+  el HTML servido y `grep`, no mirando la pantalla. Ocultar en la plantilla no cuenta.
 - Canjear un código ya canjeado por otro profesional se rechaza.
-- Cada consulta y cada denegación deja su evento.
+- Cada consulta y cada denegación deja su evento en la bitácora.
+- Los tres mensajes de código inválido son distintos entre sí.
 
 ---
 
-## H7 · Bitácora
+## H5 · Bitácora · HU-10
 
-Vista de actividad del paciente en orden descendente. Consultas, canjes, denegaciones,
-revocaciones, accesos de emergencia y acciones propias, cada uno distinguible. Sin edición ni
-borrado.
+Pantalla: `13-actividad.png`.
+
+Vista de actividad en orden descendente, con las tres marcas: acciones propias, consulta autorizada
+y acceso de emergencia. Sin edición ni borrado.
 
 **Verificación**
 
-- No existe ninguna ruta POST, PUT ni DELETE que toque `bitacora`. Búscalo con `rg`.
+- `rg -n "bitacora" --type java` no debe mostrar ningún update ni delete.
+- No existe ninguna ruta POST, PUT o DELETE que toque esa tabla.
 
 ---
 
-## H8 · Emergencia
+## H6 · Pruebas y pipeline
 
-Configuración de la ficha por el paciente, línea por línea. Ficha vacía que no expone nada.
-Confirmación con motivo obligatorio del lado del profesional. Vista con fondo pleno. Evento
-`EMERGENCIA` en la bitácora y aviso al paciente en Actividad.
-
-Antes de empezar, resuelve con el equipo la decisión pendiente 1 de la especificación.
-
-**Verificación**
-
-- Una ficha sin ítems marcados devuelve una vista vacía, no los datos del paciente.
-- Abrir la ficha no habilita ninguna otra ruta de esa cartilla.
-
----
-
-## H9 · Pruebas y pipeline
-
-Los catorce casos de prueba del documento del sprint, con Selenium para los de interfaz y JUnit
-para los de servicios. `.gitlab-ci.yml` con las etapas build, test, deploy-test, e2e y security.
-OWASP ZAP en modo baseline contra el ambiente levantado, con el reporte como artefacto.
+Los casos de fase 1 de `docs/CRITERIOS.md`: CP-01, 02, 03, 05, 06, 08, 09, 10, 11, 12, 15 y 16.
+`.gitlab-ci.yml` con build, test, deploy-test y e2e. Antes de empezar, resuelve P-11 de
+`docs/DECISIONES.md`: cómo llega el código de GitHub a GitLab.
 
 **Verificación**
 
 ```
 mvn verify -Pe2e
 ```
-Los catorce casos pasan. El pipeline termina en verde y conserva el reporte de ZAP.
+
+Los doce casos pasan y el pipeline termina en verde.
 
 ---
 
-## H10 · PWA y emulador
+### Recorrido de aceptación de la fase 1
 
-`manifest.webmanifest`, íconos, `theme-color`, y un service worker mínimo que sirva la cáscara.
-Comprobación en el emulador de Android contra `http://10.0.2.2:8080`.
+Cuando H6 cierre, esto corre de principio a fin sin tocar la base a mano. Es el video de la Sprint
+Review:
 
-Recuerda: la captura de foto va con `<input type="file" accept="image/*" capture="environment">`.
-No uses `getUserMedia`.
-
-**Verificación**
-
-- Se instala en la pantalla de inicio del emulador y abre sin barra de navegador.
-- El recorrido completo funciona desde el emulador.
-
----
-
-## Recorrido de aceptación
-
-Cuando H9 esté cerrado, esto tiene que correr de principio a fin sin tocar la base a mano:
-
-1. Ana entra y ve su cartilla.
-2. Agrega un registro con foto.
+1. Ana entra con su cédula y ve su cartilla, con las procedencias visibles.
+2. Abre un registro y ve el documento original.
 3. Comparte solo medicamentos y alergias, por dos horas.
-4. La Dra. Rivera entra con su cuenta y canjea el código.
-5. Ve medicamentos y alergias, con el documento original accesible.
-6. Pide vacunas y se le deniega con explicación.
+4. La Dra. Rivera entra con su idoneidad. No ve ninguna cartilla.
+5. Canjea el código y ve medicamentos y alergias.
+6. Pide vacunas y recibe la denegación explicada.
 7. Ana revoca el permiso.
 8. La Dra. Rivera recarga y ya no ve nada.
-9. Ana abre Actividad y encuentra los cinco eventos.
+9. Ana abre Actividad y encuentra los cinco eventos, incluido el denegado.
 
-Ese es el video de la Sprint Review.
+---
+
+# Fase 2 · El resto
+
+## H7 · Agregar un registro · HU-03
+
+Pantallas: `07-agregar.png`, `07b-validacion.png`.
+
+Captura con `<input type="file" accept="image/*" capture="environment">`. Nada de `getUserMedia`.
+Subida de imagen o PDF, almacenamiento con nombre UUID fuera del directorio público. Validación que
+nombra el dato que falta. El botón cambia de texto según haya documento.
+
+## H8 · Corregir y eliminar · HU-05
+
+Edición de categoría, fecha y origen. Eliminación con confirmación. Al eliminar se borra el archivo
+pero se inserta `REGISTRO_ELIMINADO` y no se toca ningún evento anterior.
+
+**Verificación:** una prueba que compruebe que el conteo de filas de `bitacora` no baja tras borrar.
+
+## H9 · Emergencia · HU-06 y HU-12
+
+Pantallas: `12-emergencia-paciente.png`, `19-confirmar-emergencia.png`,
+`20-ficha-emergencia-medico.png`.
+
+Antes de empezar, resuelve con el equipo la decisión pendiente 1 de `docs/ESPEC.md`: cómo identifica
+el profesional al paciente sin código.
+
+**Verificación:** una ficha sin ítems marcados devuelve una vista vacía, no los datos del paciente.
+
+## H10 · Seguridad y PWA
+
+OWASP ZAP en modo baseline dentro del pipeline, con el reporte como artefacto. Los casos de fase 2
+quedan cubiertos en su hito: CP-04 en H7, CP-07 en H8, CP-13 y CP-14 en H9.
+`manifest.webmanifest`, íconos y service worker mínimo. Comprobación en el emulador de Android
+contra `http://10.0.2.2:8080`.

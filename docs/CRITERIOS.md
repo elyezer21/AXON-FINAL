@@ -1,0 +1,185 @@
+# AXON · Criterios de aceptación y casos de prueba
+
+Esto es el oráculo. Una historia está terminada cuando **todos** sus criterios pasan, no cuando la
+pantalla se parece al diseño.
+
+Las historias marcadas **FASE 1** son las que tienen que quedar funcionando en esta entrega.
+
+---
+
+## HU-01 · Acceso a la cartilla · FASE 1
+
+> Como paciente, quiero que solo yo pueda abrir mi cartilla, para que mi información médica no quede
+> expuesta a quien tome mi teléfono.
+
+1. Un visitante sin sesión que pide una ruta de la cartilla es redirigido y no ve contenido, ni
+   siquiera parcial en el HTML.
+2. Las credenciales inválidas no revelan cuál de los dos datos falló.
+3. Una sesión expirada deja de dar acceso a las rutas protegidas.
+4. Un paciente autenticado no puede abrir la cartilla de otro cambiando el identificador de la
+   solicitud.
+5. Los intentos fallidos quedan registrados.
+
+---
+
+## HU-02 · Cuenta profesional · FASE 1
+
+> Como profesional de salud, quiero entrar con mi propia cuenta, para que cualquier consulta que
+> haga quede asociada a mi identidad.
+
+1. El profesional inicia sesión antes de poder canjear una autorización.
+2. Una cuenta profesional sin autorización vigente no accede a ninguna cartilla.
+3. La pantalla de ingreso profesional se distingue visualmente de la del paciente.
+4. No existe ninguna ruta que permita buscar o listar pacientes.
+5. La verificación de la idoneidad contra un registro externo queda fuera del alcance y se declara.
+
+---
+
+## HU-04 · Ver la cartilla · FASE 1
+
+> Como paciente, quiero ver mi cartilla organizada, para encontrar rápido lo que me piden en la
+> consulta.
+
+1. Los registros se agrupan por categoría.
+2. Dentro de cada categoría se ordenan de la fecha más reciente a la más antigua.
+3. Cada registro muestra fecha, origen y procedencia.
+4. Cuando no hay institución anotada, se muestra ese estado en lugar de un espacio vacío.
+5. La vista es legible desde el navegador de un teléfono.
+6. Una cartilla vacía muestra un estado inicial comprensible.
+7. Si un documento no carga, los datos del registro siguen visibles y se ofrece reintentar.
+
+---
+
+## HU-07 · Autorizar · FASE 1
+
+> Como paciente, quiero autorizar por categorías y por un tiempo limitado, para no tener que
+> entregar toda mi cartilla.
+
+1. El paciente marca una o más categorías.
+2. Define una vigencia entre las opciones disponibles.
+3. El sistema genera un código asociado exactamente a ese alcance.
+4. La pantalla muestra qué categorías quedan fuera y que el profesional no las verá.
+5. El código usa solo el alfabeto permitido, sin `I`, `O`, `0`, `1`, `5` ni `8`.
+6. Vencida la vigencia el permiso deja de servir sin que el paciente intervenga.
+7. La creación del permiso queda registrada.
+
+---
+
+## HU-08 · Canjear y consultar · FASE 1
+
+> Como profesional de salud, quiero canjear una autorización después de entrar con mi cuenta, para
+> consultar solo lo que el paciente decidió mostrarme.
+
+1. El canje exige estar autenticado.
+2. Al canjearlo, el permiso queda asociado a esa cuenta profesional.
+3. Un código ya canjeado por otro profesional se rechaza.
+4. Solo aparecen las categorías autorizadas. Las demás no se muestran, no se insinúan y **no viajan
+   en el HTML**.
+5. Un código inválido, uno vencido y uno revocado producen tres mensajes distintos, cada uno
+   explicando qué ocurrió y qué hacer.
+6. Al pedir una categoría fuera del alcance, el sistema explica qué sí fue autorizado y ofrece
+   solicitar la ampliación.
+7. El intento denegado queda registrado.
+8. La vista declara de forma visible que la cartilla no es un expediente clínico completo.
+9. El tiempo restante del permiso está a la vista.
+
+---
+
+## HU-09 · Revocar · FASE 1
+
+> Como paciente, quiero revocar un permiso activo, para cortar un acceso que ya no quiero mantener.
+
+1. Puede revocar cualquier permiso vigente desde su lista.
+2. Tras la revocación, ese código deja de funcionar de inmediato.
+3. Los estados activo, vencido y revocado se distinguen por marca y trazo, no solo por color.
+4. La revocación queda registrada.
+5. El historial de consultas anteriores no se elimina.
+
+---
+
+## HU-10 · Bitácora · FASE 1
+
+> Como paciente, quiero ver quién consultó mi información, cuándo y qué recibió.
+
+1. La bitácora lista los eventos del más reciente al más antiguo.
+2. Cada consulta identifica al profesional, la fecha y hora, y las categorías entregadas.
+3. También aparecen los intentos denegados, las revocaciones y las acciones del propio paciente.
+4. Los accesos de emergencia se distinguen del resto.
+5. El paciente no puede editar ni eliminar eventos desde la interfaz, ni existe endpoint para ello.
+
+---
+
+## HU-03 · Guardar un registro · fase 2
+
+1. Acepta una imagen o un PDF y lo conserva asociado.
+2. El paciente indica categoría, fecha e institución de origen.
+3. Con documento queda `CON_DOCUMENTO`; sin documento queda `AUTODECLARADO`.
+4. Un registro sin categoría o sin fecha no se guarda, y el sistema nombra el dato que falta.
+5. El botón de guardar indica si el registro se guardará con documento o sin él.
+
+## HU-05 · Corregir y eliminar · fase 2
+
+1. Puede editar categoría, fecha y origen de un registro propio.
+2. Puede eliminar un registro propio previa confirmación.
+3. No puede modificar ni eliminar registros de otra cartilla.
+4. La eliminación retira el registro de la cartilla y de los permisos vigentes.
+5. La eliminación no borra los eventos que ya están en la bitácora.
+
+## HU-06 · Configurar la ficha de emergencia · fase 2
+
+1. El paciente elige línea por línea qué datos la componen.
+2. El sistema le muestra el resumen de lo único que se verá.
+3. Puede modificarla en cualquier momento.
+4. Una ficha sin nada marcado no expone ningún dato.
+5. La interfaz advierte que esa información quedará disponible sin código de por medio.
+
+## HU-11 · Procedencia · fase 2 en su versión completa
+
+1. Cada registro indica si es autodeclarado o si tiene documento.
+2. Cuando hay documento, puede abrirse el original desde el registro.
+3. La interfaz no presenta ambos niveles como equivalentes.
+4. Si el documento no carga, los datos del registro siguen visibles.
+
+## HU-12 · Abrir la ficha de emergencia · fase 2
+
+1. Solo un profesional autenticado puede abrirla.
+2. El sistema exige declarar un motivo antes de mostrar nada.
+3. La vista se distingue claramente de una consulta ordinaria.
+4. Solo se muestra lo que el paciente definió en HU-06.
+5. El acceso queda registrado con la identidad del profesional y el paciente recibe una
+   notificación.
+6. Abrir la ficha no habilita el resto de la cartilla.
+
+---
+
+# Casos de prueba
+
+La numeración CP-01 a CP-14 es la de la sección 3.4 del documento del Sprint 1, que manda
+(`docs/DECISIONES.md`, DEC-03). CP-15 y CP-16 se agregaron en el Sprint 2 (`docs/CAMBIOS.md`, CR-13).
+
+Los de **fase 1** son los que el hito H6 tiene que dejar automatizados: CP-01, 02, 03, 05, 06, 08,
+09, 10, 11, 12, 15 y 16. En fase 1, CP-05 se verifica con un registro sembrado sin documento; la
+parte de crearlo sin documento llega con H7.
+
+| ID | Qué verifica | HU | Tipo | Fase · Hito |
+|---|---|---|---|---|
+| CP-01 | Inicio de sesión del paciente con credenciales válidas e inválidas | HU-01 | Selenium | 1 · H1 |
+| CP-02 | Abrir una cartilla ajena cambiando el identificador devuelve 404 | HU-01 | Servicios | 1 · H2 |
+| CP-03 | Un profesional autenticado sin permiso no consulta ninguna cartilla | HU-02 | Selenium | 1 · H1 |
+| CP-04 | Carga de un registro con documento de prueba y campos mínimos | HU-03 | Selenium | 2 · H7 |
+| CP-05 | Un registro sin documento queda marcado y se muestra como autodeclarado | HU-03, HU-11 | Selenium | 1 · H2 (+H7) |
+| CP-06 | La cartilla aparece agrupada por categoría y ordenada por fecha | HU-04 | Selenium | 1 · H2 |
+| CP-07 | Eliminar un registro no borra los eventos de la bitácora | HU-05 | Servicios | 2 · H8 |
+| CP-08 | Creación de permiso con alcance y vigencia, y código válido | HU-07 | Selenium | 1 · H3 |
+| CP-09 | Canje del código y vista limitada al alcance autorizado | HU-08 | Selenium | 1 · H4 |
+| CP-10 | Una categoría fuera del permiso se deniega, se explica y queda registrada | HU-08 | Selenium | 1 · H4 |
+| CP-11 | Un permiso revocado deja de funcionar de inmediato | HU-09 | Selenium | 1 · H3 |
+| CP-12 | La bitácora no se puede editar desde la interfaz | HU-10 | Selenium | 1 · H5 |
+| CP-13 | Una ficha de emergencia vacía no expone ningún dato | HU-06 | Servicios | 2 · H9 |
+| CP-14 | El acceso de emergencia exige motivo y genera notificación | HU-12 | Selenium | 2 · H9 |
+| CP-15 | Adivinar la dirección de un documento devuelve 404 | HU-04, HU-11 | Servicios | 1 · H2 |
+| CP-16 | El generador nunca produce I, O, 0, 1, 5 ni 8 en diez mil códigos | HU-07 | Servicios | 1 · H3 |
+
+**CP-09 tiene una condición que no se ve en pantalla:** hay que comprobar que las categorías no
+autorizadas tampoco viajan en el HTML servido. Se verifica sobre la respuesta cruda, no sobre lo que
+el navegador muestra. Si el dato viaja y solo está oculto con CSS, el caso falla.

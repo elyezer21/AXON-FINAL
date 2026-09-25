@@ -1,0 +1,28 @@
+---
+name: cerrar-sprint
+description: Genera el material de cierre de un sprint de AXON para el documento de entrega (backlog, métricas, velocidad, trazabilidad, cambios, retro). Úsala cuando el usuario diga "cerremos el sprint", "prepara la entrega", "Sprint Review" o "retrospectiva".
+---
+
+# Cerrar sprint
+
+Produce **tablas listas para pegar** en el docx del sprint, con la misma estructura del documento
+del Sprint 1. No inventes datos: lo que no puedas comprobar va como `_______` y se dice.
+
+1. **Fuentes, en este orden:** `docs/sprints/SPRINT-N.md`, `docs/BACKLOG.md`, `docs/CAMBIOS.md`,
+   `docs/DECISIONES.md`, `git log --since=<inicio del sprint> --format="%h %an %s"` en `main`, y,
+   si existen, los reportes de pruebas (`target/surefire-reports`, `target/failsafe-reports`) y de
+   ZAP (`reportes/`). No abras el docx salvo que el usuario lo pida.
+2. **Backlog (2.10):** tabla PB con la columna Estado llena. Un PB es `hecho` solo si está en `main`
+   y sus CP pasan.
+3. **Métricas (3.7):** PB completados, puntos completados (velocidad), casos automatizados que
+   pasan, hallazgos altos abiertos en ZAP, CR registrados. Compara con los puntos comprometidos.
+4. **Trazabilidad (2.11):** filas que cambiaron este sprint (CP nuevos, PB reasignados).
+5. **Cambios (2.12):** los CR del sprint, tal cual están en `CAMBIOS.md`.
+6. **Evidencias:** lista de lo que el equipo debe capturar si falta: pipeline en verde, reporte de
+   ZAP, ejecución de Selenium, tablero, Planning Poker.
+7. **Retro (3.8):** propone "qué hicimos" y "qué nos costó" a partir del registro de sesiones y de
+   las decisiones; las acciones del siguiente sprint las decide el equipo, tú solo sugieres.
+8. Escribe el resultado en la sección "Cierre" de `SPRINT-N.md`, crea `SPRINT-(N+1).md` desde
+   `_PLANTILLA.md`, y actualiza la columna Sprint de `BACKLOG.md`.
+9. Ofrece correr `bash scripts/publicar.sh "versión Sprint N"` en simulación para actualizar el
+   repo público. La publicación real (`--enviar`) solo con el sí explícito del usuario.

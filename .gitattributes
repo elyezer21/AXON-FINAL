@@ -1,0 +1,35 @@
+# Finales de línea: los hooks y scripts de bash se rompen con CRLF.
+* text=auto
+githooks/* text eol=lf
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
+
+# ---------------------------------------------------------------------------
+# Solo en el repo privado (axon-team). scripts/publicar.sh arma el repo público
+# con `git archive`, que omite todo lo marcado export-ignore.
+# Si creas un archivo que no debe ser público, agrégalo aquí EN EL MISMO COMMIT.
+# ---------------------------------------------------------------------------
+/.gitattributes         export-ignore
+/.claude                  export-ignore
+/.claude/**               export-ignore
+/.github                  export-ignore
+/.github/**               export-ignore
+/githooks                  export-ignore
+/githooks/**               export-ignore
+/scripts                  export-ignore
+/scripts/**               export-ignore
+/CLAUDE.md              export-ignore
+/PLAN.md                export-ignore
+/PROGRESS.md            export-ignore
+/INICIO.md              export-ignore
+/docs/entregas                  export-ignore
+/docs/entregas/**               export-ignore
+/docs/sprints                  export-ignore
+/docs/sprints/**               export-ignore
+/docs/BACKLOG.md        export-ignore
+/docs/DECISIONES.md     export-ignore
+/docs/CAMBIOS.md        export-ignore
+/docs/HERRAMIENTAS.md   export-ignore

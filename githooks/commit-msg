@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Quita del mensaje de commit cualquier atribución que no sea el autor.
+# El autor es quien está en `git config user.name/user.email`; nadie más figura.
+# Es la red de seguridad: el ajuste de attribution no siempre se respeta.
+MSG="$1"
+TMP="$(mktemp)"
+grep -v -i -E '^(co-authored-by:|claude-session:|.*generated with \[?claude)' "$MSG" > "$TMP"
+# borra líneas en blanco sobrantes al final
+sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$TMP" > "$MSG"
+rm -f "$TMP"
