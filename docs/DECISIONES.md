@@ -72,6 +72,6 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
 ### DEC-07 · 2026-09-27 · PostgreSQL 17 como versión única
 - **Contexto:** la guía pedía PostgreSQL 16 sin justificación, y nadie la había instalado todavía.
 - **Decisión:** todo el equipo instala PostgreSQL 17 y la imagen de Postgres del CI usa la misma
-  versión mayor. Aplicado en `INICIO.md`, `README.md` y `docs/HERRAMIENTAS.md`.
+  versión mayor. Aplicado en `INICIO.md` y `docs/HERRAMIENTAS.md`.
 - **Descartado:** 16 (más vieja sin motivo, soporte hasta nov 2028); 18 (la Flyway de Spring Boot
   puede avisar "upgrade recommended"). La 17 tiene soporte hasta nov 2029.
