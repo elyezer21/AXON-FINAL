@@ -39,7 +39,7 @@ de construir la vista: ocultar algo en la plantilla no cuenta como control.
 
 ## Cómo correrlo
 
-Requisitos: Java 21, Maven 3.9 y PostgreSQL 16.
+Requisitos: Java 21, Maven 3.9 y PostgreSQL 17.
 
 ```bash
 psql -U postgres -c "CREATE DATABASE axon;"

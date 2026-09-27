@@ -27,6 +27,7 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
 | P-10 | ¿Intentar un código vencido, revocado o de otro profesional se anota en la bitácora de la paciente como `CONSULTA_DENEGADA`? El prototipo lo hacía | H4 | Hernán + PO |
 | P-11 | CI: el código vive en GitHub y la rúbrica evalúa GitLab CI. Propuesta: espejo GitHub → GitLab con una GitHub Action y `.gitlab-ci.yml` corriendo en GitLab. Además, los runners de GitLab.com ejecutan en imágenes Docker: ¿choca con "Docker excluido"? (la exclusión era del ambiente de desarrollo) | H6 | Hernán |
 | P-12 | Proteger `main` en `axon-team`: GitHub Free no protege ramas de repos privados. Opción: GitHub Pro gratis con el Student Developer Pack de la cuenta dueña | Trabajo en paralelo | Hernán |
+| P-14 | RS-01 exige registrar los intentos fallidos de login, pero `bitacora` es por paciente y `tipo_evento` (ESPEC §2) no tiene un evento para eso. ¿Tabla propia, evento nuevo o log del servidor? ¿Se le muestra a la paciente? | H1 | Justine + Hernán |
 | P-13 | La retro del Sprint 1 compromete "carga de registros" (PB-05, HU-03) para el Sprint 2, pero `PLAN.md` la deja para la fase 2 (H7). ¿Se adelanta H7 o se ajusta el compromiso del sprint? | Planificación Sprint 2 | PO + SM |
 
 ---
@@ -67,3 +68,10 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
 ### DEC-06 · 2026-09-24 · Las entregas solo en el repo privado
 - **Decisión:** los docx de cada sprint van en `docs/entregas/`, marcados `export-ignore`.
 - **Por qué:** contienen datos personales del equipo (cédulas).
+
+### DEC-07 · 2026-09-27 · PostgreSQL 17 como versión única
+- **Contexto:** la guía pedía PostgreSQL 16 sin justificación, y nadie la había instalado todavía.
+- **Decisión:** todo el equipo instala PostgreSQL 17 y la imagen de Postgres del CI usa la misma
+  versión mayor. Aplicado en `INICIO.md`, `README.md` y `docs/HERRAMIENTAS.md`.
+- **Descartado:** 16 (más vieja sin motivo, soporte hasta nov 2028); 18 (la Flyway de Spring Boot
+  puede avisar "upgrade recommended"). La 17 tiene soporte hasta nov 2029.

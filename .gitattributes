@@ -33,3 +33,5 @@ githooks/* text eol=lf
 /docs/DECISIONES.md     export-ignore
 /docs/CAMBIOS.md        export-ignore
 /docs/HERRAMIENTAS.md   export-ignore
+/docs/EQUIPO.md         export-ignore
+/docs/REVISION.md       export-ignore
