@@ -75,3 +75,10 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
   versión mayor. Aplicado en `INICIO.md` y `docs/HERRAMIENTAS.md`.
 - **Descartado:** 16 (más vieja sin motivo, soporte hasta nov 2028); 18 (la Flyway de Spring Boot
   puede avisar "upgrade recommended"). La 17 tiene soporte hasta nov 2029.
+
+### DEC-08 · 2026-09-28 · El repo público lleva solo README y código
+- **Contexto:** DEC-01 publicaba `docs/ESPEC.md`, `UI.md`, `CRITERIOS.md` y las capturas, y el
+  README tenía equipo, docente, grupo e instrucciones de desarrollo.
+- **Decisión:** toda la carpeta `docs/` es `export-ignore`, y `publicar.sh` rechaza cualquier `docs/`.
+  El README es solo la descripción general de la app. Precisa DEC-01.
+- **Descartado:** publicar la especificación y el diseño (exponen el proceso y los datos de prueba).
