@@ -44,6 +44,8 @@ no abras otras. El docx de entregas es pesado: la información que necesitas ya 
 - `hernansolano/axon-team`, **privado**, es `origin`. Todo el trabajo va aquí.
 - `hernansolano/axon`, **público**, lo arma `scripts/publicar.sh` con `git archive`, sin historial y
   sin lo marcado `export-ignore` en `.gitattributes`. Nunca se hace push directo ahí.
+- Hay dos README: `README.md` es el del equipo y `README.publico.md` es el que el script publica
+  como `README.md`. El público solo describe la app: nada de equipo, proceso ni desarrollo.
 - **Todo archivo privado nuevo** (interno del equipo, agéntico, con datos del equipo) se marca
   `export-ignore` en el mismo commit que lo crea.
 - **Ningún secreto entra a ningún repo**, ni al privado. Van en `.env` (ignorado) o en los secretos
