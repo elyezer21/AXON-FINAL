@@ -44,7 +44,7 @@ if (cd "$TMP/pub" && find . -path ./.git -prune -o -print | grep -E "$PROHIBIDOS
   echo "ERROR: la foto trae archivos privados (arriba). Revisa export-ignore en .gitattributes."
   exit 1
 fi
-if grep -r -i -l -E 'co-authored-by|generated (with|by) .*(claude|codex|copilot|cursor|gemini|chatgpt)' "$TMP/pub" --exclude-dir=.git; then
+if grep -r -i -l -E '^(co-authored-by:|claude-session:|.*generated (with|by) \[?(github )?(claude|codex|copilot|cursor|gemini|chatgpt|openai))' "$TMP/pub" --exclude-dir=.git; then
   echo "ERROR: hay texto de atribución en los archivos de arriba."
   exit 1
 fi

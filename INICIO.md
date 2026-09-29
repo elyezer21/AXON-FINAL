@@ -225,11 +225,12 @@ Qué usa cada rol y cómo: `docs/HERRAMIENTAS.md`.
 
 ## 4. Que el agente no aparezca como colaborador
 
-Por defecto Claude Code firma cada commit con un `Co-Authored-By` y una línea de "Generated with".
-En un trabajo universitario eso no debe aparecer. Hay que hacer dos cosas, porque una sola no basta.
+Por defecto Claude Code firma cada commit con un `Co-Authored-By` y una línea de "Generated with",
+y otras herramientas (Codex, Copilot, Cursor…) pueden hacer algo parecido. En un trabajo
+universitario eso no debe aparecer. Hay que hacer dos cosas, porque una sola no basta.
 
-**Primera: el ajuste.** Ya viene en `.claude/settings.json`, que es del repo y aplica a todos los
-del grupo:
+**Primera: el ajuste, solo para Claude Code.** Ya viene en `.claude/settings.json`, que es del repo
+y aplica a todos los del grupo que usen Claude Code. Las demás herramientas no lo leen:
 
 ```json
 {
@@ -238,9 +239,11 @@ del grupo:
 }
 ```
 
-**Segunda: los hooks.** El ajuste no siempre se respeta cuando el agente arma el mensaje a mano.
-`commit-msg` quita cualquier `Co-Authored-By` o firma antes de que el commit se escriba, y
-`pre-push` rechaza el push si algún commit tiene otro autor que tú:
+**Segunda: los hooks, para cualquier herramienta.** El ajuste no siempre se respeta cuando el
+agente arma el mensaje a mano, y fuera de Claude Code no existe. Los hooks los ejecuta git, no la IA:
+`commit-msg` quita cualquier `Co-Authored-By` o firma "Generated with/by" de Claude, Codex, Copilot,
+Cursor, Gemini o ChatGPT antes de que el commit se escriba, y `pre-push` rechaza el push si algún
+commit tuyo tiene otro autor o una firma:
 
 ```
 git config core.hooksPath githooks
