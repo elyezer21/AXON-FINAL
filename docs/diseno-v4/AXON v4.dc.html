@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link rel="icon" type="image/png" href="assets/axon-mark.png" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Questrial&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: oklch(0.955 0.01 215); -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  input, select, textarea { font: inherit; color: inherit; }
+  a { color: oklch(0.52 0.1 222); }
+  a:hover { color: oklch(0.38 0.08 190); }
+  :focus-visible { outline: 2px solid oklch(0.52 0.1 222); outline-offset: 2px; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: oklch(0.86 0.015 190); border-radius: 8px; }
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;justify-content:center;align-items:{{ f.align }};padding:{{ f.pad }};background:oklch(0.95 0.012 215);font-family:'Figtree',system-ui,sans-serif;color:oklch(0.24 0.035 215)">
+  <div ref="{{ rootRef }}" style="width:100%;max-width:{{ f.maxW }};height:{{ f.h }};border-radius:{{ f.radius }};box-shadow:{{ f.shadow }};overflow:hidden;display:flex;background:oklch(0.978 0.006 215);container-type:inline-size;position:relative">
+
+    <!-- SIDEBAR PACIENTE (escritorio) -->
+    <sc-if value="{{ nav.side }}" hint-placeholder-val="{{ false }}">
+      <aside style="width:268px;flex:none;background:oklch(1 0 0);border-right:1px solid oklch(0.92 0.01 185);display:flex;flex-direction:column;padding:26px 16px 18px;gap:26px;height:100%">
+        <div role="img" aria-label="AXON · Cartilla Médica Digital" style="display:flex;align-items:center;gap:12px;padding:0 8px">
+          <img src="assets/axon-mark.png" alt="" style="width:44px;height:44px;object-fit:contain;flex:none;display:block" />
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:24px;letter-spacing:0.015em;line-height:0.9;color:#0b8fac">AXON</span>
+            <span style="font-family:'Questrial',sans-serif;font-size:12px;color:oklch(0.45 0.02 220);white-space:nowrap">Cartilla Médica Digital</span>
+          </div>
+        </div>
+        <sc-if value="{{ nav.sideAction }}" hint-placeholder-val="{{ false }}">
+          <button id="axon-accion-compartir" data-testid="accion-compartir" onClick="{{ nav.goCompartir }}" style="border:none;background:oklch(0.52 0.1 222);color:oklch(1 0 0);border-radius:14px;padding:0 18px;min-height:50px;font-size:15.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap" style-hover="background:oklch(0.45 0.095 224)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden">qr_code_2</span>Compartir mi cartilla</button>
+        </sc-if>
+        <nav style="display:flex;flex-direction:column;gap:4px">
+          <sc-for list="{{ nav.tabs }}" as="t" hint-placeholder-count="5">
+            <sc-if value="{{ t.on }}" hint-placeholder-val="{{ false }}">
+              <button id="{{ t.domId }}" data-testid="{{ t.testid }}" onClick="{{ t.go }}" style="border:none;background:oklch(0.95 0.035 210);color:oklch(0.38 0.09 224);border-radius:12px;padding:0 14px;min-height:46px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;text-align:left"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:21px;line-height:1;display:inline-block;width:1em;overflow:hidden;font-variation-settings:'FILL' 1">{{ t.icon }}</span>{{ t.label }}</button>
+            </sc-if>
+            <sc-if value="{{ t.off }}" hint-placeholder-val="{{ true }}">
+              <button id="{{ t.domId }}" data-testid="{{ t.testid }}" onClick="{{ t.go }}" style="border:none;background:transparent;color:oklch(0.42 0.03 215);border-radius:12px;padding:0 14px;min-height:46px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500;text-align:left" style-hover="background:oklch(0.965 0.012 180);color:oklch(0.24 0.035 215)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:21px;line-height:1;display:inline-block;width:1em;overflow:hidden">{{ t.icon }}</span>{{ t.label }}</button>
+            </sc-if>
+          </sc-for>
+        </nav>
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:16px;background:oklch(0.97 0.01 215)">
+          <div style="display:flex;align-items:center;gap:11px">
+            <span style="width:38px;height:38px;border-radius:50%;background:oklch(0.93 0.045 65);color:oklch(0.42 0.09 55);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none">AC</span>
+            <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+              <span style="font-weight:600;font-size:14.5px">Ana Cedeño</span>
+              <span style="font-size:12.5px;color:oklch(0.5 0.025 215)">Cédula 8-912-2043</span>
+            </div>
+          </div>
+          <button id="axon-cambiar-sesion" data-testid="cambiar-sesion" onClick="{{ chrome.goDoctor }}" style="border:1px solid oklch(0.88 0.014 190);background:oklch(1 0 0);border-radius:10px;min-height:40px;font-size:13.5px;font-weight:600;color:oklch(0.38 0.03 215);display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap" style-hover="background:oklch(0.965 0.012 180)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;display:inline-block;width:1em;overflow:hidden">swap_horiz</span>Cambiar de sesión</button>
+        </div>
+      </aside>
+    </sc-if>
+
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;height:100%">
+
+      <!-- TOP BAR PACIENTE (celular) -->
+      <sc-if value="{{ nav.topbar }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:oklch(0.978 0.006 215);border-bottom:1px solid oklch(0.93 0.01 185)">
+          <div role="img" aria-label="AXON" style="display:flex;align-items:center;gap:9px">
+            <img src="assets/axon-mark.png" alt="" style="width:32px;height:32px;object-fit:contain;flex:none;display:block" />
+            <span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:19px;letter-spacing:0.015em;line-height:0.9;color:#0b8fac">AXON</span>
+          </div>
+          <button id="axon-cambiar-sesion" data-testid="cambiar-sesion" onClick="{{ chrome.goDoctor }}" style="border:1px solid oklch(0.88 0.014 190);background:oklch(1 0 0);border-radius:999px;padding:0 12px 0 5px;min-height:40px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:oklch(0.38 0.03 215);white-space:nowrap">
+            <span style="width:30px;height:30px;border-radius:50%;background:oklch(0.93 0.045 65);color:oklch(0.42 0.09 55);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">AC</span>Cambiar
+          </button>
+        </div>
+      </sc-if>
+
+      <!-- TOP BAR MÉDICO -->
+      <sc-if value="{{ chrome.doctor }}" hint-placeholder-val="{{ false }}">
+        <div style="background:oklch(0.2 0.028 238);color:oklch(0.97 0.01 220);padding:12px clamp(16px,3cqi,32px);display:flex;align-items:center;gap:12px">
+          <img src="assets/axon-mark.png" alt="" style="width:30px;height:30px;object-fit:contain;flex:none;display:block" />
+          <span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:18px;letter-spacing:0.015em;line-height:0.9;color:oklch(0.98 0.005 210)">AXON</span>
+          <span style="font-size:11.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:oklch(0.34 0.045 232);color:oklch(0.85 0.05 190);white-space:nowrap">Profesional</span>
+          <span style="flex:1"></span>
+          <span style="font-size:13.5px;color:oklch(0.82 0.02 220);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">{{ chrome.doctorName }}</span>
+          <button id="axon-salir-sesion-medico" data-testid="salir-sesion-medico" onClick="{{ chrome.goPatient }}" style="border:1px solid oklch(0.42 0.04 232);background:transparent;color:oklch(0.97 0.01 220);border-radius:10px;padding:0 12px;min-height:38px;font-size:13.5px;font-weight:600;white-space:nowrap;flex:none;display:flex;align-items:center;gap:6px" style-hover="background:oklch(0.32 0.045 232)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;display:inline-block;width:1em;overflow:hidden">logout</span>Salir</button>
+        </div>
+      </sc-if>
+
+      <div ref="{{ scrollRef }}" style="flex:1;overflow-y:auto;overflow-x:hidden;min-height:0">
+
+        <!-- P0 · INICIAR SESIÓN (PACIENTE) -->
+        <sc-if value="{{ s.loginPaciente }}" hint-placeholder-val="{{ true }}">
+          <div style="min-height:100%;display:flex;flex-wrap:wrap">
+            <div style="flex:1 1 420px;background:oklch(0.2 0.028 238);color:oklch(0.98 0.01 200);padding:clamp(20px,6cqi,72px) clamp(20px,6cqi,72px) clamp(26px,6cqi,72px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(22px,4cqi,36px)">
+              <div role="img" aria-label="AXON · Cartilla Médica Digital" style="display:flex;align-items:center;gap:clamp(12px,1.6cqi,16px)">
+                <img src="assets/axon-mark.png" alt="" style="width:clamp(56px,6cqi,72px);height:clamp(56px,6cqi,72px);object-fit:contain;flex:none;display:block" />
+                <div style="display:flex;flex-direction:column;gap:clamp(5px,0.7cqi,8px)">
+                  <span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:clamp(28px,3cqi,36px);letter-spacing:0.015em;line-height:0.9;color:oklch(0.98 0.005 210)">AXON</span>
+                  <span style="font-family:'Questrial',sans-serif;font-size:clamp(12.5px,1.3cqi,15px);color:#5ce1e6;white-space:nowrap">Cartilla Médica Digital</span>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:18px;max-width:520px">
+                <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(32px,6cqi,68px);line-height:1.02;letter-spacing:-0.015em;text-wrap:balance">Tu historia médica, <em style="color:#5ce1e6">en tus manos.</em></h1>
+                <p style="margin:0;font-size:clamp(16.5px,1.6cqi,19px);line-height:1.5;color:oklch(0.9 0.025 185);text-wrap:pretty">Guarda tus recetas, resultados y vacunas. Muéstraselos a tu médico con un código que tú controlas.</p>
+              </div>
+              <sc-if value="{{ f.wide }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:14px">
+                  <div style="display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;border-radius:50%;background:oklch(0.27 0.035 235);color:#5ce1e6;display:flex;align-items:center;justify-content:center;flex:none"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:19px;line-height:1;display:inline-block;width:1em;overflow:hidden">lock</span></span><span style="font-size:15.5px">Nadie entra a tu cartilla sin tu código</span></div>
+                  <div style="display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;border-radius:50%;background:oklch(0.27 0.035 235);color:#5ce1e6;display:flex;align-items:center;justify-content:center;flex:none"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:19px;line-height:1;display:inline-block;width:1em;overflow:hidden">timer</span></span><span style="font-size:15.5px">Cada permiso vence solo, o lo cortas tú</span></div>
+                  <div style="display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;border-radius:50%;background:oklch(0.27 0.035 235);color:#5ce1e6;display:flex;align-items:center;justify-content:center;flex:none"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:19px;line-height:1;display:inline-block;width:1em;overflow:hidden">history</span></span><span style="font-size:15.5px">Ves quién abrió qué, y cuándo</span></div>
+                </div>
+              </sc-if>
+            </div>
+            <div style="flex:1 1 420px;background:oklch(1 0 0);padding:clamp(28px,6cqi,72px);display:flex;align-items:center;justify-content:center">
+              <div style="width:100%;max-width:400px;display:flex;flex-direction:column;gap:22px">
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <h2 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-0.015em">Entrar</h2>
+                  <p style="margin:0;font-size:15.5px;color:oklch(0.48 0.025 215)">Con tu cédula y tu clave de AXON.</p>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <label for="axon-login-cedula" style="font-size:13.5px;font-weight:600;color:oklch(0.4 0.03 215)">Cédula</label>
+                  <input id="axon-login-cedula" data-testid="login-cedula" type="text" value="{{ login.cedula }}" onChange="{{ login.onCedula }}" style="border:1px solid oklch(0.86 0.015 190);border-radius:12px;background:oklch(1 0 0);padding:0 14px;min-height:54px;font-size:17px;width:100%" style-focus="border-color:oklch(0.52 0.1 222);box-shadow:0 0 0 4px oklch(0.52 0.1 222 / 0.14);outline:none" />
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <label for="axon-login-clave" style="font-size:13.5px;font-weight:600;color:oklch(0.4 0.03 215)">Clave</label>
+                  <input id="axon-login-clave" data-testid="login-clave" type="password" value="{{ login.clave }}" onChange="{{ login.onClave }}" style="border:1px solid oklch(0.86 0.015 190);border-radius:12px;background:oklch(1 0 0);padding:0 14px;min-height:54px;font-size:17px;letter-spacing:0.15em;width:100%" style-focus="border-color:oklch(0.52 0.1 222);box-shadow:0 0 0 4px oklch(0.52 0.1 222 / 0.14);outline:none" />
+                </div>
+                <button id="axon-login-entrar" data-testid="login-entrar" onClick="{{ login.enter }}" style="border:none;background:oklch(0.52 0.1 222);color:oklch(1 0 0);border-radius:14px;min-height:56px;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap" style-hover="background:oklch(0.45 0.095 224)">Entrar<span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden">arrow_forward</span></button>
+                <div style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:oklch(0.97 0.01 215);margin-top:10px">
+                  <span style="width:42px;height:42px;border-radius:12px;background:oklch(0.26 0.04 232);color:oklch(0.85 0.05 190);display:flex;align-items:center;justify-content:center;flex:none"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:22px;line-height:1;display:inline-block;width:1em;overflow:hidden">stethoscope</span></span>
+                  <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:0">
+                    <span style="font-size:14.5px;color:oklch(0.42 0.03 215)">¿Eres profesional de salud?</span>
+                    <button id="axon-ir-login-medico" data-testid="ir-login-medico" onClick="{{ login.goDoctor }}" style="align-self:flex-start;border:none;background:transparent;padding:0;min-height:28px;font-size:15px;font-weight:700;color:oklch(0.26 0.04 232);display:flex;align-items:center;gap:4px;white-space:nowrap" style-hover="color:oklch(0.52 0.1 222)">Entrar como profesional<span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;display:inline-block;width:1em;overflow:hidden">chevron_right</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- P1 · MI CARTILLA -->
+        <sc-if value="{{ s.cartilla }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width:1160px;margin:0 auto;padding:clamp(22px,4cqi,48px);display:flex;flex-direction:column;gap:28px">
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-size:12.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.52 0.1 222)">Mi cartilla</span>
+                <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(38px,5cqi,54px);line-height:1;letter-spacing:-0.01em">Hola, Ana</h1>
+                <span style="font-size:15.5px;color:oklch(0.48 0.025 215)">{{ cartilla.count }} guardados, ordenados por tipo.</span>
+              </div>
+              <button id="axon-agregar-registro" data-testid="agregar-registro" onClick="{{ cartilla.add }}" style="border:none;background:oklch(0.52 0.1 222);color:oklch(1 0 0);border-radius:14px;padding:0 20px 0 16px;min-height:52px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap" style-hover="background:oklch(0.45 0.095 224)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:22px;line-height:1;display:inline-block;width:1em;overflow:hidden">add</span>Agregar un registro</button>
+            </div>
+
+            <sc-if value="{{ cartilla.hasActive }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;border-radius:18px;background:oklch(0.95 0.035 210);border:1px solid oklch(0.88 0.045 185)">
+                <span style="width:42px;height:42px;border-radius:50%;background:oklch(1 0 0);color:oklch(0.52 0.1 222);display:flex;align-items:center;justify-content:center;flex:none"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:22px;line-height:1;display:inline-block;width:1em;overflow:hidden">visibility</span></span>
+                <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:3px">
+                  <span style="font-size:15.5px;font-weight:600;color:oklch(0.28 0.06 195)">{{ cartilla.activeWho }}</span>
+                  <span style="font-size:14px;color:oklch(0.38 0.05 195)">{{ cartilla.activeWhat }}</span>
+                </div>
+                <span style="font-family:'Geist Mono',monospace;font-size:15px;font-weight:600;color:oklch(0.38 0.09 224);white-space:nowrap">{{ cartilla.activeRemaining }}</span>
+                <button id="axon-cartilla-ver-permiso" data-testid="cartilla-ver-permiso" onClick="{{ cartilla.goPermisos }}" style="border:none;background:oklch(1 0 0);color:oklch(0.38 0.09 224);border-radius:10px;padding:0 14px;min-height:40px;font-size:14px;font-weight:600;white-space:nowrap" style-hover="background:oklch(0.98 0.01 180)">Ver permiso</button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ cartilla.isEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.012 185);border-radius:24px;padding:clamp(24px,5cqi,56px);display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+                <div style="flex:1 1 260px;height:240px;border-radius:18px;background:oklch(0.955 0.02 175);display:flex;align-items:center;justify-content:center">
+                  <div style="width:130px;height:168px;background:oklch(1 0 0);border-radius:6px;box-shadow:0 12px 30px oklch(0.3 0.04 215 / 0.12);transform:rotate(-4deg);padding:18px 14px;display:flex;flex-direction:column;gap:8px">
+                    <span style="height:7px;width:60%;border-radius:4px;background:oklch(0.88 0.03 185)"></span>
+                    <span style="height:5px;width:90%;border-radius:4px;background:oklch(0.93 0.01 200)"></span>
+                    <span style="height:5px;width:75%;border-radius:4px;background:oklch(0.93 0.01 200)"></span>
+                    <span style="height:5px;width:82%;border-radius:4px;background:oklch(0.93 0.01 200)"></span>
+                  </div>
+                </div>
+                <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:14px">
+                  <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(28px,3.5cqi,38px);line-height:1.1;text-wrap:balance">Empieza por el papel que ya cargas en la cartera.</h2>
+                  <p style="margin:0;font-size:16.5px;line-height:1.5;color:oklch(0.45 0.025 215);text-wrap:pretty">La receta del mes pasado, el resultado del laboratorio, el carné de vacunas. Una foto y queda guardado.</p>
+                  <button id="axon-vacio-fotografiar" data-testid="vacio-fotografiar" onClick="{{ cartilla.add }}" style="align-self:flex-start;border:none;background:oklch(0.52 0.1 222);color:oklch(1 0 0);border-radius:14px;padding:0 20px 0 16px;min-height:52px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap" style-hover="background:oklch(0.45 0.095 224)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:21px;line-height:1;display:inline-block;width:1em;overflow:hidden">photo_camera</span>Fotografiar un papel</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ cartilla.hasRecords }}" hint-placeholder-val="{{ true }}">
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;align-items:start">
+                <sc-for list="{{ cartilla.groups }}" as="g" hint-placeholder-count="4">
+                  <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.012 185);border-radius:22px;padding:8px;display:flex;flex-direction:column;box-shadow:0 1px 2px oklch(0.3 0.04 215 / 0.04)">
+                    <div style="display:flex;align-items:center;gap:12px;padding:12px 12px 8px">
+                      <span style="width:38px;height:38px;border-radius:12px;background:{{ g.tintBg }};color:{{ g.tint }};display:flex;align-items:center;justify-content:center;flex:none"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:21px;line-height:1;display:inline-block;width:1em;overflow:hidden">{{ g.icon }}</span></span>
+                      <span style="font-weight:700;font-size:16px;flex:1;line-height:1.25">{{ g.name }}</span>
+                      <span style="font-size:13px;color:oklch(0.52 0.025 215);white-space:nowrap">{{ g.count }}</span>
+                    </div>
+                    <sc-for list="{{ g.items }}" as="r" hint-placeholder-count="2">
+                      <button id="{{ r.domId }}" data-testid="{{ r.testid }}" onClick="{{ r.open }}" style="border:none;background:transparent;border-radius:14px;text-align:left;padding:13px 12px;display:flex;align-items:center;gap:12px;width:100%" style-hover="background:oklch(0.97 0.01 215)">
+                        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+                          <span style="font-size:17px;font-weight:600;line-height:1.25">{{ r.title }}</span>
+                          <span style="font-size:13.5px;color:oklch(0.5 0.025 215);line-height:1.35">{{ r.meta }}</span>
+                          <sc-if value="{{ r.isDoc }}" hint-placeholder-val="{{ true }}">
+                            <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 7px;border-radius:999px;background:oklch(0.95 0.035 210);color:oklch(0.38 0.09 224);font-size:12.5px;font-weight:600;white-space:nowrap"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:15px;line-height:1;display:inline-block;width:1em;overflow:hidden;font-variation-settings:'FILL' 1">description</span>Con documento · {{ r.kind }}</span>
+                          </sc-if>
+                          <sc-if value="{{ r.isDicho }}" hint-placeholder-val="{{ false }}">
+                            <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 7px;border-radius:999px;border:1px dashed oklch(0.72 0.02 215);color:oklch(0.48 0.025 215);font-size:12.5px;font-style:italic;white-space:nowrap"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:15px;line-height:1;display:inline-block;width:1em;overflow:hidden;font-style:normal">chat_bubble</span>Lo dijo la paciente</span>
+                          </sc-if>
+                        </span>
+                        <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:22px;line-height:1;display:inline-block;width:1em;overflow:hidden;color:oklch(0.7 0.02 215)">chevron_right</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- P2 · UN REGISTRO POR DENTRO -->
+        <sc-if value="{{ s.registro }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width:1160px;margin:0 auto;padding:clamp(18px,4cqi,44px);display:flex;flex-direction:column;gap:18px">
+            <button id="axon-registro-volver" data-testid="registro-volver" onClick="{{ rec.back }}" style="align-self:flex-start;border:none;background:transparent;padding:0 10px 0 4px;min-height:44px;border-radius:10px;font-size:15px;font-weight:600;color:oklch(0.42 0.03 215);display:flex;align-items:center;gap:6px" style-hover="background:oklch(0.95 0.012 180)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden">arrow_back</span>Mi cartilla</button>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(20px,3cqi,36px);align-items:start">
+              <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.012 185);border-radius:22px;padding:12px">
+                <sc-if value="{{ rec.loading }}" hint-placeholder-val="{{ false }}">
+                  <div style="height:clamp(280px,40cqi,440px);border-radius:14px;background:oklch(0.965 0.012 178);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:oklch(0.5 0.025 215)">
+                    <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:28px;line-height:1;display:inline-block;width:1em;overflow:hidden">hourglass_top</span>
+                    <span style="font-size:14.5px">Abriendo el documento…</span>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ rec.isImage }}" hint-placeholder-val="{{ true }}">
+                  <div style="height:clamp(280px,40cqi,440px);border-radius:14px;background:oklch(0.93 0.025 175);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+                    <div style="width:56%;max-width:240px;aspect-ratio:0.77;background:oklch(0.995 0.004 90);border-radius:4px;box-shadow:0 18px 40px oklch(0.3 0.04 215 / 0.16);transform:rotate(-3deg);padding:20px 18px;display:flex;flex-direction:column;gap:9px">
+                      <span style="height:8px;width:55%;border-radius:4px;background:oklch(0.86 0.035 185)"></span>
+                      <span style="height:6px;width:35%;border-radius:4px;background:oklch(0.9 0.01 200)"></span>
+                      <span style="height:1px;background:oklch(0.92 0.01 200);margin:6px 0"></span>
+                      <span style="height:6px;width:92%;border-radius:4px;background:oklch(0.93 0.008 200)"></span>
+                      <span style="height:6px;width:80%;border-radius:4px;background:oklch(0.93 0.008 200)"></span>
+                      <span style="height:6px;width:86%;border-radius:4px;background:oklch(0.93 0.008 200)"></span>
+                      <span style="height:6px;width:60%;border-radius:4px;background:oklch(0.93 0.008 200)"></span>
+                    </div>
+                    <span style="position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:oklch(1 0 0 / 0.92);font-size:13px;font-weight:600;color:oklch(0.35 0.03 215)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1;display:inline-block;width:1em;overflow:hidden">image</span>{{ rec.photoLabel }}</span>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ rec.isPdf }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:10px">
+                    <div style="height:clamp(280px,40cqi,440px);border-radius:14px;background:oklch(0.955 0.012 200);display:flex;align-items:center;justify-content:center;padding:18px">
+                      <div style="height:100%;aspect-ratio:0.72;max-width:100%;background:oklch(1 0 0);border-radius:4px;box-shadow:0 8px 24px oklch(0.3 0.04 215 / 0.1);padding:22px 20px;display:flex;flex-direction:column;gap:9px;overflow:hidden">
+                        <span style="height:9px;width:48%;border-radius:4px;background:oklch(0.86 0.035 185)"></span>
+                        <span style="height:6px;width:30%;border-radius:4px;background:oklch(0.9 0.01 200)"></span>
+                        <span style="height:1px;background:oklch(0.92 0.01 200);margin:8px 0"></span>
+                        <span style="height:6px;width:94%;border-radius:4px;background:oklch(0.93 0.008 200)"></span>
+                        <span style="height:6px;width:86%;border-radius:4px;background:oklch(0.93 0.008 200)"></span>
+                        <span style="height:6px;width:70%;border-radius:4px;background:oklch(0.93 0.008 200)"></span>
+                        <span style="height:6px;width:90%;border-radius:4px;background:oklch(0.93 0.008 200)"></span>
+                        <span style="height:6px;width:52%;border-radius:4px;background:oklch(0.93 0.008 200)"></span>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;padding:0 4px">
+                      <span style="display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:oklch(0.42 0.03 215);white-space:nowrap"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;display:inline-block;width:1em;overflow:hidden">picture_as_pdf</span>PDF · {{ rec.pages }}</span>
+                      <span style="flex:1"></span>
+                      <button id="axon-pdf-siguiente" data-testid="pdf-siguiente" onClick="{{ rec.nextPage }}" style="border:1px solid oklch(0.88 0.014 190);background:oklch(1 0 0);border-radius:10px;padding:0 10px 0 14px;min-height:44px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:4px;white-space:nowrap" style-hover="background:oklch(0.965 0.012 180)">Página siguiente<span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;display:inline-block;width:1em;overflow:hidden">chevron_right</span></button>
+                    </div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ rec.isError }}" hint-placeholder-val="{{ false }}">
+                  <div style="min-height:clamp(280px,40cqi,440px);border-radius:14px;background:oklch(0.965 0.012 178);padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
+                    <span style="width:52px;height:52px;border-radius:50%;background:oklch(1 0 0);display:flex;align-items:center;justify-content:center;color:oklch(0.5 0.03 215)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:26px;line-height:1;display:inline-block;width:1em;overflow:hidden">cloud_off</span></span>
+                    <span style="font-size:18px;font-weight:700">El documento no cargó</span>
+                    <span style="font-size:15px;line-height:1.5;color:oklch(0.45 0.025 215);max-width:320px;text-wrap:pretty">El registro y sus datos están intactos. Puede ser tu conexión: vuelve a intentar.</span>
+                    <button id="axon-documento-reintentar" data-testid="documento-reintentar" onClick="{{ rec.retry }}" style="border:1px solid oklch(0.86 0.015 190);background:oklch(1 0 0);border-radius:12px;padding:0 18px 0 14px;min-height:46px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap;margin-top:4px" style-hover="background:oklch(0.98 0.008 180)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:19px;line-height:1;display:inline-block;width:1em;overflow:hidden">refresh</span>Volver a intentar</button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ rec.noDoc }}" hint-placeholder-val="{{ false }}">
+                  <div style="min-height:clamp(280px,40cqi,440px);border-radius:14px;border:1.5px dashed oklch(0.8 0.02 200);padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
+                    <span style="width:52px;height:52px;border-radius:50%;background:oklch(0.965 0.012 178);display:flex;align-items:center;justify-content:center;color:oklch(0.5 0.03 215)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:26px;line-height:1;display:inline-block;width:1em;overflow:hidden">chat_bubble</span></span>
+                    <span style="font-size:18px;font-weight:700">Sin documento</span>
+                    <span style="font-size:15px;line-height:1.5;color:oklch(0.45 0.025 215);max-width:320px;text-wrap:pretty">Lo escribiste tú, sin adjuntar el papel. El médico lo verá marcado así. Si tienes el documento, adjúntalo.</span>
+                    <button id="axon-registro-adjuntar" data-testid="registro-adjuntar" onClick="{{ rec.attach }}" style="border:none;background:oklch(0.52 0.1 222);color:oklch(1 0 0);border-radius:12px;padding:0 18px 0 14px;min-height:46px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap;margin-top:4px" style-hover="background:oklch(0.45 0.095 224)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:19px;line-height:1;display:inline-block;width:1em;overflow:hidden">photo_camera</span>Fotografiar el papel</button>
+                  </div>
+                </sc-if>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:18px">
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <span style="font-size:12.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.52 0.1 222)">{{ rec.catLabel }}</span>
+                  <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(34px,4.5cqi,48px);line-height:1.05;letter-spacing:-0.01em;text-wrap:balance">{{ rec.title }}</h1>
+                  <sc-if value="{{ rec.hasNote }}" hint-placeholder-val="{{ true }}">
+                    <p style="margin:0;font-size:17.5px;line-height:1.45;color:oklch(0.4 0.03 215)">{{ rec.note }}</p>
+                  </sc-if>
+                </div>
+                <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.012 185);border-radius:18px;padding:4px 18px">
+                  <sc-for list="{{ rec.fields }}" as="f" hint-placeholder-count="4">
+                    <div style="display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid oklch(0.94 0.008 190)">
+                      <span style="width:104px;flex:none;font-size:13.5px;color:oklch(0.52 0.025 215)">{{ f.label }}</span>
+                      <span style="font-size:16px;font-weight:500;line-height:1.4">{{ f.value }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ rec.hasDoc }}" hint-placeholder-val="{{ true }}">
+                  <span style="display:flex;gap:8px;font-size:13.5px;line-height:1.5;color:oklch(0.5 0.025 215)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1.3;display:inline-block;width:1em;overflow:hidden;flex:none">shield_lock</span>El documento se abre dentro de este registro y de tu sesión. No tiene un enlace propio que se pueda reenviar.</span>
+                </sc-if>
+
+                <sc-if value="{{ rec.confirming }}" hint-placeholder-val="{{ false }}">
+                  <div style="border-radius:18px;padding:18px;background:oklch(0.97 0.02 25);border:1px solid oklch(0.88 0.06 25);display:flex;flex-direction:column;gap:12px">
+                    <span style="font-size:17px;font-weight:700;color:oklch(0.44 0.15 25)">¿Eliminar este registro?</span>
+                    <span style="font-size:15px;line-height:1.5;color:oklch(0.38 0.06 30)">Se borra el registro y su documento. <strong>No se borra la bitácora:</strong> quien ya lo vio queda anotado para siempre.</span>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap">
+                      <button id="axon-eliminar-confirmar" data-testid="eliminar-confirmar" onClick="{{ rec.del }}" style="flex:1 1 140px;border:none;background:oklch(0.55 0.18 25);color:oklch(1 0 0);border-radius:12px;min-height:48px;font-size:15px;font-weight:600;white-space:nowrap" style-hover="background:oklch(0.49 0.17 25)">Eliminar</button>
+                      <button id="axon-eliminar-cancelar" data-testid="eliminar-cancelar" onClick="{{ rec.cancelDel }}" style="flex:1 1 140px;border:1px solid oklch(0.86 0.015 190);background:oklch(1 0 0);border-radius:12px;min-height:48px;font-size:15px;font-weight:600;white-space:nowrap">Conservar</button>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                  <button id="axon-registro-corregir" data-testid="registro-corregir" onClick="{{ rec.noop }}" style="border:1px solid oklch(0.86 0.015 190);background:oklch(1 0 0);border-radius:12px;padding:0 16px 0 12px;min-height:46px;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap" style-hover="background:oklch(0.965 0.012 180)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;display:inline-block;width:1em;overflow:hidden">edit</span>Corregir</button>
+                  <button id="axon-registro-eliminar" data-testid="registro-eliminar" onClick="{{ rec.askDel }}" style="border:1px solid oklch(0.9 0.04 25);background:oklch(1 0 0);color:oklch(0.5 0.17 25);border-radius:12px;padding:0 16px 0 12px;min-height:46px;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap" style-hover="background:oklch(0.975 0.015 25)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;display:inline-block;width:1em;overflow:hidden">delete</span>Eliminar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- P3 · AGREGAR UN REGISTRO -->
+        <sc-if value="{{ s.agregar }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width:1160px;margin:0 auto;padding:clamp(18px,4cqi,44px);display:flex;flex-direction:column;gap:20px">
+            <button id="axon-agregar-volver" data-testid="agregar-volver" onClick="{{ add.back }}" style="align-self:flex-start;border:none;background:transparent;padding:0 10px 0 4px;min-height:44px;border-radius:10px;font-size:15px;font-weight:600;color:oklch(0.42 0.03 215);display:flex;align-items:center;gap:6px" style-hover="background:oklch(0.95 0.012 180)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden">close</span>Cancelar</button>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(34px,4.5cqi,48px);line-height:1.05;letter-spacing:-0.01em">Nuevo registro</h1>
+              <p style="margin:0;font-size:16px;color:oklch(0.45 0.025 215)">Fotografía el papel y dinos qué es. Toma menos de un minuto.</p>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(18px,3cqi,32px);align-items:start">
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <sc-if value="{{ add.noDoc }}" hint-placeholder-val="{{ true }}">
+                  <button id="axon-tomar-foto" data-testid="tomar-foto" onClick="{{ add.takePhoto }}" style="border:1.5px dashed oklch(0.78 0.04 185);border-radius:22px;height:clamp(220px,30cqi,320px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:oklch(0.965 0.018 178);width:100%" style-hover="border-color:oklch(0.52 0.1 222);background:oklch(0.95 0.025 180)">
+                    <span style="width:60px;height:60px;border-radius:50%;background:oklch(0.52 0.1 222);color:oklch(1 0 0);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px oklch(0.52 0.1 222 / 0.3)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:28px;line-height:1;display:inline-block;width:1em;overflow:hidden">photo_camera</span></span>
+                    <span style="font-size:18px;font-weight:700">Tomar la foto del papel</span>
+                    <span style="font-size:14px;color:oklch(0.5 0.025 215)">Se abre la cámara del navegador</span>
+                  </button>
+                  <button id="axon-adjuntar-pdf" data-testid="adjuntar-pdf" onClick="{{ add.attachPdf }}" style="align-self:center;border:none;background:transparent;padding:0 12px;min-height:44px;border-radius:10px;font-size:14.5px;font-weight:600;color:oklch(0.4 0.07 190);display:flex;align-items:center;gap:6px;white-space:nowrap" style-hover="background:oklch(0.95 0.02 180)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;display:inline-block;width:1em;overflow:hidden">attach_file</span>O adjuntar un PDF que te enviaron</button>
+                  <div style="border-radius:16px;padding:14px 16px;background:oklch(1 0 0);border:1px dashed oklch(0.8 0.02 200);display:flex;gap:11px;align-items:flex-start">
+                    <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:19px;line-height:1.2;display:inline-block;width:1em;overflow:hidden;color:oklch(0.5 0.025 215);flex:none">info</span>
+                    <span style="font-size:14.5px;line-height:1.5;color:oklch(0.42 0.025 215);text-wrap:pretty">El documento es opcional. Si lo guardas sin adjuntar nada, el registro queda marcado <em>lo dijo la paciente</em>, y el médico lo verá así.</span>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ add.hasDoc }}" hint-placeholder-val="{{ false }}">
+                  <div style="height:clamp(220px,30cqi,320px);border-radius:22px;background:oklch(0.93 0.025 175);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+                    <div style="width:44%;max-width:180px;aspect-ratio:0.77;background:oklch(0.995 0.004 90);border-radius:4px;box-shadow:0 14px 32px oklch(0.3 0.04 215 / 0.16);transform:rotate(-3deg);padding:16px 14px;display:flex;flex-direction:column;gap:8px">
+                      <span style="height:7px;width:55%;border-radius:4px;background:oklch(0.86 0.035 185)"></span>
+                      <span style="height:5px;width:90%;border-radius:4px;background:oklch(0.93 0.008 200)"></span>
+                      <span style="height:5px;width:78%;border-radius:4px;background:oklch(0.93 0.008 200)"></span>
+                      <span style="height:5px;width:84%;border-radius:4px;background:oklch(0.93 0.008 200)"></span>
+                    </div>
+                    <span style="position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:oklch(1 0 0 / 0.92);font-size:13px;font-weight:600;color:oklch(0.38 0.09 224)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1;display:inline-block;width:1em;overflow:hidden;font-variation-settings:'FILL' 1">check_circle</span>{{ add.docLabel }}</span>
+                  </div>
+                  <button id="axon-quitar-documento" data-testid="quitar-documento" onClick="{{ add.clearDoc }}" style="align-self:flex-start;border:none;background:transparent;padding:0 12px 0 6px;min-height:44px;border-radius:10px;font-size:14.5px;font-weight:600;color:oklch(0.45 0.03 215);display:flex;align-items:center;gap:6px;white-space:nowrap" style-hover="background:oklch(0.95 0.012 180)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;display:inline-block;width:1em;overflow:hidden">close</span>Quitar</button>
+                </sc-if>
+              </div>
+
+              <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.012 185);border-radius:22px;padding:clamp(18px,3cqi,28px);display:flex;flex-direction:column;gap:20px">
+                <sc-if value="{{ add.hasErrors }}" hint-placeholder-val="{{ false }}">
+                  <div style="border-radius:14px;padding:14px 16px;background:oklch(0.97 0.02 25);border:1px solid oklch(0.88 0.06 25);display:flex;gap:11px">
+                    <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1.2;display:inline-block;width:1em;overflow:hidden;color:oklch(0.5 0.17 25);flex:none;font-variation-settings:'FILL' 1">error</span>
+                    <div style="display:flex;flex-direction:column;gap:6px">
+                      <span style="font-size:15px;font-weight:700;line-height:1.35;color:oklch(0.42 0.15 25)">Para guardarlo nos faltan estos datos:</span>
+                      <sc-for list="{{ add.errors }}" as="e" hint-placeholder-count="2">
+                        <span style="font-size:15px;line-height:1.45;color:oklch(0.4 0.1 28)">{{ e.text }}</span>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <label for="axon-campo-dato" style="font-size:13.5px;font-weight:600;color:oklch(0.4 0.03 215)">Qué dice el papel</label>
+                  <input id="axon-campo-dato" data-testid="campo-dato" type="text" placeholder="Influenza · dosis anual" value="{{ add.title }}" onChange="{{ add.onTitle }}" style="border:1px solid oklch(0.86 0.015 190);border-radius:12px;background:oklch(1 0 0);padding:0 14px;min-height:54px;font-size:17px;font-weight:600;width:100%" style-focus="border-color:oklch(0.52 0.1 222);box-shadow:0 0 0 4px oklch(0.52 0.1 222 / 0.14);outline:none" />
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <span style="font-size:13.5px;font-weight:600;color:oklch(0.4 0.03 215)">Qué es</span>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px">
+                    <sc-for list="{{ add.cats }}" as="c" hint-placeholder-count="5">
+                      <sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}">
+                        <button id="{{ c.domId }}" data-testid="{{ c.testid }}" onClick="{{ c.pick }}" style="display:flex;align-items:center;gap:10px;border:1.5px solid oklch(0.52 0.1 222);background:oklch(0.95 0.03 185);color:oklch(0.3 0.07 190);border-radius:12px;padding:10px 12px;text-align:left;min-height:52px;width:100%">
+                          <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden;font-variation-settings:'FILL' 1">{{ c.icon }}</span>
+                          <span style="flex:1;font-size:14.5px;font-weight:700;line-height:1.25">{{ c.label }}</span>
+                          <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:19px;line-height:1;display:inline-block;width:1em;overflow:hidden;font-variation-settings:'FILL' 1">check_circle</span>
+                        </button>
+                      </sc-if>
+                      <sc-if value="{{ c.off }}" hint-placeholder-val="{{ true }}">
+                        <button id="{{ c.domId }}" data-testid="{{ c.testid }}" onClick="{{ c.pick }}" style="display:flex;align-items:center;gap:10px;border:1px solid oklch(0.88 0.014 190);background:oklch(1 0 0);color:oklch(0.35 0.03 215);border-radius:12px;padding:10px 12px;text-align:left;min-height:52px;width:100%" style-hover="background:oklch(0.97 0.01 215)">
+                          <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden;color:oklch(0.55 0.025 215)">{{ c.icon }}</span>
+                          <span style="flex:1;font-size:14.5px;font-weight:500;line-height:1.25">{{ c.label }}</span>
+                        </button>
+                      </sc-if>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px">
+                  <div style="display:flex;flex-direction:column;gap:8px">
+                    <label for="axon-campo-fecha" style="font-size:13.5px;font-weight:600;color:oklch(0.4 0.03 215)">Cuándo se lo dieron</label>
+                    <input id="axon-campo-fecha" data-testid="campo-fecha" type="date" value="{{ add.date }}" onChange="{{ add.onDate }}" style="border:1px solid oklch(0.86 0.015 190);border-radius:12px;background:oklch(1 0 0);padding:0 14px;min-height:52px;font-size:16px;width:100%" style-focus="border-color:oklch(0.52 0.1 222);box-shadow:0 0 0 4px oklch(0.52 0.1 222 / 0.14);outline:none" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px">
+                    <label for="axon-campo-institucion" style="font-size:13.5px;font-weight:600;color:oklch(0.4 0.03 215)">Dónde se lo dieron</label>
+                    <input id="axon-campo-institucion" data-testid="campo-institucion" type="text" placeholder="Clínica del Este" value="{{ add.place }}" onChange="{{ add.onPlace }}" style="border:1px solid oklch(0.86 0.015 190);border-radius:12px;background:oklch(1 0 0);padding:0 14px;min-height:52px;font-size:16px;width:100%" style-focus="border-color:oklch(0.52 0.1 222);box-shadow:0 0 0 4px oklch(0.52 0.1 222 / 0.14);outline:none" />
+                  </div>
+                </div>
+
+                <button id="axon-guardar-registro" data-testid="guardar-registro" onClick="{{ add.save }}" style="border:none;background:oklch(0.52 0.1 222);color:oklch(1 0 0);border-radius:14px;min-height:56px;font-size:16.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap" style-hover="background:oklch(0.45 0.095 224)">{{ add.saveLabel }}</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- P4 · COMPARTIR -->
+        <sc-if value="{{ s.compartir }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width:1160px;margin:0 auto;padding:clamp(22px,4cqi,48px);display:flex;flex-direction:column;gap:24px">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:12.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.52 0.1 222)">Compartir</span>
+              <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(36px,5cqi,52px);line-height:1.02;letter-spacing:-0.01em;text-wrap:balance">¿Qué le vas a mostrar?</h1>
+              <p style="margin:0;font-size:16px;color:oklch(0.45 0.025 215)">Marca solo lo que haga falta para esta consulta.</p>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3cqi,32px);align-items:flex-start">
+              <div style="flex:999 1 420px;display:flex;flex-direction:column;gap:22px;min-width:0">
+                <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.012 185);border-radius:22px;padding:6px">
+                  <sc-for list="{{ share.cats }}" as="c" hint-placeholder-count="5">
+                    <sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}">
+                      <button id="{{ c.domId }}" data-testid="{{ c.testid }}" onClick="{{ c.toggle }}" style="display:flex;align-items:center;gap:14px;border:none;background:oklch(0.96 0.025 210);border-radius:16px;padding:12px 14px;text-align:left;min-height:66px;width:100%;margin:2px 0">
+                        <span style="width:40px;height:40px;border-radius:12px;background:{{ c.tintBg }};color:{{ c.tint }};display:flex;align-items:center;justify-content:center;flex:none"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:21px;line-height:1;display:inline-block;width:1em;overflow:hidden">{{ c.icon }}</span></span>
+                        <span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+                          <span style="font-size:16.5px;font-weight:700;line-height:1.25">{{ c.label }}</span>
+                          <span style="font-size:13.5px;color:oklch(0.45 0.04 200)">{{ c.countLabel }}</span>
+                        </span>
+                        <span style="width:26px;height:26px;border-radius:8px;background:oklch(0.52 0.1 222);color:oklch(1 0 0);display:flex;align-items:center;justify-content:center;flex:none"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:19px;line-height:1;display:inline-block;width:1em;overflow:hidden;font-variation-settings:'wght' 600">check</span></span>
+                      </button>
+                    </sc-if>
+                    <sc-if value="{{ c.off }}" hint-placeholder-val="{{ true }}">
+                      <button id="{{ c.domId }}" data-testid="{{ c.testid }}" onClick="{{ c.toggle }}" style="display:flex;align-items:center;gap:14px;border:none;background:transparent;border-radius:16px;padding:12px 14px;text-align:left;min-height:66px;width:100%;margin:2px 0" style-hover="background:oklch(0.975 0.01 180)">
+                        <span style="width:40px;height:40px;border-radius:12px;background:oklch(0.965 0.006 210);color:oklch(0.6 0.02 215);display:flex;align-items:center;justify-content:center;flex:none"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:21px;line-height:1;display:inline-block;width:1em;overflow:hidden">{{ c.icon }}</span></span>
+                        <span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+                          <span style="font-size:16.5px;font-weight:500;line-height:1.25;color:oklch(0.4 0.025 215)">{{ c.label }}</span>
+                          <span style="font-size:13.5px;color:oklch(0.55 0.02 215)">{{ c.countLabel }}</span>
+                        </span>
+                        <span style="width:26px;height:26px;border-radius:8px;border:1.5px solid oklch(0.82 0.015 200);background:oklch(1 0 0);flex:none"></span>
+                      </button>
+                    </sc-if>
+                  </sc-for>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <span style="font-size:13.5px;font-weight:600;color:oklch(0.4 0.03 215)">Por cuánto tiempo</span>
+                  <div style="display:flex;gap:4px;padding:4px;border-radius:14px;background:oklch(0.93 0.012 190)">
+                    <sc-for list="{{ share.durations }}" as="d" hint-placeholder-count="3">
+                      <sc-if value="{{ d.on }}" hint-placeholder-val="{{ false }}">
+                        <button id="{{ d.domId }}" data-testid="{{ d.testid }}" onClick="{{ d.pick }}" style="flex:1;border:none;background:oklch(1 0 0);color:oklch(0.3 0.07 190);border-radius:10px;min-height:46px;font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 1px 3px oklch(0.3 0.04 215 / 0.12)">{{ d.label }}</button>
+                      </sc-if>
+                      <sc-if value="{{ d.off }}" hint-placeholder-val="{{ true }}">
+                        <button id="{{ d.domId }}" data-testid="{{ d.testid }}" onClick="{{ d.pick }}" style="flex:1;border:none;background:transparent;color:oklch(0.45 0.025 215);border-radius:10px;min-height:46px;font-size:15px;font-weight:500;white-space:nowrap" style-hover="color:oklch(0.24 0.035 215)">{{ d.label }}</button>
+                      </sc-if>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <label for="axon-motivo" style="font-size:13.5px;font-weight:600;color:oklch(0.4 0.03 215)">Para qué</label>
+                  <select id="axon-motivo" data-testid="motivo-acceso" value="{{ share.purpose }}" onChange="{{ share.onPurpose }}" style="border:1px solid oklch(0.86 0.015 190);border-radius:12px;background:oklch(1 0 0);padding:0 12px;min-height:52px;font-size:16px;width:100%">
+                    <option value="Consulta general">Consulta general</option>
+                    <option value="Entrega de resultados">Entrega de resultados</option>
+                    <option value="Segunda opinión">Segunda opinión</option>
+                    <option value="Control prenatal">Control prenatal</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="flex:1 1 300px;position:sticky;top:24px;background:oklch(1 0 0);border:1px solid oklch(0.91 0.012 185);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:16px;box-shadow:0 12px 32px oklch(0.3 0.04 215 / 0.06)">
+                <span style="font-size:12.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.5 0.025 215)">Resumen del permiso</span>
+                <div style="display:flex;flex-direction:column;gap:4px">
+                  <span style="font-size:13.5px;color:oklch(0.5 0.025 215)">Queda fuera</span>
+                  <span style="font-size:16px;font-weight:600;line-height:1.4;text-wrap:pretty">{{ share.excluded }}</span>
+                  <span style="font-size:14px;line-height:1.45;color:oklch(0.5 0.025 215);text-wrap:pretty">{{ share.excludedNote }}</span>
+                </div>
+                <div style="height:1px;background:oklch(0.93 0.008 190)"></div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:14.5px;color:oklch(0.4 0.03 215)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:19px;line-height:1;display:inline-block;width:1em;overflow:hidden;color:oklch(0.52 0.1 222)">timer</span>Vence solo en {{ share.durationLabel }}</div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:14.5px;color:oklch(0.4 0.03 215)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:19px;line-height:1;display:inline-block;width:1em;overflow:hidden;color:oklch(0.52 0.1 222)">block</span>Puedes revocarlo cuando quieras</div>
+                <button id="axon-generar-codigo" data-testid="generar-codigo" onClick="{{ share.generate }}" style="border:none;background:oklch(0.52 0.1 222);color:oklch(1 0 0);border-radius:14px;min-height:56px;font-size:16.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;margin-top:4px" style-hover="background:oklch(0.45 0.095 224)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:21px;line-height:1;display:inline-block;width:1em;overflow:hidden">key</span>{{ share.generateLabel }}</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- P5 · EL CÓDIGO LISTO -->
+        <sc-if value="{{ s.codigo }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width:720px;margin:0 auto;padding:clamp(22px,4cqi,48px);display:flex;flex-direction:column;gap:22px">
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center">
+              <span style="font-size:12.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.52 0.1 222)">{{ code.purpose }}</span>
+              <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(36px,5cqi,52px);line-height:1.02;letter-spacing:-0.01em">Dicta este código</h1>
+              <p style="margin:0;font-size:15.5px;color:oklch(0.45 0.025 215)">El médico lo teclea en su cuenta profesional.</p>
+            </div>
+
+            <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.012 185);border-radius:26px;padding:clamp(20px,4cqi,36px);display:flex;flex-direction:column;align-items:center;gap:18px;box-shadow:0 18px 44px oklch(0.3 0.04 215 / 0.08)">
+              <div style="display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.2cqi,10px);width:100%">
+                <sc-for list="{{ code.chars }}" as="ch" hint-placeholder-count="7">
+                  <sc-if value="{{ ch.isChar }}" hint-placeholder-val="{{ true }}">
+                    <span style="flex:1;max-width:64px;aspect-ratio:0.82;border-radius:14px;background:oklch(0.96 0.025 210);color:oklch(0.26 0.05 200);display:flex;align-items:center;justify-content:center;font-family:'Geist Mono',monospace;font-size:clamp(24px,5cqi,38px);font-weight:600">{{ ch.c }}</span>
+                  </sc-if>
+                  <sc-if value="{{ ch.isDash }}" hint-placeholder-val="{{ false }}">
+                    <span style="width:clamp(8px,2cqi,16px);height:3px;border-radius:2px;background:oklch(0.8 0.02 200);flex:none"></span>
+                  </sc-if>
+                </sc-for>
+              </div>
+              <span style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:0.2em;color:oklch(0.55 0.02 215)">{{ code.spelled }}</span>
+
+              <div style="width:100%;display:flex;flex-direction:column;gap:8px;padding-top:6px">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span style="width:8px;height:8px;border-radius:50%;background:oklch(0.6 0.13 165);flex:none"></span>
+                  <span style="flex:1;font-size:15px;font-weight:600">{{ code.stateLabel }}</span>
+                  <span style="font-family:'Geist Mono',monospace;font-size:16px;font-weight:600;color:oklch(0.38 0.09 224)">{{ code.remaining }}</span>
+                </div>
+                <div style="height:6px;border-radius:6px;background:oklch(0.93 0.012 190);overflow:hidden">
+                  <div style="height:100%;width:{{ code.pct }};border-radius:6px;background:oklch(0.52 0.1 222)"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.012 185);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:6px">
+              <span style="font-size:13.5px;color:oklch(0.5 0.025 215)">Podrá ver</span>
+              <span style="font-size:17px;font-weight:700;line-height:1.35;text-wrap:pretty">{{ code.catsLabel }}</span>
+              <span style="font-size:14px;line-height:1.45;color:oklch(0.5 0.025 215);text-wrap:pretty">{{ code.excludedLabel }}</span>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button id="axon-ver-permisos" data-testid="ver-permisos" onClick="{{ code.goPermisos }}" style="flex:1 1 200px;border:1px solid oklch(0.86 0.015 190);background:oklch(1 0 0);border-radius:14px;min-height:52px;font-size:15.5px;font-weight:600;white-space:nowrap" style-hover="background:oklch(0.965 0.012 180)">Ver mis permisos</button>
+              <button id="axon-cortar-acceso-ahora" data-testid="cortar-acceso-ahora" onClick="{{ code.cut }}" style="flex:1 1 200px;border:1px solid oklch(0.88 0.05 25);background:oklch(1 0 0);color:oklch(0.5 0.17 25);border-radius:14px;min-height:52px;font-size:15.5px;font-weight:600;white-space:nowrap" style-hover="background:oklch(0.975 0.015 25)">Revocar este permiso</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- P6 · PERMISOS -->
+        <sc-if value="{{ s.permisos }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width:1160px;margin:0 auto;padding:clamp(22px,4cqi,48px);display:flex;flex-direction:column;gap:22px">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:12.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.52 0.1 222)">Permisos</span>
+              <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(36px,5cqi,52px);line-height:1.02;letter-spacing:-0.01em">Quién puede ver tu cartilla</h1>
+              <p style="margin:0;font-size:16px;color:oklch(0.45 0.025 215)">Cada código que generaste y su estado ahora mismo.</p>
+            </div>
+
+            <sc-if value="{{ permisos.notice }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:oklch(0.26 0.04 232);color:oklch(0.96 0.01 220)">
+                <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1.2;display:inline-block;width:1em;overflow:hidden;flex:none;color:oklch(0.8 0.08 180);font-variation-settings:'FILL' 1">check_circle</span>
+                <span style="font-size:15.5px;line-height:1.5;text-wrap:pretty">{{ permisos.notice }}</span>
+              </div>
+            </sc-if>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;align-items:start">
+              <sc-for list="{{ permisos.items }}" as="p" hint-placeholder-count="3">
+                <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.012 185);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px">
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <sc-if value="{{ p.activo }}" hint-placeholder-val="{{ true }}">
+                      <span style="display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:oklch(0.94 0.045 165);color:oklch(0.36 0.09 165);font-size:13px;font-weight:700;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:oklch(0.6 0.13 165)"></span>Activo · {{ p.remaining }}</span>
+                    </sc-if>
+                    <sc-if value="{{ p.vencido }}" hint-placeholder-val="{{ false }}">
+                      <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;border:1px solid oklch(0.86 0.01 215);color:oklch(0.5 0.02 215);font-size:13px;font-weight:600;white-space:nowrap"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:15px;line-height:1;display:inline-block;width:1em;overflow:hidden">schedule</span>Vencido</span>
+                    </sc-if>
+                    <sc-if value="{{ p.revocado }}" hint-placeholder-val="{{ false }}">
+                      <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:oklch(0.96 0.025 25);color:oklch(0.48 0.16 25);font-size:13px;font-weight:700;white-space:nowrap"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:15px;line-height:1;display:inline-block;width:1em;overflow:hidden">block</span>Revocado por ti</span>
+                    </sc-if>
+                    <span style="flex:1"></span>
+                    <span style="font-family:'Geist Mono',monospace;font-size:13.5px;font-weight:600;color:oklch(0.45 0.025 215);letter-spacing:0.05em">{{ p.code }}</span>
+                  </div>
+                  <span style="font-size:18px;font-weight:700;line-height:1.25">{{ p.who }}</span>
+                  <span style="font-size:15px;line-height:1.45;color:oklch(0.4 0.03 215);text-wrap:pretty">{{ p.catsLabel }}</span>
+                  <sc-if value="{{ p.activo }}" hint-placeholder-val="{{ true }}">
+                    <div style="height:5px;border-radius:5px;background:oklch(0.93 0.012 190);overflow:hidden"><div style="height:100%;width:{{ p.pct }};background:oklch(0.6 0.13 165);border-radius:5px"></div></div>
+                  </sc-if>
+                  <span style="font-size:13px;color:oklch(0.52 0.025 215);line-height:1.5">{{ p.meta }}</span>
+                  <sc-if value="{{ p.canCut }}" hint-placeholder-val="{{ true }}">
+                    <button id="{{ p.domId }}" data-testid="{{ p.testid }}" onClick="{{ p.cut }}" style="align-self:flex-start;border:1px solid oklch(0.88 0.05 25);background:oklch(1 0 0);color:oklch(0.5 0.17 25);border-radius:12px;padding:0 16px;min-height:44px;font-size:14.5px;font-weight:600;white-space:nowrap" style-hover="background:oklch(0.975 0.015 25)">Revocar ahora</button>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- P7 · EMERGENCIA (PACIENTE) -->
+        <sc-if value="{{ s.emergencia }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width:1160px;margin:0 auto;padding:clamp(22px,4cqi,48px);display:flex;flex-direction:column;gap:22px">
+            <div style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+              <span style="font-size:12.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.52 0.17 25)">Emergencia</span>
+              <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(36px,5cqi,52px);line-height:1.02;letter-spacing:-0.01em">Ficha de emergencia</h1>
+              <p style="margin:0;font-size:16px;line-height:1.5;color:oklch(0.42 0.025 215);text-wrap:pretty">Si llegas a una urgencia y no puedes hablar, esto es <strong>lo único</strong> que un médico podrá ver, sin código de por medio. Lo eliges tú, línea por línea.</p>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3cqi,32px);align-items:flex-start">
+              <div style="flex:999 1 420px;background:oklch(1 0 0);border:1px solid oklch(0.91 0.012 185);border-radius:22px;padding:6px;min-width:0">
+                <sc-for list="{{ emerg.items }}" as="i" hint-placeholder-count="5">
+                  <sc-if value="{{ i.on }}" hint-placeholder-val="{{ true }}">
+                    <button id="{{ i.domId }}" data-testid="{{ i.testid }}" onClick="{{ i.toggle }}" style="display:flex;align-items:center;gap:14px;border:none;background:transparent;border-radius:16px;padding:14px;text-align:left;min-height:68px;width:100%" style-hover="background:oklch(0.975 0.01 180)">
+                      <span style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0">
+                        <span style="font-size:13px;color:oklch(0.5 0.025 215)">{{ i.label }}</span>
+                        <span style="font-size:16.5px;font-weight:700;line-height:1.3;text-wrap:pretty">{{ i.value }}</span>
+                      </span>
+                      <span style="width:48px;height:28px;border-radius:999px;background:oklch(0.52 0.1 222);position:relative;flex:none"><span style="position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:oklch(1 0 0);box-shadow:0 1px 3px oklch(0.2 0.03 215 / 0.25)"></span></span>
+                    </button>
+                  </sc-if>
+                  <sc-if value="{{ i.off }}" hint-placeholder-val="{{ false }}">
+                    <button id="{{ i.domId }}" data-testid="{{ i.testid }}" onClick="{{ i.toggle }}" style="display:flex;align-items:center;gap:14px;border:none;background:transparent;border-radius:16px;padding:14px;text-align:left;min-height:68px;width:100%" style-hover="background:oklch(0.975 0.01 180)">
+                      <span style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0">
+                        <span style="font-size:13px;color:oklch(0.58 0.02 215)">{{ i.label }}</span>
+                        <span style="font-size:16.5px;font-weight:500;line-height:1.3;color:oklch(0.52 0.02 215);text-wrap:pretty">{{ i.value }}</span>
+                      </span>
+                      <span style="width:48px;height:28px;border-radius:999px;background:oklch(0.88 0.01 215);position:relative;flex:none"><span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:oklch(1 0 0);box-shadow:0 1px 3px oklch(0.2 0.03 215 / 0.25)"></span></span>
+                    </button>
+                  </sc-if>
+                </sc-for>
+              </div>
+
+              <div style="flex:1 1 300px;position:sticky;top:24px;border-radius:22px;overflow:hidden;border:1px solid oklch(0.88 0.05 25);background:oklch(1 0 0)">
+                <div style="background:oklch(0.55 0.18 25);color:oklch(1 0 0);padding:14px 18px;display:flex;align-items:center;gap:9px">
+                  <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden;font-variation-settings:'FILL' 1">emergency</span>
+                  <span style="font-size:14.5px;font-weight:700">Así la verá urgencias</span>
+                </div>
+                <div style="padding:18px;display:flex;flex-direction:column;gap:12px">
+                  <sc-if value="{{ emerg.hasItems }}" hint-placeholder-val="{{ true }}">
+                    <sc-for list="{{ emerg.preview }}" as="pv" hint-placeholder-count="3">
+                      <div style="display:flex;flex-direction:column;gap:2px;padding-bottom:10px;border-bottom:1px solid oklch(0.94 0.01 25)">
+                        <span style="font-size:12.5px;color:oklch(0.52 0.04 25)">{{ pv.label }}</span>
+                        <span style="font-size:15.5px;font-weight:700">{{ pv.value }}</span>
+                      </div>
+                    </sc-for>
+                    <span style="font-size:14px;line-height:1.5;color:oklch(0.42 0.025 215);text-wrap:pretty">En urgencias se verá <strong>esto y nada más</strong>: ni tus documentos, ni tu bitácora, ni el resto de la cartilla.</span>
+                    <span style="display:flex;gap:8px;font-size:13px;line-height:1.45;color:oklch(0.52 0.025 215)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1.3;display:inline-block;width:1em;overflow:hidden;flex:none">notifications</span>Cada apertura queda en Actividad y te llega una notificación.</span>
+                  </sc-if>
+                  <sc-if value="{{ emerg.isEmpty }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:17px;font-weight:700">Tu ficha está vacía</span>
+                    <span style="font-size:14.5px;line-height:1.5;color:oklch(0.42 0.025 215);text-wrap:pretty">En una urgencia no se verá nada. Eso es válido: nadie puede leer lo que no autorizaste. Activa lo que quieras dejar disponible.</span>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- P8 · ACTIVIDAD -->
+        <sc-if value="{{ s.actividad }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width:880px;margin:0 auto;padding:clamp(22px,4cqi,48px);display:flex;flex-direction:column;gap:22px">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:12.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.52 0.1 222)">Actividad</span>
+              <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(36px,5cqi,52px);line-height:1.02;letter-spacing:-0.01em">Quién vio qué, y cuándo</h1>
+              <p style="margin:0;font-size:15.5px;color:oklch(0.45 0.025 215);display:flex;align-items:center;gap:6px"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1;display:inline-block;width:1em;overflow:hidden">lock</span>No se puede editar ni borrar · {{ log.count }}</p>
+            </div>
+            <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.012 185);border-radius:22px;padding:8px 20px">
+              <sc-for list="{{ log.items }}" as="l" hint-placeholder-count="4">
+                <div style="padding:18px 0;display:flex;gap:14px;border-bottom:1px solid oklch(0.94 0.008 190)">
+                  <sc-if value="{{ l.consulta }}" hint-placeholder-val="{{ true }}">
+                    <span style="width:40px;height:40px;border-radius:50%;background:oklch(0.95 0.035 210);color:oklch(0.4 0.08 190);display:flex;align-items:center;justify-content:center;flex:none"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden">visibility</span></span>
+                  </sc-if>
+                  <sc-if value="{{ l.denegado }}" hint-placeholder-val="{{ false }}">
+                    <span style="width:40px;height:40px;border-radius:50%;background:oklch(0.96 0.025 25);color:oklch(0.5 0.17 25);display:flex;align-items:center;justify-content:center;flex:none"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden">block</span></span>
+                  </sc-if>
+                  <sc-if value="{{ l.emergencia }}" hint-placeholder-val="{{ false }}">
+                    <span style="width:40px;height:40px;border-radius:50%;background:oklch(0.55 0.18 25);color:oklch(1 0 0);display:flex;align-items:center;justify-content:center;flex:none"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden;font-variation-settings:'FILL' 1">emergency</span></span>
+                  </sc-if>
+                  <sc-if value="{{ l.sistema }}" hint-placeholder-val="{{ false }}">
+                    <span style="width:40px;height:40px;border-radius:50%;background:oklch(0.96 0.006 215);color:oklch(0.5 0.025 215);display:flex;align-items:center;justify-content:center;flex:none"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden">person</span></span>
+                  </sc-if>
+                  <div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:0">
+                    <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+                      <span style="font-size:16.5px;font-weight:700;line-height:1.3">{{ l.who }}</span>
+                      <span style="font-size:13px;color:oklch(0.55 0.02 215)">{{ l.when }}</span>
+                    </div>
+                    <span style="font-size:15px;line-height:1.45;color:oklch(0.4 0.03 215);text-wrap:pretty">{{ l.what }}</span>
+                    <span style="font-size:12.5px;font-weight:600;color:oklch(0.52 0.025 215)">{{ l.kindLabel }}</span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- M0 · INICIAR SESIÓN (MÉDICO) -->
+        <sc-if value="{{ s.loginMedico }}" hint-placeholder-val="{{ false }}">
+          <div style="min-height:100%;display:flex;flex-wrap:wrap;background:oklch(0.2 0.028 238)">
+            <div style="flex:1 1 420px;padding:clamp(28px,6cqi,72px);display:flex;flex-direction:column;justify-content:space-between;gap:32px;color:oklch(0.96 0.01 220)">
+              <div style="display:flex;align-items:center;gap:10px">
+                <img src="assets/axon-mark.png" alt="" style="width:40px;height:40px;object-fit:contain;flex:none;display:block" />
+                <span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:20px;letter-spacing:0.015em;line-height:0.9;color:oklch(0.98 0.005 210)">AXON</span>
+                <span style="font-size:11.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:oklch(0.32 0.045 232);color:oklch(0.85 0.05 190)">Profesional</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:16px;max-width:520px">
+                <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(38px,5.5cqi,62px);line-height:1.02;letter-spacing:-0.015em;text-wrap:balance">Entra y canjea el código <em style="color:oklch(0.82 0.08 185)">del paciente.</em></h1>
+                <p style="margin:0;font-size:16.5px;line-height:1.5;color:oklch(0.8 0.02 220);text-wrap:pretty">Tener cuenta no te da acceso a ninguna cartilla. El acceso lo abre el paciente, un código a la vez.</p>
+              </div>
+              <sc-if value="{{ f.wide }}" hint-placeholder-val="{{ true }}">
+                <span style="font-size:13.5px;color:oklch(0.68 0.02 220)">Cada consulta queda registrada con tu nombre e idoneidad.</span>
+              </sc-if>
+            </div>
+            <div style="flex:1 1 420px;padding:clamp(20px,5cqi,56px);display:flex;align-items:center;justify-content:center">
+              <div style="width:100%;max-width:420px;background:oklch(1 0 0);border-radius:26px;padding:clamp(22px,4cqi,36px);display:flex;flex-direction:column;gap:18px;box-shadow:0 30px 70px oklch(0.1 0.03 232 / 0.4)">
+                <h2 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.015em">Acceso profesional</h2>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <label for="axon-med-idoneidad" style="font-size:13.5px;font-weight:600;color:oklch(0.4 0.03 215)">Idoneidad</label>
+                  <input id="axon-med-idoneidad" data-testid="med-idoneidad" type="text" value="{{ medLogin.id }}" onChange="{{ medLogin.onId }}" style="border:1px solid oklch(0.86 0.015 220);border-radius:12px;background:oklch(1 0 0);padding:0 14px;min-height:54px;font-family:'Geist Mono',monospace;font-size:16px;width:100%" style-focus="border-color:oklch(0.35 0.05 232);box-shadow:0 0 0 4px oklch(0.35 0.05 232 / 0.14);outline:none" />
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <label for="axon-med-clave" style="font-size:13.5px;font-weight:600;color:oklch(0.4 0.03 215)">Clave</label>
+                  <input id="axon-med-clave" data-testid="med-clave" type="password" value="{{ medLogin.clave }}" onChange="{{ medLogin.onClave }}" style="border:1px solid oklch(0.86 0.015 220);border-radius:12px;background:oklch(1 0 0);padding:0 14px;min-height:54px;font-size:17px;letter-spacing:0.15em;width:100%" style-focus="border-color:oklch(0.35 0.05 232);box-shadow:0 0 0 4px oklch(0.35 0.05 232 / 0.14);outline:none" />
+                </div>
+                <button id="axon-med-entrar" data-testid="med-entrar" onClick="{{ medLogin.enter }}" style="border:none;background:oklch(0.26 0.04 232);color:oklch(1 0 0);border-radius:14px;min-height:56px;font-size:16.5px;font-weight:600;white-space:nowrap" style-hover="background:oklch(0.21 0.035 232)">Entrar</button>
+                <button id="axon-med-huella" data-testid="med-huella" onClick="{{ medLogin.enter }}" style="border:1px solid oklch(0.86 0.015 220);background:oklch(1 0 0);color:oklch(0.26 0.04 232);border-radius:14px;min-height:52px;font-size:15.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap" style-hover="background:oklch(0.965 0.008 220)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:22px;line-height:1;display:inline-block;width:1em;overflow:hidden">fingerprint</span>Entrar con huella</button>
+                <button id="axon-volver-paciente" data-testid="volver-paciente" onClick="{{ medLogin.goPatient }}" style="align-self:center;border:none;background:transparent;padding:0 10px;min-height:44px;border-radius:10px;font-size:14px;font-weight:600;color:oklch(0.45 0.03 215);white-space:nowrap" style-hover="background:oklch(0.965 0.008 220)">Soy paciente, no médico</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- M1 · CANJEAR UN CÓDIGO -->
+        <sc-if value="{{ s.canjear }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width:560px;margin:0 auto;padding:clamp(24px,5cqi,64px) clamp(18px,4cqi,32px);display:flex;flex-direction:column;gap:18px">
+            <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.01 220);border-radius:26px;padding:clamp(22px,4cqi,36px);display:flex;flex-direction:column;gap:18px;box-shadow:0 18px 44px oklch(0.25 0.04 232 / 0.07)">
+              <span style="width:50px;height:50px;border-radius:15px;background:oklch(0.94 0.02 232);color:oklch(0.3 0.05 232);display:flex;align-items:center;justify-content:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:26px;line-height:1;display:inline-block;width:1em;overflow:hidden">key</span></span>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(32px,4.5cqi,42px);line-height:1.05;letter-spacing:-0.01em;text-wrap:balance">Teclea el código del paciente</h1>
+                <p style="margin:0;font-size:15.5px;line-height:1.5;color:oklch(0.45 0.025 220);text-wrap:pretty">Seis caracteres, sin distinguir mayúsculas. Solo verás lo que ese código autorice, mientras esté vigente.</p>
+              </div>
+              <input id="axon-canje-codigo" data-testid="canje-codigo" type="text" placeholder="___-___" value="{{ canje.value }}" onChange="{{ canje.onChange }}" style="border:1.5px solid oklch(0.84 0.015 220);border-radius:16px;background:oklch(0.975 0.005 220);padding:0 12px;min-height:76px;font-family:'Geist Mono',monospace;font-size:clamp(28px,5cqi,36px);font-weight:600;letter-spacing:0.16em;text-align:center;text-transform:uppercase;width:100%" style-focus="border-color:oklch(0.35 0.05 232);background:oklch(1 0 0);box-shadow:0 0 0 4px oklch(0.35 0.05 232 / 0.12);outline:none" />
+              <button id="axon-canjear" data-testid="canjear" onClick="{{ canje.submit }}" style="border:none;background:oklch(0.26 0.04 232);color:oklch(1 0 0);border-radius:14px;min-height:56px;font-size:16.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap" style-hover="background:oklch(0.21 0.035 232)">Canjear<span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden">arrow_forward</span></button>
+
+              <sc-if value="{{ canje.hasError }}" hint-placeholder-val="{{ false }}">
+                <div style="border-radius:16px;padding:16px;background:oklch(0.97 0.02 25);border:1px solid oklch(0.88 0.06 25);display:flex;gap:12px">
+                  <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:22px;line-height:1.1;display:inline-block;width:1em;overflow:hidden;flex:none;color:oklch(0.5 0.17 25);font-variation-settings:'FILL' 1">error</span>
+                  <div style="display:flex;flex-direction:column;gap:5px">
+                    <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.5 0.15 25)">{{ canje.errorTag }}</span>
+                    <span style="font-size:17px;font-weight:700;line-height:1.3;color:oklch(0.38 0.13 25)">{{ canje.errorTitle }}</span>
+                    <span style="font-size:14.5px;line-height:1.5;color:oklch(0.4 0.06 30);text-wrap:pretty">{{ canje.errorBody }}</span>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+
+            <span style="display:flex;gap:8px;font-size:13.5px;line-height:1.5;color:oklch(0.52 0.02 220);padding:0 6px"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1.3;display:inline-block;width:1em;overflow:hidden;flex:none">info</span>Aquí no hay buscador de pacientes, ni historial, ni sugerencias. Esta pantalla está vacía a propósito.</span>
+
+            <sc-if value="{{ canje.showEmergencyBtn }}" hint-placeholder-val="{{ true }}">
+              <button id="axon-abrir-emergencia" data-testid="abrir-emergencia" onClick="{{ canje.askEmergency }}" style="border:1px solid oklch(0.88 0.05 25);background:oklch(1 0 0);color:oklch(0.5 0.17 25);border-radius:16px;padding:0 18px;min-height:58px;font-size:15.5px;font-weight:600;display:flex;align-items:center;gap:10px;text-align:left" style-hover="background:oklch(0.975 0.015 25)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:22px;line-height:1;display:inline-block;width:1em;overflow:hidden;font-variation-settings:'FILL' 1">emergency</span><span style="flex:1">Paciente inconsciente · ficha de emergencia</span><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden">chevron_right</span></button>
+            </sc-if>
+
+            <sc-if value="{{ canje.confirmEmergency }}" hint-placeholder-val="{{ false }}">
+              <div style="border-radius:22px;overflow:hidden;border:1px solid oklch(0.85 0.07 25);background:oklch(1 0 0)">
+                <div style="background:oklch(0.55 0.18 25);color:oklch(1 0 0);padding:14px 18px;display:flex;align-items:center;gap:9px"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden;font-variation-settings:'FILL' 1">emergency</span><span style="font-size:16px;font-weight:700">¿Abrir la ficha de emergencia?</span></div>
+                <div style="padding:18px;display:flex;flex-direction:column;gap:14px">
+                  <span style="font-size:15px;line-height:1.5;color:oklch(0.38 0.04 30);text-wrap:pretty">Solo para pacientes que no pueden autorizar. Queda registrado con tu nombre e idoneidad, y el paciente será notificado.</span>
+                  <div style="display:flex;flex-direction:column;gap:8px">
+                    <label for="axon-emergencia-motivo" style="font-size:13.5px;font-weight:600;color:oklch(0.4 0.04 30)">Motivo</label>
+                    <select id="axon-emergencia-motivo" data-testid="emergencia-motivo" value="{{ canje.reason }}" onChange="{{ canje.onReason }}" style="border:1px solid oklch(0.86 0.03 25);border-radius:12px;background:oklch(1 0 0);padding:0 12px;min-height:52px;font-size:16px;width:100%">
+                      <option value="Paciente inconsciente">Paciente inconsciente</option>
+                      <option value="Paciente no puede comunicarse">Paciente no puede comunicarse</option>
+                      <option value="Trauma mayor en sala de urgencias">Trauma mayor en sala de urgencias</option>
+                    </select>
+                  </div>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap">
+                    <button id="axon-emergencia-confirmar" data-testid="emergencia-confirmar" onClick="{{ canje.openEmergency }}" style="flex:1 1 140px;border:none;background:oklch(0.55 0.18 25);color:oklch(1 0 0);border-radius:12px;min-height:50px;font-size:15.5px;font-weight:600;white-space:nowrap" style-hover="background:oklch(0.49 0.17 25)">Abrir ficha</button>
+                    <button id="axon-emergencia-cancelar" data-testid="emergencia-cancelar" onClick="{{ canje.cancelEmergency }}" style="flex:1 1 140px;border:1px solid oklch(0.86 0.015 220);background:oklch(1 0 0);border-radius:12px;min-height:50px;font-size:15.5px;font-weight:600;white-space:nowrap">Cancelar</button>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- M2 · CONSULTA AUTORIZADA -->
+        <sc-if value="{{ s.consulta }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width:1200px;margin:0 auto;padding:clamp(18px,3.5cqi,40px);display:flex;flex-direction:column;gap:20px">
+            <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.01 220);border-radius:22px;padding:clamp(16px,3cqi,24px);display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+              <span style="width:56px;height:56px;border-radius:50%;background:oklch(0.93 0.045 65);color:oklch(0.42 0.09 55);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;flex:none">AC</span>
+              <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:4px">
+                <span style="font-family:'Instrument Serif',serif;font-size:clamp(28px,3.5cqi,36px);line-height:1.05">{{ consulta.owner }}</span>
+                <span style="font-size:14.5px;color:oklch(0.48 0.025 220)">{{ consulta.meta }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;min-width:180px">
+                <span style="display:inline-flex;align-items:center;gap:7px;align-self:flex-start;padding:5px 11px;border-radius:999px;background:oklch(0.94 0.045 165);color:oklch(0.36 0.09 165);font-size:13px;font-weight:700;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:oklch(0.6 0.13 165)"></span>Quedan {{ consulta.remaining }}</span>
+                <div style="height:5px;border-radius:5px;background:oklch(0.93 0.01 220);overflow:hidden"><div style="height:100%;width:{{ consulta.pct }};background:oklch(0.6 0.13 165);border-radius:5px"></div></div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:16px;background:oklch(0.95 0.03 80);color:oklch(0.35 0.06 70)">
+              <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1.2;display:inline-block;width:1em;overflow:hidden;flex:none">info</span>
+              <span style="font-size:15px;line-height:1.5;text-wrap:pretty">Esta cartilla contiene <strong>lo que la paciente registró</strong>. No es un expediente clínico completo: la ausencia de un dato no significa ausencia de la condición.</span>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3cqi,28px);align-items:flex-start">
+              <div style="flex:999 1 460px;display:flex;flex-direction:column;gap:16px;min-width:0">
+                <span style="font-size:12.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.5 0.025 220)">Autorizado por la paciente</span>
+                <sc-for list="{{ consulta.groups }}" as="g" hint-placeholder-count="2">
+                  <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.01 220);border-radius:22px;padding:8px 20px">
+                    <div style="display:flex;align-items:center;gap:12px;padding:12px 0">
+                      <span style="width:36px;height:36px;border-radius:11px;background:{{ g.tintBg }};color:{{ g.tint }};display:flex;align-items:center;justify-content:center;flex:none"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden">{{ g.icon }}</span></span>
+                      <span style="font-weight:700;font-size:15.5px">{{ g.name }}</span>
+                    </div>
+                    <sc-for list="{{ g.items }}" as="r" hint-placeholder-count="2">
+                      <div style="border-top:1px solid oklch(0.94 0.006 220);padding:16px 0;display:flex;flex-direction:column;gap:8px">
+                        <span style="font-size:20px;font-weight:700;line-height:1.25;text-wrap:pretty">{{ r.title }}</span>
+                        <sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ true }}">
+                          <span style="font-size:16px;line-height:1.45;color:oklch(0.38 0.03 220)">{{ r.note }}</span>
+                        </sc-if>
+                        <span style="font-size:13.5px;color:oklch(0.52 0.02 220)">{{ r.meta }}</span>
+                        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px">
+                          <sc-if value="{{ r.isDoc }}" hint-placeholder-val="{{ true }}">
+                            <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 7px;border-radius:999px;background:oklch(0.95 0.035 210);color:oklch(0.38 0.09 224);font-size:12.5px;font-weight:600;white-space:nowrap"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:15px;line-height:1;display:inline-block;width:1em;overflow:hidden;font-variation-settings:'FILL' 1">description</span>Con documento · {{ r.kind }}</span>
+                          </sc-if>
+                          <sc-if value="{{ r.isDicho }}" hint-placeholder-val="{{ false }}">
+                            <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 7px;border-radius:999px;border:1px dashed oklch(0.72 0.02 215);color:oklch(0.48 0.025 215);font-size:12.5px;font-style:italic;white-space:nowrap"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:15px;line-height:1;display:inline-block;width:1em;overflow:hidden;font-style:normal">chat_bubble</span>Lo dijo la paciente</span>
+                          </sc-if>
+                          <sc-if value="{{ r.canOpen }}" hint-placeholder-val="{{ true }}">
+                            <button id="{{ r.domId }}" data-testid="{{ r.testid }}" onClick="{{ r.toggle }}" style="border:1px solid oklch(0.88 0.012 220);background:oklch(1 0 0);border-radius:10px;padding:0 12px 0 9px;min-height:40px;font-size:13.5px;font-weight:600;color:oklch(0.3 0.05 232);display:flex;align-items:center;gap:5px;white-space:nowrap" style-hover="background:oklch(0.965 0.008 220)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1;display:inline-block;width:1em;overflow:hidden">{{ r.toggleIcon }}</span>{{ r.toggleLabel }}</button>
+                          </sc-if>
+                        </div>
+                        <sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
+                          <div style="height:260px;border-radius:14px;background:oklch(0.93 0.02 200);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-top:4px">
+                            <div style="height:78%;aspect-ratio:0.74;background:oklch(0.995 0.004 90);border-radius:4px;box-shadow:0 12px 30px oklch(0.3 0.04 215 / 0.14);padding:16px 14px;display:flex;flex-direction:column;gap:8px">
+                              <span style="height:7px;width:55%;border-radius:4px;background:oklch(0.86 0.035 185)"></span>
+                              <span style="height:5px;width:88%;border-radius:4px;background:oklch(0.93 0.008 200)"></span>
+                              <span style="height:5px;width:74%;border-radius:4px;background:oklch(0.93 0.008 200)"></span>
+                              <span style="height:5px;width:82%;border-radius:4px;background:oklch(0.93 0.008 200)"></span>
+                            </div>
+                            <span style="position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:999px;background:oklch(1 0 0 / 0.92);font-size:12.5px;font-weight:600;color:oklch(0.35 0.03 215)">{{ r.docLabel }}</span>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="flex:1 1 300px;position:sticky;top:20px;display:flex;flex-direction:column;gap:14px">
+                <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.01 220);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px">
+                  <span style="font-size:16px;font-weight:700">¿Necesita algo que no está aquí?</span>
+                  <span style="font-size:14px;line-height:1.5;color:oklch(0.48 0.025 220)">Pídaselo a la paciente. Ella decide desde su teléfono.</span>
+                  <div style="display:flex;flex-direction:column;gap:8px">
+                    <sc-for list="{{ consulta.askable }}" as="a" hint-placeholder-count="3">
+                      <button id="{{ a.domId }}" data-testid="{{ a.testid }}" onClick="{{ a.request }}" style="border:1px solid oklch(0.9 0.01 220);background:oklch(0.98 0.004 220);border-radius:12px;padding:0 12px 0 14px;font-size:14.5px;font-weight:500;text-align:left;min-height:48px;display:flex;align-items:center;gap:8px" style-hover="background:oklch(0.955 0.01 220)"><span style="flex:1">Pedir {{ a.label }}</span><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;display:inline-block;width:1em;overflow:hidden;color:oklch(0.55 0.02 220)">add</span></button>
+                    </sc-for>
+                  </div>
+                </div>
+                <button id="axon-cerrar-consulta" data-testid="cerrar-consulta" onClick="{{ consulta.close }}" style="border:1px solid oklch(0.86 0.015 220);background:oklch(1 0 0);border-radius:14px;min-height:50px;font-size:15px;font-weight:600;color:oklch(0.3 0.05 232);display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap" style-hover="background:oklch(0.965 0.008 220)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:19px;line-height:1;display:inline-block;width:1em;overflow:hidden">close</span>Cerrar la consulta</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- M3 · CATEGORÍA NO AUTORIZADA -->
+        <sc-if value="{{ s.denegado }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width:600px;margin:0 auto;padding:clamp(24px,5cqi,64px) clamp(18px,4cqi,32px);display:flex;flex-direction:column;gap:16px">
+            <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.01 220);border-radius:26px;padding:clamp(22px,4cqi,36px);display:flex;flex-direction:column;gap:18px">
+              <span style="width:52px;height:52px;border-radius:50%;background:oklch(0.96 0.025 25);color:oklch(0.5 0.17 25);display:flex;align-items:center;justify-content:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:26px;line-height:1;display:inline-block;width:1em;overflow:hidden">lock</span></span>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.5 0.15 25)">Fuera del alcance autorizado</span>
+                <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(30px,4.5cqi,40px);line-height:1.08;text-wrap:balance">{{ denied.title }}</h1>
+                <p style="margin:0;font-size:15.5px;line-height:1.5;color:oklch(0.42 0.025 220);text-wrap:pretty">La paciente no incluyó esta categoría en el código que le dio. No es una falla del sistema: es el sistema haciendo su trabajo.</p>
+              </div>
+              <div style="padding:14px 16px;border-radius:14px;background:oklch(0.97 0.006 220);display:flex;flex-direction:column;gap:4px">
+                <span style="font-size:13px;color:oklch(0.52 0.02 220)">Lo que sí autorizó</span>
+                <span style="font-size:16.5px;font-weight:700;line-height:1.35">{{ denied.allowed }}</span>
+              </div>
+              <span style="font-size:15px;line-height:1.5;color:oklch(0.38 0.03 220);text-wrap:pretty">Pídale que agregue <strong>{{ denied.catLabel }}</strong> desde su teléfono: entra a Compartir, marca la categoría y el permiso se amplía con el mismo código.</span>
+              <span style="display:flex;gap:8px;font-size:13.5px;color:oklch(0.52 0.02 220)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1.2;display:inline-block;width:1em;overflow:hidden;flex:none">history</span>Este intento quedó anotado en la actividad de la paciente.</span>
+              <button id="axon-denegado-volver" data-testid="denegado-volver" onClick="{{ denied.back }}" style="border:none;background:oklch(0.26 0.04 232);color:oklch(1 0 0);border-radius:14px;min-height:54px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap" style-hover="background:oklch(0.21 0.035 232)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden">arrow_back</span>Volver a lo autorizado</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- M4 · FICHA DE EMERGENCIA (MÉDICO) -->
+        <sc-if value="{{ s.emergenciaMedico }}" hint-placeholder-val="{{ false }}">
+          <div style="min-height:100%;display:flex;flex-direction:column">
+            <div style="background:oklch(0.52 0.18 25);color:oklch(1 0 0);padding:clamp(20px,4cqi,40px)">
+              <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:8px">
+                <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:19px;line-height:1;display:inline-block;width:1em;overflow:hidden;font-variation-settings:'FILL' 1">emergency</span>Acceso de emergencia</span>
+                <span style="font-family:'Instrument Serif',serif;font-size:clamp(34px,5cqi,52px);line-height:1.02">{{ emergDoc.owner }}</span>
+                <span style="font-size:15.5px;color:oklch(0.95 0.03 30)">{{ emergDoc.reason }} · {{ emergDoc.when }}</span>
+              </div>
+            </div>
+            <div style="max-width:1100px;width:100%;margin:0 auto;padding:clamp(18px,4cqi,36px);display:flex;flex-direction:column;gap:20px;flex:1">
+              <div style="display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:oklch(1 0 0);border:1px solid oklch(0.88 0.05 25)">
+                <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1.2;display:inline-block;width:1em;overflow:hidden;flex:none;color:oklch(0.5 0.17 25)">warning</span>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <span style="font-size:15px;line-height:1.5;color:oklch(0.32 0.05 30);text-wrap:pretty">Esta ficha contiene <strong>solo lo que la paciente preconfiguró</strong> para una urgencia. No es su cartilla, no es un expediente, y puede estar incompleta.</span>
+                  <span style="font-size:13.5px;color:oklch(0.5 0.05 30)">Este acceso quedó registrado con su idoneidad. La paciente ya fue notificada.</span>
+                </div>
+              </div>
+              <sc-if value="{{ emergDoc.hasItems }}" hint-placeholder-val="{{ true }}">
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px">
+                  <sc-for list="{{ emergDoc.items }}" as="i" hint-placeholder-count="3">
+                    <div style="background:oklch(1 0 0);border:1px solid oklch(0.91 0.01 220);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px">
+                      <span style="font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:oklch(0.5 0.1 25)">{{ i.label }}</span>
+                      <span style="font-size:clamp(20px,2.4cqi,24px);font-weight:700;line-height:1.25;text-wrap:pretty">{{ i.value }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ emergDoc.isEmpty }}" hint-placeholder-val="{{ false }}">
+                <div style="border:1.5px dashed oklch(0.82 0.02 220);border-radius:20px;padding:24px;background:oklch(1 0 0);display:flex;flex-direction:column;gap:8px">
+                  <span style="font-size:18px;font-weight:700;line-height:1.3">La paciente no configuró ficha de emergencia</span>
+                  <span style="font-size:15px;line-height:1.5;color:oklch(0.42 0.025 220);text-wrap:pretty">No hay nada que mostrar. Proceda con su protocolo clínico habitual: esta ausencia no dice nada sobre su estado de salud.</span>
+                </div>
+              </sc-if>
+              <div style="margin-top:auto;padding-top:12px;display:flex;justify-content:center">
+                <button id="axon-cerrar-emergencia" data-testid="cerrar-emergencia" onClick="{{ emergDoc.close }}" style="border:1px solid oklch(0.88 0.05 25);background:oklch(1 0 0);color:oklch(0.5 0.17 25);border-radius:14px;padding:0 24px;min-height:52px;font-size:15.5px;font-weight:600;white-space:nowrap" style-hover="background:oklch(0.975 0.015 25)">Cerrar la ficha</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+      </div>
+
+      <!-- ACCIÓN FIJA (celular) -->
+      <sc-if value="{{ nav.showAction }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:10px 14px;background:oklch(0.978 0.006 215);border-top:1px solid oklch(0.93 0.01 185)">
+          <button id="axon-accion-compartir" data-testid="accion-compartir" onClick="{{ nav.goCompartir }}" style="width:100%;border:none;background:oklch(0.52 0.1 222);color:oklch(1 0 0);border-radius:14px;min-height:52px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap" style-hover="background:oklch(0.45 0.095 224)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden">qr_code_2</span>Compartir mi cartilla</button>
+        </div>
+      </sc-if>
+
+      <!-- BARRA INFERIOR (celular) -->
+      <sc-if value="{{ nav.bottom }}" hint-placeholder-val="{{ false }}">
+        <nav style="position:relative;z-index:2;background:oklch(1 0 0);border-top:1px solid oklch(0.92 0.01 215);display:flex;align-items:flex-end;padding:6px 6px 12px;box-shadow:0 -8px 24px oklch(0.3 0.04 225 / 0.06)">
+          <sc-for list="{{ nav.bottomTabs }}" as="t" hint-placeholder-count="5">
+            <sc-if value="{{ t.center }}" hint-placeholder-val="{{ false }}">
+              <button id="{{ t.domId }}" data-testid="{{ t.testid }}" aria-label="Compartir mi cartilla" onClick="{{ t.go }}" style="flex:1;min-width:0;border:none;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;color:oklch(0.4 0.09 222)">
+                <span style="width:62px;height:62px;margin-top:-30px;border-radius:50%;background:#0b8fac;color:oklch(1 0 0);display:flex;align-items:center;justify-content:center;border:5px solid oklch(1 0 0);box-shadow:0 10px 22px oklch(0.55 0.1 220 / 0.35), inset 0 0 0 2px #5ce1e6"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:28px;line-height:1;display:inline-block;width:1em;overflow:hidden">qr_code_2</span></span>
+                <span style="font-size:11.5px;font-weight:700;white-space:nowrap">Compartir</span>
+              </button>
+            </sc-if>
+            <sc-if value="{{ t.on }}" hint-placeholder-val="{{ false }}">
+              <button id="{{ t.domId }}" data-testid="{{ t.testid }}" aria-current="page" onClick="{{ t.go }}" style="flex:1;min-width:0;border:none;background:transparent;padding:6px 0 0;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:4px;color:oklch(0.45 0.1 222)">
+                <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;display:inline-block;width:1em;overflow:hidden;font-variation-settings:'FILL' 1">{{ t.icon }}</span>
+                <span style="font-size:11.5px;font-weight:700;white-space:nowrap">{{ t.label }}</span>
+                <span style="width:4px;height:4px;border-radius:50%;background:#0b8fac"></span>
+              </button>
+            </sc-if>
+            <sc-if value="{{ t.off }}" hint-placeholder-val="{{ true }}">
+              <button id="{{ t.domId }}" data-testid="{{ t.testid }}" onClick="{{ t.go }}" style="flex:1;min-width:0;border:none;background:transparent;padding:6px 0 0;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:4px;color:oklch(0.52 0.02 220)" style-hover="color:oklch(0.26 0.03 220)">
+                <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;display:inline-block;width:1em;overflow:hidden">{{ t.icon }}</span>
+                <span style="font-size:11.5px;font-weight:500;white-space:nowrap">{{ t.label }}</span>
+                <span style="width:4px;height:4px"></span>
+              </button>
+            </sc-if>
+          </sc-for>
+        </nav>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;vista&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Adaptable&quot;,&quot;Celular&quot;,&quot;Tablet horizontal&quot;],&quot;default&quot;:&quot;Celular&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Vista&quot;},&quot;rutaCompartir&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Botón central resaltado&quot;,&quot;Acción fija + 4 pestañas&quot;],&quot;default&quot;:&quot;Botón central resaltado&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Navegación&quot;},&quot;entradaInicial&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Paciente&quot;,&quot;Médico&quot;],&quot;default&quot;:&quot;Paciente&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Demo&quot;},&quot;fichaEmergenciaVacia&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Demo&quot;},&quot;vigenciaPorDefecto&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;15 minutos&quot;,&quot;2 horas&quot;,&quot;24 horas&quot;],&quot;default&quot;:&quot;2 horas&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Compartir&quot;}}">
+const CATS = [
+  { key: 'diagnosticos', label: 'Diagnósticos y antecedentes', short: 'diagnósticos y antecedentes', icon: 'stethoscope', tint: 'oklch(0.42 0.08 190)', tintBg: 'oklch(0.95 0.035 210)' },
+  { key: 'medalergias', label: 'Medicamentos y alergias', short: 'medicamentos y alergias', icon: 'medication', tint: 'oklch(0.48 0.12 40)', tintBg: 'oklch(0.95 0.035 50)' },
+  { key: 'labs', label: 'Laboratorios y estudios', short: 'laboratorios y estudios', icon: 'biotech', tint: 'oklch(0.45 0.1 290)', tintBg: 'oklch(0.95 0.03 290)' },
+  { key: 'vacunas', label: 'Vacunas', short: 'vacunas', icon: 'vaccines', tint: 'oklch(0.45 0.1 240)', tintBg: 'oklch(0.95 0.03 240)' },
+  { key: 'otros', label: 'Otros documentos', short: 'otros documentos', icon: 'folder', tint: 'oklch(0.45 0.06 90)', tintBg: 'oklch(0.95 0.03 90)' }
+];
+const CAT = {};
+CATS.forEach(c => { CAT[c.key] = c; });
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const CHARS = 'ACDEFGHJKMNPQRTUVWXY34679';
+
+const RECORDS = [
+  { id: 'r1', cat: 'medalergias', title: 'Penicilina', note: 'Alergia · urticaria en todo el cuerpo', date: 'marzo 2024', sort: 202403, place: 'Centro de Salud de Chilibre', doc: 'imagen', docLabel: 'Foto · nota de la doctora' },
+  { id: 'r2', cat: 'medalergias', title: 'Losartán 50 mg', note: '1 tableta diaria, en la mañana', date: 'enero 2026', sort: 202601, place: 'Clínica del Este', doc: 'pdf', docLabel: 'PDF · receta digital', pages: 1 },
+  { id: 'r3', cat: 'labs', title: 'Hemograma completo', note: 'Todo dentro de rango', date: 'diciembre 2025', sort: 202512, place: 'Laboratorio Santa Ana', doc: 'pdf', docLabel: 'PDF · resultado', pages: 3, fails: true },
+  { id: 'r4', cat: 'diagnosticos', title: 'Control prenatal · semana 24', note: 'Embarazo sin complicaciones', date: 'agosto 2026', sort: 202608, place: 'Policlínica Villa Esperanza', doc: 'imagen', docLabel: 'Foto · carné perinatal' },
+  { id: 'r5', cat: 'diagnosticos', title: 'Dolor lumbar recurrente', note: 'Desde el embarazo, sin estudio aún', date: 'mayo 2026', sort: 202605, place: 'Sin institución anotada', doc: null },
+  { id: 'r6', cat: 'vacunas', title: 'Influenza · dosis anual', note: '', date: 'octubre 2025', sort: 202510, place: 'Policlínica Villa Esperanza', doc: 'imagen', docLabel: 'Foto · carné de vacunas' },
+  { id: 'r7', cat: 'otros', title: 'Certificado de reposo · 3 días', note: '', date: 'junio 2026', sort: 202606, place: 'Clínica del Este', doc: 'pdf', docLabel: 'PDF · certificado', pages: 1 }
+];
+
+const EMERG = [
+  { key: 'alergias', label: 'Alergias graves', value: 'Penicilina · reacción cutánea severa' },
+  { key: 'medicamentos', label: 'Medicamentos críticos', value: 'Losartán 50 mg, diario' },
+  { key: 'condicion', label: 'Condición relevante', value: 'Embarazo · semana 24' },
+  { key: 'sangre', label: 'Grupo sanguíneo', value: 'O positivo' },
+  { key: 'contacto', label: 'Contacto de emergencia', value: 'Luis Cedeño · 6412-0099' }
+];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const now = Date.now();
+    const emptyFicha = !!this.props.fichaEmergenciaVacia;
+    this.rootRef = React.createRef();
+    this.scrollRef = React.createRef();
+    const vista = this.props.vista || 'Adaptable';
+    this.state = {
+      w: vista === 'Celular' ? 390 : vista === 'Tablet horizontal' ? 1180 : (typeof window !== 'undefined' ? window.innerWidth : 1200),
+      screen: this.props.entradaInicial === 'Médico' ? 'login-medico' : 'login-paciente',
+      records: RECORDS.slice(),
+      cats: ['medalergias'],
+      minutes: { '15 minutos': 15, '2 horas': 120, '24 horas': 1440 }[this.props.vigenciaPorDefecto] || 120,
+      purpose: 'Consulta general',
+      permits: [
+        { id: 'p1', code: 'R4T-9NC', cats: ['labs'], expires: now + 38 * 60000, total: 60 * 60000, status: 'activo', purpose: 'Entrega de resultados', who: 'Dr. Solís · Laboratorio Santa Ana', created: 'hoy 8:55' },
+        { id: 'p2', code: 'K2P-77M', cats: ['vacunas'], expires: now - 3 * 3600000, total: 120 * 60000, status: 'vencido', purpose: 'Consulta general', who: 'Dra. Rivera · Clínica del Este', created: 'ayer 16:10' },
+        { id: 'p3', code: 'H7N-34D', cats: ['diagnosticos', 'medalergias'], expires: now + 20 * 3600000, total: 1440 * 60000, status: 'revocado', purpose: 'Segunda opinión', who: 'Sin canjear', created: '12 ago, 9:30' }
+      ],
+      current: null,
+      emergOn: emptyFicha ? [] : ['alergias', 'medicamentos', 'contacto'],
+      log: [
+        { id: 'l1', kind: 'consulta', who: 'Dr. Solís · Laboratorio Santa Ana', when: 'hoy 9:02', what: 'Canjeó R4T-9NC y vio laboratorios y estudios' },
+        { id: 'l2', kind: 'sistema', who: 'Tú', when: 'ayer 16:10', what: 'Generaste el código K2P-77M para vacunas' },
+        { id: 'l3', kind: 'emergencia', who: 'Dra. Batista · Urgencias', when: '12 ago, 11:20 p. m.', what: 'Abrió tu ficha de emergencia · paciente inconsciente tras caída' }
+      ],
+      openRecord: null, viewer: 'loading', page: 1, confirming: false,
+      draft: { cat: '', date: '', place: '', title: '', doc: null },
+      errors: [], canjeValue: '', canjeError: null, confirmEmergency: false,
+      emergReason: 'Paciente inconsciente', emergWhen: '', deniedCat: null, docOpen: null, permisoNotice: null,
+      login: { cedula: '8-912-2043', clave: '••••••' },
+      medLogin: { id: 'MED-4471', clave: '••••••' },
+      now: now
+    };
+  }
+
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    if (typeof ResizeObserver !== 'undefined' && this.rootRef.current) {
+      this.ro = new ResizeObserver(entries => {
+        const w = Math.round(entries[0].contentRect.width);
+        if (w && w !== this.state.w) this.setState({ w: w });
+      });
+      this.ro.observe(this.rootRef.current);
+    }
+  }
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState.screen !== this.state.screen && this.scrollRef.current) this.scrollRef.current.scrollTop = 0;
+  }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.viewerTimer); if (this.ro) this.ro.disconnect(); }
+
+  go(screen) { this.setState({ screen: screen, confirming: false, permisoNotice: null }); }
+
+  fmt(ms) {
+    if (ms <= 0) return 'vencido';
+    const s = Math.floor(ms / 1000);
+    if (s >= 3600) {
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+      return h + ' h ' + String(m).padStart(2, '0') + ' min';
+    }
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+  pct(p) {
+    if (!p) return '0%';
+    const v = Math.max(0, Math.min(1, (p.expires - this.state.now) / (p.total || 1)));
+    return (v * 100).toFixed(2) + '%';
+  }
+
+  join(keys) {
+    const n = keys.map(k => CAT[k].short);
+    if (!n.length) return 'nada';
+    if (n.length === 1) return n[0];
+    return n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1];
+  }
+  cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+
+  sorted() { return this.state.records.slice().sort((a, b) => b.sort - a.sort); }
+
+  groups(records, extra) {
+    const out = [];
+    CATS.forEach(c => {
+      const items = records.filter(r => r.cat === c.key);
+      if (!items.length) return;
+      out.push({
+        key: c.key, label: c.short, name: c.label, icon: c.icon, tint: c.tint, tintBg: c.tintBg,
+        count: items.length === 1 ? '1 registro' : items.length + ' registros',
+        items: items.map(r => Object.assign({
+          id: r.id, title: r.title, note: r.note, hasNote: !!r.note,
+          meta: r.date + ' · ' + r.place,
+          isDoc: !!r.doc, isDicho: !r.doc,
+          kind: r.doc === 'pdf' ? 'PDF' : 'imagen',
+          docLabel: r.docLabel || '',
+          domId: 'axon-registro-' + r.id, testid: 'registro-' + r.id
+        }, extra ? extra(r) : {}))
+      });
+    });
+    return out;
+  }
+
+  permitStatus(p) {
+    if (p.status === 'revocado') return 'revocado';
+    if (p.expires <= this.state.now) return 'vencido';
+    return 'activo';
+  }
+
+  frame(vista) {
+    if (vista === 'Celular') return { maxW: '390px', h: '844px', radius: '40px', shadow: '0 0 0 10px oklch(0.2 0.02 220), 0 40px 90px oklch(0.25 0.04 215 / 0.3)', pad: '36px 16px', align: 'flex-start' };
+    if (vista === 'Tablet horizontal') return { maxW: '1180px', h: '820px', radius: '28px', shadow: '0 0 0 12px oklch(0.2 0.02 220), 0 40px 90px oklch(0.25 0.04 215 / 0.3)', pad: '40px 24px', align: 'flex-start' };
+    return { maxW: 'none', h: '100vh', radius: '0', shadow: 'none', pad: '0', align: 'stretch' };
+  }
+
+  renderVals() {
+    const st = this.state;
+    const sc = st.screen;
+    const wide = st.w >= 900;
+    const patientApp = ['cartilla', 'registro', 'agregar', 'compartir', 'codigo', 'permisos', 'emergencia', 'actividad'].indexOf(sc) >= 0;
+    const route5 = this.props.rutaCompartir !== 'Acción fija + 4 pestañas';
+    const records = this.sorted();
+    const rec = st.openRecord ? st.records.find(r => r.id === st.openRecord) : null;
+    const cur = st.current ? st.permits.find(p => p.id === st.current) : null;
+    const curCats = cur ? cur.cats : st.cats;
+    const emergItems = EMERG.filter(e => st.emergOn.indexOf(e.key) >= 0);
+    const active = st.permits.find(p => this.permitStatus(p) === 'activo' && p.who !== 'Sin canjear');
+
+    const tabsAll = [
+      { key: 'cartilla', label: 'Cartilla', icon: 'folder_open', alias: ['registro', 'agregar'] },
+      { key: 'permisos', label: 'Permisos', icon: 'key', alias: [] },
+      { key: 'emergencia', label: 'Emergencia', icon: 'emergency', alias: [] },
+      { key: 'actividad', label: 'Actividad', icon: 'history', alias: [] }
+    ];
+    const tabs = tabsAll.map(t => {
+      const on = sc === t.key || t.alias.indexOf(sc) >= 0;
+      return { center: false, label: t.label, icon: t.icon, on: on, off: !on, domId: 'axon-tab-' + t.key, testid: 'tab-' + t.key, go: () => this.go(t.key) };
+    });
+
+    const f = Object.assign({ wide: wide, narrow: !wide }, this.frame(this.props.vista || 'Adaptable'));
+
+    return {
+      rootRef: this.rootRef, scrollRef: this.scrollRef, f: f,
+      chrome: {
+        doctor: ['canjear', 'consulta', 'denegado', 'emergencia-medico'].indexOf(sc) >= 0,
+        doctorName: 'Dra. Rivera · MED-4471',
+        goDoctor: () => this.setState({ screen: 'login-medico', confirming: false, permisoNotice: null }),
+        goPatient: () => this.setState({ screen: 'login-paciente', canjeError: null, confirmEmergency: false })
+      },
+      s: {
+        loginPaciente: sc === 'login-paciente', cartilla: sc === 'cartilla', registro: sc === 'registro',
+        agregar: sc === 'agregar', compartir: sc === 'compartir', codigo: sc === 'codigo',
+        permisos: sc === 'permisos', emergencia: sc === 'emergencia', actividad: sc === 'actividad',
+        loginMedico: sc === 'login-medico', canjear: sc === 'canjear', consulta: sc === 'consulta',
+        denegado: sc === 'denegado', emergenciaMedico: sc === 'emergencia-medico'
+      },
+      nav: {
+        side: patientApp && wide, sideAction: true,
+        bottomTabs: route5 ? tabs.slice(0, 2).concat([{ center: true, on: false, off: false, domId: 'axon-tab-compartir', testid: 'tab-compartir', go: () => this.go('compartir') }], tabs.slice(2)) : tabs,
+        topbar: patientApp && !wide, bottom: patientApp && !wide,
+        showAction: patientApp && !wide && !route5 && sc !== 'compartir' && sc !== 'codigo',
+        tabs: tabs, goCompartir: () => this.go('compartir')
+      },
+
+      login: {
+        cedula: st.login.cedula, clave: st.login.clave,
+        onCedula: e => this.setState({ login: Object.assign({}, st.login, { cedula: e.target.value }) }),
+        onClave: e => this.setState({ login: Object.assign({}, st.login, { clave: e.target.value }) }),
+        enter: () => this.go('cartilla'),
+        goDoctor: () => this.go('login-medico')
+      },
+      medLogin: {
+        id: st.medLogin.id, clave: st.medLogin.clave,
+        onId: e => this.setState({ medLogin: Object.assign({}, st.medLogin, { id: e.target.value }) }),
+        onClave: e => this.setState({ medLogin: Object.assign({}, st.medLogin, { clave: e.target.value }) }),
+        enter: () => this.setState({ screen: 'canjear', canjeError: null, canjeValue: '' }),
+        goPatient: () => this.go('login-paciente')
+      },
+
+      cartilla: {
+        count: records.length + (records.length === 1 ? ' registro' : ' registros'),
+        hasRecords: records.length > 0, isEmpty: records.length === 0,
+        groups: this.groups(records, r => ({ open: () => this.openRecord(r.id) })),
+        hasActive: !!active,
+        activeWho: active ? active.who + ' tiene acceso ahora' : '',
+        activeWhat: active ? 'Puede ver ' + this.join(active.cats) : '',
+        activeRemaining: active ? this.fmt(active.expires - st.now) : '',
+        goPermisos: () => this.go('permisos'),
+        add: () => this.setState({ screen: 'agregar', errors: [], draft: { cat: '', date: '', place: '', title: '', doc: null } })
+      },
+
+      rec: rec ? {
+        title: rec.title, note: rec.note, hasNote: !!rec.note, catLabel: CAT[rec.cat].label,
+        photoLabel: rec.docLabel || '',
+        pages: 'página ' + st.page + ' de ' + (rec.pages || 1),
+        loading: !!rec.doc && st.viewer === 'loading',
+        isImage: st.viewer === 'ok' && rec.doc === 'imagen',
+        isPdf: st.viewer === 'ok' && rec.doc === 'pdf',
+        isError: !!rec.doc && st.viewer === 'error',
+        noDoc: !rec.doc, hasDoc: !!rec.doc,
+        fields: [
+          { label: 'Categoría', value: CAT[rec.cat].label },
+          { label: 'Fecha', value: this.cap(rec.date) },
+          { label: 'Institución', value: rec.place },
+          { label: 'Procedencia', value: rec.doc ? 'Con documento · ' + (rec.doc === 'pdf' ? 'PDF' : 'imagen') : 'Lo dijo la paciente, sin documento' }
+        ],
+        confirming: st.confirming,
+        back: () => this.go('cartilla'),
+        askDel: () => this.setState({ confirming: true }),
+        cancelDel: () => this.setState({ confirming: false }),
+        del: () => this.deleteRecord(),
+        attach: () => this.attachDoc(),
+        retry: () => this.setState({ viewer: 'ok' }),
+        nextPage: () => this.setState({ page: st.page >= (rec.pages || 1) ? 1 : st.page + 1 }),
+        noop: () => {}
+      } : { fields: [], title: '', note: '', catLabel: '' },
+
+      add: {
+        title: st.draft.title, date: st.draft.date, place: st.draft.place,
+        hasDoc: !!st.draft.doc, noDoc: !st.draft.doc,
+        docLabel: st.draft.doc === 'pdf' ? 'PDF adjunto · 1 página' : 'Foto tomada · papel completo',
+        cats: CATS.map(c => ({
+          label: c.label, icon: c.icon, on: st.draft.cat === c.key, off: st.draft.cat !== c.key,
+          domId: 'axon-draft-cat-' + c.key, testid: 'draft-cat-' + c.key,
+          pick: () => this.setDraft('cat', c.key)
+        })),
+        onTitle: e => this.setDraft('title', e.target.value),
+        onDate: e => this.setDraft('date', e.target.value),
+        onPlace: e => this.setDraft('place', e.target.value),
+        takePhoto: () => this.setDraft('doc', 'imagen'),
+        attachPdf: () => this.setDraft('doc', 'pdf'),
+        clearDoc: () => this.setDraft('doc', null),
+        errors: st.errors.map((t, i) => ({ text: t, i: i })),
+        hasErrors: st.errors.length > 0,
+        saveLabel: st.draft.doc ? 'Guardar con documento' : 'Guardar sin documento',
+        save: () => this.save(),
+        back: () => this.go('cartilla')
+      },
+
+      share: {
+        cats: CATS.map(c => {
+          const n = records.filter(r => r.cat === c.key).length;
+          const on = st.cats.indexOf(c.key) >= 0;
+          return {
+            label: c.label, icon: c.icon, tint: c.tint, tintBg: c.tintBg, on: on, off: !on,
+            countLabel: n === 0 ? 'Nada guardado' : (n === 1 ? '1 registro' : n + ' registros'),
+            domId: 'axon-share-cat-' + c.key, testid: 'share-cat-' + c.key,
+            toggle: () => this.toggleCat(c.key)
+          };
+        }),
+        excluded: st.cats.length === CATS.length ? 'Nada. Le muestras la cartilla completa.' : this.cap(this.join(CATS.filter(c => st.cats.indexOf(c.key) < 0).map(c => c.key))),
+        excludedNote: st.cats.length === CATS.length ? 'Puedes desmarcar lo que no haga falta para esta consulta.' : 'El médico no lo ve ni sabe que existe.',
+        durationLabel: { 15: '15 minutos', 120: '2 horas', 1440: '24 horas' }[st.minutes],
+        durations: [{ m: 15, label: '15 min' }, { m: 120, label: '2 horas' }, { m: 1440, label: '24 horas' }].map(d => ({
+          label: d.label, on: st.minutes === d.m, off: st.minutes !== d.m,
+          domId: 'axon-vigencia-' + d.m, testid: 'vigencia-' + d.m, pick: () => this.setState({ minutes: d.m })
+        })),
+        purpose: st.purpose,
+        onPurpose: e => this.setState({ purpose: e.target.value }),
+        generateLabel: st.cats.length ? 'Generar el código' : 'Marca al menos una categoría',
+        generate: () => this.generate()
+      },
+
+      code: cur ? {
+        value: cur.code,
+        chars: cur.code.split('').map(c => ({ c: c, isChar: c !== '-', isDash: c === '-' })),
+        spelled: cur.code.replace('-', ' · ').split('').join(''),
+        purpose: cur.purpose,
+        remaining: this.fmt(cur.expires - st.now),
+        pct: this.pct(cur),
+        stateLabel: this.permitStatus(cur) === 'activo' ? 'Permiso activo' : 'Permiso ' + this.permitStatus(cur),
+        catsLabel: this.cap(this.join(cur.cats)),
+        excludedLabel: cur.cats.length === CATS.length ? 'Cartilla completa.' : 'Queda fuera: ' + this.join(CATS.filter(c => cur.cats.indexOf(c.key) < 0).map(c => c.key)) + '.',
+        goPermisos: () => this.go('permisos'),
+        cut: () => this.revoke(cur.id)
+      } : { chars: [], value: '', spelled: '', purpose: '', remaining: '', pct: '0%', stateLabel: '', catsLabel: '', excludedLabel: '', goPermisos: () => this.go('permisos'), cut: () => {} },
+
+      permisos: {
+        notice: st.permisoNotice,
+        items: st.permits.map(p => {
+          const status = this.permitStatus(p);
+          return {
+            code: p.code, who: p.who,
+            catsLabel: 'Alcance: ' + this.join(p.cats) + '.',
+            meta: p.purpose + ' · generado ' + p.created,
+            remaining: this.fmt(p.expires - st.now), pct: this.pct(p),
+            activo: status === 'activo', vencido: status === 'vencido', revocado: status === 'revocado',
+            canCut: status === 'activo',
+            domId: 'axon-revocar-' + p.id, testid: 'revocar-' + p.id,
+            cut: () => this.revoke(p.id)
+          };
+        })
+      },
+
+      emerg: {
+        items: EMERG.map(e => {
+          const on = st.emergOn.indexOf(e.key) >= 0;
+          return { label: e.label, value: e.value, on: on, off: !on, domId: 'axon-emerg-' + e.key, testid: 'emerg-' + e.key, toggle: () => this.toggleEmerg(e.key) };
+        }),
+        preview: emergItems.map(e => ({ label: e.label, value: e.value })),
+        isEmpty: emergItems.length === 0,
+        hasItems: emergItems.length > 0
+      },
+
+      log: {
+        count: st.log.length + ' entradas',
+        items: st.log.map(l => ({
+          who: l.who, when: l.when, what: l.what,
+          consulta: l.kind === 'consulta', denegado: l.kind === 'denegado',
+          emergencia: l.kind === 'emergencia', sistema: l.kind === 'sistema',
+          kindLabel: { consulta: 'Consulta autorizada', denegado: 'Intento denegado', emergencia: 'Acceso de emergencia', sistema: 'Acción tuya' }[l.kind]
+        }))
+      },
+
+      canje: {
+        value: st.canjeValue,
+        onChange: e => this.setState({ canjeValue: e.target.value.toUpperCase() }),
+        submit: () => this.redeem(),
+        hasError: !!st.canjeError,
+        errorTag: st.canjeError ? st.canjeError.tag : '',
+        errorTitle: st.canjeError ? st.canjeError.title : '',
+        errorBody: st.canjeError ? st.canjeError.body : '',
+        confirmEmergency: st.confirmEmergency,
+        showEmergencyBtn: !st.confirmEmergency,
+        reason: st.emergReason,
+        onReason: e => this.setState({ emergReason: e.target.value }),
+        askEmergency: () => this.setState({ confirmEmergency: true }),
+        cancelEmergency: () => this.setState({ confirmEmergency: false }),
+        openEmergency: () => this.openEmergency()
+      },
+
+      consulta: {
+        owner: 'Ana Cedeño',
+        meta: '34 años · ' + (cur ? cur.purpose.toLowerCase() : 'consulta general'),
+        remaining: cur ? this.fmt(cur.expires - st.now) : '',
+        pct: this.pct(cur),
+        groups: this.groups(records.filter(r => curCats.indexOf(r.cat) >= 0), r => ({
+          canOpen: !!r.doc, open: st.docOpen === r.id,
+          toggleLabel: st.docOpen === r.id ? 'Cerrar el documento' : 'Abrir el documento',
+          toggleIcon: st.docOpen === r.id ? 'close' : 'open_in_full',
+          domId: 'axon-doc-' + r.id, testid: 'doc-' + r.id,
+          toggle: () => this.setState({ docOpen: st.docOpen === r.id ? null : r.id })
+        })),
+        askable: CATS.filter(c => curCats.indexOf(c.key) < 0).map(c => ({
+          label: c.short, domId: 'axon-pedir-' + c.key, testid: 'pedir-' + c.key,
+          request: () => this.requestCat(c.key)
+        })),
+        close: () => this.setState({ screen: 'canjear', canjeValue: '', canjeError: null, docOpen: null })
+      },
+
+      denied: {
+        catLabel: st.deniedCat ? CAT[st.deniedCat].short : '',
+        title: st.deniedCat ? this.cap(CAT[st.deniedCat].short) + ' no está en este permiso' : '',
+        allowed: this.cap(this.join(curCats)),
+        back: () => this.go('consulta')
+      },
+
+      emergDoc: {
+        owner: 'Ana Cedeño · 34 años',
+        reason: st.emergReason, when: st.emergWhen,
+        items: emergItems.map(e => ({ label: e.label, value: e.value })),
+        isEmpty: emergItems.length === 0, hasItems: emergItems.length > 0,
+        close: () => this.setState({ screen: 'canjear', confirmEmergency: false })
+      }
+    };
+  }
+
+  setDraft(k, v) { this.setState({ draft: Object.assign({}, this.state.draft, { [k]: v }) }); }
+
+  openRecord(id) {
+    const r = this.state.records.find(x => x.id === id);
+    this.setState({ screen: 'registro', openRecord: id, viewer: 'loading', page: 1, confirming: false });
+    clearTimeout(this.viewerTimer);
+    this.viewerTimer = setTimeout(() => this.setState({ viewer: r && r.fails ? 'error' : 'ok' }), 700);
+  }
+
+  attachDoc() {
+    this.setState({
+      records: this.state.records.map(r => r.id === this.state.openRecord ? Object.assign({}, r, { doc: 'imagen', docLabel: 'Foto · papel original' }) : r),
+      viewer: 'ok'
+    });
+  }
+
+  deleteRecord() {
+    this.setState({ records: this.state.records.filter(r => r.id !== this.state.openRecord), screen: 'cartilla', openRecord: null, confirming: false });
+  }
+
+  save() {
+    const d = this.state.draft, errs = [];
+    if (!d.title.trim()) errs.push('Qué dice el papel: el medicamento, la vacuna o el examen.');
+    if (!d.cat) errs.push('De qué se trata, entre las cinco categorías.');
+    if (!d.date) errs.push('La fecha que aparece en el papel.');
+    if (errs.length) { this.setState({ errors: errs }); if (this.scrollRef.current) this.scrollRef.current.scrollTop = 0; return; }
+    const p = d.date.split('-'), y = parseInt(p[0], 10), m = parseInt(p[1], 10);
+    const rec = {
+      id: 'n' + Date.now(), cat: d.cat, title: d.title.trim(), note: '',
+      date: MESES[m - 1] + ' ' + y, sort: y * 100 + m,
+      place: d.place.trim() || 'Sin institución anotada',
+      doc: d.doc, docLabel: d.doc === 'pdf' ? 'PDF adjunto' : (d.doc ? 'Foto · papel original' : ''), pages: 1
+    };
+    this.setState({ records: [rec].concat(this.state.records), draft: { cat: '', date: '', place: '', title: '', doc: null }, errors: [], screen: 'cartilla' });
+  }
+
+  toggleCat(key) {
+    const has = this.state.cats.indexOf(key) >= 0;
+    this.setState({ cats: has ? this.state.cats.filter(k => k !== key) : this.state.cats.concat([key]) });
+  }
+
+  toggleEmerg(key) {
+    const has = this.state.emergOn.indexOf(key) >= 0;
+    this.setState({ emergOn: has ? this.state.emergOn.filter(k => k !== key) : this.state.emergOn.concat([key]) });
+  }
+
+  generate() {
+    if (!this.state.cats.length) return;
+    const pick = n => Array.from({ length: n }, () => CHARS[Math.floor(Math.random() * CHARS.length)]).join('');
+    const permit = {
+      id: 'p' + Date.now(), code: pick(3) + '-' + pick(3), cats: this.state.cats.slice(),
+      expires: Date.now() + this.state.minutes * 60000, total: this.state.minutes * 60000, status: 'activo',
+      purpose: this.state.purpose, who: 'Sin canjear', created: 'ahora mismo'
+    };
+    const entry = { id: 'l' + Date.now(), kind: 'sistema', who: 'Tú', when: 'ahora mismo', what: 'Generaste el código ' + permit.code + ' para ' + this.join(permit.cats) };
+    this.setState({ permits: [permit].concat(this.state.permits), current: permit.id, log: [entry].concat(this.state.log), screen: 'codigo' });
+  }
+
+  revoke(id) {
+    const p = this.state.permits.find(x => x.id === id);
+    const entry = { id: 'l' + Date.now(), kind: 'sistema', who: 'Tú', when: 'ahora mismo', what: 'Revocaste el permiso ' + (p ? p.code : '') + ' antes de que venciera' };
+    this.setState({
+      permits: this.state.permits.map(x => x.id === id ? Object.assign({}, x, { status: 'revocado' }) : x),
+      log: [entry].concat(this.state.log),
+      screen: 'permisos', confirming: false,
+      permisoNotice: (p ? p.who === 'Sin canjear' ? 'El código ' + p.code + ' ya no sirve.' : p.who + ' ya no puede ver nada.' : 'Permiso revocado.') + ' Lo que vio antes sigue anotado en tu actividad: revocar no borra el historial.'
+    });
+  }
+
+  redeem() {
+    const raw = (this.state.canjeValue || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const norm = raw.length > 3 ? raw.slice(0, 3) + '-' + raw.slice(3, 6) : raw;
+    const permit = this.state.permits.find(p => p.code === norm);
+    if (!permit) {
+      this.setState({ canjeError: { tag: 'Código inválido', title: 'Ese código no existe', body: 'Revise los seis caracteres con la paciente. No hay O ni I ni números 0, 1, 5 y 8 para evitar confusiones.' } });
+      return;
+    }
+    const status = this.permitStatus(permit);
+    if (status === 'vencido') {
+      this.setState({ canjeError: { tag: 'Código vencido', title: 'Ese código ya venció', body: 'El permiso tenía una duración fijada por la paciente y se cumplió. Pídale que genere uno nuevo: toma diez segundos.' } });
+      return;
+    }
+    if (status === 'revocado') {
+      this.setState({ canjeError: { tag: 'Código revocado', title: 'La paciente revocó este código', body: 'Lo cortó antes de que venciera. No se puede reactivar; solo ella puede generar otro.' } });
+      return;
+    }
+    const entry = { id: 'l' + Date.now(), kind: 'consulta', who: 'Dra. Rivera · Clínica del Este', when: 'ahora mismo', what: 'Canjeó ' + permit.code + ' y vio ' + this.join(permit.cats) };
+    this.setState({
+      permits: this.state.permits.map(p => p.id === permit.id ? Object.assign({}, p, { who: 'Dra. Rivera · Clínica del Este' }) : p),
+      current: permit.id, canjeError: null, canjeValue: '', docOpen: null,
+      log: [entry].concat(this.state.log), screen: 'consulta'
+    });
+  }
+
+  requestCat(key) {
+    const entry = { id: 'l' + Date.now(), kind: 'denegado', who: 'Dra. Rivera · Clínica del Este', when: 'ahora mismo', what: 'Pidió ' + CAT[key].short + ' · fuera del alcance, denegado' };
+    this.setState({ screen: 'denegado', deniedCat: key, log: [entry].concat(this.state.log) });
+  }
+
+  openEmergency() {
+    const entry = { id: 'l' + Date.now(), kind: 'emergencia', who: 'Dra. Rivera · Clínica del Este', when: 'ahora mismo', what: 'Abrió tu ficha de emergencia · ' + this.state.emergReason.toLowerCase() };
+    this.setState({ screen: 'emergencia-medico', confirmEmergency: false, emergWhen: 'ahora mismo', log: [entry].concat(this.state.log) });
+  }
+}
+</script>
+</body>
+</html>
