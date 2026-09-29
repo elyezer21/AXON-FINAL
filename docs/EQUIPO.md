@@ -396,10 +396,37 @@ Qué hacer con los hallazgos de ZAP sobre cabeceras (por ejemplo, CSP) se decide
 - **El autor es la persona.** Los hooks lo garantizan técnicamente. En la defensa, cada quien
   explica su PB: *"lo escribió el agente"* no es respuesta.
 - **Para ahorrar contexto:** una sesión por PB, y abrir solo las capturas del hito.
+- **Preferencias personales:** cada uno puede crear un `CLAUDE.local.md` en la raíz del repo con
+  cómo le gusta trabajar con el agente ("explícame paso a paso", "no me propongas commits"). Claude
+  lo carga junto a `CLAUDE.md`, pero está en `.gitignore`: es solo de esa persona y no afecta al
+  agente de los demás.
 
 ---
 
-## 11. Riesgos del equipo
+## 11. Acuerdos de trabajo
+
+Cómo trabaja el equipo, más allá del producto. Salen de las retros o de una conversación del
+equipo; se agregan aquí con un PR `varios-…`, con fecha.
+
+**Qué va dónde**
+
+| Si es… | Va en |
+|---|---|
+| Una elección entre alternativas técnicas o de producto | `docs/DECISIONES.md` (DEC / P) |
+| Un cambio a un requisito, HU, criterio o CP | `docs/CAMBIOS.md` (CR) |
+| Una regla de cómo trabajamos todos | Aquí |
+| Algo que el agente debe saber en **todas** las sesiones | Además, una línea en `CLAUDE.md` |
+| Una preferencia de una sola persona | Su `CLAUDE.local.md` (no se sube) |
+
+**Acuerdos**
+
+| Fecha | Acuerdo |
+|---|---|
+| 2026-09-28 | Las tareas varias (guías, README, scripts, `.gitattributes`, organización del repo) no son PB. Van en una rama `varios-nombre-corto`, su PR no lleva "PB-NN" y no entran al backlog, al registro del sprint ni a la velocidad. En su PR, la casilla de `BACKLOG.md` va como "no aplica". |
+
+---
+
+## 12. Riesgos del equipo
 
 Complementan los riesgos del producto del docx (3.9).
 
@@ -415,7 +442,7 @@ Complementan los riesgos del producto del docx (3.9).
 
 ---
 
-## 12. A decidir en la Planning del Sprint 2
+## 13. A decidir en la Planning del Sprint 2
 
 1. Fechas del sprint y cuántos sprints quedan en el semestre.
 2. P-13 y los ajustes del §5 respecto de la retro.

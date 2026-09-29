@@ -280,6 +280,11 @@ git branch -D pb-00-prueba
 Abre la carpeta del repo en Claude Code y escribe `/abrir-sesion`. Te orienta con `PROGRESS.md` y
 `PLAN.md`, te pregunta qué PB y qué rama, y no toca nada hasta que respondas.
 
+**Tus preferencias, opcional.** Si quieres que el agente trabaje contigo de cierta forma (por
+ejemplo, "explícame cada comando de git antes de ejecutarlo"), créalas en un `CLAUDE.local.md` en la
+raíz del repo. Claude lo lee en cada sesión junto a `CLAUDE.md`, pero está en `.gitignore`: no se
+sube y no cambia el agente de los demás. Las reglas del equipo van en `docs/EQUIPO.md` §11, no ahí.
+
 La primera vez toca el hito **H0** (esqueleto). Su verificación es la prueba final de que todo lo de
 arriba quedó bien:
 
