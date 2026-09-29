@@ -104,6 +104,10 @@ Ejemplos: `data-testid="campo-cedula"`, `data-testid="boton-canjear"`,
 Siempre en una rama `pb-NN-nombre-corto`; a `main` solo se entra por pull request revisado por otra
 persona del equipo.
 
+**Tareas varias.** Guías, README, scripts, `.gitattributes` y organización del repo no son PB: van
+en una rama `varios-nombre-corto`, el PR no lleva "PB-NN" y no entran a `docs/BACKLOG.md`, al
+registro del sprint ni a la velocidad. Los demás acuerdos del equipo: `docs/EQUIPO.md` §11.
+
 **Nunca firmes un commit.** No agregues `Co-Authored-By`, ni `Generated with Claude Code`, ni
 `Claude-Session`, ni ninguna otra línea de atribución de herramienta ni de otra persona, ni en
 commits ni en pull requests. `githooks/commit-msg` las quita y `githooks/pre-push` rechaza commits de

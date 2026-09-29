@@ -13,7 +13,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | Hito | Estado | Commit |
 |---|---|---|
 | Organización del repo y flujo de trabajo | hecho | ver `git log` |
-| H0 Esqueleto | pendiente: faltan Maven y PostgreSQL en la máquina de Hernán | |
+| H0 Esqueleto | pendiente, sin bloqueos | |
 | H1 Identidad | pendiente | |
 | H2 Cartilla | pendiente | |
 | H3 Permisos | pendiente | |
