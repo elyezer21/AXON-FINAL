@@ -32,6 +32,9 @@ permiso         id · paciente_id · codigo (único) · alcance (set de categor�
 
 emergencia_item id · paciente_id · registro_id
 
+intento_fallido id · tipo_cuenta · identificador · origen · motivo · creado_en
+                (solo inserción; RS-01, DEC-14)
+
 bitacora        id · paciente_id · tipo_evento · profesional_id (nulo)
                 permiso_id (nulo) · categorias · detalle · creado_en
 ```

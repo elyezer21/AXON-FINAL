@@ -59,9 +59,10 @@ Pantallas: `01-login-paciente.png`, `14-login-medico.png`.
 
 Login de paciente por cédula, login de profesional por idoneidad. Dos roles separados. Cierre de
 sesión. Registro de intentos fallidos. Carga de los datos sintéticos de la sección 8 de la
-especificación, incluidos los siete registros de Ana y sus archivos de ejemplo.
+especificación, con los siete registros de Ana. Los archivos de ejemplo llegan con PB-13 y se
+sirven en H2 (DEC-15).
 
-Las dos pantallas se ven distintas: la del profesional usa fondo `--tinta`.
+Las dos pantallas se ven distintas: la del profesional usa el fondo oscuro `--pro` (DEC-09).
 
 **Verificación**
 

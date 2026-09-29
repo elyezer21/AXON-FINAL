@@ -6,9 +6,15 @@ Las capturas del diseño están en `docs/pantallas/`, numeradas igual que las se
 Los textos de este archivo son los definitivos. **No los reescribas ni los mejores.** Varios salen
 directamente de un requisito y su redacción es parte del cumplimiento.
 
+> **Actualización (DEC-09, 2026-09-28).** En lo visual manda el diseño v4:
+> `docs/diseno-v4/AXON v4.dc.html`, implementado en `src/main/resources/static/css/axon.css`.
+> La paleta cálida de abajo y las capturas de `docs/pantallas/` quedan como historia. La
+> estructura, los textos y los `data-testid` de este archivo siguen vigentes salvo donde v4 los
+> cambia (por ejemplo, el login del paciente).
+
 ---
 
-## 1. Sistema visual
+## 1. Sistema visual (anterior a v4)
 
 Colores muestreados del diseño, no inventados. Van como variables CSS en `:root`.
 
@@ -233,7 +239,7 @@ monoespaciada tenue.
 Ejemplos reales del diseño:
 
 > **Tú** · Generaste el código AFT-UN4 para medicamentos y alergias · *ahora mismo · tú*
-> **Dr. Solís · Laboratorio Santa Ana** · Canjeó R4T-88B y vio laboratorios y estudios · *hoy 9:02 · consulta autorizada*
+> **Dr. Solís · Laboratorio Santa Ana** · Canjeó R4T-9NC y vio laboratorios y estudios · *hoy 9:02 · consulta autorizada*
 > **Dra. Batista · Urgencias** · Abrió tu ficha de emergencia · paciente inconsciente tras caída · *12 ago, 11:20 p. m. · acceso de emergencia*
 
 ---

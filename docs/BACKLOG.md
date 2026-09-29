@@ -12,10 +12,10 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 
 | ID | Ítem | Relación | Pts | Responsable | Hito | CP | Sprint | Estado |
 |---|---|---|---|---|---|---|---|---|
-| PB-01 | Base Spring Boot, navegación de cinco módulos y roles | RF-01, RF-02 | 3 | María | H0, H1 | — | 2 | pendiente |
-| PB-02 | Autenticación del paciente | HU-01 | 5 | Justine | H1 | CP-01, CP-02 | 2 | pendiente |
-| PB-03 | Autenticación del profesional | HU-02 | 5 | Hernán | H1 | CP-03 | 2 | pendiente |
-| PB-04 | Modelo de datos y persistencia en PostgreSQL | RF-03, RF-07, RF-11 | 8 | Justine | H0, H1 | — | 2 | pendiente |
+| PB-01 | Base Spring Boot, navegación de cinco módulos y roles | RF-01, RF-02 | 3 | María | H0, H1 | — | 2 | en revisión |
+| PB-02 | Autenticación del paciente | HU-01 | 5 | Justine | H1 | CP-01, CP-02 | 2 | en revisión |
+| PB-03 | Autenticación del profesional | HU-02 | 5 | Hernán | H1 | CP-03 | 2 | en revisión |
+| PB-04 | Modelo de datos y persistencia en PostgreSQL | RF-03, RF-07, RF-11 | 8 | Justine | H0, H1 | — | 2 | en revisión |
 | PB-05 | Carga de registro con documento, imagen o PDF | HU-03 | 8 | María | H7 | CP-04, CP-05 | 2 | pendiente |
 | PB-06 | Visor de documento con estados de carga, error y ausencia | HU-11, RNF-08 | 5 | María | H2 | CP-05, CP-15 | | pendiente |
 | PB-07 | Vista de la cartilla agrupada por categoría | HU-04 | 5 | María | H2 | CP-06 | 2 | pendiente |
@@ -24,7 +24,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | PB-10 | Canje y vista profesional autorizada | HU-08, HU-11 | 8 | Hernán | H4 | CP-09, CP-10 | 2 | pendiente |
 | PB-11 | Estados de permiso y revocación | HU-09 | 5 | Hernán | H3 | CP-11 | | pendiente |
 | PB-12 | Bitácora de actividad | HU-10 | 5 | Andrés | H5 | CP-12 | | pendiente |
-| PB-13 | Datos sintéticos de prueba de todas las categorías | RF-16 | 3 | Andrés | H1 | revisión del conjunto | | pendiente |
+| PB-13 | Datos sintéticos de prueba de todas las categorías | RF-16 | 3 | Andrés | H1 | revisión del conjunto | | en curso |
 | PB-14 | Repositorio y pipeline de compilación y pruebas | RNF-10 | 5 | Hernán | H6 | — | 2 | en curso |
 | PB-15 | Suite de pruebas de extremo a extremo con Selenium | Técnico | 8 | Andrés | H6 | CP-01…CP-12 | 2 | pendiente |
 | PB-16 | Etapa de análisis dinámico con OWASP ZAP | Técnico | 5 | Hernán | H10 | ZAP baseline | 2 | pendiente |
@@ -43,3 +43,5 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
   Sprint 2. PB-05 choca con `PLAN.md`, que deja HU-03 para la fase 2: ver `DECISIONES.md`, P-13.
 - PB-14 está `en curso`: el repositorio existe desde el 2026-09-24; falta el pipeline (H6).
 - Estimaciones preliminares; se recalibran con Planning Poker en el Sprint 2 (acción 2 de la retro).
+- PB-13 está `en curso`: H1 dejó un sembrado provisional en el perfil `dev` (registros como metadatos).
+  Faltan la migración de datos, los archivos de ejemplo con marca "SINTÉTICO" y `semilla/` (DEC-15).
