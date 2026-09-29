@@ -1,43 +1,67 @@
-# AXON
+# AXON · repo del equipo
 
-**Cartilla médica digital controlada por el paciente.**
+**Cartilla médica digital controlada por el paciente.** Proyecto de Tópicos Especiales I,
+Universidad Tecnológica de Panamá, II semestre 2026. Grupo 1SF142.
 
-Hoy la información clínica de una persona está repartida en papeles: recetas, resultados de
-laboratorio, carné de vacunas, informes. Cuando llega a una consulta nueva, casi nunca los tiene a
-mano, y cuando los comparte, entrega todo o nada.
-
-AXON reúne esos documentos en un solo lugar, desde el navegador del teléfono, y deja que el paciente
-decida quién los ve, qué parte y por cuánto tiempo.
-
----
-
-## Qué hace
-
-**Para el paciente**
-
-- Organiza sus registros por categoría (diagnósticos, medicamentos, laboratorios, vacunas y otros),
-  cada uno con su procedencia: si lo declaró él mismo o si viene respaldado por un documento.
-- Adjunta una foto o un PDF del documento original.
-- Comparte categorías concretas con un profesional por un tiempo limitado, mediante un código corto
-  que queda ligado al profesional que lo canjea.
-- Revoca cualquier permiso en el momento.
-- Revisa quién consultó qué y cuándo.
-
-**Para el profesional de salud**
-
-- Entra con su número de idoneidad.
-- Canjea el código que le dio el paciente y ve solo lo autorizado, mientras el permiso esté vigente.
-- Si intenta ver algo fuera de lo compartido, recibe una denegación explicada.
-
-## El principio
+> Este es el repo **privado** del equipo (`axon-team`). El público (`hernansolano/axon`) se genera
+> con `scripts/publicar.sh` y usa `README.publico.md` en lugar de este archivo.
 
 > Tener cuenta profesional no da acceso a nada. Solo hay acceso cuando coinciden: profesional
 > autenticado, permiso válido, categoría dentro del alcance y vigencia activa.
 
-No existe un buscador de pacientes. El control se aplica en el servidor, y cada acceso, denegación
-y revocación queda registrado para que el paciente lo vea.
+**Todos los datos son sintéticos.** No es un expediente clínico ni sustituye uno.
 
 ---
 
-Proyecto académico, Universidad Tecnológica de Panamá, 2026. En desarrollo.
-**Todos los datos son sintéticos.** No es un expediente clínico ni sustituye uno.
+## Por dónde empezar
+
+| Si vas a… | Lee |
+|---|---|
+| Instalar el entorno por primera vez | [`INICIO.md`](INICIO.md) |
+| Saber qué te toca y cómo se revisa | [`docs/EQUIPO.md`](docs/EQUIPO.md) |
+| Ver en qué quedó el trabajo | [`PROGRESS.md`](PROGRESS.md) y [`PLAN.md`](PLAN.md) |
+| Trabajar con Claude Code | [`CLAUDE.md`](CLAUDE.md) y `/abrir-sesion` |
+| Qué herramienta usa cada rol | [`docs/HERRAMIENTAS.md`](docs/HERRAMIENTAS.md) |
+
+Especificación: [`docs/ESPEC.md`](docs/ESPEC.md) · Criterios y casos de prueba:
+[`docs/CRITERIOS.md`](docs/CRITERIOS.md) · Diseño: [`docs/UI.md`](docs/UI.md) y
+[`docs/pantallas/`](docs/pantallas/) · Backlog: [`docs/BACKLOG.md`](docs/BACKLOG.md) · Decisiones:
+[`docs/DECISIONES.md`](docs/DECISIONES.md) · Sprints: [`docs/sprints/`](docs/sprints/)
+
+## Stack
+
+Java 21 · Spring Boot 3 · Thymeleaf · Spring Security · PostgreSQL 17 + Flyway · Maven ·
+JUnit 5 + Selenium 4 · OWASP ZAP · GitLab CI
+
+## Cómo correrlo
+
+Requisitos: Java 21, Maven 3.9 y PostgreSQL 17. La instalación paso a paso está en `INICIO.md`.
+
+```bash
+psql -U postgres -c "CREATE DATABASE axon;"
+psql -U postgres -c "CREATE USER axon WITH PASSWORD 'axon';"
+psql -U postgres -c "GRANT ALL PRIVILEGES ON DATABASE axon TO axon;"
+psql -U postgres -d axon -c "GRANT ALL ON SCHEMA public TO axon;"
+
+cp .env.example .env        # y completa los valores
+mvn spring-boot:run         # http://localhost:8080
+```
+
+Pruebas: `mvn test` (servicios) y `mvn verify -Pe2e` (Selenium, con la app corriendo).
+
+## Cómo se trabaja
+
+Una rama `pb-NN-nombre-corto` por PB, pull request hacia `main` y revisión de otra persona del
+equipo. Merge con "Create a merge commit". Detalle en `docs/EQUIPO.md`.
+
+## Equipo
+
+| Integrante | Rol |
+|---|---|
+| Tiphany Díaz | Product Owner |
+| María Ferrer | Scrum Master y developer, interfaz del paciente |
+| Justine Hernández | Developer, backend, modelo de datos y permisos |
+| Andrés Mendoza | Developer, calidad y automatización de pruebas |
+| Hernán Solano | Developer, seguridad, control de acceso, vista profesional y DevOps |
+
+Docente: María Félix Mosquera · Grupo 1SF142.

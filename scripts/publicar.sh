@@ -32,6 +32,12 @@ fi
 git -C "$TMP/pub" rm -rq --ignore-unmatch . >/dev/null
 git -C "$RAIZ" archive --format=tar main | tar -x -C "$TMP/pub"
 
+# El README del equipo nunca sale: el público lleva README.publico.md como README.md.
+if ! git -C "$RAIZ" show main:README.publico.md > "$TMP/pub/README.md" 2>/dev/null; then
+  echo "ERROR: falta README.publico.md en main. No se publica el README del equipo."
+  exit 1
+fi
+
 # 3. Comprobaciones que no dependen de que .gitattributes esté bien.
 PROHIBIDOS='(^|/)(docs|\.claude|CLAUDE\.md|PROGRESS\.md|PLAN\.md|INICIO\.md|githooks|scripts|entregas|sprints|\.env)(/|$)'
 if (cd "$TMP/pub" && find . -path ./.git -prune -o -print | grep -E "$PROHIBIDOS"); then
