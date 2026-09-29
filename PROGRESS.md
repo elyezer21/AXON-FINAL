@@ -1,7 +1,7 @@
 # Progreso
 
 El agente actualiza este archivo al cerrar cada hito. Es lo primero que se lee en una sesión nueva,
-después de `CLAUDE.md`. Manténlo corto: si crece más de dos páginas, resume los hitos viejos en una
+después de `AGENTS.md`. Manténlo corto: si crece más de dos páginas, resume los hitos viejos en una
 línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ---

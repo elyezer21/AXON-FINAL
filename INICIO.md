@@ -275,15 +275,25 @@ git branch -D pb-00-prueba
 
 ---
 
-## 5. Primera sesión de Claude Code
+## 5. Primera sesión con el agente
 
-Abre la carpeta del repo en Claude Code y escribe `/abrir-sesion`. Te orienta con `PROGRESS.md` y
-`PLAN.md`, te pregunta qué PB y qué rama, y no toca nada hasta que respondas.
+Las reglas del proyecto están en `AGENTS.md` y las leen todas las herramientas de IA.
+
+**Con Claude Code:** abre la carpeta del repo y escribe `/abrir-sesion`. Te orienta con
+`PROGRESS.md` y `PLAN.md`, te pregunta qué PB y qué rama, y no toca nada hasta que respondas.
+
+**Con Codex, Cursor, Copilot u otra:** abre la carpeta del repo y pídele:
+
+> Lee AGENTS.md y sigue el procedimiento de `.claude/skills/abrir-sesion/SKILL.md`.
+
+Hace lo mismo que `/abrir-sesion`. Para los demás pasos (`cerrar-hito`, `abrir-pr`…), la tabla
+"Procedimientos del proyecto" de `AGENTS.md` dice qué archivo seguir.
 
 **Tus preferencias, opcional.** Si quieres que el agente trabaje contigo de cierta forma (por
-ejemplo, "explícame cada comando de git antes de ejecutarlo"), créalas en un `CLAUDE.local.md` en la
-raíz del repo. Claude lo lee en cada sesión junto a `CLAUDE.md`, pero está en `.gitignore`: no se
-sube y no cambia el agente de los demás. Las reglas del equipo van en `docs/EQUIPO.md` §11, no ahí.
+ejemplo, "explícame cada comando de git antes de ejecutarlo"), en Claude Code créalas en un
+`CLAUDE.local.md` en la raíz del repo: se lee en cada sesión, pero está en `.gitignore`, no se sube y
+no cambia el agente de los demás. En otra herramienta, usa su configuración personal. Las reglas del
+equipo van en `docs/EQUIPO.md` §11 y en `AGENTS.md`, no ahí.
 
 La primera vez toca el hito **H0** (esqueleto). Su verificación es la prueba final de que todo lo de
 arriba quedó bien:
@@ -306,7 +316,7 @@ Una por hito, siempre igual: `/abrir-sesion`, trabajar, `/cerrar-hito`. Entre se
 
 - Empieza a leer archivos sueltos para orientarse → recuérdale que use `rg` con un símbolo.
 - Se mete con dos hitos a la vez → páralo y que cierre el actual.
-- Propone React, Docker o app nativa → está en la lista prohibida de CLAUDE.md.
+- Propone React, Docker o app nativa → está en la lista prohibida de `AGENTS.md`.
 - Inventa un requisito → que lo anote con `/registrar-decision` y siga con lo que sí está definido.
 - Un hito se alarga más de una sesión → que actualice PROGRESS.md con el punto exacto donde quedó,
   antes de que se le acabe el contexto.

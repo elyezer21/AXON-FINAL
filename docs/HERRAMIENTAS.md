@@ -219,5 +219,5 @@ winget install GitHub.cli
 ## 5. Lo que no se usa
 
 React, Vue, Flutter, React Native, app nativa, JWT, Lombok y Docker en el ambiente de desarrollo
-(ver `CLAUDE.md`). No se descargan drivers de navegador a mano. No se usa `getUserMedia` para la
+(ver `AGENTS.md`). No se descargan drivers de navegador a mano. No se usa `getUserMedia` para la
 cámara.

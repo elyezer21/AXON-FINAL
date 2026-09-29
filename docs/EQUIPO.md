@@ -379,12 +379,22 @@ Qué hacer con los hallazgos de ZAP sobre cabeceras (por ejemplo, CSP) se decide
 
 ---
 
-## 10. Trabajar con Claude Code en equipo
+## 10. Trabajar con agentes de IA en equipo
 
-- **Cada developer usa su propia cuenta.** Las skills, los agentes y los permisos vienen con el
-  repo (`.claude/`), así que todos trabajan igual.
-- **Todas las sesiones son iguales:** `/abrir-sesion`, trabajo en un PB, `/cerrar-hito` y
-  `/abrir-pr`. Entre una sesión y otra, `/clear`.
+- **Cada developer usa su propia cuenta** y la herramienta que prefiera: Claude Code, Codex,
+  Cursor, Copilot u otra.
+- **Las reglas son las mismas para todas:** viven en `AGENTS.md`. Codex, Cursor, Copilot y la
+  mayoría de herramientas lo leen solas; Claude Code lo recibe porque `CLAUDE.md` lo importa. Una
+  regla nueva se escribe en `AGENTS.md`, nunca en `CLAUDE.md`.
+- **Todas las sesiones son iguales:** `abrir-sesion`, trabajo en un PB, `cerrar-hito` y
+  `abrir-pr`. Entre una sesión y otra, se limpia el contexto (`/clear` o una conversación nueva).
+- **Con Claude Code** esos pasos son skills (`/abrir-sesion`…) y agentes, que vienen en `.claude/`.
+- **Con otra herramienta** no hay skills ni agentes, pero los pasos son los mismos: se le pide
+  *"sigue `.claude/skills/abrir-sesion/SKILL.md`"*, y para la revisión de acceso *"revisa el diff
+  siguiendo `.claude/agents/guardian-acceso.md`"*. La tabla "Procedimientos del proyecto" de
+  `AGENTS.md` los lista todos. `.claude/settings.json` no aplica fuera de Claude Code, pero los hooks
+  de git sí (quitan firmas de cualquier herramienta y revisan el autor), siempre que hayas hecho
+  `git config core.hooksPath githooks`.
 - **El agente propone y la persona decide.** Se lee lo que escribe antes de aceptarlo. Si propone
   algo prohibido (React, Docker, JWT, Lombok) o una ruta que busque pacientes, se le frena.
 - **El agente nunca:**
@@ -396,10 +406,10 @@ Qué hacer con los hallazgos de ZAP sobre cabeceras (por ejemplo, CSP) se decide
 - **El autor es la persona.** Los hooks lo garantizan técnicamente. En la defensa, cada quien
   explica su PB: *"lo escribió el agente"* no es respuesta.
 - **Para ahorrar contexto:** una sesión por PB, y abrir solo las capturas del hito.
-- **Preferencias personales:** cada uno puede crear un `CLAUDE.local.md` en la raíz del repo con
-  cómo le gusta trabajar con el agente ("explícame paso a paso", "no me propongas commits"). Claude
-  lo carga junto a `CLAUDE.md`, pero está en `.gitignore`: es solo de esa persona y no afecta al
-  agente de los demás.
+- **Preferencias personales:** cada uno las guarda donde su herramienta las lea sin subirlas al
+  repo. En Claude Code, un `CLAUDE.local.md` en la raíz ("explícame paso a paso", "no me propongas
+  commits"), que está en `.gitignore`; en otras, su configuración personal o global. Nunca en
+  `AGENTS.md`: eso lo leen los agentes de todos.
 
 ---
 
@@ -415,8 +425,8 @@ equipo; se agregan aquí con un PR `varios-…`, con fecha.
 | Una elección entre alternativas técnicas o de producto | `docs/DECISIONES.md` (DEC / P) |
 | Un cambio a un requisito, HU, criterio o CP | `docs/CAMBIOS.md` (CR) |
 | Una regla de cómo trabajamos todos | Aquí |
-| Algo que el agente debe saber en **todas** las sesiones | Además, una línea en `CLAUDE.md` |
-| Una preferencia de una sola persona | Su `CLAUDE.local.md` (no se sube) |
+| Algo que el agente debe saber en **todas** las sesiones | Además, una línea en `AGENTS.md` |
+| Una preferencia de una sola persona | Su `CLAUDE.local.md` o la configuración personal de su herramienta (no se sube) |
 
 **Acuerdos**
 
