@@ -39,12 +39,12 @@ if ! git -C "$RAIZ" show main:README.publico.md > "$TMP/pub/README.md" 2>/dev/nu
 fi
 
 # 3. Comprobaciones que no dependen de que .gitattributes esté bien.
-PROHIBIDOS='(^|/)(docs|\.claude|CLAUDE\.md|PROGRESS\.md|PLAN\.md|INICIO\.md|githooks|scripts|entregas|sprints|\.env)(/|$)'
+PROHIBIDOS='(^|/)(docs|\.claude|CLAUDE\.md|CLAUDE\.local\.md|AGENTS\.md|PROGRESS\.md|PLAN\.md|INICIO\.md|githooks|scripts|entregas|sprints|\.env)(/|$)'
 if (cd "$TMP/pub" && find . -path ./.git -prune -o -print | grep -E "$PROHIBIDOS"); then
   echo "ERROR: la foto trae archivos privados (arriba). Revisa export-ignore en .gitattributes."
   exit 1
 fi
-if grep -r -i -l -E 'co-authored-by|generated with \[?claude' "$TMP/pub" --exclude-dir=.git; then
+if grep -r -i -l -E '^(co-authored-by:|claude-session:|.*generated (with|by) \[?(github )?(claude|codex|copilot|cursor|gemini|chatgpt|openai))' "$TMP/pub" --exclude-dir=.git; then
   echo "ERROR: hay texto de atribución en los archivos de arriba."
   exit 1
 fi

@@ -12,6 +12,8 @@ del Sprint 1. No inventes datos: lo que no puedas comprobar va como `_______` y 
    `docs/DECISIONES.md`, `git log --since=<inicio del sprint> --format="%h %an %s"` en `main`, y,
    si existen, los reportes de pruebas (`target/surefire-reports`, `target/failsafe-reports`) y de
    ZAP (`reportes/`). No abras el docx salvo que el usuario lo pida.
+   Los commits y PR de ramas `varios-…` (y los PR #1 y #2, de antes del acuerdo) son tareas varias:
+   no cuentan como PB, ni en velocidad, ni en trazabilidad (`docs/EQUIPO.md` §11).
 2. **Backlog (2.10):** tabla PB con la columna Estado llena. Un PB es `hecho` solo si está en `main`
    y sus CP pasan.
 3. **Métricas (3.7):** PB completados, puntos completados (velocidad), casos automatizados que

@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 # Quita del mensaje de commit cualquier atribución que no sea el autor.
 # El autor es quien está en `git config user.name/user.email`; nadie más figura.
-# Es la red de seguridad: el ajuste de attribution no siempre se respeta.
+# Es la red de seguridad: el ajuste de attribution no siempre se respeta, y otras
+# herramientas de IA (Codex, Copilot, Cursor…) no leen .claude/settings.json.
 MSG="$1"
 TMP="$(mktemp)"
-grep -v -i -E '^(co-authored-by:|claude-session:|.*generated with \[?claude)' "$MSG" > "$TMP"
+# La herramienta debe ir justo después de "generated with/by" (admite "[" y "GitHub"), para no borrar
+# una línea normal como "Generated with care". Mismo patrón en pre-push y publicar.sh.
+grep -v -i -E '^(co-authored-by:|claude-session:|.*generated (with|by) \[?(github )?(claude|codex|copilot|cursor|gemini|chatgpt|openai))' "$MSG" > "$TMP"
 # borra líneas en blanco sobrantes al final
 sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$TMP" > "$MSG"
 rm -f "$TMP"

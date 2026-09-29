@@ -225,11 +225,12 @@ Qué usa cada rol y cómo: `docs/HERRAMIENTAS.md`.
 
 ## 4. Que el agente no aparezca como colaborador
 
-Por defecto Claude Code firma cada commit con un `Co-Authored-By` y una línea de "Generated with".
-En un trabajo universitario eso no debe aparecer. Hay que hacer dos cosas, porque una sola no basta.
+Por defecto Claude Code firma cada commit con un `Co-Authored-By` y una línea de "Generated with",
+y otras herramientas (Codex, Copilot, Cursor…) pueden hacer algo parecido. En un trabajo
+universitario eso no debe aparecer. Hay que hacer dos cosas, porque una sola no basta.
 
-**Primera: el ajuste.** Ya viene en `.claude/settings.json`, que es del repo y aplica a todos los
-del grupo:
+**Primera: el ajuste, solo para Claude Code.** Ya viene en `.claude/settings.json`, que es del repo
+y aplica a todos los del grupo que usen Claude Code. Las demás herramientas no lo leen:
 
 ```json
 {
@@ -238,9 +239,11 @@ del grupo:
 }
 ```
 
-**Segunda: los hooks.** El ajuste no siempre se respeta cuando el agente arma el mensaje a mano.
-`commit-msg` quita cualquier `Co-Authored-By` o firma antes de que el commit se escriba, y
-`pre-push` rechaza el push si algún commit tiene otro autor que tú:
+**Segunda: los hooks, para cualquier herramienta.** El ajuste no siempre se respeta cuando el
+agente arma el mensaje a mano, y fuera de Claude Code no existe. Los hooks los ejecuta git, no la IA:
+`commit-msg` quita cualquier `Co-Authored-By` o firma "Generated with/by" de Claude, Codex, Copilot,
+Cursor, Gemini o ChatGPT antes de que el commit se escriba, y `pre-push` rechaza el push si algún
+commit tuyo tiene otro autor o una firma:
 
 ```
 git config core.hooksPath githooks
@@ -275,15 +278,25 @@ git branch -D pb-00-prueba
 
 ---
 
-## 5. Primera sesión de Claude Code
+## 5. Primera sesión con el agente
 
-Abre la carpeta del repo en Claude Code y escribe `/abrir-sesion`. Te orienta con `PROGRESS.md` y
-`PLAN.md`, te pregunta qué PB y qué rama, y no toca nada hasta que respondas.
+Las reglas del proyecto están en `AGENTS.md` y las leen todas las herramientas de IA.
+
+**Con Claude Code:** abre la carpeta del repo y escribe `/abrir-sesion`. Te orienta con
+`PROGRESS.md` y `PLAN.md`, te pregunta qué PB y qué rama, y no toca nada hasta que respondas.
+
+**Con Codex, Cursor, Copilot u otra:** abre la carpeta del repo y pídele:
+
+> Lee AGENTS.md y sigue el procedimiento de `.claude/skills/abrir-sesion/SKILL.md`.
+
+Hace lo mismo que `/abrir-sesion`. Para los demás pasos (`cerrar-hito`, `abrir-pr`…), la tabla
+"Procedimientos del proyecto" de `AGENTS.md` dice qué archivo seguir.
 
 **Tus preferencias, opcional.** Si quieres que el agente trabaje contigo de cierta forma (por
-ejemplo, "explícame cada comando de git antes de ejecutarlo"), créalas en un `CLAUDE.local.md` en la
-raíz del repo. Claude lo lee en cada sesión junto a `CLAUDE.md`, pero está en `.gitignore`: no se
-sube y no cambia el agente de los demás. Las reglas del equipo van en `docs/EQUIPO.md` §11, no ahí.
+ejemplo, "explícame cada comando de git antes de ejecutarlo"), en Claude Code créalas en un
+`CLAUDE.local.md` en la raíz del repo: se lee en cada sesión, pero está en `.gitignore`, no se sube y
+no cambia el agente de los demás. En otra herramienta, usa su configuración personal. Las reglas del
+equipo van en `docs/EQUIPO.md` §11 y en `AGENTS.md`, no ahí.
 
 La primera vez toca el hito **H0** (esqueleto). Su verificación es la prueba final de que todo lo de
 arriba quedó bien:
@@ -306,7 +319,7 @@ Una por hito, siempre igual: `/abrir-sesion`, trabajar, `/cerrar-hito`. Entre se
 
 - Empieza a leer archivos sueltos para orientarse → recuérdale que use `rg` con un símbolo.
 - Se mete con dos hitos a la vez → páralo y que cierre el actual.
-- Propone React, Docker o app nativa → está en la lista prohibida de CLAUDE.md.
+- Propone React, Docker o app nativa → está en la lista prohibida de `AGENTS.md`.
 - Inventa un requisito → que lo anote con `/registrar-decision` y siga con lo que sí está definido.
 - Un hito se alarga más de una sesión → que actualice PROGRESS.md con el punto exacto donde quedó,
   antes de que se le acabe el contexto.

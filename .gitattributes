@@ -22,6 +22,7 @@ githooks/* text eol=lf
 /scripts                  export-ignore
 /scripts/**               export-ignore
 /CLAUDE.md              export-ignore
+/AGENTS.md              export-ignore
 /PLAN.md                export-ignore
 /PROGRESS.md            export-ignore
 /INICIO.md              export-ignore

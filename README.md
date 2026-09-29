@@ -20,7 +20,7 @@ Universidad Tecnológica de Panamá, II semestre 2026. Grupo 1SF142.
 | Instalar el entorno por primera vez | [`INICIO.md`](INICIO.md) |
 | Saber qué te toca y cómo se revisa | [`docs/EQUIPO.md`](docs/EQUIPO.md) |
 | Ver en qué quedó el trabajo | [`PROGRESS.md`](PROGRESS.md) y [`PLAN.md`](PLAN.md) |
-| Trabajar con Claude Code | [`CLAUDE.md`](CLAUDE.md) y `/abrir-sesion` |
+| Trabajar con un agente de IA (Claude Code, Codex, Cursor…) | [`AGENTS.md`](AGENTS.md); en Claude Code, `/abrir-sesion` |
 | Qué herramienta usa cada rol | [`docs/HERRAMIENTAS.md`](docs/HERRAMIENTAS.md) |
 
 Especificación: [`docs/ESPEC.md`](docs/ESPEC.md) · Criterios y casos de prueba:
