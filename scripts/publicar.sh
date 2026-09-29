@@ -33,7 +33,7 @@ git -C "$TMP/pub" rm -rq --ignore-unmatch . >/dev/null
 git -C "$RAIZ" archive --format=tar main | tar -x -C "$TMP/pub"
 
 # 3. Comprobaciones que no dependen de que .gitattributes esté bien.
-PROHIBIDOS='(^|/)(\.claude|CLAUDE\.md|PROGRESS\.md|PLAN\.md|INICIO\.md|githooks|scripts|entregas|sprints|\.env)(/|$)'
+PROHIBIDOS='(^|/)(docs|\.claude|CLAUDE\.md|PROGRESS\.md|PLAN\.md|INICIO\.md|githooks|scripts|entregas|sprints|\.env)(/|$)'
 if (cd "$TMP/pub" && find . -path ./.git -prune -o -print | grep -E "$PROHIBIDOS"); then
   echo "ERROR: la foto trae archivos privados (arriba). Revisa export-ignore en .gitattributes."
   exit 1

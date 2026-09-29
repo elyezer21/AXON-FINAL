@@ -19,6 +19,7 @@ Todo lo demás es secundario.
 | `docs/CAMBIOS.md` | Cambios de requisitos (CR-13 en adelante) | Cuando algo cambie un RF, HU, criterio o CP |
 | `docs/sprints/SPRINT-N.md` | Compromiso, registro de sesiones y cierre del sprint | Al cerrar una sesión |
 | `docs/HERRAMIENTAS.md` | Qué usa cada rol y cómo | Cuando falte una herramienta |
+| `docs/EQUIPO.md` | Quién es dueño de qué, orden, revisión cruzada, Definición de Hecho, matriz de RS | Al abrir un PB y antes de abrir un PR |
 | `docs/entregas/` | Documentos entregados de cada sprint (docx) | Solo si el usuario lo pide |
 
 Las capturas son imágenes y cada una cuesta contexto. `PLAN.md` dice cuáles necesita cada hito;
@@ -142,8 +143,9 @@ mvn verify -Pe2e                         # suite Selenium (requiere app corriend
 mvn flyway:migrate                       # migraciones
 ```
 
-Emulador de Android: abrir Chrome dentro del emulador y entrar a `http://10.0.2.2:8080`.
-Esa es la dirección con la que el emulador ve el localhost de la máquina anfitriona.
+AXON es una web adaptable, no una app. Para verla en tamaño de teléfono: modo dispositivo de Chrome
+(F12, `Ctrl+Shift+M`) o un celular en el mismo WiFi. El emulador de Android es opcional y solo para
+probar la PWA en H10: Chrome dentro del emulador en `http://10.0.2.2:8080`.
 
 ---
 

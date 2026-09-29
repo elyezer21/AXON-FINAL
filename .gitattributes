@@ -25,11 +25,7 @@ githooks/* text eol=lf
 /PLAN.md                export-ignore
 /PROGRESS.md            export-ignore
 /INICIO.md              export-ignore
-/docs/entregas                  export-ignore
-/docs/entregas/**               export-ignore
-/docs/sprints                  export-ignore
-/docs/sprints/**               export-ignore
-/docs/BACKLOG.md        export-ignore
-/docs/DECISIONES.md     export-ignore
-/docs/CAMBIOS.md        export-ignore
-/docs/HERRAMIENTAS.md   export-ignore
+# Toda la documentación del desarrollo (especificación, diseño, criterios, sprints,
+# decisiones, entregas) es privada. El público lleva solo README y código.
+/docs                   export-ignore
+/docs/**                export-ignore

@@ -27,7 +27,7 @@ nadie puede trabajar en paralelo.
 | PB-15 | Selenium: CP-01, CP-04 y CP-06 | 8 | Andrés | H6 | |
 
 **Puntos comprometidos:** 68 en el borrador. Es mucho para una semana sin velocidad conocida;
-la Planning debería recortar.
+la Planning debería recortar. Propuesta de 24 puntos y hoja de ruta: `docs/EQUIPO.md` §5.
 
 ## Acciones de la retro anterior
 

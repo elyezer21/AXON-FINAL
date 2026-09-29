@@ -6,8 +6,8 @@ con Spring Boot, PostgreSQL, JUnit y Maven.
 
 - La instalación paso a paso de la base (Java, Maven, PostgreSQL, preparar la base) está en
   `INICIO.md`. Aquí se dice **quién** necesita qué y **cómo se usa**.
-- El plan de trabajo del equipo (ceremonias, reparto, flujo de revisión) va en un documento aparte,
-  todavía pendiente.
+- El plan de trabajo del equipo (quién hace qué, orden, ceremonias, revisión, seguridad) está en
+  `docs/EQUIPO.md`.
 
 ---
 
@@ -18,7 +18,7 @@ con Spring Boot, PostgreSQL, JUnit y Maven.
 | Java 21 (Temurin) | Lenguaje | Developers | Ya |
 | Maven 3.9 | Compilar, dependencias, correr pruebas | Developers | H0 |
 | Spring Boot 3, Thymeleaf, Spring Security, Flyway | La app. **No se instalan**: los baja Maven | Developers | H0 |
-| PostgreSQL 16 + `psql` | Base de datos local | Developers | H0 |
+| PostgreSQL 17 + `psql` | Base de datos local | Developers | H0 |
 | JUnit 5 | Pruebas de servicios | Developers; dueño Andrés | H1 |
 | Selenium 4 | Pruebas de extremo a extremo | Andrés | H6 |
 | Chrome y Firefox | Correr la app y Selenium en dos navegadores (RNF-03) | Todos | Ya |
@@ -30,30 +30,27 @@ con Spring Boot, PostgreSQL, JUnit y Maven.
 | DBeaver | Ver y consultar la base | Justine; opcional el resto | H0 |
 | gitleaks | Detectar secretos antes de publicar | Hernán | Ya |
 | Bitwarden | Compartir claves entre el equipo | Todos | Cuando haya la primera clave |
-| Android Studio (emulador) | Ver la app en un teléfono (RNF-04) | María, Hernán | H2 en adelante |
+| Modo dispositivo de Chrome (F12, `Ctrl+Shift+M`) | Probar la web en tamaño de teléfono (RNF-04) | Todos | H1 en adelante |
+| Android Studio (emulador) | **Opcional.** Un Chrome de celular dentro de la PC, solo para probar la PWA en H10 | Hernán | H10 |
 | GitHub CLI (`gh`) | Abrir PR desde la terminal | Opcional | — |
 
 ---
 
 ## 1. Lo que instalan todos los developers
 
-María, Justine, Andrés y Hernán. En PowerShell (macOS y Linux: ver `INICIO.md`):
+María, Justine, Andrés y Hernán. Java 21, Maven, PostgreSQL 17, Git y `gh` se instalan siguiendo
+`INICIO.md` §1 paso por paso: **Maven no está en winget**, PostgreSQL necesita `--interactive` y hay
+que ajustar `JAVA_HOME` y el PATH, así que no basta con una lista de `winget install`. El resto, en
+PowerShell:
 
 ```powershell
-winget install EclipseAdoptium.Temurin.21.JDK
-winget install Apache.Maven
-winget install PostgreSQL.PostgreSQL.16
-winget install Git.Git
-winget install OpenJS.NodeJS.LTS
 winget install JetBrains.IntelliJIDEA.Community
 winget install Google.Chrome
 winget install Mozilla.Firefox
-npm install -g @anthropic-ai/claude-code
 ```
 
 Si `winget` no encuentra un paquete: `winget search <nombre>` y usa el ID que aparezca. Cierra y
-abre la terminal al terminar. Comprueba con `java -version`, `mvn -version`, `psql --version`,
-`git --version` y `claude --version`.
+abre la terminal al terminar. La comprobación completa está en `INICIO.md` §1.6.
 
 **Claude Code** necesita que cada developer tenga su propia cuenta de Claude. Las skills, agentes y
 permisos del proyecto vienen en `.claude/` al clonar; no hay que configurar nada.
@@ -112,11 +109,12 @@ navegador. Si quiere editar los `.md` con Claude, el entorno de arriba sin Maven
 - Plantillas Thymeleaf en `src/main/resources/templates/`, con las variables CSS y los textos
   **exactos** de `docs/UI.md`.
 - Todo lo que Selenium toca lleva `data-testid="..."` en kebab-case. Coordínalo con Andrés.
-- **Vista móvil:** en Chrome, F12 y luego `Ctrl+Shift+M`. Después, en el emulador (ver Hernán).
+- **Vista móvil (RNF-04):** AXON es una web adaptable, no una app. Se prueba en Chrome con F12 y
+  luego `Ctrl+Shift+M` (modo dispositivo), y de vez en cuando desde un celular real en el mismo WiFi.
 
 ### Justine Hernández · Backend, modelo de datos, permisos
 
-**Herramientas:** PostgreSQL, `psql`, DBeaver (`winget install dbeaver.dbeaver`), Flyway vía
+**Herramientas:** PostgreSQL, `psql`, DBeaver (`winget install DBeaver.DBeaver.Community`), Flyway vía
 Maven, JUnit 5.
 
 - **Migraciones:** en `src/main/resources/db/migration/V<n>__descripcion.sql`. **Una migración ya
@@ -150,13 +148,12 @@ Maven, JUnit 5.
 
 ### Hernán Solano · Seguridad, control de acceso, vista profesional, DevOps
 
-**Herramientas:** OWASP ZAP, gitleaks, GitHub, GitLab, Android Studio y, opcionalmente, `gh`.
+**Herramientas:** OWASP ZAP, gitleaks, GitHub, GitLab y, opcionalmente, `gh`.
 
 ```powershell
 winget install ZAP.ZAP
 winget install Gitleaks.Gitleaks
 winget install GitHub.cli
-winget install Google.AndroidStudio
 ```
 
 - **GitHub (`axon-team`):** en *Settings → Collaborators* se invita a los cuatro. Protección de
@@ -183,7 +180,10 @@ winget install Google.AndroidStudio
   GitHub. Entre el equipo, Bitwarden (`winget install Bitwarden.Bitwarden`).
 - **Publicar el repo público:** `bash scripts/publicar.sh "versión Sprint N"` en simulación, y con
   `--enviar` para publicar. Exige gitleaks.
-- **Emulador:** Chrome dentro del emulador, en `http://10.0.2.2:8080` (`INICIO.md` §6).
+- **PWA en H10 (opcional):** para comprobar que la web se puede agregar a la pantalla de inicio, un
+  celular real en el mismo WiFi o, si no hay, el emulador de Android Studio
+  (`winget install Google.AndroidStudio`, varios GB) con Chrome en `http://10.0.2.2:8080`.
+  Sigue siendo la misma web, no una app nativa.
 - **Revisión de acceso:** el agente `guardian-acceso` revisa todo PR que toque permisos, canje,
   documentos o bitácora, sea de quien sea.
 
@@ -201,7 +201,7 @@ winget install Google.AndroidStudio
 | Usar una clave nueva | El nombre va a `.env.example`, el valor a Bitwarden y a las variables del CI. Nunca al repo |
 | Crear un archivo que no debe ser público | Marcarlo `export-ignore` en `.gitattributes`, en el mismo commit |
 | Cerrar el sprint | `/cerrar-sprint` (María), y después `publicar.sh` (Hernán) |
-| Ver la app en el celular | `INICIO.md` §6 |
+| Probar la web en tamaño de teléfono | Chrome, F12 y `Ctrl+Shift+M`; o un celular en el mismo WiFi (`INICIO.md` §6) |
 
 ---
 
