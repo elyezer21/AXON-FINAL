@@ -64,6 +64,8 @@ bitacora        id · paciente_id · tipo_evento · profesional_id (nulo)
 
 ```
 GET  /                          login del paciente
+GET  /registro                  crear cuenta de paciente (público; HU-13)
+POST /registro
 POST /login
 POST /logout
 GET  /cartilla                  listado agrupado por categoría
@@ -140,6 +142,7 @@ El canje no distingue mayúsculas ni exige el guion.
 | RF-14 | Permitir el acceso de emergencia con motivo declarado y notificación |
 | RF-15 | Permitir al profesional solicitar la ampliación del alcance |
 | RF-16 | Usar únicamente datos sintéticos |
+| RF-17 | Permitir a la paciente crear su cuenta con cédula, nombre y clave, sin abrir sesión al crearla (HU-13, CR-14) |
 
 ---
 
@@ -167,10 +170,10 @@ El canje no distingue mayúsculas ni exige el guion.
 
 ## 7. Pantallas
 
-Doce vistas del paciente y siete del profesional. El diseño completo está en el PDF del equipo;
+Trece vistas del paciente (con el registro, CR-14) y siete del profesional. El diseño completo está en el PDF del equipo;
 lo esencial para implementar:
 
-**Paciente.** Login · Cartilla · Detalle de registro (con foto o con PDF) · Detalle con documento
+**Paciente.** Login · Registro · Cartilla · Detalle de registro (con foto o con PDF) · Detalle con documento
 que no carga · Detalle sin documento · Agregar · Compartir · Código generado · Permisos ·
 Emergencia · Actividad.
 

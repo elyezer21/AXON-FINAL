@@ -85,6 +85,34 @@ Separado por una línea de puntos, abajo:
 
 Botón secundario `Entrar como profesional`.
 
+### 01b · Registro (CR-14, DEC-16; el diseño v4 no lo trae)
+
+Misma estructura y hero oscuro que el login del paciente; a la derecha, el formulario. Se compone con
+los campos, botones y avisos que ya existen en `axon.css`. **Textos provisionales** (P-07, P-15).
+
+> **Crear cuenta**
+> Con tu cédula y una clave para AXON.
+
+Campos: `cédula`, `nombre`, `clave`, `repite tu clave`. Botón `Crear mi cuenta`. Debajo:
+`¿Ya tienes cuenta? Entrar`, que vuelve al login.
+
+Errores: cada uno **nombra el dato**, nunca «campos obligatorios». Ejemplos: `Falta tu cédula.` ·
+`La cédula no tiene el formato 8-912-2043.` · `Falta tu nombre.` ·
+`La clave debe tener al menos 8 caracteres.` · `Las dos claves no coinciden.`
+Agregados en H1b, también provisionales: `Falta tu clave.` · `Falta repetir tu clave.` ·
+`La clave no puede ser tu cédula.` · `La clave es demasiado larga.` (más de 72 bytes, el tope de
+BCrypt) · `El nombre puede tener hasta 120 caracteres.` Un mensaje por dato: si falta, no se agrega
+el de formato.
+
+Cédula que ya tiene cuenta, sin confirmarlo:
+
+> No pudimos crear la cuenta con esos datos. Si ya te registraste, entra con tu cédula y tu clave.
+
+Al crearla, va al login con un aviso: `Tu cuenta está lista. Entra con tu cédula y tu clave.`
+
+`data-testid`: `campo-cedula`, `campo-nombre`, `campo-clave`, `campo-clave-confirmar`,
+`boton-crear-cuenta`, `enlace-entrar`, `alerta-registro`, `aviso-cuenta-creada`.
+
 ### 02 · Mi cartilla
 
 Título `Mi cartilla` con el conteo a la derecha: `7 registros`.

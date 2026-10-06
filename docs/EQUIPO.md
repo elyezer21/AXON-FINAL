@@ -137,6 +137,9 @@ en la redacción del docx. El docx ya declara el riesgo de que la facilitación 
   pedirle el número (§9).
 - **PB-02 · login paciente (H1).** Pantalla 01, login por cédula, claves con BCrypt (RS-11), sesión
   que expira y registro de intentos fallidos (P-14).
+- **PB-20 · registro de paciente (H1b), propuesta de responsable.** CR-14: `GET|POST /registro`, pantalla
+  01b de `UI.md`, cédula única, clave con BCrypt, va al login con aviso sin abrir sesión y mensaje
+  neutro si la cédula existe (CP-17, CP-18). Reglas del formulario: P-15.
 - **PB-09 · permisos (H3).** Pantallas 09 y 10, el generador de códigos con el alfabeto de
   `ESPEC.md` §4 (CP-16), y la vigencia calculada al vuelo, nunca guardada como "vencido" por un job.
 - Todas las consultas del paciente filtran por el paciente de la sesión. Un registro ajeno
@@ -330,10 +333,10 @@ Calendario semanal *(propuesta; ajustar a los horarios del grupo)*:
 | RS-08 | La ficha de emergencia expone solo lo definido | María (deseable) | H9 | CP-13 |
 | RS-09 | Emergencia con motivo y notificación | Hernán (deseable) | H9 | CP-14 |
 | RS-10 | HTTPS/TLS donde el despliegue lo permita | Hernán | H10 | Se declara: el ambiente local es HTTP |
-| RS-11 | Contraseñas con BCrypt | Justine | H1 | Prueba de servicio: la clave guardada empieza con `$2` |
+| RS-11 | Contraseñas con BCrypt | Justine | H1, H1b | Prueba de servicio: la clave guardada empieza con `$2`; también la del registro (CP-18) |
 | RS-12 | Validación de entrada en todas las rutas | Cada dueño en sus formularios | Todos | Bean Validation, consultas parametrizadas, ZAP |
 | RS-13 | Documentos sin dirección adivinable | María (visor) + Justine (almacén) | H2 | CP-15 |
-| RS-14 | Sin rutas de búsqueda ni listado de pacientes | Todos; verifica Hernán | Todos | Guardián en cada PR; `rg` sobre las rutas |
+| RS-14 | Sin rutas de búsqueda ni listado de pacientes | Todos; verifica Hernán | Todos | Guardián en cada PR; `rg` sobre las rutas. El registro no confirma qué cédulas existen (CP-18) |
 | RS-15 | Solo datos sintéticos | Andrés | H1 | Revisión del conjunto de datos |
 
 ### Lo que nadie desactiva

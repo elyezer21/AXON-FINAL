@@ -27,6 +27,8 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
 | P-11 | CI: el código vive en GitHub y la rúbrica evalúa GitLab CI. Propuesta: espejo GitHub → GitLab con una GitHub Action y `.gitlab-ci.yml` corriendo en GitLab. Además, los runners de GitLab.com ejecutan en imágenes Docker: ¿choca con "Docker excluido"? (la exclusión era del ambiente de desarrollo) | H6 | Hernán |
 | P-12 | Proteger `main` en `axon-team`: GitHub Free no protege ramas de repos privados. Opción: GitHub Pro gratis con el Student Developer Pack de la cuenta dueña | Trabajo en paralelo | Hernán |
 | P-13 | La retro del Sprint 1 compromete "carga de registros" (PB-05, HU-03) para el Sprint 2, pero `PLAN.md` la deja para la fase 2 (H7). ¿Se adelanta H7 o se ajusta el compromiso del sprint? | Planificación Sprint 2 | PO + SM |
+| P-15 | Reglas del registro de paciente (HU-13): formato aceptado de la cédula (propuesta: `8-912-2043`, provincia-tomo-asiento, sin validar contra el Registro Civil), largo mínimo y reglas de la clave (propuesta: 8 caracteres, distinta de la cédula) y si se limita la cantidad de registros por origen. H1b aplicó las propuestas como provisionales (DEC-17); falta decidir cédulas `E-`, `N-`, `PE-` | H1b | Justine + Hernán |
+| P-16 | Cómo se entera la vista del profesional de que el permiso se revocó o venció (DEC-19): consulta periódica a una ruta que solo devuelve el estado (propuesta: cada 5 s, con JS externo por la CSP) o Server-Sent Events. Y el texto que ve al cortarse, que `UI.md` no tiene | H4 | Hernán |
 
 ---
 
@@ -106,7 +108,7 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
 - **Consecuencia:** "Entrar con huella" y "Cambiar de sesión" del diseño no se implementan
   (UI.md §4, pantalla 14: la huella queda fuera del MVP; el cambio de sesión es de demostración).
 
-### DEC-12 · 2026-09-28 · El registro de cuentas queda fuera del alcance; el botón avisa
+### DEC-12 · 2026-09-28 · El registro de cuentas queda fuera del alcance; el botón avisa (para el paciente, reemplazada por DEC-16)
 - **Contexto:** ESPEC §8 siembra las cuentas y ninguna HU cubre registrarse. Sin embargo, un login
   sin "registrarse" parece un hueco a quien lo prueba. ESPEC §9 (pregunta 4) ya deja fuera la
   verificación de idoneidad.
@@ -145,3 +147,47 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
   provisional: PB-13 lo reemplaza por su migración de datos y sus archivos, y H2 los sirve.
 - **Descartado:** generar aquí imágenes y PDF de relleno (pisa PB-13 y T-03) y aplazar todo H1.
 - **Consecuencia:** hasta H2, abrir un documento no es posible; no hay pantalla que lo intente.
+
+### DEC-16 · 2026-09-29 · El registro de cuenta del paciente entra al alcance (reemplaza DEC-12 para el paciente)
+- **Contexto:** el Sprint 1 no incluyó registrarse; las cuentas eran sembradas (ESPEC §8). Hernán
+  decidió que el paciente sí debe poder crear su cuenta.
+- **Decisión:** nueva HU-13 y RF-17, PB-20 de 5 puntos provisionales, hito H1b, Sprint 2, fase 1. Tras
+  registrarse la paciente va al login con un aviso y entra con su cédula y su clave: la cuenta se crea
+  sin abrir sesión. Si la cédula ya tiene cuenta, el mensaje es neutro y no confirma que existe (RS-14).
+  El botón "Registrarme" del login del paciente deja de mostrar el aviso de fuera de alcance.
+- **Sigue igual (DEC-12):** el profesional no se registra; sus cuentas se cargan a mano y la
+  verificación de la idoneidad queda fuera (ESPEC §9, pregunta 4).
+- **Pendiente:** las reglas del formulario, en P-15. La recuperación de cuenta sigue en P-03.
+- **Consecuencia:** CR-14. El diseño v4 no trae la pantalla: se compone con los elementos del login.
+
+### DEC-17 · 2026-10-05 · H1b aplica las propuestas de P-15 como reglas provisionales
+- **Contexto:** P-15 sigue abierta y `PLAN.md` (H1b) manda usar sus propuestas mientras tanto.
+- **Decisión:** cédula provincia-tomo-asiento con provincia 1 a 13; clave de al menos 8 caracteres,
+  distinta de la cédula y de hasta 72 bytes (tope de BCrypt); un mensaje por dato; la cédula repetida
+  deja el formulario con el mensaje neutro; una paciente con sesión en `/registro` vuelve a su
+  cartilla; sin límite de registros por origen.
+- **Descartado:** validar contra el Registro Civil y aceptar `E-`, `N-` o `PE-` sin regla definida.
+- **Riesgo aceptado (guardián, REVISAR):** el texto es neutro, pero el resultado no: una cédula nueva
+  va al login y una repetida se queda en el formulario, así que se puede saber si una cédula tiene
+  cuenta, y alguien puede registrar la cédula de otra persona antes que ella. No da acceso a datos.
+  Sin verificar a la persona por otra vía no se evita del todo; lo acota el límite por origen de P-15.
+- **Consecuencia:** los textos agregados están en `UI.md` 01b. Si P-15 cambia, se tocan
+  `RegistrationForm` y `RegistrationController`.
+
+### DEC-18 · 2026-10-05 · La demo en vivo corre en una laptop con el hotspot de un celular
+- **Contexto:** el recorrido de aceptación se va a mostrar en vivo, con paciente y profesional en
+  dispositivos distintos. `PLAN.md` no decía cómo.
+- **Decisión:** Hernán decidió que AXON corre en una laptop (Maven y Postgres locales) conectada al
+  hotspot de un celular; los demás dispositivos entran por `http://<IP-de-la-laptop>:8081`.
+- **Descartado:** servidor público (Docker excluido y `deploy-test` sin destino, P-11), router propio
+  y el WiFi de la universidad, que suele aislar los dispositivos entre sí.
+- **Consecuencia:** permitir Java en el firewall de Windows y escribir una guía de demo (tarea
+  `varios-`). Por IP local no hay HTTPS: la PWA de H10 no se instala así.
+
+### DEC-19 · 2026-10-05 · La vista del profesional se actualiza sola al revocarse o vencer el permiso
+- **Contexto:** el recorrido decía "la Dra. Rivera recarga y ya no ve nada". Para la demo en vivo
+  (DEC-18), Hernán decidió que se vea sin recargar.
+- **Decisión:** la vista de consulta deja de mostrar la cartilla sola cuando el permiso se revoca o
+  vence. El servidor sigue decidiendo: cada solicitud vuelve a validar el permiso.
+- **Pendiente:** el mecanismo y el texto, en P-16.
+- **Consecuencia:** CR-15.

@@ -8,7 +8,7 @@ verificación en verde) · `recortado`. Un PB solo pasa a `hecho` cuando todos s
 
 Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITERIOS.md`.
 
-## Núcleo · 91 puntos
+## Núcleo · 96 puntos
 
 | ID | Ítem | Relación | Pts | Responsable | Hito | CP | Sprint | Estado |
 |---|---|---|---|---|---|---|---|---|
@@ -28,6 +28,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | PB-14 | Repositorio y pipeline de compilación y pruebas | RNF-10 | 5 | Hernán | H6 | — | 2 | en curso |
 | PB-15 | Suite de pruebas de extremo a extremo con Selenium | Técnico | 8 | Andrés | H6 | CP-01…CP-12 | 2 | pendiente |
 | PB-16 | Etapa de análisis dinámico con OWASP ZAP | Técnico | 5 | Hernán | H10 | ZAP baseline | 2 | pendiente |
+| PB-20 | Registro de cuenta del paciente (CR-14) | HU-13, RF-17 | 5 (provisional) | equipo (sesión conjunta) | H1b | CP-17, CP-18 | 2 | en revisión |
 
 ## Deseable · 16 puntos
 
@@ -45,3 +46,5 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 - Estimaciones preliminares; se recalibran con Planning Poker en el Sprint 2 (acción 2 de la retro).
 - PB-13 está `en curso`: H1 dejó un sembrado provisional en el perfil `dev` (registros como metadatos).
   Faltan la migración de datos, los archivos de ejemplo con marca "SINTÉTICO" y `semilla/` (DEC-15).
+- PB-20 entra por CR-14 / DEC-16 (2026-09-29): el Sprint 1 no incluía registrarse. Puntos provisionales
+  hasta el Planning Poker; reglas del formulario en P-15. El registro del profesional sigue fuera (DEC-12).

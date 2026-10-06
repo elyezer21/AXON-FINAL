@@ -74,6 +74,35 @@ Las dos pantallas se ven distintas: la del profesional usa el fondo oscuro `--pr
 
 ---
 
+## H1b · Registro de paciente · HU-13 (CR-14)
+
+Sin captura: el diseño v4 no trae esta pantalla (DEC-16). Se compone con los elementos del login del
+paciente (`docs/UI.md`, pantalla 01b). No es una de las cinco historias de la meta; se hace antes
+que H2 porque es identidad y porque sin él la app no se prueba con un usuario propio.
+
+`GET /registro` y `POST /registro`, públicos. Cédula, nombre, clave y confirmación; validación en
+servidor; clave con BCrypt (`PasswordEncoder` que ya existe); cédula única. Al terminar redirige al
+login con un aviso de cuenta creada, sin abrir sesión. Cédula repetida: mensaje neutro. El botón
+"Registrarme" del login del paciente lleva a `/registro`; el del profesional sigue con el aviso de
+fuera de alcance (DEC-12). Las reglas del formulario están en P-15: hasta resolverlas, se usan las
+propuestas que ahí se listan y se anotan como provisionales.
+
+**Verificación**
+
+```
+mvn clean test
+```
+
+- Registrar una cédula nueva crea la cuenta, redirige al login con aviso y no abre sesión.
+- Entrar con esa cuenta lleva a una cartilla vacía y a nada de otra paciente.
+- Cédula repetida devuelve un aviso neutro que no confirma que la cédula existe.
+- Cada dato faltante o inválido se nombra en el mensaje.
+- En la base la clave está con BCrypt y no aparece en respuesta ni log.
+- Un profesional autenticado en `/registro` no crea cuentas (403).
+- No hay ruta que registre profesionales.
+
+---
+
 ## H2 · Cartilla · HU-04
 
 Pantallas: `02-cartilla.png`, `03-registro-foto.png`, `04-registro-pdf.png`,
@@ -126,7 +155,8 @@ Pantallas: `15-canjear.png`, `16-codigo-invalido.png`, `17-consulta.png`, `18-fu
 Canje del código, vinculación al profesional autenticado, vista con las categorías autorizadas.
 Tres mensajes distintos para inválido, vencido y revocado. Denegación explicada al pedir una
 categoría fuera del alcance, con el botón de solicitar ampliación. Aviso de que la cartilla no es un
-expediente completo.
+expediente completo. La consulta abierta se vacía sola si el permiso se revoca o vence (CR-15,
+DEC-19); el mecanismo se decide antes de empezar (P-16).
 
 **Verificación**
 
@@ -135,6 +165,7 @@ expediente completo.
 - Canjear un código ya canjeado por otro profesional se rechaza.
 - Cada consulta y cada denegación deja su evento en la bitácora.
 - Los tres mensajes de código inválido son distintos entre sí.
+- Con la consulta abierta en otro dispositivo, revocar el permiso la vacía sin recargar.
 
 ---
 
@@ -180,7 +211,7 @@ Review:
 5. Canjea el código y ve medicamentos y alergias.
 6. Pide vacunas y recibe la denegación explicada.
 7. Ana revoca el permiso.
-8. La Dra. Rivera recarga y ya no ve nada.
+8. Sin que la Dra. Rivera recargue, su pantalla deja de mostrar la cartilla (CR-15).
 9. Ana abre Actividad y encuentra los cinco eventos, incluido el denegado.
 
 ---

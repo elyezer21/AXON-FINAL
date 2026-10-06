@@ -11,6 +11,8 @@ public interface PatientRepository extends Repository<Patient, Long> {
 
     Optional<Patient> findByCedula(String cedula);
 
+    boolean existsByCedula(String cedula);
+
     Patient save(Patient patient);
 
     long count();
