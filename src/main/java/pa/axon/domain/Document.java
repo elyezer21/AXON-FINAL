@@ -47,8 +47,16 @@ public class Document {
         return recordId;
     }
 
+    public String getOriginalName() {
+        return originalName;
+    }
+
     public String getMimeType() {
         return mimeType;
+    }
+
+    public UUID getStoragePath() {
+        return storagePath;
     }
 
     public boolean isPdf() {

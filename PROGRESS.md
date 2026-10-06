@@ -8,7 +8,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 3 (`docs/sprints/SPRINT-3.md`; el 2 se presentó el 1 de octubre). **Hito actual:** H2, sin empezar.
+**Sprint actual:** 3 (`docs/sprints/SPRINT-3.md`; el 2 se presentó el 1 de octubre). **Hito actual:** H2, en revisión (rama `pb-07-cartilla`); sigue H3.
 
 | Hito | Estado | Commit |
 |---|---|---|
@@ -16,7 +16,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H0 Esqueleto | hecho, en `main` (PR #5) | ver `git log` |
 | H1 Identidad | hecho, en `main` (PR #5); falta Selenium de CP-01 y CP-03 (H6); archivos de ejemplo aplazados a PB-13 (DEC-15) | ver `git log` |
 | H1b Registro de paciente | hecho, en `main` (PR #6); falta Selenium de CP-17 (H6); reglas provisionales (DEC-17, P-15) | ver `git log` |
-| H2 Cartilla | pendiente | |
+| H2 Cartilla | hecho, en revisión (rama `pb-07-cartilla`); falta Selenium de CP-05 y CP-06 (H6); archivos de ejemplo pendientes de PB-13 | ver `git log` |
 | H3 Permisos | pendiente | |
 | H4 Canje y consulta | pendiente | |
 | H5 Bitácora | pendiente | |
@@ -41,8 +41,15 @@ El 2026-10-05 (Sprint 3) quedó H1b, en `main` por el PR #6:
 - Decididos para más adelante: demo en vivo con hotspot (DEC-18) y consulta del profesional que se
   vacía sola al revocar (DEC-19, CR-15; mecanismo en P-16, antes de H4).
 
-**Lo próximo:** H2 (Cartilla): detalle, visor y `/documento/{id}`. PB-13 trae los archivos de ejemplo.
-Antes de H3, P-13 y la decisión del reloj inyectable. Siguen abiertas P-05 (clave del Dr. Solís) y P-15.
+El 2026-10-06 (Sprint 3) quedó H2, en la rama `pb-07-cartilla` (PB-07 y PB-06):
+- Cada registro abre `/cartilla/{id}`; `/documento/{uuid}` sirve el archivo solo a su dueña. Ajeno,
+  inexistente, mal formado o borrado del disco: el mismo 404 (DEC-21). Solo PDF, JPEG, PNG y WebP.
+- Visor con cargando, error con reintento y sin documento (DEC-22). Etiqueta con documento de borde sólido.
+- El sembrado copia `src/main/resources/semilla/` al almacén, pero esa carpeta aún no existe (PB-13).
+- 62 pruebas en verde; verificación de `PLAN.md` hecha contra Postgres con archivos puestos a mano.
+
+**Lo próximo:** PR de H2 y luego H3 (Permisos). Antes de H3, P-13 y la decisión del reloj inyectable.
+Abiertas: P-05, P-15, y para María P-08 (etiqueta) y P-17 (paginación del PDF).
 
 ---
 
@@ -59,3 +66,7 @@ Antes de H3, P-13 y la decisión del reloj inyectable. Siguen abiertas P-05 (cla
 - Del guardián (H1b): limitar los registros por origen antes de cerrar P-15 (patrón de
   `LoginAttemptService`). El resultado del registro revela si una cédula tiene cuenta (DEC-17).
 - Guía de la demo en vivo (DEC-18): hotspot, firewall, IP y qué dispositivo hace cada rol. Tarea `varios-`.
+- H2: sin archivos en `semilla/` (PB-13) los documentos de Ana muestran «El documento no cargó», y una base
+  ya sembrada no los copia: hay que vaciarla y volver a sembrar. CP-05 y CP-06 Selenium en H6.
+- H2: las consultas por dueña (`findByIdAndPatientId`, `findOwned`) no tienen prueba contra Postgres; hoy
+  las cubren MockMvc y la prueba a mano. Fotografiar, Corregir y Eliminar están deshabilitados hasta H7 y H8.

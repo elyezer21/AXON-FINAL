@@ -170,7 +170,7 @@ h1, h2, p { margin: 0; }
 }
 .chip .icon { font-size: 15px; }
 /* La procedencia se distingue por el trazo, no solo por el color (ESPEC §7). */
-.chip-doc { background: var(--primary-tint); color: var(--primary-ink); }
+.chip-doc { background: var(--primary-tint); color: var(--primary-ink); border: 1px solid oklch(0.8 0.06 215); padding: 3px 10px 3px 7px; }
 .chip-dicho { border: 1px dashed oklch(0.72 0.02 215); color: var(--muted); font-style: italic; padding: 3px 10px 3px 7px; }
 .chip-dicho .icon { font-style: normal; }
 
@@ -356,6 +356,7 @@ a.record:hover { background: var(--surface-soft); color: var(--ink); }
 .record-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .record-title { font-size: 17px; font-weight: 600; line-height: 1.25; }
 .record-meta { font-size: 13.5px; color: oklch(0.5 0.025 215); line-height: 1.35; }
+.record-go { color: var(--muted-2); font-size: 22px; flex: none; }
 
 .empty { padding: clamp(24px, 5vw, 56px); border-radius: 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
 .empty-art { flex: 1 1 260px; height: 240px; border-radius: 18px; background: oklch(0.955 0.02 175); display: flex; align-items: center; justify-content: center; }
@@ -374,6 +375,54 @@ a.record:hover { background: var(--surface-soft); color: var(--ink); }
 .pending strong { display: block; font-size: 17px; margin-bottom: 4px; }
 .pending span { font-size: 15px; line-height: 1.5; color: oklch(0.45 0.025 215); }
 
+
+/* ---------- Detalle del registro y visor (pantallas 03 a 06) ---------- */
+.back-link {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  padding: 0 10px 0 4px; margin: -8px 0 -14px; border-radius: 10px;
+  font-size: 15px; font-weight: 600; color: oklch(0.42 0.03 215); text-decoration: none;
+}
+.back-link:hover { background: var(--hover); color: oklch(0.42 0.03 215); }
+.detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(20px, 3vw, 36px); align-items: start; }
+.viewer { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.viewer [hidden] { display: none; }
+.viewer-state {
+  min-height: clamp(280px, 40vw, 440px); border-radius: 14px; background: oklch(0.965 0.012 178);
+  padding: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; text-align: center; color: oklch(0.5 0.025 215); font-size: 14.5px;
+}
+.viewer-state > .icon { font-size: 28px; }
+.viewer-state .disc {
+  width: 52px; height: 52px; border-radius: 50%; background: var(--surface); color: oklch(0.5 0.03 215);
+  display: flex; align-items: center; justify-content: center;
+}
+.viewer-state .disc .icon { font-size: 26px; }
+.viewer-state strong { font-size: 18px; font-weight: 700; color: var(--ink); }
+.viewer-state p { font-size: 15px; line-height: 1.5; color: oklch(0.45 0.025 215); max-width: 320px; text-wrap: pretty; }
+/* Sin documento: el mismo trazo punteado que la etiqueta de lo autodeclarado (ESPEC §7). */
+.viewer-empty { background: transparent; border: 1.5px dashed oklch(0.8 0.02 200); }
+.viewer-empty .disc { background: oklch(0.965 0.012 178); }
+.viewer-doc img, .viewer-doc iframe {
+  display: block; width: 100%; border: 0; border-radius: 14px; background: oklch(0.93 0.025 175);
+}
+.viewer-doc img { height: clamp(280px, 40vw, 440px); object-fit: contain; }
+.viewer-doc iframe { height: clamp(380px, 60vw, 640px); background: oklch(0.955 0.012 200); }
+.viewer-caption { display: inline-flex; align-items: center; gap: 6px; padding: 0 4px; font-size: 13.5px; font-weight: 600; color: oklch(0.42 0.03 215); }
+.viewer-caption .icon { font-size: 18px; }
+.detail-body { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.detail-head { display: flex; flex-direction: column; gap: 10px; }
+.detail-title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(34px, 4.5vw, 48px); line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
+.detail-note { font-size: 17.5px; line-height: 1.45; color: oklch(0.4 0.03 215); }
+.fields { border-radius: 18px; padding: 4px 18px; margin: 0; }
+.field-row { display: flex; align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1px solid oklch(0.94 0.008 190); }
+.field-row:last-child { border-bottom: 0; }
+.field-row dt { width: 104px; flex: none; font-size: 13.5px; color: var(--muted-2); }
+.field-row dd { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.4; min-width: 0; }
+.detail-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-sm { min-height: 46px; padding: 0 16px 0 12px; border-radius: 12px; font-size: 14.5px; }
+.btn-sm .icon { font-size: 20px; }
+.btn-danger-ghost { border-color: oklch(0.9 0.04 25); color: var(--danger-ink); }
+.btn-danger-ghost:hover { background: oklch(0.975 0.015 25); color: var(--danger-ink); }
 /* ---------- Marco del profesional ---------- */
 .pro-app { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
 .pro-top {

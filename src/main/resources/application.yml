@@ -27,3 +27,6 @@ server:
 
 axon:
   version: '@project.version@'
+  # Carpeta de los documentos, fuera de /static: solo salen por /documento/{id} (RS-13).
+  almacen:
+    dir: ${AXON_ALMACEN_DIR:almacen}
