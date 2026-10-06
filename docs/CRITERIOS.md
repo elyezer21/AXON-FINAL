@@ -94,6 +94,8 @@ Las historias marcadas **FASE 1** son las que tienen que quedar funcionando en e
 3. Los estados activo, vencido y revocado se distinguen por marca y trazo, no solo por color.
 4. La revocación queda registrada.
 5. El historial de consultas anteriores no se elimina.
+6. Si el profesional tiene la consulta abierta, deja de ver la cartilla sin recargar la página
+   (CR-15). El corte lo decide el servidor; la pantalla solo se entera.
 
 ---
 
@@ -150,15 +152,34 @@ Las historias marcadas **FASE 1** son las que tienen que quedar funcionando en e
    notificación.
 6. Abrir la ficha no habilita el resto de la cartilla.
 
+## HU-13 · Crear mi cuenta · FASE 1 (CR-14)
+
+> Como paciente, quiero crear mi propia cuenta con mi cédula y una clave, para empezar a guardar mi
+> cartilla sin depender de que alguien más me registre.
+
+1. El formulario pide cédula, nombre y clave (con confirmación). Un dato faltante o inválido se
+   nombra en el mensaje, nunca "campos obligatorios".
+2. La validación se hace en el servidor; el navegador solo la anticipa.
+3. La clave se guarda con BCrypt. Ni la clave ni su hash aparecen en la respuesta ni en el log.
+4. Si la cédula ya tiene cuenta, el mensaje es neutro y no confirma que existe.
+5. Al terminar, la paciente llega al login con un aviso de cuenta creada. Crear la cuenta no abre
+   sesión.
+6. La cuenta nueva entra por la misma puerta que las demás y su cartilla empieza vacía; no ve nada
+   de otra paciente.
+7. Un profesional autenticado no puede usar el registro para crear una cuenta de paciente.
+8. No existe registro de profesionales: el botón del login profesional sigue avisando que queda
+   fuera del alcance (DEC-12).
+
 ---
 
 # Casos de prueba
 
 La numeración CP-01 a CP-14 es la de la sección 3.4 del documento del Sprint 1, que manda
-(`docs/DECISIONES.md`, DEC-03). CP-15 y CP-16 se agregaron en el Sprint 2 (`docs/CAMBIOS.md`, CR-13).
+(`docs/DECISIONES.md`, DEC-03). CP-15 y CP-16 se agregaron en el Sprint 2 (`docs/CAMBIOS.md`, CR-13);
+CP-17 y CP-18 también son del Sprint 2 (`docs/CAMBIOS.md`, CR-14).
 
 Los de **fase 1** son los que el hito H6 tiene que dejar automatizados: CP-01, 02, 03, 05, 06, 08,
-09, 10, 11, 12, 15 y 16. En fase 1, CP-05 se verifica con un registro sembrado sin documento; la
+09, 10, 11, 12, 15, 16, 17 y 18. En fase 1, CP-05 se verifica con un registro sembrado sin documento; la
 parte de crearlo sin documento llega con H7.
 
 | ID | Qué verifica | HU | Tipo | Fase · Hito |
@@ -173,12 +194,14 @@ parte de crearlo sin documento llega con H7.
 | CP-08 | Creación de permiso con alcance y vigencia, y código válido | HU-07 | Selenium | 1 · H3 |
 | CP-09 | Canje del código y vista limitada al alcance autorizado | HU-08 | Selenium | 1 · H4 |
 | CP-10 | Una categoría fuera del permiso se deniega, se explica y queda registrada | HU-08 | Selenium | 1 · H4 |
-| CP-11 | Un permiso revocado deja de funcionar de inmediato | HU-09 | Selenium | 1 · H3 |
+| CP-11 | Un permiso revocado deja de funcionar de inmediato, y la consulta que el profesional tenía abierta se vacía sola (CR-15) | HU-09 | Selenium | 1 · H3, H4 |
 | CP-12 | La bitácora no se puede editar desde la interfaz | HU-10 | Selenium | 1 · H5 |
 | CP-13 | Una ficha de emergencia vacía no expone ningún dato | HU-06 | Servicios | 2 · H9 |
 | CP-14 | El acceso de emergencia exige motivo y genera notificación | HU-12 | Selenium | 2 · H9 |
 | CP-15 | Adivinar la dirección de un documento devuelve 404 | HU-04, HU-11 | Servicios | 1 · H2 |
 | CP-16 | El generador nunca produce I, O, 0, 1, 5 ni 8 en diez mil códigos | HU-07 | Servicios | 1 · H3 |
+| CP-17 | Registro de la paciente: cuenta creada, va al login con aviso, entra con la clave y su cartilla está vacía; datos inválidos se nombran | HU-13 | Selenium | 1 · H1b |
+| CP-18 | El registro guarda la clave con BCrypt, rechaza cédula repetida sin confirmarla y un profesional no puede usarlo | HU-13 | Servicios | 1 · H1b |
 
 **CP-09 tiene una condición que no se ve en pantalla:** hay que comprobar que las categorías no
 autorizadas tampoco viajan en el HTML servido. Se verifica sobre la respuesta cruda, no sobre lo que

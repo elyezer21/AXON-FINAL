@@ -32,6 +32,7 @@ import pa.axon.domain.CartillaService.GrupoVista;
 import pa.axon.domain.CartillaService.RegistroVista;
 import pa.axon.domain.Category;
 import pa.axon.domain.Patient;
+import pa.axon.domain.PatientRegistrationService;
 import pa.axon.domain.PatientRepository;
 import pa.axon.domain.Professional;
 import pa.axon.domain.ProfessionalRepository;
@@ -66,6 +67,9 @@ class AccessControlTest {
 
     @MockitoBean
     LoginAttemptService attempts;
+
+    @MockitoBean
+    PatientRegistrationService registration;
 
     AxonUser ana = AxonUser.patient(1L, "8-912-2043", "Ana Cedeño", "x");
     AxonUser rivera = AxonUser.professional(1L, "MED-4471", "Dra. Rivera", "Clínica del Este", "x");
@@ -144,28 +148,32 @@ class AccessControlTest {
     }
 
     @Test
-    void ambosLoginsOfrecenRegistrarseYElAvisoDiceQueEstaFueraDelAlcance() throws Exception {
-        for (String puerta : List.of("/", "/pro")) {
-            mvc.perform(get(puerta))
-                    .andExpect(status().isOk())
-                    .andExpect(content().string(containsString("data-testid=\"boton-registrarse\"")))
-                    .andExpect(content().string(containsString("data-testid=\"dialogo-fuera-de-alcance\"")))
-                    .andExpect(content().string(containsString("El registro está fuera del alcance")));
-        }
+    void elLoginProfesionalOfreceRegistrarseYElAvisoDiceQueEstaFueraDelAlcance() throws Exception {
         mvc.perform(get("/pro"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("data-testid=\"boton-registrarse\"")))
+                .andExpect(content().string(containsString("data-testid=\"dialogo-fuera-de-alcance\"")))
+                .andExpect(content().string(containsString("El registro está fuera del alcance")))
                 .andExpect(content().string(containsString("verificación de la idoneidad")));
+    }
+
+    @Test
+    void elLoginDelPacienteLlevaAlRegistroSinAvisoDeFueraDeAlcance() throws Exception {
+        // DEC-16 reemplaza a DEC-12 para la paciente.
+        mvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("href=\"/registro\" data-testid=\"boton-registrarse\"")))
+                .andExpect(content().string(not(containsString("dialogo-fuera-de-alcance"))));
     }
 
     @Test
     void elAvisoDeRegistroNoVaDentroDelFormularioDeLogin() throws Exception {
         // HTML no admite formularios anidados: dentro del login, el navegador descartaría el
         // <form method="dialog"> y "Entendido" enviaría el login.
-        for (String puerta : List.of("/", "/pro")) {
-            String html = mvc.perform(get(puerta)).andReturn().getResponse().getContentAsString();
-            int cierreDelLogin = html.indexOf("</form>");
-            org.junit.jupiter.api.Assertions.assertTrue(cierreDelLogin > 0 && cierreDelLogin < html.indexOf("<dialog"),
-                    "el <dialog> debe ir después de cerrar el formulario de login en " + puerta);
-        }
+        String html = mvc.perform(get("/pro")).andReturn().getResponse().getContentAsString();
+        int cierreDelLogin = html.indexOf("</form>");
+        org.junit.jupiter.api.Assertions.assertTrue(cierreDelLogin > 0 && cierreDelLogin < html.indexOf("<dialog"),
+                "el <dialog> debe ir después de cerrar el formulario de login del profesional");
     }
 
     @Test
