@@ -1,0 +1,72 @@
+# Sprint 3
+
+**Semana:** del 5 al 9 de octubre de 2026 · **Objetivo:** por definir en la Planning. Borrador:
+*la cartilla con su visor y los permisos (H2 y H3), camino a la demo en vivo del canje (H4).*
+
+`/cerrar-sprint` lee este archivo para armar las secciones del documento de entrega.
+
+---
+
+## Compromiso
+
+**Borrador, pendiente de la Planning.** PB-20 ya está hecho. El resto es lo que quedó sin terminar en
+el Sprint 2, más PB-13, que H2 necesita. La Planning confirma o recorta.
+
+| PB | Ítem | Pts | Responsable | Hito | Estado al cierre |
+|---|---|---|---|---|---|
+| PB-20 | Registro de cuenta del paciente (CR-14) | 5 | equipo | H1b | hecho (falta Selenium) |
+| PB-13 | Datos sintéticos de prueba (archivos de ejemplo) | 3 | Andrés | H1, H2 | |
+| PB-07 | Vista de la cartilla | 5 | María | H2 | |
+| PB-09 | Creación de permiso | 8 | Justine | H3 | |
+| PB-10 | Canje y vista profesional | 8 | Hernán | H4 | |
+| PB-14 | Repositorio y pipeline | 5 | Hernán | H6 | |
+| PB-15 | Selenium | 8 | Andrés | H6 | |
+| PB-05 | Carga de registro con documento | 8 | María | H7 | |
+| PB-16 | OWASP ZAP en el pipeline | 5 | Hernán | H10 | |
+
+**Puntos del borrador:** 55, contando los 5 de PB-20. Es más de lo que entró en el Sprint 2 (21
+puntos hechos). La Planning debería recortar con esa velocidad a la vista.
+
+## Acciones de la retro anterior
+
+La retro del Sprint 2 no quedó registrada. Se completa con `/cerrar-sprint` sobre `SPRINT-2.md`.
+
+| # | Acción | Responsable | Estado |
+|---|---|---|---|
+| | | | |
+
+---
+
+## Registro de sesiones
+
+Una línea por sesión de trabajo, **agregada al final** (así no hay conflictos al fusionar).
+La escribe `/cerrar-hito` o `/abrir-pr`; también a mano.
+
+| Fecha | Quién | PB / Hito | Qué se hizo | Rama o PR | Verificación |
+|---|---|---|---|---|---|
+| 2026-10-05 | Equipo (sesión conjunta, cuenta de Hernán) | PB-20 (H1b) | Registro de cuenta del paciente: `/registro` con validación en servidor, BCrypt, mensaje neutro ante cédula repetida, sin abrir sesión, 403 al profesional. Reglas provisionales de P-15 (DEC-17). Además se decide la demo en vivo con hotspot (DEC-18) y que la consulta del profesional se vacíe sola al revocar (DEC-19, CR-15, P-16) | `pb-20-registro-paciente`, PR #6 (en `main` el 05/10) | `mvn clean test`: 42 en verde, también sobre `main`; verificador de criterios: listo (CP-17 Selenium queda para H6); guardián: APTO con un REVISAR aceptado en DEC-17; probado contra Postgres en el 8081 |
+
+---
+
+## Ceremonias
+
+| Ceremonia | Fecha | Duración | Evidencia (captura, acta, enlace) |
+|---|---|---|---|
+| Planning | | | |
+| Review | | | |
+| Retrospectiva | | | |
+
+## Cierre · lo completa `/cerrar-sprint`
+
+| Métrica | Valor |
+|---|---|
+| PB completados / comprometidos | |
+| Puntos completados (velocidad) | |
+| Casos de prueba automatizados que pasan | |
+| Hallazgos de riesgo alto abiertos en OWASP ZAP | |
+| Cambios de requisitos registrados (CR) | CR-15 |
+| Decisiones tomadas (DEC) | DEC-17 … DEC-20 |
+
+## Retrospectiva
+
+*(al cierre)*
