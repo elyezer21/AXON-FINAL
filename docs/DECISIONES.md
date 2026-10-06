@@ -191,3 +191,11 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
   vence. El servidor sigue decidiendo: cada solicitud vuelve a validar el permiso.
 - **Pendiente:** el mecanismo y el texto, en P-16.
 - **Consecuencia:** CR-15.
+
+### DEC-20 · 2026-10-05 · Estado `hecho (falta Selenium)` en el backlog
+- **Contexto:** la regla del backlog pedía todos los CP en verde para marcar `hecho`, pero los CP de
+  tipo Selenium se automatizan juntos en H6. PB-02, PB-03 y PB-20 están en `main` y verificados.
+- **Decisión:** el equipo decidió marcarlos `hecho (falta Selenium)`: en `main`, con su verificación y
+  sus CP de servicios en verde. La nota en `BACKLOG.md` dice qué CP le falta a cada uno.
+- **Descartado:** dejarlos `en curso` hasta H6, porque el sprint no mostraría el trabajo hecho.
+- **Consecuencia:** H6 tiene que cerrar esos CP. Hasta entonces la velocidad se informa con esa nota.

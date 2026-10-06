@@ -4,7 +4,9 @@ Fuente: sección 2.10 del documento del Sprint 1 (`docs/entregas/AXON_Sprint_1_v
 Aquí se lleva el **estado vivo**; el docx se actualiza al cierre de cada sprint con `/cerrar-sprint`.
 
 **Estados:** `pendiente` · `en curso` · `en revisión` (PR abierto) · `hecho` (en `main`, con su
-verificación en verde) · `recortado`. Un PB solo pasa a `hecho` cuando todos sus CP pasan.
+verificación en verde) · `hecho (falta Selenium)` (en `main` y verificado, con sus CP de servicios en
+verde; su CP Selenium llega con H6, DEC-20) · `recortado`. Fuera de esa excepción, un PB solo pasa a
+`hecho` cuando todos sus CP pasan.
 
 Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITERIOS.md`.
 
@@ -12,10 +14,10 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 
 | ID | Ítem | Relación | Pts | Responsable | Hito | CP | Sprint | Estado |
 |---|---|---|---|---|---|---|---|---|
-| PB-01 | Base Spring Boot, navegación de cinco módulos y roles | RF-01, RF-02 | 3 | María | H0, H1 | — | 2 | en revisión |
-| PB-02 | Autenticación del paciente | HU-01 | 5 | Justine | H1 | CP-01, CP-02 | 2 | en revisión |
-| PB-03 | Autenticación del profesional | HU-02 | 5 | Hernán | H1 | CP-03 | 2 | en revisión |
-| PB-04 | Modelo de datos y persistencia en PostgreSQL | RF-03, RF-07, RF-11 | 8 | Justine | H0, H1 | — | 2 | en revisión |
+| PB-01 | Base Spring Boot, navegación de cinco módulos y roles | RF-01, RF-02 | 3 | María | H0, H1 | — | 2 | hecho |
+| PB-02 | Autenticación del paciente | HU-01 | 5 | Justine | H1 | CP-01, CP-02 | 2 | hecho (falta Selenium) |
+| PB-03 | Autenticación del profesional | HU-02 | 5 | Hernán | H1 | CP-03 | 2 | hecho (falta Selenium) |
+| PB-04 | Modelo de datos y persistencia en PostgreSQL | RF-03, RF-07, RF-11 | 8 | Justine | H0, H1 | — | 2 | hecho |
 | PB-05 | Carga de registro con documento, imagen o PDF | HU-03 | 8 | María | H7 | CP-04, CP-05 | 2 | pendiente |
 | PB-06 | Visor de documento con estados de carga, error y ausencia | HU-11, RNF-08 | 5 | María | H2 | CP-05, CP-15 | | pendiente |
 | PB-07 | Vista de la cartilla agrupada por categoría | HU-04 | 5 | María | H2 | CP-06 | 2 | pendiente |
@@ -28,7 +30,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | PB-14 | Repositorio y pipeline de compilación y pruebas | RNF-10 | 5 | Hernán | H6 | — | 2 | en curso |
 | PB-15 | Suite de pruebas de extremo a extremo con Selenium | Técnico | 8 | Andrés | H6 | CP-01…CP-12 | 2 | pendiente |
 | PB-16 | Etapa de análisis dinámico con OWASP ZAP | Técnico | 5 | Hernán | H10 | ZAP baseline | 2 | pendiente |
-| PB-20 | Registro de cuenta del paciente (CR-14) | HU-13, RF-17 | 5 (provisional) | equipo (sesión conjunta) | H1b | CP-17, CP-18 | 2 | en revisión |
+| PB-20 | Registro de cuenta del paciente (CR-14) | HU-13, RF-17 | 5 (provisional) | equipo (sesión conjunta) | H1b | CP-17, CP-18 | 3 | hecho (falta Selenium) |
 
 ## Deseable · 16 puntos
 
@@ -48,3 +50,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
   Faltan la migración de datos, los archivos de ejemplo con marca "SINTÉTICO" y `semilla/` (DEC-15).
 - PB-20 entra por CR-14 / DEC-16 (2026-09-29): el Sprint 1 no incluía registrarse. Puntos provisionales
   hasta el Planning Poker; reglas del formulario en P-15. El registro del profesional sigue fuera (DEC-12).
+- Lo que le falta a cada `hecho (falta Selenium)` (DEC-20): PB-02, CP-01 (Selenium, H6) y CP-02, que llega
+  con H2 porque necesita la ruta del detalle; PB-03, CP-03 (Selenium, H6); PB-20, la parte de navegador de
+  CP-17 (H6). Hoy los cubren pruebas MockMvc. PB-01 y PB-04 no tienen CP propio y quedan `hecho`.
+- PB-20 se agregó al Sprint 2 el 2026-09-29 (CR-14), pero se hizo en el Sprint 3 (2026-10-05).

@@ -8,14 +8,14 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 2 (`docs/sprints/SPRINT-2.md`). **Hito actual:** H2, sin empezar.
+**Sprint actual:** 3 (`docs/sprints/SPRINT-3.md`; el 2 se presentó el 1 de octubre). **Hito actual:** H2, sin empezar.
 
 | Hito | Estado | Commit |
 |---|---|---|
 | Organización del repo y flujo de trabajo | hecho | ver `git log` |
 | H0 Esqueleto | hecho, en `main` (PR #5) | ver `git log` |
-| H1 Identidad | hecho, en `main` (PR #5); archivos de ejemplo aplazados a PB-13 (DEC-15) | ver `git log` |
-| H1b Registro de paciente | hecho en `pb-20-registro-paciente` (falta PR); reglas provisionales (DEC-17, P-15) | ver `git log` |
+| H1 Identidad | hecho, en `main` (PR #5); falta Selenium de CP-01 y CP-03 (H6); archivos de ejemplo aplazados a PB-13 (DEC-15) | ver `git log` |
+| H1b Registro de paciente | hecho, en `main` (PR #6); falta Selenium de CP-17 (H6); reglas provisionales (DEC-17, P-15) | ver `git log` |
 | H2 Cartilla | pendiente | |
 | H3 Permisos | pendiente | |
 | H4 Canje y consulta | pendiente | |
@@ -30,10 +30,10 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Dónde quedó todo
 
-H0 y H1 (2026-09-28) están en `main` por el PR #5: Spring Boot 3.5, migraciones V1 y V2, dos cadenas de
+H0 y H1 (2026-09-28, Sprint 2) están en `main` por el PR #5: Spring Boot 3.5, migraciones V1 y V2, dos cadenas de
 seguridad, logins y marco de navegación con el diseño v4 (DEC-09), sembrado `dev` provisional (DEC-15).
 
-El 2026-10-05 quedó H1b en `pb-20-registro-paciente` (sin PR):
+El 2026-10-05 (Sprint 3) quedó H1b, en `main` por el PR #6:
 - `GET|POST /registro`: cédula, nombre, clave y confirmación, validadas en el servidor; BCrypt; no abre
   sesión y va al login con aviso; cédula repetida con mensaje neutro; profesional con sesión, 403.
 - El "Registrarme" del paciente lleva a `/registro`; el del profesional sigue con el aviso (DEC-12).
