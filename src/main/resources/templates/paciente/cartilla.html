@@ -33,7 +33,8 @@
                     <h2 class="group-name" th:text="${grupo.categoria.label}">Diagnósticos y antecedentes</h2>
                     <span class="group-count" th:text="${grupo.conteo}">2 registros</span>
                 </div>
-                <div class="record" th:each="r : ${grupo.registros}" th:attr="data-testid='registro-' + ${r.id}">
+                <a class="record" th:each="r : ${grupo.registros}" th:href="@{/cartilla/{id}(id=${r.id})}"
+                   th:attr="data-testid='registro-' + ${r.id}">
                     <div class="record-body">
                         <span class="record-title" th:text="${r.titulo}">Título</span>
                         <span class="record-meta" th:text="${r.meta}">agosto 2026 · Clínica</span>
@@ -46,7 +47,8 @@
                             <span class="icon" aria-hidden="true">chat_bubble</span>Lo dijo la paciente
                         </span>
                     </div>
-                </div>
+                    <span class="icon record-go" aria-hidden="true">chevron_right</span>
+                </a>
             </section>
         </div>
     </div>

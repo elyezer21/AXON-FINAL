@@ -45,6 +45,7 @@ La escribe `/cerrar-hito` o `/abrir-pr`; también a mano.
 | Fecha | Quién | PB / Hito | Qué se hizo | Rama o PR | Verificación |
 |---|---|---|---|---|---|
 | 2026-10-05 | Equipo (sesión conjunta, cuenta de Hernán) | PB-20 (H1b) | Registro de cuenta del paciente: `/registro` con validación en servidor, BCrypt, mensaje neutro ante cédula repetida, sin abrir sesión, 403 al profesional. Reglas provisionales de P-15 (DEC-17). Además se decide la demo en vivo con hotspot (DEC-18) y que la consulta del profesional se vacíe sola al revocar (DEC-19, CR-15, P-16) | `pb-20-registro-paciente`, PR #6 (en `main` el 05/10) | `mvn clean test`: 42 en verde, también sobre `main`; verificador de criterios: listo (CP-17 Selenium queda para H6); guardián: APTO con un REVISAR aceptado en DEC-17; probado contra Postgres en el 8081 |
+| 2026-10-06 | Equipo (sesión conjunta, cuenta de Hernán) | PB-07, PB-06 (H2) | Cartilla con detalle `/cartilla/{id}`, `/documento/{uuid}` solo para la dueña (ajeno, inexistente o borrado: 404; solo PDF e imágenes, con sandbox) y visor con cargando, error con reintento y sin documento. El sembrado copia `semilla/` al almacén; los archivos siguen pendientes de PB-13. DEC-21, DEC-22; P-17 nueva y P-08 provisional para María | `pb-07-cartilla` (sin PR) | `mvn test`: 62 en verde; verificación de `PLAN.md` contra Postgres (7 registros en 5 grupos, 404 ajeno y adivinado, error al borrar el archivo); verificador: listo (CP-05 y CP-06 Selenium en H6); guardián: APTO, IMPORTANTE de tipos MIME y MENOR de consulta por dueña corregidos |
 
 ---
 
@@ -65,7 +66,7 @@ La escribe `/cerrar-hito` o `/abrir-pr`; también a mano.
 | Casos de prueba automatizados que pasan | |
 | Hallazgos de riesgo alto abiertos en OWASP ZAP | |
 | Cambios de requisitos registrados (CR) | CR-15 |
-| Decisiones tomadas (DEC) | DEC-17 … DEC-20 |
+| Decisiones tomadas (DEC) | DEC-17 … DEC-22 |
 
 ## Retrospectiva
 

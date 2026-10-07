@@ -21,7 +21,7 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
 | P-01…P-04 | Las cuatro de `docs/ESPEC.md` §9: identificación en emergencia, entrega de la notificación, recuperación de cuenta, verificación de idoneidad | H9 (P-01, P-02) | Equipo + docente |
 | P-05 | Clave del Dr. Solís: ESPEC §8 no la da. El prototipo usaba `axon1234` | H1 | PO |
 | P-07 | Textos que `docs/UI.md` no define y el prototipo tuvo que redactar: error de login («La cédula o la clave no coinciden. Revisa los dos datos.»), formato de cédula e idoneidad, código vacío o incompleto, código ya canjeado por otro profesional, sesión expirada, pantallas 403/404, cartilla vacía | H1–H4 | PO + María |
-| P-08 | Etiqueta «con documento»: la captura 02 usa fondo papel oscuro con borde sólido; UI.md §1 dice fondo `--tinta`. ¿Cuál gana? | H2 | María |
+| P-08 | Etiqueta «con documento»: la captura 02 usa fondo papel oscuro con borde sólido; UI.md §1 dice fondo `--tinta`. ¿Cuál gana? H2 aplicó, provisional, los colores de v4 (DEC-09) con borde sólido, y el autodeclarado punteado (ESPEC §7) | H2 | María |
 | P-09 | En Actividad, marca para `CONSULTA_DENEGADA`: UI.md solo define ○ ■ ◆. El prototipo usó ■ en `--alerta` | H5 | María |
 | P-10 | ¿Intentar un código vencido, revocado o de otro profesional se anota en la bitácora de la paciente como `CONSULTA_DENEGADA`? El prototipo lo hacía | H4 | Hernán + PO |
 | P-11 | CI: el código vive en GitHub y la rúbrica evalúa GitLab CI. Propuesta: espejo GitHub → GitLab con una GitHub Action y `.gitlab-ci.yml` corriendo en GitLab. Además, los runners de GitLab.com ejecutan en imágenes Docker: ¿choca con "Docker excluido"? (la exclusión era del ambiente de desarrollo) | H6 | Hernán |
@@ -29,6 +29,7 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
 | P-13 | La retro del Sprint 1 compromete "carga de registros" (PB-05, HU-03) para el Sprint 2, pero `PLAN.md` la deja para la fase 2 (H7). ¿Se adelanta H7 o se ajusta el compromiso del sprint? | Planificación Sprint 2 | PO + SM |
 | P-15 | Reglas del registro de paciente (HU-13): formato aceptado de la cédula (propuesta: `8-912-2043`, provincia-tomo-asiento, sin validar contra el Registro Civil), largo mínimo y reglas de la clave (propuesta: 8 caracteres, distinta de la cédula) y si se limita la cantidad de registros por origen. H1b aplicó las propuestas como provisionales (DEC-17); falta decidir cédulas `E-`, `N-`, `PE-` | H1b | Justine + Hernán |
 | P-16 | Cómo se entera la vista del profesional de que el permiso se revocó o venció (DEC-19): consulta periódica a una ruta que solo devuelve el estado (propuesta: cada 5 s, con JS externo por la CSP) o Server-Sent Events. Y el texto que ve al cortarse, que `UI.md` no tiene | H4 | Hernán |
+| P-17 | Paginación del PDF en el detalle: UI.md (03 y 04) pide `pdf · página 1 de 1` y `página siguiente →`. H2 muestra el PDF en el visor nativo del navegador, que pagina solo, con la etiqueta `PDF` (DEC-22). ¿Basta, o se hace el contador propio? | H2 (lo visual) | María |
 
 ---
 
@@ -199,3 +200,20 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
   sus CP de servicios en verde. La nota en `BACKLOG.md` dice qué CP le falta a cada uno.
 - **Descartado:** dejarlos `en curso` hasta H6, porque el sprint no mostraría el trabajo hecho.
 - **Consecuencia:** H6 tiene que cerrar esos CP. Hasta entonces la velocidad se informa con esa nota.
+
+### DEC-21 · 2026-10-05 · `/documento/{id}` usa el UUID de `ruta_almacen` y responde 404 a todo lo que no sirve
+- **Contexto:** ESPEC §3 dice `/documento/{id}`; `PLAN.md` H2 y `REVISION.md` R-08 piden un UUID y 404, no 403.
+- **Decisión:** el id es el UUID de `ruta_almacen`. Documento inexistente, de otra paciente, id mal formado o
+  archivo borrado del disco dan el mismo 404, igual que `/cartilla/{id}` ajeno o inexistente (CP-02, CP-15).
+  El archivo sale `inline`, con `no-store`, `nosniff` y `Content-Security-Policy: sandbox`, y solo si es PDF,
+  JPEG, PNG o WebP; otro tipo da 404 (guardián de acceso: un HTML o SVG correría con la sesión). En H2 solo lo abre la dueña.
+- **Descartado:** el id numérico de `documento` (adivinable aunque se valide); 403 para lo ajeno (confirma que existe).
+- **Consecuencia:** H4 agrega al profesional con permiso vigente y escribe `CONSULTA` en cada apertura (R-08).
+
+### DEC-22 · 2026-10-05 · El visor carga el archivo con `fetch` y muestra sus tres estados en el navegador
+- **Contexto:** HU-04 §7 y las pantallas 03 a 06 piden cargando, error con reintento y sin documento.
+- **Decisión:** `axon.js` pide el archivo, lo muestra desde un blob (imagen en `<img>`, PDF en `<iframe>` con el
+  visor nativo) y deja el estado en `data-estado` (`cargando`, `listo`, `error`) para Selenium. Una respuesta
+  redirigida (sesión vencida) cuenta como error. Sin archivo en `semilla/` (DEC-15) el sembrado guarda solo los
+  metadatos y el visor muestra «El documento no cargó». Fotografiar, corregir y eliminar quedan deshabilitados hasta H7 y H8.
+- **Descartado:** `<img src>` o `<iframe src>` directos a la ruta (no detectan el error del PDF); generar archivos de relleno (DEC-15).

@@ -1,5 +1,8 @@
 package pa.axon.dev;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.time.LocalDate;
 import java.util.UUID;
 import org.slf4j.Logger;
@@ -8,12 +11,14 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import pa.axon.domain.Category;
 import pa.axon.domain.Document;
 import pa.axon.domain.DocumentRepository;
+import pa.axon.domain.DocumentStorage;
 import pa.axon.domain.Patient;
 import pa.axon.domain.PatientRepository;
 import pa.axon.domain.Professional;
@@ -23,8 +28,9 @@ import pa.axon.domain.RecordRepository;
 
 /**
  * Datos sintéticos de docs/ESPEC.md §8, solo en el perfil dev y solo si la base está vacía.
- * Todo es inventado (RS-15). Los documentos se siembran como metadatos: los archivos de ejemplo
- * llegan con el visor en H2.
+ * Todo es inventado (RS-15). Cada documento copia al almacén su archivo de ejemplo de
+ * {@code src/main/resources/semilla/} (PB-13, DEC-15). Si el archivo aún no está, el documento queda
+ * solo como metadatos y el visor muestra que no cargó.
  */
 @Component
 @ConditionalOnProperty(name = "axon.seed.enabled", havingValue = "true")
@@ -38,18 +44,20 @@ public class DevDataSeeder implements ApplicationRunner {
     private final ProfessionalRepository professionals;
     private final RecordRepository records;
     private final DocumentRepository documents;
+    private final DocumentStorage storage;
     private final PasswordEncoder encoder;
     private final String clave;
     private final String datasourceUrl;
 
     public DevDataSeeder(PatientRepository patients, ProfessionalRepository professionals,
-                         RecordRepository records, DocumentRepository documents,
+                         RecordRepository records, DocumentRepository documents, DocumentStorage storage,
                          PasswordEncoder encoder, @Value("${axon.seed.clave}") String clave,
                          @Value("${spring.datasource.url}") String datasourceUrl) {
         this.patients = patients;
         this.professionals = professionals;
         this.records = records;
         this.documents = documents;
+        this.storage = storage;
         this.encoder = encoder;
         this.clave = clave;
         this.datasourceUrl = datasourceUrl;
@@ -98,8 +106,28 @@ public class DevDataSeeder implements ApplicationRunner {
     private void seed(Long patientId, Category category, String title, String detail, LocalDate date,
                       String institution, String fileName, String mime) {
         Record record = records.save(new Record(patientId, category, title, detail, date, institution));
-        if (fileName != null) {
-            documents.save(new Document(record.getId(), fileName, mime, UUID.randomUUID(), 0L));
+        if (fileName == null) {
+            return;
+        }
+        UUID storagePath = UUID.randomUUID();
+        byte[] content = sample(fileName);
+        if (content.length > 0) {
+            storage.save(storagePath, content);
+        } else {
+            log.warn("Falta semilla/{}: el documento queda sin archivo hasta que PB-13 lo agregue.", fileName);
+        }
+        documents.save(new Document(record.getId(), fileName, mime, storagePath, content.length));
+    }
+
+    private static byte[] sample(String fileName) {
+        ClassPathResource resource = new ClassPathResource("semilla/" + fileName);
+        if (!resource.exists()) {
+            return new byte[0];
+        }
+        try (InputStream in = resource.getInputStream()) {
+            return in.readAllBytes();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
         }
     }
 }
