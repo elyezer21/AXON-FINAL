@@ -27,7 +27,7 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
 | P-11 | CI: el código vive en GitHub y la rúbrica evalúa GitLab CI. Propuesta: espejo GitHub → GitLab con una GitHub Action y `.gitlab-ci.yml` corriendo en GitLab. Además, los runners de GitLab.com ejecutan en imágenes Docker: ¿choca con "Docker excluido"? (la exclusión era del ambiente de desarrollo) | H6 | Hernán |
 | P-12 | Proteger `main` en `axon-team`: GitHub Free no protege ramas de repos privados. Opción: GitHub Pro gratis con el Student Developer Pack de la cuenta dueña | Trabajo en paralelo | Hernán |
 | P-13 | La retro del Sprint 1 compromete "carga de registros" (PB-05, HU-03) para el Sprint 2, pero `PLAN.md` la deja para la fase 2 (H7). ¿Se adelanta H7 o se ajusta el compromiso del sprint? | Planificación Sprint 2 | PO + SM |
-| P-15 | Reglas del registro de paciente (HU-13): formato aceptado de la cédula (propuesta: `8-912-2043`, provincia-tomo-asiento, sin validar contra el Registro Civil), largo mínimo y reglas de la clave (propuesta: 8 caracteres, distinta de la cédula) y si se limita la cantidad de registros por origen. H1b aplicó las propuestas como provisionales (DEC-17); falta decidir cédulas `E-`, `N-`, `PE-` | H1b | Justine + Hernán |
+| P-15 | Reglas del registro de paciente (HU-13): largo mínimo y reglas de la clave (propuesta: 8 caracteres, distinta de la cédula) y si se limita la cantidad de registros por origen. H1b aplicó las propuestas como provisionales (DEC-17). El formato de la cédula ya está decidido (DEC-24) | H1b | Justine + Hernán |
 | P-16 | Cómo se entera la vista del profesional de que el permiso se revocó o venció (DEC-19): consulta periódica a una ruta que solo devuelve el estado (propuesta: cada 5 s, con JS externo por la CSP) o Server-Sent Events. Y el texto que ve al cortarse, que `UI.md` no tiene | H4 | Hernán |
 | P-17 | Paginación del PDF en el detalle: UI.md (03 y 04) pide `pdf · página 1 de 1` y `página siguiente →`. H2 muestra el PDF en el visor nativo del navegador, que pagina solo, con la etiqueta `PDF` (DEC-22). ¿Basta, o se hace el contador propio? | H2 (lo visual) | María |
 
@@ -167,7 +167,7 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
   distinta de la cédula y de hasta 72 bytes (tope de BCrypt); un mensaje por dato; la cédula repetida
   deja el formulario con el mensaje neutro; una paciente con sesión en `/registro` vuelve a su
   cartilla; sin límite de registros por origen.
-- **Descartado:** validar contra el Registro Civil y aceptar `E-`, `N-` o `PE-` sin regla definida.
+- **Descartado:** validar contra el Registro Civil y aceptar `E-`, `N-` o `PE-` sin regla definida. La parte de la cédula queda reemplazada por DEC-24.
 - **Riesgo aceptado (guardián, REVISAR):** el texto es neutro, pero el resultado no: una cédula nueva
   va al login y una repetida se queda en el formulario, así que se puede saber si una cédula tiene
   cuenta, y alguien puede registrar la cédula de otra persona antes que ella. No da acceso a datos.
@@ -217,3 +217,13 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
   redirigida (sesión vencida) cuenta como error. Sin archivo en `semilla/` (DEC-15) el sembrado guarda solo los
   metadatos y el visor muestra «El documento no cargó». Fotografiar, corregir y eliminar quedan deshabilitados hasta H7 y H8.
 - **Descartado:** `<img src>` o `<iframe src>` directos a la ruta (no detectan el error del PDF); generar archivos de relleno (DEC-15).
+
+### DEC-24 · 2026-10-06 · La cédula acepta todas las variantes panameñas (resuelve la parte de cédula de P-15)
+- **Contexto:** DEC-17 solo aceptaba provincia-tomo-asiento (1 a 13) y dejaba fuera a extranjeros, naturalizados,
+  nacidos en el extranjero y los registros `AV` y `PI`: esas pacientes no podían crear su cuenta.
+- **Decisión:** el patrón de `github.com/merlos/cedula-panama` (MIT): `PE`, `E`, `N` o provincia 1 a 13 con sufijo
+  `AV` o `PI` opcional, tomo de 1 a 4 dígitos y asiento de 1 a 6. Vive en `Cedula.java`. La cédula se guarda y se
+  busca en mayúsculas y sin espacios, así que `pe-8-1234` y `PE-8-1234` son la misma cuenta, también en el login
+  y en los intentos fallidos.
+  Sigue sin validarse contra el Registro Civil. El mensaje de error de `UI.md` no cambia.
+- **Descartado:** dejar el formato provisional (excluye pacientes reales); un patrón por tipo con mensajes distintos.

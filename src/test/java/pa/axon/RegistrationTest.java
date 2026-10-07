@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -41,6 +42,7 @@ import pa.axon.domain.PatientRegistrationService;
 import pa.axon.domain.PatientRepository;
 import pa.axon.domain.ProfessionalRepository;
 import pa.axon.security.AxonUser;
+import pa.axon.security.AccountType;
 import pa.axon.security.LoginAttemptService;
 
 /**
@@ -117,6 +119,36 @@ class RegistrationTest {
         Patient nueva = guardada();
         assertEquals(CEDULA, nueva.getCedula());
         assertEquals("Rosa Pinzón", nueva.getNombre());
+    }
+
+    @Test
+    void aceptaLasCedulasEspecialesYLasGuardaEnMayusculas() throws Exception {
+        // DEC-24: E, N, PE, AV y PI, escritas como sea, quedan en una sola forma.
+        mvc.perform(registro(" pe-8-1234 ", "Rosa Pinzón", CLAVE, CLAVE))
+                .andExpect(redirectedUrl("/?registrada"));
+        assertEquals("PE-8-1234", guardada().getCedula());
+    }
+
+    @Test
+    void laCuentaConCedulaEspecialEntraAunqueLaEscribaEnMinusculas() throws Exception {
+        when(patients.findByCedula("1PI-12-345"))
+                .thenReturn(Optional.of(new Patient("1PI-12-345", "Rosa Pinzón", encoder.encode(CLAVE))));
+        mvc.perform(post("/login").with(csrf()).param("cedula", "1pi-12-345").param("clave", CLAVE))
+                .andExpect(redirectedUrl("/cartilla"))
+                .andExpect(authenticated().withRoles(AxonUser.PACIENTE));
+    }
+
+    @Test
+    void elIntentoFallidoSeAnotaConLaCedulaNormalizada() throws Exception {
+        // Guardián de acceso (DEC-24): escrita en minúsculas, no puede quedar como otro identificador.
+        mvc.perform(post("/login").with(csrf()).param("cedula", " pe-8-1234 ").param("clave", "incorrecta"));
+        verify(attempts).record(eq(AccountType.PACIENTE), eq("PE-8-1234"), any(), any());
+    }
+
+    @Test
+    void laClaveNoPuedeSerLaCedulaAunqueCambieDeMayusculas() throws Exception {
+        mvc.perform(registro("E-8-123456", "Rosa Pinzón", "e-8-123456", "e-8-123456"))
+                .andExpect(content().string(containsString("La clave no puede ser tu cédula.")));
     }
 
     @Test

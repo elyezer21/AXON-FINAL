@@ -12,6 +12,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import pa.axon.domain.Cedula;
 import pa.axon.domain.PatientRegistrationService;
 import pa.axon.domain.PatientRegistrationService.Resultado;
 import pa.axon.security.AxonUser;
@@ -74,7 +75,8 @@ public class RegistrationController {
         if (!result.hasFieldErrors("clave")) {
             if (clave.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES_CLAVE) {
                 result.rejectValue("clave", "Max", "La clave es demasiado larga.");
-            } else if (clave.equals(form.getCedula())) {
+            } else if (Cedula.normalizar(clave).equals(form.getCedula())) {
+                // La cédula ya viene en mayúsculas: «pe-8-1234» como clave también es la cédula.
                 result.rejectValue("clave", "Cedula", "La clave no puede ser tu cédula.");
             }
         }
