@@ -96,7 +96,7 @@ en la redacción del docx. El docx ya declara el riesgo de que la facilitación 
       `CRITERIOS.md`), sus CP y etiquetas `PB-NN`, `HU-NN` y `sprint-N`.
 - [ ] Resolver P-05 (clave del Dr. Solís), P-06 (el `8` en los códigos de ejemplo) y P-07 (los
       textos que `UI.md` no define). **Bloquean H1 y H3.**
-- [ ] Llevar a la Planning una propuesta para P-13 (HU-03 en el Sprint 2 o no).
+- [x] Llevar a la Planning una propuesta para P-13 (HU-03 en el Sprint 2 o no). Resuelta en DEC-23.
 - [ ] Publicar la encuesta del Anexo A, con al menos 25 respuestas (acción 3 de la retro).
 
 **En cada sprint:**
@@ -229,15 +229,16 @@ cierre del Sprint 2 (acuerdo del equipo en la retro).
 | Sprint | Objetivo | PB comprometidos | Pts |
 |---|---|---|---|
 | **2** | Cimientos e identidad: la paciente y el profesional entran, cada uno solo a lo suyo | PB-01, 04, 02, 03, 13 · además, sin puntos todavía: PB-14 (repo + `build`/`test`), base de Selenium con CP-01 y CP-03, servicio de bitácora | 24 |
-| **3** | La cartilla se ve y los permisos se crean y se revocan | PB-07, 06, 09, 11 · CP-02, 05, 06, 08, 11, 15, 16 | 23 |
-| **4** | El producto demostrado: canje, consulta limitada, denegación y actividad | PB-10, 12, 19 · ZAP manual · recorrido de aceptación completo | 16 |
-| **5** | Fase 1 cerrada con evidencia; empieza la fase 2 | PB-15 (suite completa), PB-14 (pipeline completo), PB-05. PB-14 y PB-15 suman sus puntos aquí, cuando se completan | 21 |
-| **6+** | Fase 2 y seguridad | PB-08, PB-16, PB-17, PB-18 según el orden de recorte | — |
+| **3** | Mi cartilla es mía: la veo, abro el original y agrego registros (DEC-23) | PB-20 (hecho), 07, 06, 13, 05 · CP-02, 15 | 26 |
+| **4** | El producto demostrado: compartir, canjear, consulta limitada, denegación y revocación en vivo | PB-09, 11, 10, 19 (PB-19 se recorta primero) · ZAP manual · P-16 decidida antes | 24 |
+| **5** | Fase 1 cerrada con evidencia: actividad, Selenium y pipeline | PB-12, PB-15 (suite completa), PB-14 (pipeline completo) · recorrido de aceptación completo. PB-14 y PB-15 suman sus puntos aquí, cuando se completan | 18 |
+| **6** | Fase 2: corregir, eliminar y ficha de emergencia | PB-08, PB-17, PB-16 | 15 |
+| **7–8** | Emergencia completa, PWA y holgura | PB-18 y lo que haya quedado | — |
 
 **Diferencias con lo que prometió la retro del Sprint 1** (3.8.3). La Planning debe decidirlas y
 dejarlas registradas:
 - **Carga de registros (PB-05) en el Sprint 2:** necesita la cartilla (H2), que a su vez necesita
-  los cimientos. Se propone moverla al Sprint 5 (P-13).
+  los cimientos. Entra en el Sprint 3, justo después de H2 (DEC-23, resuelve P-13).
 - **Automatizar CP-04 en el Sprint 2:** CP-04 es la carga de registros, así que sigue a PB-05. Se
   propone automatizar CP-01 y CP-03 en el Sprint 2, y CP-06 en el Sprint 3.
 - **ZAP en el pipeline en el Sprint 2:** ZAP necesita la app corriendo con rutas protegidas. Se

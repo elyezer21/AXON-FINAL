@@ -19,8 +19,8 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | PB-03 | Autenticación del profesional | HU-02 | 5 | Hernán | H1 | CP-03 | 2 | hecho (falta Selenium) |
 | PB-04 | Modelo de datos y persistencia en PostgreSQL | RF-03, RF-07, RF-11 | 8 | Justine | H0, H1 | — | 2 | hecho |
 | PB-05 | Carga de registro con documento, imagen o PDF | HU-03 | 8 | María | H7 | CP-04, CP-05 | 2 | pendiente |
-| PB-06 | Visor de documento con estados de carga, error y ausencia | HU-11, RNF-08 | 5 | María | H2 | CP-05, CP-15 | | en revisión |
-| PB-07 | Vista de la cartilla agrupada por categoría | HU-04 | 5 | María | H2 | CP-06 | 2 | en revisión |
+| PB-06 | Visor de documento con estados de carga, error y ausencia | HU-11, RNF-08 | 5 | María | H2 | CP-05, CP-15 | | hecho (falta Selenium) |
+| PB-07 | Vista de la cartilla agrupada por categoría | HU-04 | 5 | María | H2 | CP-06 | 2 | hecho (falta Selenium) |
 | PB-08 | Corrección y eliminación de registros | HU-05 | 5 | María | H8 | CP-07 | | pendiente |
 | PB-09 | Creación de permiso granular y temporal | HU-07 | 8 | Justine | H3 | CP-08, CP-16 | 2 | pendiente |
 | PB-10 | Canje y vista profesional autorizada | HU-08, HU-11 | 8 | Hernán | H4 | CP-09, CP-10 | 2 | pendiente |
@@ -43,7 +43,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 ## Notas
 
 - La columna **Sprint** marca lo que la retrospectiva del Sprint 1 (3.8.3) comprometió para el
-  Sprint 2. PB-05 choca con `PLAN.md`, que deja HU-03 para la fase 2: ver `DECISIONES.md`, P-13.
+  Sprint 2. PB-05 no entró entonces; DEC-23 (resuelve P-13) lo adelanta al Sprint 3, antes de H3.
 - PB-14 está `en curso`: el repositorio existe desde el 2026-09-24; falta el pipeline (H6).
 - Estimaciones preliminares; se recalibran con Planning Poker en el Sprint 2 (acción 2 de la retro).
 - PB-13 está `en curso`: H1 dejó un sembrado provisional en el perfil `dev` (registros como metadatos).
@@ -51,8 +51,8 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 - PB-20 entra por CR-14 / DEC-16 (2026-09-29): el Sprint 1 no incluía registrarse. Puntos provisionales
   hasta el Planning Poker; reglas del formulario en P-15. El registro del profesional sigue fuera (DEC-12).
 - Lo que le falta a cada `hecho (falta Selenium)` (DEC-20): PB-02, CP-01 (Selenium, H6); su CP-02 quedó con
-  H2 (pruebas de servicios en `pb-07-cartilla`); PB-03, CP-03 (Selenium, H6); PB-20, la parte de navegador de
+  H2 (pruebas de servicios, en `main` por el PR #9); PB-03, CP-03 (Selenium, H6); PB-20, la parte de navegador de
   CP-17 (H6). Hoy los cubren pruebas MockMvc. PB-01 y PB-04 no tienen CP propio y quedan `hecho`.
 - PB-20 se agregó al Sprint 2 el 2026-09-29 (CR-14), pero se hizo en el Sprint 3 (2026-10-05).
-- PB-06 y PB-07 (H2) se hicieron en el Sprint 3 (2026-10-06), en `pb-07-cartilla`. Al entrar a `main` quedan
+- PB-06 y PB-07 (H2) se hicieron en el Sprint 3 (2026-10-06) y están en `main` por el PR #9. Quedan
   `hecho (falta Selenium)`: CP-05 y CP-06 son Selenium (H6); CP-15 y CP-02 ya pasan como pruebas de servicios.

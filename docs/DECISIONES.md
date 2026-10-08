@@ -26,7 +26,6 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
 | P-10 | ¿Intentar un código vencido, revocado o de otro profesional se anota en la bitácora de la paciente como `CONSULTA_DENEGADA`? El prototipo lo hacía | H4 | Hernán + PO |
 | P-11 | CI: el código vive en GitHub y la rúbrica evalúa GitLab CI. Propuesta: espejo GitHub → GitLab con una GitHub Action y `.gitlab-ci.yml` corriendo en GitLab. Además, los runners de GitLab.com ejecutan en imágenes Docker: ¿choca con "Docker excluido"? (la exclusión era del ambiente de desarrollo) | H6 | Hernán |
 | P-12 | Proteger `main` en `axon-team`: GitHub Free no protege ramas de repos privados. Opción: GitHub Pro gratis con el Student Developer Pack de la cuenta dueña | Trabajo en paralelo | Hernán |
-| P-13 | La retro del Sprint 1 compromete "carga de registros" (PB-05, HU-03) para el Sprint 2, pero `PLAN.md` la deja para la fase 2 (H7). ¿Se adelanta H7 o se ajusta el compromiso del sprint? | Planificación Sprint 2 | PO + SM |
 | P-15 | Reglas del registro de paciente (HU-13): formato aceptado de la cédula (propuesta: `8-912-2043`, provincia-tomo-asiento, sin validar contra el Registro Civil), largo mínimo y reglas de la clave (propuesta: 8 caracteres, distinta de la cédula) y si se limita la cantidad de registros por origen. H1b aplicó las propuestas como provisionales (DEC-17); falta decidir cédulas `E-`, `N-`, `PE-` | H1b | Justine + Hernán |
 | P-16 | Cómo se entera la vista del profesional de que el permiso se revocó o venció (DEC-19): consulta periódica a una ruta que solo devuelve el estado (propuesta: cada 5 s, con JS externo por la CSP) o Server-Sent Events. Y el texto que ve al cortarse, que `UI.md` no tiene | H4 | Hernán |
 | P-17 | Paginación del PDF en el detalle: UI.md (03 y 04) pide `pdf · página 1 de 1` y `página siguiente →`. H2 muestra el PDF en el visor nativo del navegador, que pagina solo, con la etiqueta `PDF` (DEC-22). ¿Basta, o se hace el contador propio? | H2 (lo visual) | María |
@@ -217,3 +216,12 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
   redirigida (sesión vencida) cuenta como error. Sin archivo en `semilla/` (DEC-15) el sembrado guarda solo los
   metadatos y el visor muestra «El documento no cargó». Fotografiar, corregir y eliminar quedan deshabilitados hasta H7 y H8.
 - **Descartado:** `<img src>` o `<iframe src>` directos a la ruta (no detectan el error del PDF); generar archivos de relleno (DEC-15).
+
+### DEC-23 · 2026-10-06 · H7 (agregar un registro) se adelanta al Sprint 3, antes de H3 (resuelve P-13)
+- **Contexto:** la retro del Sprint 1 prometió la carga de registros; `PLAN.md` la dejaba en la fase 2. H3 sin H4 no
+  se puede demostrar (un código que nadie canjea) y quedan 5 o 6 sprints.
+- **Decisión:** el equipo decide una historia completa por Review. Sprint 3: H2, PB-13 y H7 («mi cartilla es mía»).
+  Sprint 4: H3 y H4 juntos (la demo del canje). Sprint 5: H5 y H6. Después: H8, H9 y H10. H7 sigue sus reglas
+  de `PLAN.md` y reutiliza el almacén y los tipos permitidos de H2 (DEC-21).
+- **Descartado:** H3 en el Sprint 3 (media historia en la Review); H7 hasta el Sprint 5 (incumple la retro).
+- **Consecuencia:** el Sprint 4 queda en 24 puntos (21 sin PB-19, que se recorta primero) y exige decidir P-16 antes. Si H7 cierra antes del viernes, H3 puede empezar.

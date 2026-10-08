@@ -1,7 +1,8 @@
 # Sprint 3
 
-**Semana:** del 5 al 9 de octubre de 2026 · **Objetivo:** por definir en la Planning. Borrador:
-*la cartilla con su visor y los permisos (H2 y H3), camino a la demo en vivo del canje (H4).*
+**Semana:** del 5 al 9 de octubre de 2026 · **Objetivo (DEC-23):** *mi cartilla es mía: la paciente
+crea su cuenta, ve su cartilla, abre el documento original y agrega registros nuevos con una foto
+(H1b, H2 y H7).*
 
 `/cerrar-sprint` lee este archivo para armar las secciones del documento de entrega.
 
@@ -9,20 +10,21 @@
 
 ## Compromiso
 
-**Borrador, pendiente de la Planning.** PB-20 ya está hecho. El resto es lo que quedó sin terminar en
-el Sprint 2, más PB-13, que H2 necesita. La Planning confirma o recorta.
+Acordado el 2026-10-06 (DEC-23, resuelve P-13); la Planning lo confirma. Una historia completa para
+la Review: H3 pasa al Sprint 4, junto con H4, porque un código que nadie canjea no se puede demostrar.
+PB-13 es necesario para que los documentos sembrados de Ana carguen en la demo.
 
 | PB | Ítem | Pts | Responsable | Hito | Estado al cierre |
 |---|---|---|---|---|---|
 | PB-20 | Registro de cuenta del paciente (CR-14) | 5 | equipo | H1b | hecho (falta Selenium) |
-| PB-13 | Datos sintéticos de prueba (archivos de ejemplo) | 3 | Andrés | H1, H2 | |
 | PB-07 | Vista de la cartilla | 5 | María | H2 | |
-| PB-09 | Creación de permiso | 8 | Justine | H3 | |
-| PB-10 | Canje y vista profesional | 8 | Hernán | H4 | |
-| PB-14 | Repositorio y pipeline | 5 | Hernán | H6 | |
-| PB-15 | Selenium | 8 | Andrés | H6 | |
+| PB-06 | Visor de documento | 5 | María | H2 | |
+| PB-13 | Datos sintéticos de prueba (archivos de ejemplo) | 3 | Andrés | H1, H2 | |
 | PB-05 | Carga de registro con documento | 8 | María | H7 | |
-| PB-16 | OWASP ZAP en el pipeline | 5 | Hernán | H10 | |
+
+**Puntos:** 26, de los que 15 ya están hechos (H2 entró a `main` por el PR #9). Si H7 cierra antes del viernes,
+se adelanta PB-09 (H3), sin comprometerlo. Pasan al Sprint 4: PB-09, PB-11, PB-10 y PB-19. Al Sprint 5:
+PB-12, PB-14 y PB-15. PB-16 queda para la fase 2.
 
 **Puntos del borrador:** 55, contando los 5 de PB-20. Es más de lo que entró en el Sprint 2 (21
 puntos hechos). La Planning debería recortar con esa velocidad a la vista.
@@ -45,7 +47,7 @@ La escribe `/cerrar-hito` o `/abrir-pr`; también a mano.
 | Fecha | Quién | PB / Hito | Qué se hizo | Rama o PR | Verificación |
 |---|---|---|---|---|---|
 | 2026-10-05 | Equipo (sesión conjunta, cuenta de Hernán) | PB-20 (H1b) | Registro de cuenta del paciente: `/registro` con validación en servidor, BCrypt, mensaje neutro ante cédula repetida, sin abrir sesión, 403 al profesional. Reglas provisionales de P-15 (DEC-17). Además se decide la demo en vivo con hotspot (DEC-18) y que la consulta del profesional se vacíe sola al revocar (DEC-19, CR-15, P-16) | `pb-20-registro-paciente`, PR #6 (en `main` el 05/10) | `mvn clean test`: 42 en verde, también sobre `main`; verificador de criterios: listo (CP-17 Selenium queda para H6); guardián: APTO con un REVISAR aceptado en DEC-17; probado contra Postgres en el 8081 |
-| 2026-10-06 | Equipo (sesión conjunta, cuenta de Hernán) | PB-07, PB-06 (H2) | Cartilla con detalle `/cartilla/{id}`, `/documento/{uuid}` solo para la dueña (ajeno, inexistente o borrado: 404; solo PDF e imágenes, con sandbox) y visor con cargando, error con reintento y sin documento. El sembrado copia `semilla/` al almacén; los archivos siguen pendientes de PB-13. DEC-21, DEC-22; P-17 nueva y P-08 provisional para María | `pb-07-cartilla` (sin PR) | `mvn test`: 62 en verde; verificación de `PLAN.md` contra Postgres (7 registros en 5 grupos, 404 ajeno y adivinado, error al borrar el archivo); verificador: listo (CP-05 y CP-06 Selenium en H6); guardián: APTO, IMPORTANTE de tipos MIME y MENOR de consulta por dueña corregidos |
+| 2026-10-06 | Equipo (sesión conjunta, cuenta de Hernán) | PB-07, PB-06 (H2) | Cartilla con detalle `/cartilla/{id}`, `/documento/{uuid}` solo para la dueña (ajeno, inexistente o borrado: 404; solo PDF e imágenes, con sandbox) y visor con cargando, error con reintento y sin documento. El sembrado copia `semilla/` al almacén; los archivos siguen pendientes de PB-13. DEC-21, DEC-22; P-17 nueva y P-08 provisional para María | `pb-07-cartilla`, PR #9 (en `main` el 06/10) | `mvn test`: 62 en verde; verificación de `PLAN.md` contra Postgres (7 registros en 5 grupos, 404 ajeno y adivinado, error al borrar el archivo); verificador: listo (CP-05 y CP-06 Selenium en H6); guardián: APTO, IMPORTANTE de tipos MIME y MENOR de consulta por dueña corregidos |
 
 ---
 
