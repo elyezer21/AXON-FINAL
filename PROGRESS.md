@@ -8,7 +8,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 3 (`docs/sprints/SPRINT-3.md`; el 2 se presentó el 1 de octubre). **Hito actual:** H2, en revisión (rama `pb-07-cartilla`); sigue H3.
+**Sprint actual:** 3 (`docs/sprints/SPRINT-3.md`; el 2 se presentó el 1 de octubre). **Hito actual:** H7, sin empezar (DEC-23: va antes de H3).
 
 | Hito | Estado | Commit |
 |---|---|---|
@@ -16,7 +16,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H0 Esqueleto | hecho, en `main` (PR #5) | ver `git log` |
 | H1 Identidad | hecho, en `main` (PR #5); falta Selenium de CP-01 y CP-03 (H6); archivos de ejemplo aplazados a PB-13 (DEC-15) | ver `git log` |
 | H1b Registro de paciente | hecho, en `main` (PR #6); falta Selenium de CP-17 (H6); reglas provisionales (DEC-17, P-15) | ver `git log` |
-| H2 Cartilla | hecho, en revisión (rama `pb-07-cartilla`); falta Selenium de CP-05 y CP-06 (H6); archivos de ejemplo pendientes de PB-13 | ver `git log` |
+| H2 Cartilla | hecho, en `main` (PR #9); falta Selenium de CP-05 y CP-06 (H6); archivos de ejemplo pendientes de PB-13 | ver `git log` |
 | H3 Permisos | pendiente | |
 | H4 Canje y consulta | pendiente | |
 | H5 Bitácora | pendiente | |
@@ -42,14 +42,15 @@ El 2026-10-05 (Sprint 3) quedó H1b, en `main` por el PR #6:
 - Decididos para más adelante: demo en vivo con hotspot (DEC-18) y consulta del profesional que se
   vacía sola al revocar (DEC-19, CR-15; mecanismo en P-16, antes de H4).
 
-El 2026-10-06 (Sprint 3) quedó H2, en la rama `pb-07-cartilla` (PB-07 y PB-06):
+El 2026-10-06 (Sprint 3) quedó H2, en `main` por el PR #9 (PB-07 y PB-06):
 - Cada registro abre `/cartilla/{id}`; `/documento/{uuid}` sirve el archivo solo a su dueña. Ajeno,
   inexistente, mal formado o borrado del disco: el mismo 404 (DEC-21). Solo PDF, JPEG, PNG y WebP.
 - Visor con cargando, error con reintento y sin documento (DEC-22). Etiqueta con documento de borde sólido.
 - El sembrado copia `src/main/resources/semilla/` al almacén, pero esa carpeta aún no existe (PB-13).
 - 62 pruebas en verde; verificación de `PLAN.md` hecha contra Postgres con archivos puestos a mano.
 
-**Lo próximo:** PR de H2 y luego H3 (Permisos). Antes de H3, P-13 y la decisión del reloj inyectable.
+**Lo próximo:** H7 (agregar un registro), adelantado por DEC-23, y PB-13. Después, H3 y H4 juntos en el
+Sprint 4: antes, P-16 y la decisión del reloj inyectable.
 Abiertas: P-05, P-15, y para María P-08 (etiqueta) y P-17 (paginación del PDF).
 
 ---

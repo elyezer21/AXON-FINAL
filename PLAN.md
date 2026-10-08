@@ -32,6 +32,10 @@ actualizado. Si un hito se alarga, anótalo en `PROGRESS.md` y detente; no lo pa
 Antes de cada hito, abre solo las capturas de `docs/pantallas/` que ese hito necesita. Están
 listadas en cada uno.
 
+**Orden de ejecución (DEC-23).** Una historia completa por Review: H0 a H2 → **H7** → H3 y H4 →
+H5 y H6 → H8, H9 y H10. H7 se adelanta porque solo depende de H2 y se puede demostrar sola; H3 sin
+H4 no. Las fases siguen siendo las de abajo: H7 no pasa a ser criterio de cierre de la fase 1.
+
 ---
 
 # Fase 1 · Las historias funcionales
@@ -219,6 +223,8 @@ Review:
 # Fase 2 · El resto
 
 ## H7 · Agregar un registro · HU-03
+
+Se hace en el Sprint 3, justo después de H2 (DEC-23).
 
 Pantallas: `07-agregar.png`, `07b-validacion.png`.
 
