@@ -8,15 +8,15 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 3 (`docs/sprints/SPRINT-3.md`; el 2 se presentó el 1 de octubre). **Hito actual:** H7, sin empezar (DEC-23: va antes de H3).
+**Sprint actual:** 3 (`docs/sprints/SPRINT-3.md`; el 2 se presentó el 1 de octubre). **Hito actual:** H7, sin empezar (DEC-23: va antes de H3). PB-13 en revisión.
 
 | Hito | Estado | Commit |
 |---|---|---|
 | Organización del repo y flujo de trabajo | hecho | ver `git log` |
 | H0 Esqueleto | hecho, en `main` (PR #5) | ver `git log` |
-| H1 Identidad | hecho, en `main` (PR #5); falta Selenium de CP-01 y CP-03 (H6); archivos de ejemplo aplazados a PB-13 (DEC-15) | ver `git log` |
+| H1 Identidad | hecho, en `main` (PR #5); falta Selenium de CP-01 y CP-03 (H6); archivos de ejemplo de PB-13 en revisión (DEC-25) | ver `git log` |
 | H1b Registro de paciente | hecho, en `main` (PR #6); falta Selenium de CP-17 (H6); reglas provisionales (DEC-17, P-15) | ver `git log` |
-| H2 Cartilla | hecho, en `main` (PR #9); falta Selenium de CP-05 y CP-06 (H6); archivos de ejemplo pendientes de PB-13 | ver `git log` |
+| H2 Cartilla | hecho, en `main` (PR #9); falta Selenium de CP-05 y CP-06 (H6); archivos de ejemplo de PB-13 en revisión (DEC-25) | ver `git log` |
 | H3 Permisos | pendiente | |
 | H4 Canje y consulta | pendiente | |
 | H5 Bitácora | pendiente | |
@@ -49,7 +49,13 @@ El 2026-10-06 (Sprint 3) quedó H2, en `main` por el PR #9 (PB-07 y PB-06):
 - El sembrado copia `src/main/resources/semilla/` al almacén, pero esa carpeta aún no existe (PB-13).
 - 62 pruebas en verde; verificación de `PLAN.md` hecha contra Postgres con archivos puestos a mano.
 
-**Lo próximo:** H7 (agregar un registro), adelantado por DEC-23, y PB-13. Después, H3 y H4 juntos en el
+El 2026-10-07 (Sprint 3) quedó PB-13 en `pb-13-datos-sinteticos`, en revisión:
+- `src/main/resources/semilla/`: 3 JPG y 2 PDF con la marca «SINTÉTICO», generados por `scripts/GenerarSemilla.java`.
+- `DevDataSeeder` es el mecanismo definitivo en lugar de Flyway (DEC-25). En una base ya sembrada repone los
+  archivos de Ana que falten, sin vaciarla. Solo lee de `semilla/` sus cinco nombres (guardián: path traversal).
+- 98 pruebas en verde; en la app, los 5 documentos se sirven idénticos y uno borrado a mano vuelve al reiniciar.
+
+**Lo próximo:** H7 (agregar un registro), adelantado por DEC-23. Después, H3 y H4 juntos en el
 Sprint 4: antes, P-16 y la decisión del reloj inyectable.
 Abiertas: P-05, P-15, y para María P-08 (etiqueta) y P-17 (paginación del PDF).
 
@@ -68,7 +74,9 @@ Abiertas: P-05, P-15, y para María P-08 (etiqueta) y P-17 (paginación del PDF)
 - Del guardián (H1b): limitar los registros por origen antes de cerrar P-15 (patrón de
   `LoginAttemptService`). El resultado del registro revela si una cédula tiene cuenta (DEC-17).
 - Guía de la demo en vivo (DEC-18): hotspot, firewall, IP y qué dispositivo hace cada rol. Tarea `varios-`.
-- H2: sin archivos en `semilla/` (PB-13) los documentos de Ana muestran «El documento no cargó», y una base
-  ya sembrada no los copia: hay que vaciarla y volver a sembrar. CP-05 y CP-06 Selenium en H6.
+- H2: CP-05 y CP-06 Selenium en H6.
+- PB-13: que `tamano_bytes` se corrige al reponer no se comprobó contra Postgres (nada lo lee aún). Para H7,
+  validar `nombre_original` de lo subido (sin `/`, `\` ni `..`). Confirmar que la cédula `8-912-2043` de ESPEC §8,
+  impresa en `semilla/` y pública, no es de una persona real.
 - H2: las consultas por dueña (`findByIdAndPatientId`, `findOwned`) no tienen prueba contra Postgres; hoy
   las cubren MockMvc y la prueba a mano. Fotografiar, Corregir y Eliminar están deshabilitados hasta H7 y H8.

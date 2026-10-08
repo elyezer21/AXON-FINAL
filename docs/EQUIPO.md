@@ -148,8 +148,8 @@ en la redacción del docx. El docx ya declara el riesgo de que la facilitación 
 ### Andrés Mendoza · Calidad
 
 **En el Sprint 2:**
-- [ ] **PB-13 · datos sintéticos.** Los datos de `ESPEC.md` §8 como migración de datos, y los
-      archivos de ejemplo (imágenes y PDF) con una marca visible de "SINTÉTICO".
+- [ ] **PB-13 · datos sintéticos.** Los datos de `ESPEC.md` §8 en el sembrado de `dev` (DEC-25: no en
+      Flyway), y los archivos de ejemplo (imágenes y PDF) con una marca visible de "SINTÉTICO".
 - [ ] **Servicio de bitácora, adelantado de PB-12.** Solo inserción, con un único método
       `registrar(...)`. Lo usan H1, H3 y H4, así que tiene que existir antes que ellos. La pantalla
       de Actividad (13) llega en H5.
