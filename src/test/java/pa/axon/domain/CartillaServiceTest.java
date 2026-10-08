@@ -5,8 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyCollection;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.nio.file.Files;
@@ -15,14 +18,20 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.mockito.ArgumentCaptor;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
+import pa.axon.domain.CartillaService.NuevoRegistro;
 
 /**
  * H2: el detalle y los documentos solo salen para su dueña (CP-02, CP-15), la procedencia se deriva
- * del documento y un archivo borrado del disco no se lleva el registro. Repositorios simulados y un
+ * del documento y un archivo borrado del disco no se lleva el registro. H7: un registro nuevo queda
+ * con documento o autodeclarado, y su archivo se guarda por UUID (HU-03). Repositorios simulados y un
  * almacén real en una carpeta temporal.
  */
 class CartillaServiceTest {
@@ -128,6 +137,92 @@ class CartillaServiceTest {
         assertEquals("mayo 2026 · Sin institución anotada", vista.grupos().get(0).registros().get(1).meta());
         assertTrue(vista.grupos().get(1).registros().get(0).conDocumento());
         assertFalse(vista.grupos().get(1).registros().get(1).conDocumento());
+    }
+
+    @Test
+    void unRegistroSinDocumentoQuedaAutodeclaradoYEsDeLaPacienteDeLaSesion() {
+        // HU-03 §3 y CP-05: sin documento no hay fila en documento, y de eso se deriva la procedencia.
+        ArgumentCaptor<Record> captor = alGuardarRecibeElId(20L);
+
+        Long id = cartilla.agregar(ANA, new NuevoRegistro(Category.VACUNAS, "Influenza · dosis anual",
+                LocalDate.of(2026, 4, 2), "  "), null);
+
+        Record guardado = captor.getValue();
+        assertEquals(20L, id);
+        assertEquals(ANA, guardado.getPatientId());
+        assertEquals(Category.VACUNAS, guardado.getCategory());
+        assertEquals("Influenza · dosis anual", guardado.getTitle());
+        assertEquals(LocalDate.of(2026, 4, 2), guardado.getDocumentDate());
+        assertNull(guardado.getOriginInstitution(), "una institución en blanco queda sin anotar");
+        verify(documents, never()).save(any());
+    }
+
+    @Test
+    void conDocumentoGuardaElArchivoPorSuUuidYNoPorElNombreQueMandoElNavegador() throws Exception {
+        // HU-03 §1 y CP-04: el archivo queda asociado al registro, fuera de lo público y sin dirección adivinable.
+        alGuardarRecibeElId(21L);
+        byte[] jpg = {(byte) 0xFF, (byte) 0xD8, (byte) 0xFF, 1, 2, 3};
+
+        cartilla.agregar(ANA, new NuevoRegistro(Category.VACUNAS, "Influenza · dosis anual",
+                LocalDate.of(2026, 4, 2), "Minsa"), DocumentUpload.of("carne.jpg", jpg).orElseThrow());
+
+        ArgumentCaptor<Document> doc = ArgumentCaptor.forClass(Document.class);
+        verify(documents).save(doc.capture());
+        assertEquals(21L, doc.getValue().getRecordId());
+        assertEquals("image/jpeg", doc.getValue().getMimeType());
+        assertEquals("carne.jpg", doc.getValue().getOriginalName());
+        assertArrayEquals(jpg, Files.readAllBytes(almacen.resolve(doc.getValue().getStoragePath().toString())));
+        assertFalse(Files.exists(almacen.resolve("carne.jpg")));
+    }
+
+    @Test
+    void siLaTransaccionNoSeConfirmaElArchivoNoQuedaEnElDisco() throws Exception {
+        alGuardarRecibeElId(22L);
+        byte[] pdf = "%PDF-1.4 sintetico".getBytes();
+        TransactionSynchronizationManager.initSynchronization();
+        try {
+            cartilla.agregar(ANA, new NuevoRegistro(Category.LABORATORIOS, "Hemograma", LocalDate.of(2026, 2, 1), null),
+                    DocumentUpload.of("hemograma.pdf", pdf).orElseThrow());
+            for (TransactionSynchronization s : TransactionSynchronizationManager.getSynchronizations()) {
+                s.afterCompletion(TransactionSynchronization.STATUS_ROLLED_BACK);
+            }
+        } finally {
+            TransactionSynchronizationManager.clearSynchronization();
+        }
+        // Solo queda el archivo sembrado en datos().
+        try (Stream<Path> archivos = Files.list(almacen)) {
+            assertEquals(List.of(almacen.resolve(receta.toString())), archivos.toList());
+        }
+    }
+
+    @Test
+    void siNoSeSabeComoTerminoElCommitElArchivoSeQueda() throws Exception {
+        // Guardián: con STATUS_UNKNOWN la base pudo confirmar; borrar dejaría «con documento» sin archivo.
+        alGuardarRecibeElId(23L);
+        TransactionSynchronizationManager.initSynchronization();
+        try {
+            cartilla.agregar(ANA, new NuevoRegistro(Category.LABORATORIOS, "Hemograma", LocalDate.of(2026, 2, 1), null),
+                    DocumentUpload.of("hemograma.pdf", "%PDF-1.4 sintetico".getBytes()).orElseThrow());
+            for (TransactionSynchronization s : TransactionSynchronizationManager.getSynchronizations()) {
+                s.afterCompletion(TransactionSynchronization.STATUS_UNKNOWN);
+            }
+        } finally {
+            TransactionSynchronizationManager.clearSynchronization();
+        }
+        ArgumentCaptor<Document> doc = ArgumentCaptor.forClass(Document.class);
+        verify(documents).save(doc.capture());
+        assertTrue(Files.exists(almacen.resolve(doc.getValue().getStoragePath().toString())));
+    }
+
+    /** El repositorio simulado asigna el id como lo haría la base, y guarda lo que recibió. */
+    private ArgumentCaptor<Record> alGuardarRecibeElId(Long id) {
+        ArgumentCaptor<Record> captor = ArgumentCaptor.forClass(Record.class);
+        when(records.save(captor.capture())).thenAnswer(inv -> {
+            Record r = inv.getArgument(0);
+            ReflectionTestUtils.setField(r, "id", id);
+            return r;
+        });
+        return captor;
     }
 
     private static Record record(Long id, Long patientId, Category category, String title, LocalDate date, String institution) {

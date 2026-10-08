@@ -11,6 +11,9 @@
                 <span class="lede" th:unless="${cartilla.vacia()}" data-testid="total-registros"
                       th:text="${cartilla.totalTexto} + ' guardados, ordenados por tipo.'">7 registros guardados, ordenados por tipo.</span>
             </div>
+            <a class="btn btn-primary" th:href="@{/cartilla/nuevo}" data-testid="agregar-registro">
+                <span class="icon" aria-hidden="true">add</span>Agregar un registro
+            </a>
         </div>
 
         <div class="card empty" th:if="${cartilla.vacia()}" data-testid="cartilla-vacia">
