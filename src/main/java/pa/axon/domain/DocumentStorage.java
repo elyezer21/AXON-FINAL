@@ -44,6 +44,15 @@ public class DocumentStorage {
         }
     }
 
+    /** Si el archivo no existe, no hace nada. */
+    public void delete(UUID storagePath) {
+        try {
+            Files.deleteIfExists(file(storagePath));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
     private Path file(UUID storagePath) {
         // UUID.toString() solo produce hexadecimales y guiones: no puede salir de la carpeta.
         return root.resolve(storagePath.toString());

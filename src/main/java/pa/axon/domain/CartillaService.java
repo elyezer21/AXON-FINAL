@@ -1,5 +1,6 @@
 package pa.axon.domain;
 
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -12,12 +13,15 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 /**
  * Arma la cartilla del paciente: agrupada por categoría y con la más reciente primero (RF-04), el
  * detalle de cada registro y sus documentos. El filtro por paciente ocurre en la consulta, antes de
  * construir el modelo de la vista. Lo ajeno y lo inexistente devuelven lo mismo, vacío, para que
- * nadie pueda confirmar que un registro o un documento existe (RS-02, RS-13).
+ * nadie pueda confirmar que un registro o un documento existe (RS-02, RS-13). También guarda los
+ * registros nuevos de la paciente (HU-03).
  */
 @Service
 public class CartillaService {
@@ -66,6 +70,10 @@ public class CartillaService {
     public record ArchivoVista(String tipoMime, byte[] contenido) {
     }
 
+    /** Lo que la paciente escribe al agregar un registro. La institución puede venir vacía. */
+    public record NuevoRegistro(Category categoria, String titulo, LocalDate fecha, String institucion) {
+    }
+
     @Transactional(readOnly = true)
     public CartillaVista deLaPaciente(Long patientId) {
         List<Record> mine = records.findByPatientIdOrderByDocumentDateDescIdDesc(patientId);
@@ -108,6 +116,36 @@ public class CartillaService {
         return documents.findOwned(documentId, patientId)
                 .flatMap(doc -> storage.read(doc.getStoragePath())
                         .map(bytes -> new ArchivoVista(doc.getMimeType(), bytes)));
+    }
+
+    /**
+     * Guarda un registro en la cartilla de la paciente de la sesión (HU-03). Con documento queda
+     * CON_DOCUMENTO porque existe su fila en documento; sin él, AUTODECLARADO (ESPEC §2). El archivo se
+     * escribe al final, con su UUID como nombre: si falla, o si la transacción se deshace, se borra y no
+     * queda un registro que diga tener un documento que no está. Si no se sabe cómo terminó el commit,
+     * el archivo se queda: a lo sumo sobra un archivo que nadie nombra y que /documento/{id} no sirve.
+     */
+    @Transactional
+    public Long agregar(Long patientId, NuevoRegistro nuevo, DocumentUpload documento) {
+        String institucion = nuevo.institucion() == null || nuevo.institucion().isBlank() ? null : nuevo.institucion();
+        Record record = records.save(new Record(patientId, nuevo.categoria(), nuevo.titulo(), null, nuevo.fecha(), institucion));
+        if (documento != null) {
+            UUID storagePath = UUID.randomUUID();
+            documents.save(new Document(record.getId(), documento.originalName(), documento.mimeType(),
+                    storagePath, documento.content().length));
+            if (TransactionSynchronizationManager.isSynchronizationActive()) {
+                TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                    @Override
+                    public void afterCompletion(int status) {
+                        if (status == STATUS_ROLLED_BACK) {
+                            storage.delete(storagePath);
+                        }
+                    }
+                });
+            }
+            storage.save(storagePath, documento.content());
+        }
+        return record.getId();
     }
 
     private static String origin(Record r) {

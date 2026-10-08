@@ -8,20 +8,20 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 3 (`docs/sprints/SPRINT-3.md`; el 2 se presentó el 1 de octubre). **Hito actual:** H7, sin empezar (DEC-23: va antes de H3). PB-13 en revisión.
+**Sprint actual:** 3 (`docs/sprints/SPRINT-3.md`; el 2 se presentó el 1 de octubre). **Hito actual:** H7 hecho, en revisión (`pb-05-agregar-registro`). Lo siguiente: H3 y H4 (DEC-23).
 
 | Hito | Estado | Commit |
 |---|---|---|
 | Organización del repo y flujo de trabajo | hecho | ver `git log` |
 | H0 Esqueleto | hecho, en `main` (PR #5) | ver `git log` |
-| H1 Identidad | hecho, en `main` (PR #5); falta Selenium de CP-01 y CP-03 (H6); archivos de ejemplo de PB-13 en revisión (DEC-25) | ver `git log` |
+| H1 Identidad | hecho, en `main` (PR #5); falta Selenium de CP-01 y CP-03 (H6); archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
 | H1b Registro de paciente | hecho, en `main` (PR #6); falta Selenium de CP-17 (H6); reglas provisionales (DEC-17, P-15) | ver `git log` |
-| H2 Cartilla | hecho, en `main` (PR #9); falta Selenium de CP-05 y CP-06 (H6); archivos de ejemplo de PB-13 en revisión (DEC-25) | ver `git log` |
+| H2 Cartilla | hecho, en `main` (PR #9); falta Selenium de CP-05 y CP-06 (H6); archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
 | H3 Permisos | pendiente | |
 | H4 Canje y consulta | pendiente | |
 | H5 Bitácora | pendiente | |
 | H6 Pruebas y pipeline | pendiente | |
-| H7 Agregar un registro | pendiente | |
+| H7 Agregar un registro | hecho, en revisión (`pb-05-agregar-registro`); falta Selenium de CP-04 y CP-05 (H6); tope y textos provisionales (P-18, P-07) | ver `git log` |
 | H8 Corregir y eliminar | pendiente | |
 | H9 Emergencia | pendiente | |
 | H10 Seguridad y PWA | pendiente | |
@@ -49,15 +49,22 @@ El 2026-10-06 (Sprint 3) quedó H2, en `main` por el PR #9 (PB-07 y PB-06):
 - El sembrado copia `src/main/resources/semilla/` al almacén, pero esa carpeta aún no existe (PB-13).
 - 62 pruebas en verde; verificación de `PLAN.md` hecha contra Postgres con archivos puestos a mano.
 
-El 2026-10-07 (Sprint 3) quedó PB-13 en `pb-13-datos-sinteticos`, en revisión:
+El 2026-10-07 (Sprint 3) quedó PB-13, en `main` por el PR #12:
 - `src/main/resources/semilla/`: 3 JPG y 2 PDF con la marca «SINTÉTICO», generados por `scripts/GenerarSemilla.java`.
 - `DevDataSeeder` es el mecanismo definitivo en lugar de Flyway (DEC-25). En una base ya sembrada repone los
   archivos de Ana que falten, sin vaciarla. Solo lee de `semilla/` sus cinco nombres (guardián: path traversal).
 - 98 pruebas en verde; en la app, los 5 documentos se sirven idénticos y uno borrado a mano vuelve al reiniciar.
 
-**Lo próximo:** H7 (agregar un registro), adelantado por DEC-23. Después, H3 y H4 juntos en el
-Sprint 4: antes, P-16 y la decisión del reloj inyectable.
-Abiertas: P-05, P-15, y para María P-08 (etiqueta) y P-17 (paginación del PDF).
+El 2026-10-07 (Sprint 3) quedó H7 (PB-05) en `pb-05-agregar-registro`, en revisión:
+- `GET|POST /cartilla/nuevo` con el diseño v4: «Tomar la foto del papel» (`capture="environment"`) y «O adjunta otro
+  archivo» (galería, archivos o PDF, DEC-27). Lo que falta se lista por su nombre y en orden; el botón dice si guarda con
+  documento. El tipo sale del contenido (JPG, PNG, WebP o PDF), uno por registro, hasta 10 MB, guardado por UUID (DEC-26).
+- 130 pruebas en verde; probado contra Postgres y en un iPhone real (cámara, galería y campo de fecha).
+  Rango provisional de la fecha, 1900 a 2100 (P-20).
+
+**Lo próximo:** H3 y H4 juntos en el Sprint 4: antes, P-16 y la decisión del reloj inyectable.
+Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), y para María P-07 (textos de H7), P-08 (etiqueta), P-17
+(paginación del PDF) y P-19 («Fotografiar el papel» en el detalle).
 
 ---
 
@@ -75,8 +82,9 @@ Abiertas: P-05, P-15, y para María P-08 (etiqueta) y P-17 (paginación del PDF)
   `LoginAttemptService`). El resultado del registro revela si una cédula tiene cuenta (DEC-17).
 - Guía de la demo en vivo (DEC-18): hotspot, firewall, IP y qué dispositivo hace cada rol. Tarea `varios-`.
 - H2: CP-05 y CP-06 Selenium en H6.
-- PB-13: que `tamano_bytes` se corrige al reponer no se comprobó contra Postgres (nada lo lee aún). Para H7,
-  validar `nombre_original` de lo subido (sin `/`, `\` ni `..`). Confirmar que la cédula `8-912-2043` de ESPEC §8,
-  impresa en `semilla/` y pública, no es de una persona real.
+- PB-13: que `tamano_bytes` se corrige al reponer no se comprobó contra Postgres (nada lo lee aún). Confirmar que
+  la cédula `8-912-2043` de ESPEC §8, impresa en `semilla/` y pública, no es de una persona real.
+- H7: CP-04 y CP-05 Selenium en H6. Una subida de más de 13 MB que se salta el aviso del navegador corta la conexión
+  en lugar de mostrar el mensaje (P-18). «Fotografiar el papel» del detalle sigue deshabilitado (P-19).
 - H2: las consultas por dueña (`findByIdAndPatientId`, `findOwned`) no tienen prueba contra Postgres; hoy
   las cubren MockMvc y la prueba a mano. Fotografiar, Corregir y Eliminar están deshabilitados hasta H7 y H8.

@@ -423,6 +423,78 @@ a.record:hover { background: var(--surface-soft); color: var(--ink); }
 .btn-sm .icon { font-size: 20px; }
 .btn-danger-ghost { border-color: oklch(0.9 0.04 25); color: var(--danger-ink); }
 .btn-danger-ghost:hover { background: oklch(0.975 0.015 25); color: var(--danger-ink); }
+
+/* ---------- Agregar un registro (pantallas 07 y 07b) ---------- */
+.add { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: clamp(18px, 3vw, 32px); align-items: start; }
+.add [hidden] { display: none; }
+.add-doc { display: flex; flex-direction: column; gap: 12px; }
+.capture {
+  height: clamp(220px, 30vw, 320px); padding: 16px; border: 1.5px dashed oklch(0.78 0.04 185); border-radius: 22px;
+  background: oklch(0.965 0.018 178); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; text-align: center; cursor: pointer;
+}
+.capture:hover { border-color: var(--primary); background: oklch(0.95 0.025 180); }
+.capture-disc {
+  width: 60px; height: 60px; border-radius: 50%; background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px oklch(0.52 0.1 222 / 0.3);
+}
+.capture-title { font-size: 18px; font-weight: 700; }
+.capture-sub { font-size: 14px; color: oklch(0.5 0.025 215); }
+.attach-pdf {
+  align-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px;
+  border-radius: 10px; font-size: 14.5px; font-weight: 600; color: oklch(0.4 0.07 190); cursor: pointer;
+}
+.attach-pdf:hover { background: oklch(0.95 0.02 180); }
+.attach-pdf .icon, .add-remove .icon { font-size: 18px; }
+.add-hint { align-self: center; margin-top: -10px; font-family: var(--font-mono); font-size: 12.5px; color: var(--muted-2); text-align: center; }
+/* El input de archivo está oculto a la vista pero recibe el foco: el recuadro lo muestra. */
+.capture:has(+ input:focus-visible), .attach-pdf:has(+ input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+.add-note {
+  display: flex; gap: 11px; align-items: flex-start; padding: 14px 16px; border-radius: 16px;
+  background: var(--surface); border: 1px dashed oklch(0.8 0.02 200);
+  font-size: 14.5px; line-height: 1.5; color: oklch(0.42 0.025 215); text-wrap: pretty;
+}
+.add-note .icon { flex: none; font-size: 19px; line-height: 1.2; color: oklch(0.5 0.025 215); }
+.attached-art {
+  position: relative; height: clamp(220px, 30vw, 320px); border-radius: 22px; overflow: hidden;
+  background: oklch(0.93 0.025 175); display: flex; align-items: center; justify-content: center;
+}
+.attached-art img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.attached-label {
+  position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border-radius: 999px; background: oklch(1 0 0 / 0.92); font-size: 13px; font-weight: 600; color: var(--primary-ink);
+}
+.attached-label .icon { font-size: 18px; }
+.attached-label [data-adjunto-texto] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.add-remove {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 6px;
+  border: none; border-radius: 10px; background: transparent; font-size: 14.5px; font-weight: 600; color: oklch(0.45 0.03 215);
+}
+.add-remove:hover { background: var(--hover); }
+.add-form { padding: clamp(18px, 3vw, 28px); display: flex; flex-direction: column; gap: 20px; }
+.input-strong { font-weight: 600; }
+.cat-field { border: 0; margin: 0; padding: 0; min-width: 0; }
+.cat-field legend { padding: 0; margin-bottom: 10px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+.cat-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 8px; }
+.cat-option {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 12px; cursor: pointer;
+  border: 1.5px solid oklch(0.9 0.012 190); border-radius: 12px; background: var(--surface); color: oklch(0.35 0.03 215);
+}
+.cat-option:hover { background: oklch(0.97 0.01 215); }
+.cat-icon { color: oklch(0.55 0.025 215); }
+.cat-name { flex: 1; font-size: 14.5px; font-weight: 500; line-height: 1.25; }
+.cat-check { visibility: hidden; }
+.cat-option:has(input:checked) { border-color: var(--primary); background: oklch(0.95 0.03 185); color: oklch(0.3 0.07 190); }
+.cat-option:has(input:checked) .cat-icon { color: inherit; font-variation-settings: 'FILL' 1; }
+.cat-option:has(input:checked) .cat-name { font-weight: 700; }
+.cat-option:has(input:checked) .cat-check { visibility: visible; }
+.cat-option:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+.add-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 14px; }
+.add-row .field { min-width: 0; }
+/* Safari de iPhone le da al campo de fecha un ancho propio que se sale de la columna, y centra la fecha. */
+.input[type='date'] { -webkit-appearance: none; appearance: none; min-width: 0; }
+.input[type='date']::-webkit-date-and-time-value { text-align: left; }
+
 /* ---------- Marco del profesional ---------- */
 .pro-app { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
 .pro-top {

@@ -20,7 +20,7 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
 |---|---|---|---|
 | P-01…P-04 | Las cuatro de `docs/ESPEC.md` §9: identificación en emergencia, entrega de la notificación, recuperación de cuenta, verificación de idoneidad | H9 (P-01, P-02) | Equipo + docente |
 | P-05 | Clave del Dr. Solís: ESPEC §8 no la da. El prototipo usaba `axon1234` | H1 | PO |
-| P-07 | Textos que `docs/UI.md` no define y el prototipo tuvo que redactar: error de login («La cédula o la clave no coinciden. Revisa los dos datos.»), formato de cédula e idoneidad, código vacío o incompleto, código ya canjeado por otro profesional, sesión expirada, pantallas 403/404, cartilla vacía | H1–H4 | PO + María |
+| P-07 | Textos que `docs/UI.md` no define y el prototipo tuvo que redactar: error de login («La cédula o la clave no coinciden. Revisa los dos datos.»), formato de cédula e idoneidad, código vacío o incompleto, código ya canjeado por otro profesional, sesión expirada, pantallas 403/404, cartilla vacía. En H7: documento que no es foto ni PDF, que pesa más de 10 MB o que llega doble, volver a adjuntarlo tras un error, largo de los campos, y la etiqueta del adjunto (v4 dice «Foto tomada · papel completo» y «PDF adjunto · 1 página», que la app no puede comprobar; H7 usa «Foto tomada», «Imagen adjunta · nombre» y «PDF adjunto · nombre») | H1–H4, H7 | PO + María |
 | P-08 | Etiqueta «con documento»: la captura 02 usa fondo papel oscuro con borde sólido; UI.md §1 dice fondo `--tinta`. ¿Cuál gana? H2 aplicó, provisional, los colores de v4 (DEC-09) con borde sólido, y el autodeclarado punteado (ESPEC §7) | H2 | María |
 | P-09 | En Actividad, marca para `CONSULTA_DENEGADA`: UI.md solo define ○ ■ ◆. El prototipo usó ■ en `--alerta` | H5 | María |
 | P-10 | ¿Intentar un código vencido, revocado o de otro profesional se anota en la bitácora de la paciente como `CONSULTA_DENEGADA`? El prototipo lo hacía | H4 | Hernán + PO |
@@ -29,6 +29,9 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
 | P-15 | Reglas del registro de paciente (HU-13): largo mínimo y reglas de la clave (propuesta: 8 caracteres, distinta de la cédula) y si se limita la cantidad de registros por origen. H1b aplicó las propuestas como provisionales (DEC-17). El formato de la cédula ya está decidido (DEC-24) | H1b | Justine + Hernán |
 | P-16 | Cómo se entera la vista del profesional de que el permiso se revocó o venció (DEC-19): consulta periódica a una ruta que solo devuelve el estado (propuesta: cada 5 s, con JS externo por la CSP) o Server-Sent Events. Y el texto que ve al cortarse, que `UI.md` no tiene | H4 | Hernán |
 | P-17 | Paginación del PDF en el detalle: UI.md (03 y 04) pide `pdf · página 1 de 1` y `página siguiente →`. H2 muestra el PDF en el visor nativo del navegador, que pagina solo, con la etiqueta `PDF` (DEC-22). ¿Basta, o se hace el contador propio? | H2 (lo visual) | María |
+| P-18 | Tope de tamaño del documento: ESPEC no lo fija. H7 aplicó 10 MB, provisional (DEC-26); Spring acepta hasta 13 MB para poder nombrar el error, y por encima Tomcat corta la conexión. ¿Alcanzan 10 MB para fotos de teléfono y PDF? | H7 | Hernán + María |
+| P-19 | «Fotografiar el papel» en el detalle de un registro sin documento (UI.md 06) adjunta a un registro ya guardado y cambia su procedencia. ¿Es de H7 o de H8 (corregir)? H7 lo deja deshabilitado, como estaba (DEC-22). Propuesta: H8 | H8 | María + PO |
+| P-20 | Rango de la fecha del registro: ESPEC no lo fija. Por el guardián, H7 acepta del 1900-01-01 al 2100-12-31 (fuera de eso la base guarda absurdos o falla) y lo de afuera cuenta como fecha faltante (DEC-26). ¿Se aceptan fechas futuras? | H7 | PO + María |
 
 ---
 
@@ -243,3 +246,18 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
   «SINTÉTICO») viven en `src/main/resources/semilla/` y los genera `scripts/GenerarSemilla.java`. En una base ya sembrada, repone los archivos de Ana que falten en el almacén.
 - **Descartado:** Flyway con los datos (por lo anterior); Flyway solo en `dev` con UUID fijos (más piezas y pierde el candado de base local); pedir a cada quien que reinicie su base.
 - **Consecuencia:** el sembrado solo lee de `semilla/` sus cinco nombres, porque `nombre_original` viene de la base (guardián). H7 valida el nombre de lo subido.
+
+### DEC-26 · 2026-10-07 · H7 acepta el documento por su contenido, uno por registro, y no lo conserva si falta un dato
+- **Contexto:** `PLAN.md` H7 pide imagen o PDF guardado con nombre UUID; DEC-23 manda reutilizar los tipos de DEC-21 y DEC-25 pide validar el nombre de lo subido. ESPEC no dice cómo se reconoce el tipo.
+- **Decisión:** el tipo sale de los primeros bytes (JPEG, PNG, WebP o PDF, en `DocumentUpload`), no de la extensión ni del tipo que manda el navegador. Uno por registro (`documento.registro_id` es único):
+  la foto o el PDF. El nombre queda sin carpetas ni caracteres de control, recortado a 200. Si falta un dato no se guarda nada, tampoco el archivo, y se pide adjuntarlo otra vez; una fecha o
+  una categoría que no se entienden cuentan como faltantes. Tope provisional de 10 MB (P-18). Al guardar se vuelve a la cartilla, como en v4.
+- **Descartado:** confiar en la extensión o en el tipo del navegador (un HTML llamado `.jpg` pasaría); guardar el archivo en un temporal entre intentos (más piezas y archivos huérfanos).
+- **Consecuencia:** los textos de error del documento quedan provisionales en P-07; «Fotografiar el papel» del detalle queda en P-19.
+
+### DEC-27 · 2026-10-07 · El enlace de la pantalla 07 pasa a «O adjunta otro archivo» y abre la galería
+- **Contexto:** probando en un iPhone, el equipo vio que solo se podía tomar la foto o subir un PDF: una foto ya guardada en la galería no entraba. HU-03 pide «una imagen o un PDF».
+- **Decisión:** el equipo decidió que la cámara siga a un toque (`capture="environment"`, como pide `PLAN.md`) y que el enlace `o adjuntar un pdf que te enviaron` pase a `O adjunta otro archivo`,
+  sin `capture` y con JPG, PNG, WebP o PDF: el teléfono ofrece galería, archivos o cámara. Debajo, la nota `JPG, PNG, WebP o PDF · hasta 10 MB`. El navegador avisa antes de enviar un tipo
+  que no sirve (un HEIC elegido desde Archivos) y el servidor lo vuelve a revisar por el contenido (DEC-26). `UI.md` 07 queda actualizado.
+- **Descartado:** quitar `capture` al botón de la cámara (pierde la foto a un toque y contradice `PLAN.md`); un tercer enlace solo para la galería (más ruido en la pantalla).

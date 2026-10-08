@@ -163,7 +163,8 @@ Botón `Fotografiar el papel`. La fila de procedencia dice `Lo dijo la paciente,
 > **Tomar la foto del papel**
 > se abre la cámara del navegador
 
-Debajo, enlace `o adjuntar un pdf que te enviaron`.
+Debajo, enlace `O adjunta otro archivo` (galería, archivos o PDF; sin cámara forzada) y, bajo él, en
+monoespaciada tenue: `JPG, PNG, WebP o PDF · hasta 10 MB` (DEC-27; el tope sigue provisional, P-18).
 
 Aviso en recuadro punteado:
 
