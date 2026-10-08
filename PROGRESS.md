@@ -38,6 +38,7 @@ El 2026-10-05 (Sprint 3) quedó H1b, en `main` por el PR #6:
   sesión y va al login con aviso; cédula repetida con mensaje neutro; profesional con sesión, 403.
 - El "Registrarme" del paciente lleva a `/registro`; el del profesional sigue con el aviso (DEC-12).
 - Reglas provisionales de P-15 en DEC-17. 42 pruebas en verde; probado contra Postgres en el 8081.
+  El 2026-10-06 la cédula pasó a aceptar todas las variantes panameñas, normalizadas a mayúsculas (DEC-24).
 - Decididos para más adelante: demo en vivo con hotspot (DEC-18) y consulta del profesional que se
   vacía sola al revocar (DEC-19, CR-15; mecanismo en P-16, antes de H4).
 
