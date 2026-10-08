@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.authentication.AuthenticationFailureHandler;
+import pa.axon.domain.Cedula;
 
 /**
  * Registra el intento y devuelve a la misma puerta con un aviso genérico: no dice si falló la
@@ -28,8 +29,12 @@ public class LoginFailureHandler implements AuthenticationFailureHandler {
     @Override
     public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response,
                                         AuthenticationException exception) throws IOException {
-        attempts.record(type, request.getParameter(identifierParam), request.getRemoteAddr(),
-                exception.getClass().getSimpleName());
+        String identifier = request.getParameter(identifierParam);
+        // La cédula se anota como se busca (DEC-24): «pe-8-1234» y «PE-8-1234» son el mismo intento.
+        if (type == AccountType.PACIENTE) {
+            identifier = Cedula.normalizar(identifier);
+        }
+        attempts.record(type, identifier, request.getRemoteAddr(), exception.getClass().getSimpleName());
         response.sendRedirect(request.getContextPath() + redirectTo);
     }
 }

@@ -3,17 +3,18 @@ package pa.axon.web;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import pa.axon.domain.Cedula;
 
 /**
- * Formulario de registro (UI.md, 01b). Las reglas son las propuestas de P-15, provisionales: cédula
- * provincia-tomo-asiento sin validar contra el Registro Civil y clave de al menos 8 caracteres. Las
- * reglas entre campos (confirmación, clave distinta de la cédula, tope de BCrypt) están en
- * {@link RegistrationController}.
+ * Formulario de registro (UI.md, 01b). La cédula acepta todas las variantes panameñas, sin validar
+ * contra el Registro Civil ({@link Cedula}, DEC-24). La clave de al menos 8 caracteres sigue siendo la
+ * propuesta provisional de P-15. Las reglas entre campos (confirmación, clave distinta de la cédula,
+ * tope de BCrypt) están en {@link RegistrationController}.
  */
 public class RegistrationForm {
 
     @NotBlank(message = "Falta tu cédula.")
-    @Pattern(regexp = "(?:[1-9]|1[0-3])-\\d{1,4}-\\d{1,6}", message = "La cédula no tiene el formato 8-912-2043.")
+    @Pattern(regexp = Cedula.PATTERN, message = "La cédula no tiene el formato 8-912-2043.")
     private String cedula;
 
     @NotBlank(message = "Falta tu nombre.")
@@ -31,9 +32,10 @@ public class RegistrationForm {
         return cedula;
     }
 
-    // Cédula y nombre se recortan; la clave no, porque un espacio puede ser parte de ella.
+    // Cédula y nombre se recortan; la clave no, porque un espacio puede ser parte de ella. La cédula
+    // además va en mayúsculas, igual que en el login.
     public void setCedula(String cedula) {
-        this.cedula = cedula == null ? null : cedula.trim();
+        this.cedula = Cedula.normalizar(cedula);
     }
 
     public String getNombre() {
