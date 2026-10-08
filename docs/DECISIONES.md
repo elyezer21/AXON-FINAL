@@ -235,3 +235,11 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
   y en los intentos fallidos.
   Sigue sin validarse contra el Registro Civil. El mensaje de error de `UI.md` no cambia.
 - **Descartado:** dejar el formato provisional (excluye pacientes reales); un patrón por tipo con mensajes distintos.
+
+### DEC-25 · 2026-10-07 · Los datos de ESPEC §8 los siembra `DevDataSeeder`, no una migración de Flyway (PB-13)
+- **Contexto:** `EQUIPO.md` pide los datos de PB-13 «como migración de datos», y DEC-15 dejaba el sembrado de dev como adelanto provisional.
+  Una migración de Flyway corre en cualquier base, no copia archivos al almacén y metería cuentas con clave conocida fuera de una base local (RS-11, RS-15).
+- **Decisión:** `DevDataSeeder` es el mecanismo definitivo: solo en el perfil `dev` y solo contra una base local. Los archivos de ejemplo (3 JPG y 2 PDF, con la marca visible
+  «SINTÉTICO») viven en `src/main/resources/semilla/` y los genera `scripts/GenerarSemilla.java`. En una base ya sembrada, repone los archivos de Ana que falten en el almacén.
+- **Descartado:** Flyway con los datos (por lo anterior); Flyway solo en `dev` con UUID fijos (más piezas y pierde el candado de base local); pedir a cada quien que reinicie su base.
+- **Consecuencia:** el sembrado solo lee de `semilla/` sus cinco nombres, porque `nombre_original` viene de la base (guardián). H7 valida el nombre de lo subido.

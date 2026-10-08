@@ -59,6 +59,11 @@ public class Document {
         return storagePath;
     }
 
+    /** Solo para el sembrado de dev, cuando repara un documento que quedó sin archivo (DEC-25). */
+    public void updateSizeBytes(long sizeBytes) {
+        this.sizeBytes = sizeBytes;
+    }
+
     public boolean isPdf() {
         return "application/pdf".equals(mimeType);
     }

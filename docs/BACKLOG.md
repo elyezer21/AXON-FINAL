@@ -26,7 +26,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | PB-10 | Canje y vista profesional autorizada | HU-08, HU-11 | 8 | Hernán | H4 | CP-09, CP-10 | 2 | pendiente |
 | PB-11 | Estados de permiso y revocación | HU-09 | 5 | Hernán | H3 | CP-11 | | pendiente |
 | PB-12 | Bitácora de actividad | HU-10 | 5 | Andrés | H5 | CP-12 | | pendiente |
-| PB-13 | Datos sintéticos de prueba de todas las categorías | RF-16 | 3 | Andrés | H1 | revisión del conjunto | | en curso |
+| PB-13 | Datos sintéticos de prueba de todas las categorías | RF-16 | 3 | Andrés | H1 | revisión del conjunto | | en revisión |
 | PB-14 | Repositorio y pipeline de compilación y pruebas | RNF-10 | 5 | Hernán | H6 | — | 2 | en curso |
 | PB-15 | Suite de pruebas de extremo a extremo con Selenium | Técnico | 8 | Andrés | H6 | CP-01…CP-12 | 2 | pendiente |
 | PB-16 | Etapa de análisis dinámico con OWASP ZAP | Técnico | 5 | Hernán | H10 | ZAP baseline | 2 | pendiente |
@@ -46,8 +46,8 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
   Sprint 2. PB-05 no entró entonces; DEC-23 (resuelve P-13) lo adelanta al Sprint 3, antes de H3.
 - PB-14 está `en curso`: el repositorio existe desde el 2026-09-24; falta el pipeline (H6).
 - Estimaciones preliminares; se recalibran con Planning Poker en el Sprint 2 (acción 2 de la retro).
-- PB-13 está `en curso`: H1 dejó un sembrado provisional en el perfil `dev` (registros como metadatos).
-  Faltan la migración de datos, los archivos de ejemplo con marca "SINTÉTICO" y `semilla/` (DEC-15).
+- PB-13 está `en revisión` (rama `pb-13-datos-sinteticos`): los archivos de ejemplo con marca "SINTÉTICO" en
+  `semilla/`, y el sembrado de `dev` queda como mecanismo definitivo en lugar de una migración de Flyway (DEC-25).
 - PB-20 entra por CR-14 / DEC-16 (2026-09-29): el Sprint 1 no incluía registrarse. Puntos provisionales
   hasta el Planning Poker; reglas del formulario en P-15. El registro del profesional sigue fuera (DEC-12).
 - Lo que le falta a cada `hecho (falta Selenium)` (DEC-20): PB-02, CP-01 (Selenium, H6); su CP-02 quedó con

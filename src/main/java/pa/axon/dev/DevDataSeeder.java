@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,10 +29,11 @@ import pa.axon.domain.Record;
 import pa.axon.domain.RecordRepository;
 
 /**
- * Datos sintéticos de docs/ESPEC.md §8, solo en el perfil dev y solo si la base está vacía.
+ * Datos sintéticos de docs/ESPEC.md §8, solo en el perfil dev y solo contra una base local. Es la
+ * "migración de datos" de PB-13 (DEC-25): Flyway correría en cualquier base y no copia archivos.
  * Todo es inventado (RS-15). Cada documento copia al almacén su archivo de ejemplo de
- * {@code src/main/resources/semilla/} (PB-13, DEC-15). Si el archivo aún no está, el documento queda
- * solo como metadatos y el visor muestra que no cargó.
+ * {@code src/main/resources/semilla/}, que genera {@code scripts/GenerarSemilla.java}. Si la base ya
+ * estaba sembrada, solo repone los archivos de Ana que falten en el almacén.
  */
 @Component
 @ConditionalOnProperty(name = "axon.seed.enabled", havingValue = "true")
@@ -39,6 +42,9 @@ public class DevDataSeeder implements ApplicationRunner {
     private static final Logger log = LoggerFactory.getLogger(DevDataSeeder.class);
     private static final String JPG = "image/jpeg";
     private static final String PDF = "application/pdf";
+    private static final String ANA = "8-912-2043";
+    private static final Set<String> SAMPLES = Set.of("carne-perinatal.jpg", "receta-losartan.pdf",
+            "nota-alergia.jpg", "hemograma.pdf", "carne-vacunas.jpg");
 
     private final PatientRepository patients;
     private final ProfessionalRepository professionals;
@@ -76,11 +82,12 @@ public class DevDataSeeder implements ApplicationRunner {
             return;
         }
         if (patients.count() > 0 || professionals.count() > 0) {
+            repairSamples();
             return;
         }
         String hash = encoder.encode(clave);
 
-        Patient ana = patients.save(new Patient("8-912-2043", "Ana Cedeño", hash));
+        Patient ana = patients.save(new Patient(ANA, "Ana Cedeño", hash));
         professionals.save(new Professional("MED-4471", "Dra. Rivera", "Clínica del Este", hash));
         professionals.save(new Professional("MED-2210", "Dr. Solís", "Laboratorio Santa Ana", hash));
 
@@ -114,12 +121,47 @@ public class DevDataSeeder implements ApplicationRunner {
         if (content.length > 0) {
             storage.save(storagePath, content);
         } else {
-            log.warn("Falta semilla/{}: el documento queda sin archivo hasta que PB-13 lo agregue.", fileName);
+            log.warn("Falta semilla/{}: el documento queda sin archivo.", fileName);
         }
         documents.save(new Document(record.getId(), fileName, mime, storagePath, content.length));
     }
 
-    private static byte[] sample(String fileName) {
+    /**
+     * Las bases sembradas antes de PB-13 tienen los documentos de Ana sin archivo (DEC-15). Se reponen
+     * solo los que faltan en el almacén y tienen archivo de ejemplo; lo que ya está no se toca.
+     */
+    private void repairSamples() {
+        Patient ana = patients.findByCedula(ANA).orElse(null);
+        if (ana == null) {
+            return;
+        }
+        List<Long> recordIds = records.findByPatientIdOrderByDocumentDateDescIdDesc(ana.getId()).stream()
+                .map(Record::getId).toList();
+        int repaired = 0;
+        for (Document document : documents.findByRecordIdIn(recordIds)) {
+            if (storage.read(document.getStoragePath()).isPresent()) {
+                continue;
+            }
+            byte[] content = sample(document.getOriginalName());
+            if (content.length > 0) {
+                storage.save(document.getStoragePath(), content);
+                document.updateSizeBytes(content.length);
+                repaired++;
+            }
+        }
+        if (repaired > 0) {
+            log.info("Archivos de ejemplo repuestos en el almacén: {}.", repaired);
+        }
+    }
+
+    /**
+     * Solo los archivos de semilla/: el nombre puede venir de la base (nombre_original), y
+     * ClassPathResource resuelve los ".." en vez de rechazarlos.
+     */
+    static byte[] sample(String fileName) {
+        if (!SAMPLES.contains(fileName)) {
+            return new byte[0];
+        }
         ClassPathResource resource = new ClassPathResource("semilla/" + fileName);
         if (!resource.exists()) {
             return new byte[0];
