@@ -16,11 +16,11 @@ PB-13 es necesario para que los documentos sembrados de Ana carguen en la demo.
 
 | PB | Ítem | Pts | Responsable | Hito | Estado al cierre |
 |---|---|---|---|---|---|
-| PB-20 | Registro de cuenta del paciente (CR-14) | 5 | equipo | H1b | hecho (falta Selenium) |
-| PB-07 | Vista de la cartilla | 5 | María | H2 | |
-| PB-06 | Visor de documento | 5 | María | H2 | |
-| PB-13 | Datos sintéticos de prueba (archivos de ejemplo) | 3 | Andrés | H1, H2 | |
-| PB-05 | Carga de registro con documento | 8 | María | H7 | |
+| PB-20 | Registro de cuenta del paciente (CR-14) | 5 | equipo | H1b | hecho (falta Selenium): PR #6 y #10 |
+| PB-07 | Vista de la cartilla | 5 | María | H2 | hecho (falta Selenium): PR #9 |
+| PB-06 | Visor de documento | 5 | María | H2 | hecho (falta Selenium): PR #9 |
+| PB-13 | Datos sintéticos de prueba (archivos de ejemplo) | 3 | Andrés | H1, H2 | hecho: PR #12 |
+| PB-05 | Carga de registro con documento | 8 | María | H7 | hecho (falta Selenium): PR #13 |
 
 **Puntos:** 26, de los que 15 ya están hechos (H2 entró a `main` por el PR #9). Si H7 cierra antes del viernes,
 se adelanta PB-09 (H3), sin comprometerlo. Pasan al Sprint 4: PB-09, PB-11, PB-10 y PB-19. Al Sprint 5:
@@ -31,11 +31,20 @@ puntos hechos). La Planning debería recortar con esa velocidad a la vista.
 
 ## Acciones de la retro anterior
 
-La retro del Sprint 2 no quedó registrada. Se completa con `/cerrar-sprint` sobre `SPRINT-2.md`.
+La retro del Sprint 2 no quedó registrada. A falta de ella, se lleva el estado de las acciones de la retro del
+Sprint 1 (3.8.3), con lo que muestra el repositorio al 2026-10-07; lo que no consta en él va como `_______`.
 
 | # | Acción | Responsable | Estado |
 |---|---|---|---|
-| | | | |
+| 1 | Validar con la docente el enfoque reformulado y la regla de acceso de emergencia | Tiphany | _______ |
+| 2 | Planning Poker sobre el backlog, con evidencia | María | _______ (los puntos siguen preliminares en `BACKLOG.md`) |
+| 3 | Aplicar la encuesta del Anexo A e incorporar resultados | Tiphany | _______ |
+| 4 | Construir la carga de registros y la vista de la cartilla | María y Justine | hecho en el Sprint 3 (PB-07, PB-06, PB-05) |
+| 5 | Implementar la creación de permisos con alcance y vigencia | Justine | pasa al Sprint 4 (PB-09, DEC-23) |
+| 6 | Construir el canje y la vista profesional autorizada | Hernán | pasa al Sprint 4 (PB-10, DEC-23) |
+| 7 | Automatizar CP-01, CP-04 y CP-06 | Andrés | pendiente: Selenium en H6 (DEC-20); CP-02, CP-15 y CP-18 ya son automáticos (servicios) |
+| 8 | Incorporar el arranque del ambiente y OWASP ZAP al pipeline | Hernán | pendiente (H6 y H10; P-11 sin decidir) |
+| 9 | Medir la velocidad real y recalibrar | María | medida: 21 puntos en el Sprint 2 y 26 en el Sprint 3; falta recalibrar en el Planning Poker |
 
 ---
 
@@ -58,21 +67,55 @@ La escribe `/cerrar-hito` o `/abrir-pr`; también a mano.
 
 | Ceremonia | Fecha | Duración | Evidencia (captura, acta, enlace) |
 |---|---|---|---|
-| Planning | | | |
-| Review | | | |
-| Retrospectiva | | | |
+| Planning | 2026-10-06 (compromiso por DEC-23) | _______ | _______ |
+| Review | _______ | _______ | _______ |
+| Retrospectiva | _______ | _______ | _______ |
 
 ## Cierre · lo completa `/cerrar-sprint`
 
+Cerrado el 2026-10-07 con todo el compromiso en `main` (`141d12e`).
+
 | Métrica | Valor |
 |---|---|
-| PB completados / comprometidos | |
-| Puntos completados (velocidad) | |
-| Casos de prueba automatizados que pasan | |
-| Hallazgos de riesgo alto abiertos en OWASP ZAP | |
+| PB completados / comprometidos | 5 de 5 (PB-20, PB-07, PB-06, PB-13 y PB-05). Cuatro quedan `hecho (falta Selenium)` (DEC-20) |
+| Puntos completados (velocidad) | 26 de 26 comprometidos. En el Sprint 2 fueron 21. Los 5 de PB-20 siguen provisionales |
+| Casos de prueba automatizados que pasan | 3 de 18 CP (CP-02, CP-15 y CP-18, de servicios), dentro de 130 pruebas JUnit en verde sobre `main`. Selenium: 0, llega con H6 |
+| Hallazgos de riesgo alto abiertos en OWASP ZAP | Sin medir: ZAP entra con PB-16 (H10) |
 | Cambios de requisitos registrados (CR) | CR-15 |
-| Decisiones tomadas (DEC) | DEC-17 … DEC-22 |
+| Decisiones tomadas (DEC) | DEC-17 … DEC-27 (11). Pendientes nuevas: P-16 … P-20 |
+
+**Evidencias que faltan capturar:** tablero del sprint; Planning Poker; fecha y acta de Review y
+Retrospectiva; pantallas de la app real (registro, cartilla, detalle con foto y con PDF, sin documento,
+agregar con la lista de lo que falta, en teléfono); los PR #6, #9, #10, #12 y #13 en GitHub; la salida de
+`mvn test` (130 en verde). Pipeline, Selenium y reporte de ZAP aún no existen (H6 y H10).
 
 ## Retrospectiva
 
-*(al cierre)*
+*Propuesta de `/cerrar-sprint` a partir del registro de sesiones y de las decisiones. El equipo la confirma
+o corrige; las acciones las decide el equipo.*
+
+**Qué hicimos.** El objetivo se cumplió completo: la paciente crea su cuenta, ve su cartilla agrupada,
+abre el documento original dentro del registro y agrega registros nuevos con foto, imagen de la galería o
+PDF. Cada hito cerró con su verificación, el verificador de criterios y el guardián de acceso: sus
+hallazgos se corrigieron antes del merge (seis) o se aceptaron con una decisión (uno, DEC-17). Se probó contra Postgres y en un iPhone
+real. Se reordenó la hoja de ruta para mostrar una historia completa por Review (DEC-23). El equipo
+trabajó en sesiones conjuntas con la cuenta de Hernán y revisó cada PR en persona; por eso GitHub los
+muestra sin aprobación registrada.
+
+**Qué nos costó.**
+- Se acumulan CP de Selenium sin automatizar (CP-01, 03, 04, 05, 06, 17) y decisiones provisionales que
+  esperan al PO y a María (P-07, P-15, P-18, P-19, P-20).
+- La regla de la cédula se rehízo (DEC-17 → DEC-24) y un defecto del campo de fecha en iPhone solo
+  apareció al probar en el teléfono.
+- La retro del Sprint 2 y las ceremonias no quedaron registradas.
+
+**Qué haremos en el Sprint 4 (sugerencias).**
+
+| # | Acción | Responsable |
+|---|---|---|
+| 1 | Dejar constancia de la revisión en persona de cada PR (quién revisó, en el cuerpo del PR) | Hernán |
+| 2 | Decidir P-16 (cómo se entera la vista del profesional de la revocación) antes de empezar H4 | Hernán |
+| 3 | Cerrar P-07, P-18, P-19 y P-20 con el PO | María |
+| 4 | Registrar Planning, Review y Retro con fecha y evidencia | María |
+| 5 | Empezar el montaje de Selenium (PB-15) para no acumular más CP | Andrés |
+| 6 | Probar en un teléfono real cada hito que tenga pantalla | _______ |
