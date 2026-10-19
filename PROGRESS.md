@@ -8,7 +8,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 3 (`docs/sprints/SPRINT-3.md`; el 2 se presentó el 1 de octubre). **Hito actual:** H7 hecho, en revisión (`pb-05-agregar-registro`). Lo siguiente: H3 y H4 (DEC-23).
+**Sprint actual:** 3, cerrado el 2026-10-07 con todo el compromiso en `main` (`docs/sprints/SPRINT-3.md`); el 4 (`SPRINT-4.md`) empieza el 12 de octubre. **Hito actual:** ninguno; lo siguiente son H3 y H4 (DEC-23).
 
 | Hito | Estado | Commit |
 |---|---|---|
@@ -21,7 +21,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H4 Canje y consulta | pendiente | |
 | H5 Bitácora | pendiente | |
 | H6 Pruebas y pipeline | pendiente | |
-| H7 Agregar un registro | hecho, en revisión (`pb-05-agregar-registro`); falta Selenium de CP-04 y CP-05 (H6); tope y textos provisionales (P-18, P-07) | ver `git log` |
+| H7 Agregar un registro | hecho, en `main` (PR #13); falta Selenium de CP-04 y CP-05 (H6); tope y textos provisionales (P-18, P-07) | ver `git log` |
 | H8 Corregir y eliminar | pendiente | |
 | H9 Emergencia | pendiente | |
 | H10 Seguridad y PWA | pendiente | |
@@ -55,14 +55,24 @@ El 2026-10-07 (Sprint 3) quedó PB-13, en `main` por el PR #12:
   archivos de Ana que falten, sin vaciarla. Solo lee de `semilla/` sus cinco nombres (guardián: path traversal).
 - 98 pruebas en verde; en la app, los 5 documentos se sirven idénticos y uno borrado a mano vuelve al reiniciar.
 
-El 2026-10-07 (Sprint 3) quedó H7 (PB-05) en `pb-05-agregar-registro`, en revisión:
+El 2026-10-07 (Sprint 3) quedó H7 (PB-05), en `main` por el PR #13:
 - `GET|POST /cartilla/nuevo` con el diseño v4: «Tomar la foto del papel» (`capture="environment"`) y «O adjunta otro
   archivo» (galería, archivos o PDF, DEC-27). Lo que falta se lista por su nombre y en orden; el botón dice si guarda con
   documento. El tipo sale del contenido (JPG, PNG, WebP o PDF), uno por registro, hasta 10 MB, guardado por UUID (DEC-26).
 - 130 pruebas en verde; probado contra Postgres y en un iPhone real (cámara, galería y campo de fecha).
   Rango provisional de la fecha, 1900 a 2100 (P-20).
 
-**Lo próximo:** H3 y H4 juntos en el Sprint 4: antes, P-16 y la decisión del reloj inyectable.
+Entregables del Sprint 3 (`docs/entregas/`, fuera del repo público):
+- `AXON_Sprint_3_v1.docx`: el documento del sprint, sobre el del Sprint 1. Faltan los `_______` (encuesta, Planning
+  Poker, acciones 1 a 3 de la retro del Sprint 1, ceremonias, evidencia de la base) y la captura de la cartilla de Ana,
+  que espera borrar sus 4 registros «(prueba H7)». La retro y la reflexión son borrador: las confirma el equipo.
+- `AXON_Prototipo_Sprint_3.pdf` (y su `.docx`): recorrido por la app real con la paciente sintética Lucía Batista
+  (`PE-8-2026`, creada en la base local); sin numeración de figuras ni introducción, portada sin logo ni integrantes.
+- Capturas en `capturas-sprint-3/`; los documentos se regeneran con `scripts/entregas/` (requieren `python-docx`).
+
+**Lo próximo:** terminar los entregables del Sprint 3: la factura (modelo `AXON_Facturas_Sprints_0-2.docx` y el Excel
+de costos) y la presentación PPTX. Después, H3 y H4 juntos en el Sprint 4: antes, P-16 y la decisión del reloj inyectable.
+El Sprint 4 conserva las fechas del curso (12 al 16 de octubre); por el atraso de la clase, se trabaja desde el 19.
 Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), y para María P-07 (textos de H7), P-08 (etiqueta), P-17
 (paginación del PDF) y P-19 («Fotografiar el papel» en el detalle).
 

@@ -18,18 +18,18 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | PB-02 | Autenticación del paciente | HU-01 | 5 | Justine | H1 | CP-01, CP-02 | 2 | hecho (falta Selenium) |
 | PB-03 | Autenticación del profesional | HU-02 | 5 | Hernán | H1 | CP-03 | 2 | hecho (falta Selenium) |
 | PB-04 | Modelo de datos y persistencia en PostgreSQL | RF-03, RF-07, RF-11 | 8 | Justine | H0, H1 | — | 2 | hecho |
-| PB-05 | Carga de registro con documento, imagen o PDF | HU-03 | 8 | María | H7 | CP-04, CP-05 | 2 | en revisión |
-| PB-06 | Visor de documento con estados de carga, error y ausencia | HU-11, RNF-08 | 5 | María | H2 | CP-05, CP-15 | | hecho (falta Selenium) |
-| PB-07 | Vista de la cartilla agrupada por categoría | HU-04 | 5 | María | H2 | CP-06 | 2 | hecho (falta Selenium) |
+| PB-05 | Carga de registro con documento, imagen o PDF | HU-03 | 8 | María | H7 | CP-04, CP-05 | 3 | hecho (falta Selenium) |
+| PB-06 | Visor de documento con estados de carga, error y ausencia | HU-11, RNF-08 | 5 | María | H2 | CP-05, CP-15 | 3 | hecho (falta Selenium) |
+| PB-07 | Vista de la cartilla agrupada por categoría | HU-04 | 5 | María | H2 | CP-06 | 3 | hecho (falta Selenium) |
 | PB-08 | Corrección y eliminación de registros | HU-05 | 5 | María | H8 | CP-07 | | pendiente |
-| PB-09 | Creación de permiso granular y temporal | HU-07 | 8 | Justine | H3 | CP-08, CP-16 | 2 | pendiente |
-| PB-10 | Canje y vista profesional autorizada | HU-08, HU-11 | 8 | Hernán | H4 | CP-09, CP-10 | 2 | pendiente |
-| PB-11 | Estados de permiso y revocación | HU-09 | 5 | Hernán | H3 | CP-11 | | pendiente |
-| PB-12 | Bitácora de actividad | HU-10 | 5 | Andrés | H5 | CP-12 | | pendiente |
-| PB-13 | Datos sintéticos de prueba de todas las categorías | RF-16 | 3 | Andrés | H1 | revisión del conjunto | | hecho |
-| PB-14 | Repositorio y pipeline de compilación y pruebas | RNF-10 | 5 | Hernán | H6 | — | 2 | en curso |
-| PB-15 | Suite de pruebas de extremo a extremo con Selenium | Técnico | 8 | Andrés | H6 | CP-01…CP-12 | 2 | pendiente |
-| PB-16 | Etapa de análisis dinámico con OWASP ZAP | Técnico | 5 | Hernán | H10 | ZAP baseline | 2 | pendiente |
+| PB-09 | Creación de permiso granular y temporal | HU-07 | 8 | Justine | H3 | CP-08, CP-16 | 4 | pendiente |
+| PB-10 | Canje y vista profesional autorizada | HU-08, HU-11 | 8 | Hernán | H4 | CP-09, CP-10 | 4 | pendiente |
+| PB-11 | Estados de permiso y revocación | HU-09 | 5 | Hernán | H3 | CP-11 | 4 | pendiente |
+| PB-12 | Bitácora de actividad | HU-10 | 5 | Andrés | H5 | CP-12 | 5 | pendiente |
+| PB-13 | Datos sintéticos de prueba de todas las categorías | RF-16 | 3 | Andrés | H1 | revisión del conjunto | 3 | hecho |
+| PB-14 | Repositorio y pipeline de compilación y pruebas | RNF-10 | 5 | Hernán | H6 | — | 5 | en curso |
+| PB-15 | Suite de pruebas de extremo a extremo con Selenium | Técnico | 8 | Andrés | H6 | CP-01…CP-12 | 5 | pendiente |
+| PB-16 | Etapa de análisis dinámico con OWASP ZAP | Técnico | 5 | Hernán | H10 | ZAP baseline | fase 2 | pendiente |
 | PB-20 | Registro de cuenta del paciente (CR-14) | HU-13, RF-17 | 5 (provisional) | equipo (sesión conjunta) | H1b | CP-17, CP-18 | 3 | hecho (falta Selenium) |
 
 ## Deseable · 16 puntos
@@ -42,14 +42,15 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 
 ## Notas
 
-- La columna **Sprint** marca lo que la retrospectiva del Sprint 1 (3.8.3) comprometió para el
-  Sprint 2. PB-05 no entró entonces; DEC-23 (resuelve P-13) lo adelanta al Sprint 3, antes de H3.
+- La columna **Sprint** dice en qué sprint se hizo cada PB, o a cuál está planificado (borrador de DEC-23,
+  actualizado al cierre del Sprint 3). El Sprint 2 había comprometido además PB-05, PB-07, PB-09, PB-10, PB-14,
+  PB-15 y PB-16, que no se hicieron entonces (`docs/sprints/SPRINT-2.md`). PB-19 (deseable) va al Sprint 4.
 - PB-14 está `en curso`: el repositorio existe desde el 2026-09-24; falta el pipeline (H6).
 - Estimaciones preliminares; se recalibran con Planning Poker en el Sprint 2 (acción 2 de la retro).
 - PB-13 está `hecho`, en `main` por el PR #12 (2026-10-07): los archivos de ejemplo con marca "SINTÉTICO" en
   `semilla/`, y el sembrado de `dev` queda como mecanismo definitivo en lugar de una migración de Flyway (DEC-25).
-- PB-05 (H7) se hizo en el Sprint 3 (2026-10-07) y está `en revisión` (rama `pb-05-agregar-registro`). Al entrar a
-  `main` queda `hecho (falta Selenium)`: CP-04 y CP-05 son Selenium (H6); hoy los cubren pruebas MockMvc y de servicios.
+- PB-05 (H7) se hizo en el Sprint 3 (2026-10-07) y está en `main` por el PR #13. Queda `hecho (falta Selenium)`:
+  CP-04 y CP-05 son Selenium (H6); hoy los cubren pruebas MockMvc y de servicios.
 - PB-20 entra por CR-14 / DEC-16 (2026-09-29): el Sprint 1 no incluía registrarse. Puntos provisionales
   hasta el Planning Poker; reglas del formulario en P-15. El registro del profesional sigue fuera (DEC-12).
 - Lo que le falta a cada `hecho (falta Selenium)` (DEC-20): PB-02, CP-01 (Selenium, H6); su CP-02 quedó con
