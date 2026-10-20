@@ -5,6 +5,8 @@ Copia el Excel del sprint anterior y le agrega, al final del Registro de horas, 
 dice el JSON, con las mismas fórmulas de Rol, Tarifa e Importe. Si el sprint no está en Parámetros, lo
 agrega, y suma el sprint a «Participa en». Se corre de nuevo después de cada sesión: el JSON tiene todas
 las filas del sprint y el Excel de salida se rehace entero desde el anterior, así que nada se duplica.
+Si el Excel ya tiene filas de ese sprint, se reemplazan en su lugar: así se corrige un sprint ya cerrado
+(con el mismo archivo de entrada y de salida).
 
 openpyxl no conserva las listas desplegables de Excel (sprint, categoría e integrante): aquí se vuelven a
 poner como validaciones normales, con los mismos rangos.
@@ -12,7 +14,9 @@ poner como validaciones normales, con los mismos rangos.
 Uso: py anotar_horas.py <costos_anterior.xlsx> <horas_sprintN.json> <costos_salida.xlsx>
 
 El JSON dice: sprint («Sprint 4»), entregable, resultado, corto («S4») y actividades: una lista de
-{categoria, actividad, horas: {integrante: horas}}, en el orden en que se hicieron.
+{categoria, actividad, horas: {integrante: horas}}, en el orden en que se hicieron. Opcionales: otros
+({concepto, importe, nota}: la fila del sprint en Otros costos; si falta, va en cero con el texto de la anterior)
+y nota (reemplaza la nota de Parámetros).
 """
 import copy
 import json
@@ -49,23 +53,47 @@ for f in range(11, 16):
 
 # ---------------------------------------------------------------- las filas del Registro de horas
 ultima = max(f for f in range(5, registro.max_row + 1) if registro.cell(f, 1).value)
-if any(registro.cell(f, 1).value == cfg['sprint'] for f in range(5, ultima + 1)):
-    sys.exit('El Excel anterior ya tiene filas de ' + cfg['sprint'] + ': usa el del sprint anterior.')
 modelo = [copy.copy(registro.cell(ultima, col)._style) for col in range(1, 10)]
-fila = ultima
-for numero, act in enumerate(cfg['actividades'], start=1):
-    for integrante, horas in act['horas'].items():
-        fila += 1
-        valores = [cfg['sprint'], numero, act['categoria'], act['actividad'], integrante,
-                   f'=IFERROR(INDEX(Parámetros!$B$11:$B$16,MATCH(E{fila},Parámetros!$A$11:$A$16,0)),"")',
-                   horas, '=Parámetros!$B$6', f'=G{fila}*H{fila}']
-        for col, valor in enumerate(valores, start=1):
-            celda = registro.cell(fila, col)
-            celda.value = valor
-            celda._style = copy.copy(modelo[col - 1])
+# Se leen las filas que ya hay (sprint, n.º, categoría, actividad, integrante, horas) y las del sprint del JSON
+# van en el lugar de las suyas, o al final si es nuevo; después se reescribe el bloque entero.
+filas = [[registro.cell(f, c).value for c in (1, 2, 3, 4, 5, 7)] for f in range(5, ultima + 1)]
+nuevas = [[cfg['sprint'], numero, act['categoria'], act['actividad'], integrante, horas]
+          for numero, act in enumerate(cfg['actividades'], start=1) for integrante, horas in act['horas'].items()]
+antes = next((i for i, f in enumerate(filas) if f[0] == cfg['sprint']), len(filas))
+filas = [f for f in filas[:antes] if f[0] != cfg['sprint']] + nuevas + [f for f in filas[antes:] if f[0] != cfg['sprint']]
+for fila in range(5, max(ultima, 4 + len(filas)) + 1):
+    for col in range(1, 10):
+        registro.cell(fila, col).value = None
+for fila, (sprint, numero, categoria, actividad, integrante, horas) in enumerate(filas, start=5):
+    valores = [sprint, numero, categoria, actividad, integrante,
+               f'=IFERROR(INDEX(Parámetros!$B$11:$B$16,MATCH(E{fila},Parámetros!$A$11:$A$16,0)),"")',
+               horas, '=Parámetros!$B$6', f'=G{fila}*H{fila}']
+    for col, valor in enumerate(valores, start=1):
+        celda = registro.cell(fila, col)
+        celda.value = valor
+        celda._style = copy.copy(modelo[col - 1])
+fila = 4 + len(filas)
 registro.auto_filter.ref = f'A4:I{fila}'
 
+# ---------------------------------------------------------------- Otros costos y la nota de Parámetros
+# Cada sprint lleva su fila en Otros costos, aunque sea en cero; si el JSON no dice otra cosa, copia la anterior.
+ultima_otros = max(f for f in range(5, otros.max_row + 1) if otros.cell(f, 1).value)
+if not any(otros.cell(f, 1).value == cfg['sprint'] for f in range(5, ultima_otros + 1)):
+    gasto = cfg.get('otros', {})
+    valores = [cfg['sprint'], gasto.get('concepto', otros.cell(ultima_otros, 2).value),
+               gasto.get('importe', 0), gasto.get('nota', otros.cell(ultima_otros, 4).value)]
+    for col, valor in enumerate(valores, start=1):
+        celda = otros.cell(ultima_otros + 1, col)
+        celda.value = valor
+        celda._style = copy.copy(otros.cell(ultima_otros, col)._style)
+if cfg.get('nota'):
+    param['A37'].value = cfg['nota']
+
 # ---------------------------------------------------------------- listas desplegables
+registro.data_validations.dataValidation = []  # si el Excel ya pasó por aquí, no se duplican
+otros.data_validations.dataValidation = []
+
+
 def lista(hoja, formula, rango):
     v = DataValidation(type='list', formula1=formula, allow_blank=True)
     v.add(rango)
@@ -78,4 +106,4 @@ lista(otros, '=Parámetros!$A$19:$A$24', 'A5:A200')
 
 libro.save(SALIDA)
 total = sum(sum(a['horas'].values()) for a in cfg['actividades'])
-print(f'{cfg["sprint"]}: {fila - ultima} filas, {total:g} horas, en {SALIDA}')
+print(f'{cfg["sprint"]}: {len(nuevas)} filas, {total:g} horas, en {SALIDA}')

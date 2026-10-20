@@ -18,3 +18,10 @@ Cada factura sale de `scripts/entregas/generar_factura.py`, con el formato de `m
 `factura_sprintN.json`; las horas las lee del Registro de horas del Excel de costos. Las facturas 001 a 003 se
 entregaron juntas el 1 de octubre y aquí están separadas, una en la carpeta de cada sprint. La 003 (Sprint 2) se
 corrigió el 19 de octubre para sumar el esqueleto, el ingreso y el diseño de la aplicación, que no estaban cobrados.
+El 20 de octubre se corrigieron la 004 y la 005: la 005 pasó a tener fecha del 20 (cobra los documentos de cierre, que
+son de ese día, y va después de la 004), y las dos notas dicen que las horas son estimadas y que se anotan por sesión
+desde el Sprint 5. El Excel del Sprint 4 tiene ahora su fila en Otros costos. Ese día también se corrigió, en las
+cinco facturas y en los tres Excel, el reparto de horas entre integrantes: como casi todo se hizo en sesiones
+conjuntas, en cada partida participan varios y el dueño de la tarea lleva un poco más; ninguna queda a nombre de una
+sola persona. El total de cada partida y los montos no cambiaron. Las horas de cada sprint están en
+`scripts/entregas/horas_sprintN.json`, y `anotar_horas.py` reemplaza las filas de un sprint que ya esté en el Excel.
