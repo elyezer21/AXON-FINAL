@@ -3,7 +3,7 @@
   "corto": "S4",
   "entregable": "Permisos, canje y consulta autorizada (H3 y H4)",
   "resultado": "Entregado",
-  "nota": "Nota: las horas de los sprints 0 a 4 son un estimado a partir de lo que entregamos; las del Sprint 4, a partir de sus dos sesiones de trabajo, las ceremonias y lo que quedó en el repositorio. Las del código del Sprint 2 (esqueleto, ingreso y diseño, partidas 16 a 23) se agregaron el 19 de octubre: no estaban facturadas. Desde el Sprint 5 se anotan al cerrar cada sesión.",
+  "nota": "Nota: las horas de los sprints 0 a 4 son un estimado a partir de lo que entregamos; las del Sprint 4, a partir de sus dos sesiones de trabajo, las ceremonias y lo que quedó en el repositorio. Las del código del Sprint 2 (esqueleto, ingreso y diseño, partidas 16 a 23) se agregaron el 19 de octubre: no estaban facturadas. Desde el Sprint 5 se anotan al cerrar cada sesión. Desde el 20 de octubre todas se valoran a la tarifa de consultoría de cada rol (columna Tarifa del equipo); antes era ₦10 la hora para todos.",
   "actividades": [
     {
       "categoria": "Gestión",
@@ -74,6 +74,11 @@
       "categoria": "Documentación",
       "actividad": "Documento del Sprint 4, prototipo, presentación y factura",
       "horas": {"Tiphany Díaz": 2, "María Ferrer": 2, "Justine Hernández": 1, "Andrés Mendoza": 1, "Hernán Solano": 2}
+    },
+    {
+      "categoria": "Análisis",
+      "actividad": "Historias corregidas, triple restricción e indicadores de calidad aplicados al sprint",
+      "horas": {"Tiphany Díaz": 2.5, "María Ferrer": 2, "Justine Hernández": 1.5, "Andrés Mendoza": 2, "Hernán Solano": 2}
     }
   ]
 }

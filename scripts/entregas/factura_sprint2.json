@@ -3,10 +3,8 @@
   "fecha": "1 de octubre de 2026 (corregida el 19 de octubre de 2026)",
   "sprint": "Sprint 2, requisitos completos y prototipo (documento Sprint 1 v3); después, esqueleto, ingreso y diseño de la aplicación",
   "estado": "Entregado",
-  "tarifa": 10,
-  "saldo_antes": 998995.0,
   "observacion": "Observación: Se entregó con el nombre Sprint 1 v3. Incluye los requisitos, las historias de usuario, el backlog, la matriz de trazabilidad, los casos de prueba y el prototipo de 20 pantallas. Esta versión corrige la del 1 de octubre, que cobraba 79.5 horas: después de presentar el prototipo armamos el esqueleto de la aplicación, el modelo de datos, el ingreso de paciente y profesional y el diseño de las pantallas (partidas 16 a 23, 43 horas), y esas horas no estaban cobradas.",
-  "nota": "Nota: Las horas son un estimado que hicimos a partir de lo que entregamos y de lo que quedó en el repositorio, porque todavía no llevábamos un registro. No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante.",
+  "nota": "Nota: Las horas son un estimado que hicimos a partir de lo que entregamos y de lo que quedó en el repositorio, porque todavía no llevábamos un registro. No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante. Reemitida el 20 de octubre a la tarifa de cada rol (₦1 = $1); antes era ₦10 para todos.",
   "integrantes": [
     [
       "Tiphany Díaz",
