@@ -3,10 +3,8 @@
   "fecha": "1 de octubre de 2026",
   "sprint": "Sprint 1, replanteamiento enfocado en el paciente",
   "estado": "Con observaciones",
-  "tarifa": 10,
-  "saldo_antes": 999450.0,
   "observacion": "Observación: Fue el primer sprint con cinco integrantes. Cambiamos el enfoque según las observaciones del Sprint 0 y la profesora nos dio retroalimentación, que aplicamos en el sprint siguiente.",
-  "nota": "Nota: Las horas son un estimado que hicimos a partir de lo que entregamos, porque todavía no llevábamos un registro. No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante.",
+  "nota": "Nota: Las horas son un estimado que hicimos a partir de lo que entregamos, porque todavía no llevábamos un registro. No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante. Reemitida el 20 de octubre a la tarifa de cada rol (₦1 = $1); antes era ₦10 para todos.",
   "integrantes": [
     [
       "Tiphany Díaz",

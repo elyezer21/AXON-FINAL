@@ -67,7 +67,8 @@ for fila in range(5, max(ultima, 4 + len(filas)) + 1):
 for fila, (sprint, numero, categoria, actividad, integrante, horas) in enumerate(filas, start=5):
     valores = [sprint, numero, categoria, actividad, integrante,
                f'=IFERROR(INDEX(Parámetros!$B$11:$B$16,MATCH(E{fila},Parámetros!$A$11:$A$16,0)),"")',
-               horas, '=Parámetros!$B$6', f'=G{fila}*H{fila}']
+               horas, f'=IFERROR(INDEX(Parámetros!$E$11:$E$16,MATCH(E{fila},Parámetros!$A$11:$A$16,0)),0)',
+               f'=G{fila}*H{fila}']
     for col, valor in enumerate(valores, start=1):
         celda = registro.cell(fila, col)
         celda.value = valor

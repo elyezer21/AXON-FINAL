@@ -3,10 +3,8 @@
   "fecha": "20 de octubre de 2026",
   "sprint": "Sprint 4, permisos, canje y consulta autorizada",
   "estado": "Entregado",
-  "tarifa": 10,
-  "saldo_antes": 996605.0,
-  "observacion": "Observación: En este sprint la paciente ya puede compartir su cartilla. Elige qué categorías y por cuánto tiempo, le da un código al médico, el médico ve solo eso y, si ella revoca el código, la consulta se le vacía en pocos segundos. Entregamos los cuatro ítems comprometidos (24 puntos).",
-  "nota": "Nota: Las horas son un estimado que hicimos al cerrar el sprint, a partir de las dos sesiones de trabajo, las ceremonias y lo que quedó en el repositorio. Desde el Sprint 5 las anotamos al cerrar cada sesión. No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante.",
+  "observacion": "Observación: La paciente ya comparte su cartilla por categorías y por tiempo con un código; el médico ve solo eso y, si ella lo revoca, la consulta se vacía en segundos. Entregamos los cuatro ítems (24 puntos) y, para la revisión, las historias corregidas, la matriz de triple restricción y los indicadores de calidad aplicados al sprint. Evidencias: 216 pruebas en verde, capturas de la app y el repositorio.",
+  "nota": "Nota: Horas estimadas al cierre del sprint, a la tarifa de consultoría de cada rol (₦1 = $1). Se reemitió el 20 de octubre: la anterior usaba ₦10 para todos. No hubo otros gastos.",
   "integrantes": [
     [
       "Tiphany Díaz",

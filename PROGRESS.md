@@ -87,7 +87,10 @@ público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `
   `sprint-4/factura/AXON_Costos_Sprints_0-4.xlsx` y son estimadas hasta el Sprint 3; en el Sprint 4, solo las de la
   Review, la Retro y los documentos. La 003 se corrigió el 19 de
   octubre: suma 43 horas del esqueleto, el ingreso y el diseño, que no estaban cobradas (Sprint 2: 122.5 horas).
-  La 005 (Sprint 4) suma 98.5 horas, ₦985.00. Acumulado ₦4,380.00, saldo ₦995,620.00.
+  El 20 de octubre se reemitieron las cinco con la tarifa de consultoría por rol (₦1 = $1: PO ₦120, SM ₦110,
+  Developer ₦100; antes ₦10 para todos), `scripts/entregas/revalorizar_costos.py`, que además agrega al Excel la hoja
+  «Presupuesto por fases» (fase 1 ₦95,000, fase 2 ₦425,000, fase 3 ₦380,000, reserva ₦100,000). La 005 (Sprint 4) suma
+  108.5 horas, ₦11,370.00. Acumulado ₦47,465.00 (50 % de la fase 1), saldo ₦952,535.00.
 - **Sprint 2** (hecho el 19 de octubre): `documento/AXON_Sprint_2_v1.docx`, sobre el del Sprint 1 y con el estado al
   cierre del Sprint 2, y `presentacion/AXON_Sprint_2_Review.pptx` (11 diapositivas). Capturas de la app en `c8a4432`; la
   cartilla es solo la tarjeta de Diagnósticos por los registros «(prueba H7)», y el 403 es la del Sprint 3 (misma
@@ -102,6 +105,10 @@ público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `
   Las capturas las toma `scripts/entregas/capturar_sprint4.py` (Playwright con el Chrome instalado, contra la app
   corriendo); comparten Diagnósticos y Otros, las categorías de Ana sin registros «(prueba H7)». Review y Retro con
   fecha del 16; lo que dijeron el PO y la docente, la duración y la evidencia van en `_______`.
+  La presentación se rehízo el 20 de octubre con la consigna del Sprint 4 (video de 6 minutos, 12 diapositivas): Daily,
+  historias corregidas, matriz de triple restricción, indicadores GQM e ISO 25010 aplicados, impacto, evidencias y
+  factura; las notas proponen quién habla en cada una. La evolución del MVP y el presupuesto son de la consigna del
+  Sprint 5 y quedan para su entrega.
 
 **Lo próximo:** que el equipo confirme la Review y la Retro del Sprint 4 y las horas estimadas del cierre, y la
 Planning del Sprint 5: H5 (PB-12, la bitácora, que junta las filas que ya escriben H3 y H4) y H6 (PB-14 y PB-15). Las
