@@ -25,3 +25,8 @@ cinco facturas y en los tres Excel, el reparto de horas entre integrantes: como 
 conjuntas, en cada partida participan varios y el dueño de la tarea lleva un poco más; ninguna queda a nombre de una
 sola persona. El total de cada partida y los montos no cambiaron. Las horas de cada sprint están en
 `scripts/entregas/horas_sprintN.json`, y `anotar_horas.py` reemplaza las filas de un sprint que ya esté en el Excel.
+
+El 20 de octubre también se intercambiaron los roles Scrum: María Ferrer es Product Owner (y sigue como developer de
+la interfaz del paciente) y Tiphany Díaz es Scrum Master. Se cambió en los JSON de las cinco facturas, en Parámetros
+de los tres Excel y en la tabla de roles de los documentos de los sprints 1 a 4, y se regeneraron las facturas. Las
+horas y los montos no cambiaron.

@@ -58,8 +58,8 @@ equipo. Merge con "Create a merge commit". Detalle en `docs/EQUIPO.md`.
 
 | Integrante | Rol |
 |---|---|
-| Tiphany Díaz | Product Owner |
-| María Ferrer | Scrum Master y developer, interfaz del paciente |
+| Tiphany Díaz | Scrum Master |
+| María Ferrer | Product Owner y developer, interfaz del paciente |
 | Justine Hernández | Developer, backend, modelo de datos y permisos |
 | Andrés Mendoza | Developer, calidad y automatización de pruebas |
 | Hernán Solano | Developer, seguridad, control de acceso, vista profesional y DevOps |

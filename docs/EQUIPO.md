@@ -35,21 +35,21 @@ Del docx (sección 1 y backlog 2.10). Las pantallas se reparten según el PB que
 
 | | Tiphany | María | Justine | Andrés | Hernán |
 |---|---|---|---|---|---|
-| **Rol Scrum** | Product Owner | Scrum Master + Developer | Developer | Developer | Developer |
-| **Área técnica** | Requisitos y validación funcional | Interfaz del paciente | Backend, modelo de datos, permisos | Calidad: Selenium, pruebas de servicios, datos de prueba | Seguridad, acceso, vista profesional, DevOps |
+| **Rol Scrum** | Scrum Master | Product Owner + Developer | Developer | Developer | Developer |
+| **Área técnica** | Gestión Scrum, documentación y seguimiento | Interfaz del paciente; requisitos y validación funcional | Backend, modelo de datos, permisos | Calidad: Selenium, pruebas de servicios, datos de prueba | Seguridad, acceso, vista profesional, DevOps |
 | **PB núcleo** | — | PB-01, 05, 06, 07, 08 | PB-02, 04, 09 | PB-12, 13, 15 | PB-03, 10, 11, 14, 16 |
 | **Puntos núcleo** | — | 26 | 21 | 16 | 28 |
 | **PB deseables** *(propuesta)* | — | PB-17 | — | — | PB-18, PB-19 |
-| **Pantallas** | Valida todas | 02–06 cartilla y visor, 07/07b agregar, 12 ficha (deseable), layout común | 01 login paciente, 09 compartir, 10 código | 13 actividad | 14 login profesional, 11 permisos, 15–18 canje y consulta, 19–20 emergencia (deseable) |
-| **Hitos principales** | Aceptación de cada uno | H0 (base), H2, H7, H8 | H0 (esquema), H1, H3 | H1 (datos), H5, H6 | H1, H3 (revocar), H4, H6 (CI), H10 |
-| **Casos de prueba que automatiza o garantiza** | Valida el recorrido de aceptación | CP-05, 06 (con Andrés) | CP-02, 08, 16 | Toda la suite; dueño de CP-01, 12 | CP-03, 09, 10, 11, 15 |
-| **Decisiones que le tocan** | P-05, 06, 07, 13 | P-08, 09 | P-14, migraciones | — | P-10, 11, 12 |
-| **Secciones del docx de entrega** | 2 (requisitos, HU, trazabilidad, cambios) y 3.9 riesgos | 3.1, 3.2, 3.7 métricas, 3.8 retro, ceremonias | 3.6.1 modelo de datos | 3.4 evidencias de calidad | 3.5 seguridad, 3.6.2 CI |
+| **Pantallas** | — | Valida todas; 02–06 cartilla y visor, 07/07b agregar, 12 ficha (deseable), layout común | 01 login paciente, 09 compartir, 10 código | 13 actividad | 14 login profesional, 11 permisos, 15–18 canje y consulta, 19–20 emergencia (deseable) |
+| **Hitos principales** | Seguimiento de cada uno | Aceptación de cada uno; H0 (base), H2, H7, H8 | H0 (esquema), H1, H3 | H1 (datos), H5, H6 | H1, H3 (revocar), H4, H6 (CI), H10 |
+| **Casos de prueba que automatiza o garantiza** | — | Valida el recorrido de aceptación; CP-05, 06 (con Andrés) | CP-02, 08, 16 | Toda la suite; dueño de CP-01, 12 | CP-03, 09, 10, 11, 15 |
+| **Decisiones que le tocan** | — | P-05, 06, 07, 08, 09, 13 | P-14, migraciones | — | P-10, 11, 12 |
+| **Secciones del docx de entrega** | 3.1, 3.2, 3.7 métricas, 3.8 retro, ceremonias | 2 (requisitos, HU, trazabilidad, cambios) y 3.9 riesgos | 3.6.1 modelo de datos | 3.4 evidencias de calidad | 3.5 seguridad, 3.6.2 CI |
 
 **Carga.** Hernán (28 puntos, más la revisión de seguridad de todos los PR) y María (26 puntos, más
-la facilitación) son los más cargados. Andrés es el menos cargado (16). *Propuesta:* Andrés apoya a
-Hernán en la exploración manual con ZAP y en la etapa `e2e` del pipeline, y Tiphany apoya a María
-en la redacción del docx. El docx ya declara el riesgo de que la facilitación se postergue.
+las tareas de Product Owner) son los más cargados. Andrés es el menos cargado (16). *Propuesta:*
+Andrés apoya a Hernán en la exploración manual con ZAP y en la etapa `e2e` del pipeline, y Tiphany,
+como Scrum Master, lleva la redacción del docx y le da seguimiento a las decisiones pendientes de María.
 
 ---
 
@@ -87,7 +87,18 @@ en la redacción del docx. El docx ya declara el riesgo de que la facilitación 
 - Llevar la matriz de RS del §8 al día: cada RS con su evidencia.
 - Revisar cada semana que no haya secretos ni datos reales en el repo.
 
-### Tiphany Díaz · Product Owner
+### Tiphany Díaz · Scrum Master
+
+- [ ] Armar el tablero con las columnas Backlog → Sprint → En curso → En revisión → Hecho.
+- [ ] Facilitar la Planning con Planning Poker y guardar la captura (acción 2 de la retro).
+- [ ] Juntar el daily asíncrono (§7) y anotar los bloqueos.
+- [ ] Al cierre: `/cerrar-sprint`, velocidad real y recalibración (acción 9 de la retro), y las
+      secciones de proceso del docx.
+- [ ] Cuidar la duración fija de las ceremonias (§7). Es la mitigación que declaró el docx.
+
+### María Ferrer · Product Owner e interfaz del paciente
+
+**Como Product Owner:**
 
 **Antes y al inicio del Sprint 2:**
 - [ ] Validar con la docente el enfoque reformulado y la regla de acceso de emergencia (acción 1 de
@@ -107,16 +118,6 @@ en la redacción del docx. El docx ya declara el riesgo de que la facilitación 
 - Antes de la Review, recorrer en la app el "Recorrido de aceptación" de `PLAN.md` y marcar qué
   pasos funcionan.
 - Redactar la sección 2 del docx (requisitos, historias, trazabilidad, cambios) y los riesgos.
-
-### María Ferrer · Scrum Master e interfaz del paciente
-
-**Como Scrum Master:**
-- [ ] Armar el tablero con las columnas Backlog → Sprint → En curso → En revisión → Hecho.
-- [ ] Facilitar la Planning con Planning Poker y guardar la captura (acción 2 de la retro).
-- [ ] Juntar el daily asíncrono (§7) y anotar los bloqueos.
-- [ ] Al cierre: `/cerrar-sprint`, velocidad real y recalibración (acción 9 de la retro), y las
-      secciones de proceso del docx.
-- [ ] Cuidar la duración fija de las ceremonias (§7). Es la mitigación que declaró el docx.
 
 **Como developer:**
 - **PB-01 · base (H0).** Es el esqueleto Spring Boot, el layout Thymeleaf común, la navegación de
@@ -275,7 +276,7 @@ dejarlas registradas:
 
 | Autor | Revisor | Además, si aplica |
 |---|---|---|
-| María | Andrés (testids y comportamiento) | Tiphany, si cambia textos o pantallas |
+| María | Andrés (testids y comportamiento) | — |
 | Justine | Hernán | — |
 | Hernán | Justine | El guardián de acceso siempre |
 | Andrés | María | — |
@@ -283,7 +284,7 @@ dejarlas registradas:
 **Siempre pasan por Hernán** los PR que tocan seguridad, login o roles, permisos, canje, consulta
 profesional, documentos, bitácora o migraciones. Si el autor es Hernán, los revisa Justine y el
 guardián debe dar `APTO`.
-**Siempre pasan por Tiphany** los cambios en `CRITERIOS.md`, `CAMBIOS.md` o textos de `UI.md`.
+**Siempre pasan por María** los cambios en `CRITERIOS.md`, `CAMBIOS.md` o textos de `UI.md`.
 
 ### Definición de Hecho
 - [ ] La verificación del hito en `PLAN.md` pasa.
@@ -303,18 +304,18 @@ Calendario semanal *(propuesta; ajustar a los horarios del grupo)*:
 
 | Cuándo | Qué | Quién | Duración | Evidencia, en `docs/sprints/SPRINT-N.md` |
 |---|---|---|---|---|
-| Lunes | **Planning** con Planning Poker | Todos; facilita María; prioriza Tiphany | 60 min máx. | Captura del Poker y compromiso con puntos |
-| Mar–jue | **Daily asíncrono** en el chat del grupo antes de las 10 p. m.: *qué hice · qué haré · qué me bloquea* | Todos; María lo junta | 2 min c/u | Resumen semanal de bloqueos |
+| Lunes | **Planning** con Planning Poker | Todos; facilita Tiphany; prioriza María | 60 min máx. | Captura del Poker y compromiso con puntos |
+| Mar–jue | **Daily asíncrono** en el chat del grupo antes de las 10 p. m.: *qué hice · qué haré · qué me bloquea* | Todos; Tiphany lo junta | 2 min c/u | Resumen semanal de bloqueos |
 | Jueves noche | **Corte de código:** lo que no tenga PR aprobado no entra al sprint | Todos | — | — |
-| Viernes | **Review:** demo del recorrido de aceptación que ya funcione | Todos; valida Tiphany | 30 min | Video o capturas del recorrido |
-| Viernes | **Retrospectiva** | Todos; facilita María | 30 min | Qué hicimos · qué nos costó · acciones con responsable |
-| Viernes | `/cerrar-sprint` y armado del docx | María + Tiphany; cada dueño su sección (§2) | — | El docx del sprint en `docs/entregas/sprint-N/documento/` |
+| Viernes | **Review:** demo del recorrido de aceptación que ya funcione | Todos; valida María | 30 min | Video o capturas del recorrido |
+| Viernes | **Retrospectiva** | Todos; facilita Tiphany | 30 min | Qué hicimos · qué nos costó · acciones con responsable |
+| Viernes | `/cerrar-sprint` y armado del docx | Tiphany + María; cada dueño su sección (§2) | — | El docx del sprint en `docs/entregas/sprint-N/documento/` |
 
 **Evidencias que pide la rúbrica, por criterio** (detalle en `HERRAMIENTAS.md` §4):
 - **Calidad:** Andrés, con la suite y los reportes.
 - **Seguridad:** Hernán, con ZAP y la matriz del §8.
-- **Agilidad y DevOps:** María con el tablero, el Poker y la velocidad; Hernán con el pipeline.
-- **Gestión:** Tiphany, con requisitos, cambios y riesgos.
+- **Agilidad y DevOps:** Tiphany con el tablero, el Poker y la velocidad; Hernán con el pipeline.
+- **Gestión:** María, con requisitos, cambios y riesgos.
 
 ---
 
@@ -447,9 +448,9 @@ Complementan los riesgos del producto del docx (3.9).
 | Riesgo | Mitigación | Responsable |
 |---|---|---|
 | H0 se retrasa y bloquea a los cinco | Sesión en pareja el primer día; mientras tanto, Justine escribe el SQL, Andrés los datos y Tiphany los issues, porque nada de eso depende de Maven | María + Hernán |
-| Solo una máquina tiene el ambiente listo | Todos instalan según `HERRAMIENTAS.md` antes de la Planning; María lo pregunta en el primer daily | Cada uno |
+| Solo una máquina tiene el ambiente listo | Todos instalan según `HERRAMIENTAS.md` antes de la Planning; Tiphany lo pregunta en el primer daily | Cada uno |
 | Hernán es cuello de botella de revisión | Revisión en menos de 24 h; si no puede, revisa Justine y el guardián debe dar `APTO` | Hernán |
-| La facilitación se posterga por el desarrollo | Ceremonias con duración fija; Tiphany apoya el docx | María + Tiphany |
+| Las decisiones de Product Owner se postergan por el desarrollo | Tiempo fijo en la Planning para cerrar pendientes; Tiphany les da seguimiento en el daily | María + Tiphany |
 | Conflictos de merge en migraciones o layout | Dueños únicos (§9) y ramas cortas | Justine, María |
 | Nadie entiende el código de otro en la defensa | Revisión cruzada real; cada revisor puede explicar lo que aprobó | Todos |
 | La velocidad real es menor que la planificada | Orden de recorte del docx (PB-18, PB-17, PB-19) y recalibración al cierre del Sprint 2 | María + Tiphany |

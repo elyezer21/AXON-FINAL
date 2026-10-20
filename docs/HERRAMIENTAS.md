@@ -71,7 +71,7 @@ git config core.hooksPath githooks
   rechaza commits con otro autor. Es por clon: cada quien lo corre en el suyo.
 - Luego prepara la base con `INICIO.md` §2 y copia `.env.example` a `.env` con tus valores.
 
-### Tiphany (Product Owner)
+### Tiphany (Scrum Master)
 
 No necesita el entorno de desarrollo. Le basta una cuenta de GitHub con acceso a `axon-team` y el
 navegador. Si quiere editar los `.md` con Claude, el entorno de arriba sin Maven ni PostgreSQL.
@@ -80,7 +80,19 @@ navegador. Si quiere editar los `.md` con Claude, el entorno de arriba sin Maven
 
 ## 2. Por rol
 
-### Tiphany Díaz · Product Owner
+### Tiphany Díaz · Scrum Master
+
+- **Tablero:** GitHub Projects en `axon-team`, con las columnas Backlog, Sprint, En curso,
+  En revisión y Hecho. Un issue pasa a *En revisión* cuando tiene PR, y a *Hecho* cuando su PR está
+  en `main` y sus CP pasan.
+- **Planning Poker:** planningpokeronline.com o cartas físicas. **Captura de pantalla** del
+  resultado como evidencia: es la acción 2 de la retro.
+- **Registro del sprint:** `docs/sprints/SPRINT-N.md`. Al cierre corre `/cerrar-sprint` en Claude
+  Code, que arma las tablas del documento de entrega.
+
+### María Ferrer · Product Owner y UI del paciente
+
+**Como Product Owner:**
 
 **Herramientas:** GitHub web (Issues y Projects), Microsoft Forms o Google Forms.
 
@@ -93,17 +105,6 @@ navegador. Si quiere editar los `.md` con Claude, el entorno de arriba sin Maven
   requisito van como CR.
 - **Validación funcional:** antes de cada Review recorre en la app el "Recorrido de aceptación" de
   `PLAN.md`, paso por paso.
-
-### María Ferrer · Scrum Master y UI del paciente
-
-**Como Scrum Master:**
-- **Tablero:** GitHub Projects en `axon-team`, con las columnas Backlog, Sprint, En curso,
-  En revisión y Hecho. Un issue pasa a *En revisión* cuando tiene PR, y a *Hecho* cuando su PR está
-  en `main` y sus CP pasan.
-- **Planning Poker:** planningpokeronline.com o cartas físicas. **Captura de pantalla** del
-  resultado como evidencia: es la acción 2 de la retro.
-- **Registro del sprint:** `docs/sprints/SPRINT-N.md`. Al cierre corre `/cerrar-sprint` en Claude
-  Code, que arma las tablas del documento de entrega.
 
 **Como developer:**
 - Plantillas Thymeleaf en `src/main/resources/templates/`, con las variables CSS y los textos
@@ -197,10 +198,10 @@ winget install GitHub.cli
 | Terminar un hito o PB | `/cerrar-hito`: verifica, revisa criterios y acceso, actualiza registros, hace el commit |
 | Mandar a revisión | `/abrir-pr`. Otra persona revisa; el autor no aprueba su propio PR |
 | Anotar una decisión | `/registrar-decision` |
-| Cambiar un requisito, criterio o CP | Un CR en `docs/CAMBIOS.md` y la aprobación de Tiphany |
+| Cambiar un requisito, criterio o CP | Un CR en `docs/CAMBIOS.md` y la aprobación de María |
 | Usar una clave nueva | El nombre va a `.env.example`, el valor a Bitwarden y a las variables del CI. Nunca al repo |
 | Crear un archivo que no debe ser público | Marcarlo `export-ignore` en `.gitattributes`, en el mismo commit |
-| Cerrar el sprint | `/cerrar-sprint` (María), y después `publicar.sh` (Hernán) |
+| Cerrar el sprint | `/cerrar-sprint` (Tiphany), y después `publicar.sh` (Hernán) |
 | Probar la web en tamaño de teléfono | Chrome, F12 y `Ctrl+Shift+M`; o un celular en el mismo WiFi (`INICIO.md` §6) |
 
 ---
