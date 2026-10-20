@@ -553,3 +553,118 @@ a.record:hover { background: var(--surface-soft); color: var(--ink); }
 .error-card .disc .icon { font-size: 26px; }
 .error-card h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(30px, 4.5vw, 40px); line-height: 1.08; text-wrap: balance; }
 .error-card p { font-size: 15.5px; line-height: 1.5; color: oklch(0.42 0.025 220); text-wrap: pretty; }
+
+/* ---------- Compartir, el código y permisos (pantallas 09 a 11, H3) ---------- */
+.share { display: flex; flex-wrap: wrap; gap: clamp(18px, 3vw, 32px); align-items: flex-start; }
+.share-main { flex: 999 1 420px; display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.share-cats { margin: 0; padding: 6px; display: flex; flex-direction: column; min-width: 0; }
+.share-cat {
+  display: flex; align-items: center; gap: 14px; border-radius: 16px; padding: 12px 14px;
+  min-height: 66px; margin: 2px 0; cursor: pointer;
+}
+.share-cat:hover { background: oklch(0.975 0.01 180); }
+.share-tone { width: 40px; height: 40px; }
+.share-cat:not(:has(input:checked)) .share-tone { background: oklch(0.965 0.006 210); color: oklch(0.6 0.02 215); }
+.share-cat-text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.share-cat-name { font-size: 16.5px; font-weight: 500; line-height: 1.25; color: var(--ink-2); }
+.share-cat-count { font-size: 13.5px; color: oklch(0.55 0.02 215); }
+.share-check {
+  width: 26px; height: 26px; border-radius: 8px; border: 1.5px solid oklch(0.82 0.015 200); background: var(--surface);
+  display: flex; align-items: center; justify-content: center; flex: none; color: #fff;
+}
+.share-check .icon { font-size: 19px; font-variation-settings: 'wght' 600; visibility: hidden; }
+.share-cat:has(input:checked) { background: oklch(0.96 0.025 210); }
+.share-cat:has(input:checked) .share-cat-name { font-weight: 700; color: var(--ink); }
+.share-cat:has(input:checked) .share-cat-count { color: oklch(0.45 0.04 200); }
+.share-cat:has(input:checked) .share-check { background: var(--primary); border-color: var(--primary); }
+.share-cat:has(input:checked) .share-check .icon { visibility: visible; }
+.share-cat:has(input:focus-visible), .segmented label:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+.share-field { margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.share-field legend { padding: 0; margin-bottom: 10px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+.share-field > label { font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+.share-field select.input { min-height: 52px; }
+.segmented { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: oklch(0.93 0.012 190); }
+.segmented label {
+  flex: 1; display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 10px;
+  font-size: 15px; font-weight: 500; white-space: nowrap; color: oklch(0.45 0.025 215); cursor: pointer;
+}
+.segmented label:hover { color: var(--ink); }
+.segmented label:has(input:checked) {
+  background: var(--surface); color: oklch(0.3 0.07 190); font-weight: 700; box-shadow: 0 1px 3px oklch(0.3 0.04 215 / 0.12);
+}
+.share-summary {
+  flex: 1 1 300px; position: sticky; top: 24px; padding: 22px; display: flex; flex-direction: column; gap: 16px;
+  box-shadow: 0 12px 32px oklch(0.3 0.04 215 / 0.06);
+}
+.summary-eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: oklch(0.5 0.025 215); }
+.summary-block { display: flex; flex-direction: column; gap: 4px; }
+.summary-label { font-size: 13.5px; color: oklch(0.5 0.025 215); }
+.summary-strong { font-size: 16px; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
+.summary-note { font-size: 14px; line-height: 1.45; color: oklch(0.5 0.025 215); text-wrap: pretty; }
+.summary-rule { height: 1px; background: oklch(0.93 0.008 190); }
+.summary-line { display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: var(--ink-2); }
+.summary-line .icon { font-size: 19px; color: var(--primary); }
+.share-summary .btn { margin-top: 4px; }
+
+.page-narrow { max-width: 720px; gap: 22px; }
+.code-head { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+.code-head .lede { font-size: 15.5px; }
+.code-card {
+  border-radius: 26px; padding: clamp(20px, 4vw, 36px); display: flex; flex-direction: column; align-items: center; gap: 18px;
+  box-shadow: 0 18px 44px oklch(0.3 0.04 215 / 0.08);
+}
+.code-chars { margin: 0; display: flex; align-items: center; justify-content: center; gap: clamp(4px, 1.2vw, 10px); width: 100%; }
+.code-char {
+  flex: 1; max-width: 64px; aspect-ratio: 0.82; border-radius: 14px; background: oklch(0.96 0.025 210); color: oklch(0.26 0.05 200);
+  display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: clamp(24px, 6vw, 38px); font-weight: 600;
+}
+.code-dash { width: clamp(8px, 2vw, 16px); height: 3px; border-radius: 2px; background: oklch(0.8 0.02 200); flex: none; }
+.code-spelled { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.2em; color: oklch(0.55 0.02 215); }
+.code-state { width: 100%; display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
+.code-state-row { display: flex; align-items: center; gap: 8px; }
+.code-state-label { flex: 1; font-size: 15px; font-weight: 600; }
+.code-remaining { font-family: var(--font-mono); font-size: 16px; font-weight: 600; color: var(--primary-ink); }
+.code-state .state-mark { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+/* Vencido: círculo vacío punteado. Revocado: cuadro con aspa. Cambia la marca, no solo el color (HU-09). */
+.code-state-vencido .state-mark { width: 10px; height: 10px; background: transparent; border: 1.5px dashed var(--muted); }
+.code-state-vencido .code-state-label { color: var(--muted); }
+.code-state-revocado .state-mark {
+  width: 11px; height: 11px; border-radius: 2px; border: 1.5px solid var(--danger-ink);
+  background: linear-gradient(45deg, transparent 42%, var(--danger-ink) 42% 58%, transparent 58%);
+}
+.code-state-revocado .code-state-label { color: var(--danger-ink); }
+.bar { height: 6px; border-radius: 6px; background: oklch(0.93 0.012 190); overflow: hidden; }
+.bar-thin { height: 5px; }
+.bar-fill { height: 100%; border-radius: inherit; background: var(--primary); }
+.permit .bar-fill { background: var(--ok); }
+.code-scope { padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; border-radius: 20px; }
+.code-scope-cats { font-size: 17px; font-weight: 700; line-height: 1.35; text-wrap: pretty; }
+.code-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.code-actions > * { flex: 1 1 200px; }
+.code-actions .btn { font-size: 15.5px; }
+.btn-danger-ghost { background: var(--surface); }
+
+.notice {
+  display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 16px;
+  background: var(--pro-btn); color: oklch(0.96 0.01 220); font-size: 15.5px; line-height: 1.5; text-wrap: pretty;
+}
+.notice .icon { font-size: 20px; line-height: 1.2; color: oklch(0.8 0.08 180); }
+.empty-line { padding: 22px; font-size: 16px; color: var(--ink-2); max-width: 640px; }
+.permits { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; align-items: start; }
+.permit { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.permit-top { display: flex; align-items: center; gap: 10px; }
+.permit-code { margin-left: auto; font-family: var(--font-mono); font-size: 13.5px; font-weight: 600; color: oklch(0.45 0.025 215); letter-spacing: 0.05em; }
+.permit-who { font-size: 18px; font-weight: 700; line-height: 1.25; }
+.permit-scope { font-size: 15px; line-height: 1.45; color: var(--ink-2); text-wrap: pretty; }
+.permit-meta { font-size: 13px; color: var(--muted-2); line-height: 1.5; }
+.permit form { align-self: flex-start; }
+.permit-vencido { border-style: dashed; }
+.state {
+  display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; white-space: nowrap; border: 1px solid transparent;
+}
+.state .icon { font-size: 15px; }
+.state-activo { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok); }
+.state-activo .state-mark { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.state-vencido { border: 1px dashed oklch(0.72 0.01 215); color: oklch(0.5 0.02 215); font-weight: 600; }
+.state-revocado { background: oklch(0.96 0.025 25); color: oklch(0.48 0.16 25); border-color: oklch(0.48 0.16 25); }

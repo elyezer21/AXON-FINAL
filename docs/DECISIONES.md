@@ -20,7 +20,7 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
 |---|---|---|---|
 | P-01…P-04 | Las cuatro de `docs/ESPEC.md` §9: identificación en emergencia, entrega de la notificación, recuperación de cuenta, verificación de idoneidad | H9 (P-01, P-02) | Equipo + docente |
 | P-05 | Clave del Dr. Solís: ESPEC §8 no la da. El prototipo usaba `axon1234` | H1 | PO |
-| P-07 | Textos que `docs/UI.md` no define y el prototipo tuvo que redactar: error de login («La cédula o la clave no coinciden. Revisa los dos datos.»), formato de cédula e idoneidad, código vacío o incompleto, código ya canjeado por otro profesional, sesión expirada, pantallas 403/404, cartilla vacía. En H7: documento que no es foto ni PDF, que pesa más de 10 MB o que llega doble, volver a adjuntarlo tras un error, largo de los campos, y la etiqueta del adjunto (v4 dice «Foto tomada · papel completo» y «PDF adjunto · 1 página», que la app no puede comprobar; H7 usa «Foto tomada», «Imagen adjunta · nombre» y «PDF adjunto · nombre») | H1–H4, H7 | PO + María |
+| P-07 | Textos que `docs/UI.md` no define y el prototipo tuvo que redactar: error de login («La cédula o la clave no coinciden. Revisa los dos datos.»), formato de cédula e idoneidad, código vacío o incompleto, código ya canjeado por otro profesional, sesión expirada, pantallas 403/404, cartilla vacía. En H7: documento que no es foto ni PDF, que pesa más de 10 MB o que llega doble, volver a adjuntarlo tras un error, largo de los campos, y la etiqueta del adjunto (v4 dice «Foto tomada · papel completo» y «PDF adjunto · 1 página», que la app no puede comprobar; H7 usa «Foto tomada», «Imagen adjunta · nombre» y «PDF adjunto · nombre»). En H3: la lista de permisos vacía y los errores de compartir (DEC-29) | H1–H4, H7 | PO + María |
 | P-08 | Etiqueta «con documento»: la captura 02 usa fondo papel oscuro con borde sólido; UI.md §1 dice fondo `--tinta`. ¿Cuál gana? H2 aplicó, provisional, los colores de v4 (DEC-09) con borde sólido, y el autodeclarado punteado (ESPEC §7) | H2 | María |
 | P-09 | En Actividad, marca para `CONSULTA_DENEGADA`: UI.md solo define ○ ■ ◆. El prototipo usó ■ en `--alerta` | H5 | María |
 | P-10 | ¿Intentar un código vencido, revocado o de otro profesional se anota en la bitácora de la paciente como `CONSULTA_DENEGADA`? El prototipo lo hacía | H4 | Hernán + PO |
@@ -261,3 +261,16 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
   sin `capture` y con JPG, PNG, WebP o PDF: el teléfono ofrece galería, archivos o cámara. Debajo, la nota `JPG, PNG, WebP o PDF · hasta 10 MB`. El navegador avisa antes de enviar un tipo
   que no sirve (un HEIC elegido desde Archivos) y el servidor lo vuelve a revisar por el contenido (DEC-26). `UI.md` 07 queda actualizado.
 - **Descartado:** quitar `capture` al botón de la cámara (pierde la foto a un toque y contradice `PLAN.md`); un tercer enlace solo para la galería (más ruido en la pantalla).
+
+### DEC-28 · 2026-10-12 · La hora sale de un reloj inyectable (`java.time.Clock`)
+- **Contexto:** ESPEC §2 pide que `VENCIDO` se calcule comparando `vence_en` con el momento actual, sin tarea que toque la base. Probarlo con la hora del sistema obliga a esperar 15 minutos o a escribir fechas a mano.
+- **Decisión:** un solo bean `Clock` con la zona `America/Panama`. Todo lo que mira la hora (crear, vencer, revocar, «generado hoy 8:55») la pide a ese reloj; las pruebas pasan uno fijo y lo adelantan.
+- **Descartado:** `Instant.now()` disperso (no se puede probar el vencimiento); una tarea programada que marque vencidos (ESPEC la prohíbe); calcular el estado en SQL con `now()` (la prueba no controla la hora de la base).
+- **Consecuencia:** H4 valida el canje con el mismo reloj, así el código vence a la misma hora en las dos pantallas.
+
+### DEC-29 · 2026-10-12 · Cómo quedan las pantallas 09, 10 y 11 (H3)
+- **Contexto:** `UI.md` y el diseño v4 no coinciden en varios textos (botón, propósitos, títulos), v4 genera códigos con otro alfabeto, y ninguno define la lista vacía ni qué categoría viene marcada.
+- **Decisión:** por DEC-09 mandan los textos de v4 (`Generar el código`, `Quién puede ver tu cartilla`, propósitos `Consulta general`, `Entrega de resultados`, `Segunda opinión` y `Control prenatal`); el alfabeto es el de ESPEC §4 (CP-16).
+  Ninguna categoría viene marcada y la vigencia empieza en 2 horas. Revocar no pide confirmación, como en v4, y avisa que el código ya no sirve y que la actividad no se borra. El contador lo lleva el navegador y, al llegar a cero, recarga para que el servidor diga el estado.
+- **Descartado:** marcar Medicamentos por defecto, como el prototipo (compartiría algo que la paciente no eligió); confirmar antes de revocar (frena el corte, que es lo urgente).
+- **Consecuencia:** el texto de la lista vacía (`Todavía no has compartido tu cartilla.`) queda provisional en P-07. Las filas de `bitacora` las escribe por ahora el servicio de permisos; la vista llega con H5 (PB-12).

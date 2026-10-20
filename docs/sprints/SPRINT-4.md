@@ -4,17 +4,15 @@
 canje: la paciente comparte un código con el alcance y la vigencia que elige, el profesional lo canjea y
 ve solo eso, y al revocarlo deja de verlo de inmediato (H3 y H4).*
 
-Las fechas son las del calendario del curso y se mantienen así. Como la clase se atrasó, el trabajo del sprint
-empieza el 19 de octubre.
-
 `/cerrar-sprint` lee este archivo para armar las secciones del documento de entrega.
 
 ---
 
 ## Compromiso
 
-Borrador de DEC-23; lo confirma la Planning. Antes de H4 hay que decidir P-16 (CR-15) y el reloj
-inyectable. Si hay que recortar, PB-19 sale primero (es deseable).
+Confirmado en la Planning del 12 de octubre: los cuatro PB de DEC-23, con PB-19. El reloj inyectable
+quedó decidido al empezar H3 (DEC-28); antes de H4 hay que decidir P-16 (CR-15) y P-10. Si hay que
+recortar, PB-19 sale primero (es deseable).
 
 | PB | Ítem | Pts | Responsable | Hito | Estado al cierre |
 |---|---|---|---|---|---|
@@ -23,7 +21,7 @@ inyectable. Si hay que recortar, PB-19 sale primero (es deseable).
 | PB-10 | Canje y vista profesional autorizada | 8 | Hernán | H4 | |
 | PB-19 | Solicitud de ampliación de alcance (deseable) | 3 | _______ | H4 | |
 
-**Puntos comprometidos:** 24 en el borrador (21 sin PB-19). Velocidad observada: 21 (Sprint 2) y 26
+**Puntos comprometidos:** 24 (21 sin PB-19). Velocidad observada: 21 (Sprint 2) y 26
 (Sprint 3).
 
 ## Acciones de la retro anterior
@@ -48,6 +46,7 @@ La escribe `/cerrar-hito` o `/abrir-pr`; también a mano.
 
 | Fecha | Quién | PB / Hito | Qué se hizo | Rama o PR | Verificación |
 |---|---|---|---|---|---|
+| 2026-10-12 | Equipo (sesión conjunta, cuenta de Hernán) | PB-09, PB-11 (H3) | Compartir con categorías, vigencia y propósito, y lo que queda fuera; código del alfabeto de ESPEC con contador; lista de permisos con activo, vencido y revocado por marca y trazo; revocar con efecto inmediato. Crear y revocar quedan en la bitácora. Reloj inyectable (DEC-28) y textos de v4 (DEC-29) | `pb-09-permisos` | `mvn test -Dtest=CodigoGeneratorTest` en verde (CP-16); `mvn test`: 163 en verde. Contra Postgres: alcance `text[]`, 4 filas de bitácora, la base rechaza cambiarla, uno de 15 min sale vencido sin tocar la base. Guardián: APTO |
 
 ---
 
@@ -55,7 +54,7 @@ La escribe `/cerrar-hito` o `/abrir-pr`; también a mano.
 
 | Ceremonia | Fecha | Duración | Evidencia (captura, acta, enlace) |
 |---|---|---|---|
-| Planning | | | |
+| Planning | 2026-10-12 | _______ | _______ |
 | Review | | | |
 | Retrospectiva | | | |
 

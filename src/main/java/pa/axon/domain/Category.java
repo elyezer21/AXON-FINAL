@@ -1,5 +1,9 @@
 package pa.axon.domain;
 
+import java.util.Collection;
+import java.util.List;
+import java.util.Locale;
+
 /**
  * Las cinco categorías de la cartilla (ESPEC §2). El icono viene del diseño v4.
  */
@@ -31,5 +35,22 @@ public enum Category {
     /** Nombre en minúsculas para los data-testid (grupo-medicamentos) y las clases de tono. */
     public String getSlug() {
         return slug;
+    }
+
+    /** El nombre dentro de una frase: «medicamentos y alergias». */
+    public String getShortLabel() {
+        return label.toLowerCase(Locale.ROOT);
+    }
+
+    /** «diagnósticos y antecedentes, vacunas y otros documentos», en el orden de las categorías. */
+    public static String join(Collection<Category> categories) {
+        List<String> names = categories.stream().sorted().map(Category::getShortLabel).toList();
+        if (names.isEmpty()) {
+            return "nada";
+        }
+        if (names.size() == 1) {
+            return names.get(0);
+        }
+        return String.join(", ", names.subList(0, names.size() - 1)) + " y " + names.get(names.size() - 1);
     }
 }

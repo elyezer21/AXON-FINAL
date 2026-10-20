@@ -27,8 +27,9 @@ import pa.axon.domain.DocumentUpload;
 import pa.axon.security.AxonUser;
 
 /**
- * Pantallas del paciente. La cartilla, su detalle y agregar un registro leen y escriben datos; las
- * demás son el marco de navegación y se conectan en H3 a H5 (ver PLAN.md).
+ * Pantallas del paciente. La cartilla, su detalle y agregar un registro leen y escriben datos;
+ * compartir y permisos están en {@link PermissionController}. Emergencia y actividad son el marco de
+ * navegación y se conectan en H5 y H9 (ver PLAN.md).
  */
 @Controller
 public class PatientController {
@@ -149,18 +150,6 @@ public class PatientController {
         model.addAttribute("problemas", problemas);
         model.addAttribute("faltan", faltan);
         return "paciente/agregar";
-    }
-
-    @GetMapping("/compartir")
-    public String compartir(Model model) {
-        return pendiente(model, "compartir", "Compartir", "¿Qué le vas a mostrar?",
-                "Marca solo lo que haga falta para esta consulta.", "H3");
-    }
-
-    @GetMapping("/permisos")
-    public String permisos(Model model) {
-        return pendiente(model, "permisos", "Permisos", "Quién puede ver tu cartilla",
-                "Cada código que generaste y su estado ahora mismo.", "H3");
     }
 
     @GetMapping("/emergencia")

@@ -22,9 +22,9 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | PB-06 | Visor de documento con estados de carga, error y ausencia | HU-11, RNF-08 | 5 | María | H2 | CP-05, CP-15 | 3 | hecho (falta Selenium) |
 | PB-07 | Vista de la cartilla agrupada por categoría | HU-04 | 5 | María | H2 | CP-06 | 3 | hecho (falta Selenium) |
 | PB-08 | Corrección y eliminación de registros | HU-05 | 5 | María | H8 | CP-07 | | pendiente |
-| PB-09 | Creación de permiso granular y temporal | HU-07 | 8 | Justine | H3 | CP-08, CP-16 | 4 | pendiente |
+| PB-09 | Creación de permiso granular y temporal | HU-07 | 8 | Justine | H3 | CP-08, CP-16 | 4 | en revisión |
 | PB-10 | Canje y vista profesional autorizada | HU-08, HU-11 | 8 | Hernán | H4 | CP-09, CP-10 | 4 | pendiente |
-| PB-11 | Estados de permiso y revocación | HU-09 | 5 | Hernán | H3 | CP-11 | 4 | pendiente |
+| PB-11 | Estados de permiso y revocación | HU-09 | 5 | Hernán | H3 | CP-11 | 4 | en revisión |
 | PB-12 | Bitácora de actividad | HU-10 | 5 | Andrés | H5 | CP-12 | 5 | pendiente |
 | PB-13 | Datos sintéticos de prueba de todas las categorías | RF-16 | 3 | Andrés | H1 | revisión del conjunto | 3 | hecho |
 | PB-14 | Repositorio y pipeline de compilación y pruebas | RNF-10 | 5 | Hernán | H6 | — | 5 | en curso |

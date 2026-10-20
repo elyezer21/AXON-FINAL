@@ -8,7 +8,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 3, cerrado el 2026-10-07 con todo el compromiso en `main` (`docs/sprints/SPRINT-3.md`); el 4 (`SPRINT-4.md`) empieza el 12 de octubre. **Hito actual:** ninguno; lo siguiente son H3 y H4 (DEC-23).
+**Sprint actual:** 4, del 12 al 16 de octubre (`docs/sprints/SPRINT-4.md`); compromiso de 24 puntos confirmado en la Planning del 12. **Hito actual:** H3 hecho en su rama; lo siguiente es H4 (DEC-23).
 
 | Hito | Estado | Commit |
 |---|---|---|
@@ -17,7 +17,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H1 Identidad | hecho, en `main` (PR #5); falta Selenium de CP-01 y CP-03 (H6); archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
 | H1b Registro de paciente | hecho, en `main` (PR #6); falta Selenium de CP-17 (H6); reglas provisionales (DEC-17, P-15) | ver `git log` |
 | H2 Cartilla | hecho, en `main` (PR #9); falta Selenium de CP-05 y CP-06 (H6); archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
-| H3 Permisos | pendiente | |
+| H3 Permisos | hecho, en la rama `pb-09-permisos` (sin PR); falta Selenium de CP-08 y CP-11 (H6) | |
 | H4 Canje y consulta | pendiente | |
 | H5 Bitácora | pendiente | |
 | H6 Pruebas y pipeline | pendiente | |
@@ -62,6 +62,14 @@ El 2026-10-07 (Sprint 3) quedó H7 (PB-05), en `main` por el PR #13:
 - 130 pruebas en verde; probado contra Postgres y en un iPhone real (cámara, galería y campo de fecha).
   Rango provisional de la fecha, 1900 a 2100 (P-20).
 
+El 2026-10-12 (Sprint 4) quedó H3 (PB-09 y PB-11), en la rama `pb-09-permisos`, sin PR todavía:
+- `GET|POST /compartir`, `GET /compartir/{id}`, `GET /permisos` y `POST /permisos/{id}/revocar` con el diseño v4 (DEC-29):
+  categorías con su conteo, lo que queda fuera, 15 min, 2 horas o 24 horas, y el propósito; todo se revisa en el servidor.
+- El código sale del alfabeto de ESPEC §4 con `SecureRandom` (CP-16). El estado se calcula con un `Clock` inyectable
+  (DEC-28): vencido sin tocar la base. Revocar es un `UPDATE` que solo cambia un permiso vigente de la paciente.
+- Crear y revocar escriben `PERMISO_CREADO` y `PERMISO_REVOCADO` en la bitácora (adelanto de PB-12; la vista llega en H5).
+- 163 pruebas en verde; probado contra Postgres y en tamaño de teléfono.
+
 Entregables en `docs/entregas/sprint-N/`, una subcarpeta por tipo (ver `docs/entregas/README.md`; fuera del repo
 público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `openpyxl`) y las capturas de cada sprint:
 - **Facturas**, una por sprint en `sprint-N/factura/` (001 a 004). Las horas salen del Registro de horas de
@@ -78,10 +86,10 @@ público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `
   Sprint 1, ceremonias, evidencia de la base) y la captura completa de la cartilla de Ana, que espera borrar sus 4
   registros «(prueba H7)». Sus retros y reflexiones son borrador.
 
-**Lo próximo:** H3 y H4 juntos en el Sprint 4: antes, P-16 y la decisión del reloj inyectable. Desde el Sprint 4,
-anotar las horas reales al cerrar cada sesión; al cerrarlo, su factura va sola (`/cerrar-sprint`, paso 9).
-El Sprint 4 conserva las fechas del curso (12 al 16 de octubre); por el atraso de la clase, se trabaja desde el 19.
-Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), y para María P-07 (textos de H7), P-08 (etiqueta), P-17
+**Lo próximo:** el PR de H3 y después H4 (PB-10 y PB-19): antes, P-16 (cómo se entera la consulta de que el permiso se
+cortó) y P-10 (si un código vencido o revocado se anota como denegación). Desde el Sprint 4, anotar las horas reales al
+cerrar cada sesión; al cerrarlo, su factura va sola (`/cerrar-sprint`, paso 9).
+Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), y para María P-07 (textos de H7 y H3), P-08 (etiqueta), P-17
 (paginación del PDF) y P-19 («Fotografiar el papel» en el detalle).
 
 ---
@@ -94,7 +102,14 @@ Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), y para Mar
 - Fuentes e iconos vienen de Google Fonts: alojarlos en `/static` antes de H6 (DEC-10).
 - Del guardián de acceso, para el despliegue: cookie `secure`, revocar `TRUNCATE` sobre las tablas de
   solo inserción, tope a los intentos fallidos y validación de longitud en servidor.
-- El servicio de bitácora adelantado de PB-12 (`EQUIPO.md`, Andrés) aún no existe.
+- El servicio de bitácora adelantado de PB-12 (`EQUIPO.md`, Andrés) aún no existe: H3 escribe sus filas con
+  `AuditRepository` desde `PermissionService`; PB-12 debería juntarlas en un servicio cuando llegue H5.
+- Del guardián (H3): el `UPDATE` de `revoke` (dueña, estado y vigencia) no tiene prueba contra Postgres; se probó a
+  mano con uno propio, uno revocado y uno inexistente. El código tiene unos 29 bits: H4 tiene que limitar los intentos
+  de canje por profesional y anotar las denegaciones (P-10), o se puede adivinar. Un choque de códigos entre dos
+  solicitudes a la vez da 500 (lo frena el `UNIQUE`; probabilidad despreciable).
+- H3: CP-08 y CP-11 Selenium en H6. «Alcance: laboratorios y estudios y vacunas» repite la «y» porque los nombres
+  de las categorías la llevan (así lo arma v4); se verá con María en P-07.
 - En la máquina de Hernán el 8080 lo ocupa un Tomcat 9 de Windows: AXON se levanta con `--server.port=8081`.
 - Del guardián (H1b): limitar los registros por origen antes de cerrar P-15 (patrón de
   `LoginAttemptService`). El resultado del registro revela si una cédula tiene cuenta (DEC-17).
