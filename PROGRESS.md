@@ -62,17 +62,18 @@ El 2026-10-07 (Sprint 3) quedó H7 (PB-05), en `main` por el PR #13:
 - 130 pruebas en verde; probado contra Postgres y en un iPhone real (cámara, galería y campo de fecha).
   Rango provisional de la fecha, 1900 a 2100 (P-20).
 
-Entregables del Sprint 3 (`docs/entregas/`, fuera del repo público):
-- `AXON_Sprint_3_v1.docx`: el documento del sprint, sobre el del Sprint 1. Faltan los `_______` (encuesta, Planning
-  Poker, acciones 1 a 3 de la retro del Sprint 1, ceremonias, evidencia de la base) y la captura de la cartilla de Ana,
-  que espera borrar sus 4 registros «(prueba H7)». La retro y la reflexión son borrador: las confirma el equipo.
-- `AXON_Prototipo_Sprint_3.pdf` (y su `.docx`): recorrido por la app real con la paciente sintética Lucía Batista
-  (`PE-8-2026`, creada en la base local); sin numeración de figuras ni introducción, portada sin logo ni integrantes.
-- Capturas en `capturas-sprint-3/`; los documentos se regeneran con `scripts/entregas/` (requieren `python-docx`).
-- Factura 004 en `AXON_Factura_Sprint_3.docx` (solo la de este sprint) y costos en `AXON_Costos_Sprints_0-3.xlsx`: 116.5 horas (₦1,165.00),
-  estimadas a partir de lo entregado porque no se llevó el registro semanal; acumulado ₦2,965.00, saldo ₦997,035.00.
+Entregables del Sprint 3 en `docs/entregas/sprint-3/` (una subcarpeta por tipo, ver `docs/entregas/README.md`; fuera
+del repo público):
+- `documento/AXON_Sprint_3_v1.docx`: el documento del sprint, sobre el del Sprint 1. Faltan los `_______` (encuesta,
+  Planning Poker, acciones 1 a 3 de la retro del Sprint 1, ceremonias, evidencia de la base) y la captura de la cartilla
+  de Ana, que espera borrar sus 4 registros «(prueba H7)». La retro y la reflexión son borrador: las confirma el equipo.
+- `prototipo/AXON_Prototipo_Sprint_3.pdf` (y su `.docx`): recorrido por la app real con la paciente sintética Lucía
+  Batista (`PE-8-2026`, creada en la base local); sin numeración de figuras ni introducción, portada mínima.
+- `factura/AXON_Factura_Sprint_3.docx` (factura 004, solo la de este sprint) y `factura/AXON_Costos_Sprints_0-3.xlsx`:
+  116.5 horas (₦1,165.00), estimadas porque no se llevó el registro semanal; acumulado ₦2,965.00, saldo ₦997,035.00.
   El Excel suma la categoría «Desarrollo». Las horas del Sprint 3 están en `scripts/entregas/horas_sprint3.json`.
-- `AXON_Sprint_3_Review.pptx`: 12 diapositivas para la revisión, con la demo en capturas y notas para quien presenta.
+- `presentacion/AXON_Sprint_3_Review.pptx`: 12 diapositivas para la revisión, con la demo y notas para quien presenta.
+- `capturas/`: las capturas de la app; los documentos se regeneran con `scripts/entregas/` (requieren `python-docx`).
 
 **Lo próximo:** H3 y H4 juntos en el Sprint 4: antes, P-16 y la decisión del reloj inyectable. Desde el Sprint 4,
 anotar las horas reales al cerrar cada sesión; al cerrarlo, su factura va sola (`/cerrar-sprint`, paso 9).

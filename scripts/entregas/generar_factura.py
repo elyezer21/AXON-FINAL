@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Factura de un sprint, en su propio archivo, con el formato de las facturas del equipo.
 
-Toma como molde la factura 003 de `docs/entregas/AXON_Facturas_Sprints_0-2.docx` y le pone los datos del sprint:
+Toma como molde la factura 003 de `docs/entregas/sprint-2/factura/AXON_Facturas_Sprints_0-2.docx` y le pone los datos:
 encabezado, partidas, horas por integrante, saldo del presupuesto, observación y nota.
 
 Uso: py generar_factura.py <molde.docx> <factura_sprintN.json> <salida.docx>

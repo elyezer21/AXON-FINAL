@@ -1,6 +1,6 @@
 # Product Backlog
 
-Fuente: sección 2.10 del documento del Sprint 1 (`docs/entregas/AXON_Sprint_1_v3.docx`).
+Fuente: sección 2.10 del documento del Sprint 1 (`docs/entregas/sprint-1/documento/AXON_Sprint_1_v3.docx`).
 Aquí se lleva el **estado vivo**; el docx se actualiza al cierre de cada sprint con `/cerrar-sprint`.
 
 **Estados:** `pendiente` · `en curso` · `en revisión` (PR abierto) · `hecho` (en `main`, con su

@@ -26,10 +26,13 @@ del Sprint 1. No inventes datos: lo que no puedas comprobar va como `_______` y 
    las decisiones; las acciones del siguiente sprint las decide el equipo, tú solo sugieres.
 8. Escribe el resultado en la sección "Cierre" de `SPRINT-N.md`, crea `SPRINT-(N+1).md` desde
    `_PLANTILLA.md`, y actualiza la columna Sprint de `BACKLOG.md`.
-9. **Factura del sprint:** un archivo propio, `docs/entregas/AXON_Factura_Sprint_N.docx`, con **solo** la
-   factura de ese sprint y el formato de las anteriores (encabezado, partidas por área, horas por
-   integrante, saldo del presupuesto, observación, nota y firma). Las horas van primero en el Registro de
-   horas de `AXON_Costos_Sprints_0-N.xlsx`; se genera con `scripts/entregas/generar_factura.py` y un
-   `factura_sprintN.json`. Si no hay horas anotadas, pídelas; si no las hay, el estimado se dice en la nota.
+9. **Factura del sprint:** un archivo propio, `docs/entregas/sprint-N/factura/AXON_Factura_Sprint_N.docx`,
+   con **solo** la factura de ese sprint y el formato de las anteriores (encabezado, partidas por área,
+   horas por integrante, saldo del presupuesto, observación, nota y firma). Las horas van primero en el
+   Registro de horas del Excel de costos (copia del sprint anterior como `AXON_Costos_Sprints_0-N.xlsx`, en
+   la misma carpeta); se genera con `scripts/entregas/generar_factura.py` y un `factura_sprintN.json`. Si no
+   hay horas anotadas, pídelas; si no las hay, el estimado se dice en la nota.
+   Todos los entregables del sprint van en `docs/entregas/sprint-N/`, una subcarpeta por tipo
+   (`documento`, `prototipo`, `factura`, `presentacion`, `capturas`; ver `docs/entregas/README.md`).
 10. Ofrece correr `bash scripts/publicar.sh "versión Sprint N"` en simulación para actualizar el
    repo público. La publicación real (`--enviar`) solo con el sí explícito del usuario.
