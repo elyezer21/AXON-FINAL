@@ -308,7 +308,7 @@ Calendario semanal *(propuesta; ajustar a los horarios del grupo)*:
 | Jueves noche | **Corte de código:** lo que no tenga PR aprobado no entra al sprint | Todos | — | — |
 | Viernes | **Review:** demo del recorrido de aceptación que ya funcione | Todos; valida Tiphany | 30 min | Video o capturas del recorrido |
 | Viernes | **Retrospectiva** | Todos; facilita María | 30 min | Qué hicimos · qué nos costó · acciones con responsable |
-| Viernes | `/cerrar-sprint` y armado del docx | María + Tiphany; cada dueño su sección (§2) | — | El docx del sprint en `docs/entregas/` |
+| Viernes | `/cerrar-sprint` y armado del docx | María + Tiphany; cada dueño su sección (§2) | — | El docx del sprint en `docs/entregas/sprint-N/documento/` |
 
 **Evidencias que pide la rúbrica, por criterio** (detalle en `HERRAMIENTAS.md` §4):
 - **Calidad:** Andrés, con la suite y los reportes.

@@ -24,7 +24,7 @@ Todo lo demás es secundario.
 | `docs/sprints/SPRINT-N.md` | Compromiso, registro de sesiones y cierre del sprint | Al cerrar una sesión |
 | `docs/HERRAMIENTAS.md` | Qué usa cada rol y cómo | Cuando falte una herramienta |
 | `docs/EQUIPO.md` | Quién es dueño de qué, orden, revisión cruzada, Definición de Hecho, matriz de RS, acuerdos de trabajo | Al abrir un PB y antes de abrir un PR |
-| `docs/entregas/` | Documentos entregados de cada sprint (docx) | Solo si el usuario lo pide |
+| `docs/entregas/` | Entregables de cada sprint: una carpeta `sprint-N/` con `documento`, `factura`, `presentacion`… | Solo si el usuario lo pide |
 
 Las capturas son imágenes y cada una cuesta contexto. `PLAN.md` dice cuáles necesita cada hito;
 no abras otras. El docx de entregas es pesado: la información que necesitas ya está en los `.md`.

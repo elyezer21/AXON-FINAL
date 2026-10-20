@@ -62,16 +62,24 @@ El 2026-10-07 (Sprint 3) quedó H7 (PB-05), en `main` por el PR #13:
 - 130 pruebas en verde; probado contra Postgres y en un iPhone real (cámara, galería y campo de fecha).
   Rango provisional de la fecha, 1900 a 2100 (P-20).
 
-Entregables del Sprint 3 (`docs/entregas/`, fuera del repo público):
-- `AXON_Sprint_3_v1.docx`: el documento del sprint, sobre el del Sprint 1. Faltan los `_______` (encuesta, Planning
-  Poker, acciones 1 a 3 de la retro del Sprint 1, ceremonias, evidencia de la base) y la captura de la cartilla de Ana,
-  que espera borrar sus 4 registros «(prueba H7)». La retro y la reflexión son borrador: las confirma el equipo.
-- `AXON_Prototipo_Sprint_3.pdf` (y su `.docx`): recorrido por la app real con la paciente sintética Lucía Batista
-  (`PE-8-2026`, creada en la base local); sin numeración de figuras ni introducción, portada sin logo ni integrantes.
-- Capturas en `capturas-sprint-3/`; los documentos se regeneran con `scripts/entregas/` (requieren `python-docx`).
+Entregables en `docs/entregas/sprint-N/`, una subcarpeta por tipo (ver `docs/entregas/README.md`; fuera del repo
+público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `openpyxl`) y las capturas de cada sprint:
+- **Facturas**, una por sprint en `sprint-N/factura/` (001 a 004). Las horas salen del Registro de horas de
+  `sprint-3/factura/AXON_Costos_Sprints_0-3.xlsx` y son estimadas hasta el Sprint 3. La 003 se corrigió el 19 de
+  octubre: suma 43 horas del esqueleto, el ingreso y el diseño, que no estaban cobradas (Sprint 2: 122.5 horas).
+  Acumulado ₦3,395.00, saldo ₦996,605.00.
+- **Sprint 2** (hecho el 19 de octubre): `documento/AXON_Sprint_2_v1.docx`, sobre el del Sprint 1 y con el estado al
+  cierre del Sprint 2, y `presentacion/AXON_Sprint_2_Review.pptx` (11 diapositivas). Capturas de la app en `c8a4432`; la
+  cartilla es solo la tarjeta de Diagnósticos por los registros «(prueba H7)», y el 403 es la del Sprint 3 (misma
+  plantilla). La retro está reconstruida: la confirma el equipo.
+- **Sprint 3**: `documento/AXON_Sprint_3_v1.docx`, `prototipo/AXON_Prototipo_Sprint_3.pdf` (recorrido con la paciente
+  sintética Lucía Batista, `PE-8-2026`) y `presentacion/AXON_Sprint_3_Review.pptx` (12 diapositivas).
+- En los documentos de los sprints 2 y 3 faltan los `_______` (encuesta, Planning Poker, acciones de la retro del
+  Sprint 1, ceremonias, evidencia de la base) y la captura completa de la cartilla de Ana, que espera borrar sus 4
+  registros «(prueba H7)». Sus retros y reflexiones son borrador.
 
-**Lo próximo:** terminar los entregables del Sprint 3: la factura (modelo `AXON_Facturas_Sprints_0-2.docx` y el Excel
-de costos) y la presentación PPTX. Después, H3 y H4 juntos en el Sprint 4: antes, P-16 y la decisión del reloj inyectable.
+**Lo próximo:** H3 y H4 juntos en el Sprint 4: antes, P-16 y la decisión del reloj inyectable. Desde el Sprint 4,
+anotar las horas reales al cerrar cada sesión; al cerrarlo, su factura va sola (`/cerrar-sprint`, paso 9).
 El Sprint 4 conserva las fechas del curso (12 al 16 de octubre); por el atraso de la clase, se trabaja desde el 19.
 Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), y para María P-07 (textos de H7), P-08 (etiqueta), P-17
 (paginación del PDF) y P-19 («Fotografiar el papel» en el detalle).

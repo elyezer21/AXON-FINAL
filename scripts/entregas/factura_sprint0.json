@@ -1,0 +1,38 @@
+{
+  "numero": "001",
+  "fecha": "1 de octubre de 2026",
+  "sprint": "Sprint 0, primer planteamiento (plataforma entre instituciones)",
+  "estado": "Rechazado",
+  "tarifa": 10,
+  "saldo_antes": 1000000.0,
+  "observacion": "Observación: La profesora rechazó este planteamiento porque conectar a todas las instituciones no era realista y el cliente real era el paciente. Igual cobramos estas horas porque el trabajo se hizo, y de esa revisión salieron los cambios de los sprints siguientes.",
+  "nota": "Nota: Las horas son un estimado que hicimos a partir de lo que entregamos, porque todavía no llevábamos un registro. En este sprint éramos seis; desde el Sprint 1 somos cinco. No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante.",
+  "integrantes": [
+    [
+      "Tiphany Díaz",
+      "Product Owner"
+    ],
+    [
+      "María Ferrer",
+      "Scrum Master y Developer"
+    ],
+    [
+      "Justine Hernández",
+      "Developer"
+    ],
+    [
+      "Andrés Mendoza",
+      "Developer"
+    ],
+    [
+      "Hernán Solano",
+      "Developer"
+    ],
+    [
+      "Integrante 6 (se retiró)",
+      "Developer"
+    ]
+  ],
+  "costos": "../../docs/entregas/sprint-2/factura/AXON_Costos_Sprints_0-2.xlsx",
+  "registro": "Sprint 0"
+}

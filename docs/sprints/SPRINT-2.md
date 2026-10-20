@@ -64,17 +64,25 @@ la Planning debería recortar. Propuesta de 24 puntos y hoja de ruta: `docs/EQUI
 | Review | | | |
 | Retrospectiva | | | |
 
-## Cierre · lo completa `/cerrar-sprint`
+## Cierre · completado el 2026-10-19
+
+El cierre no se hizo en su momento; se completó el 19 de octubre, después del Sprint 3, con lo que muestra el repositorio.
+La revisión presentó el prototipo de 20 pantallas con el documento del Sprint 1 (versión 3). Documento y presentación:
+`docs/entregas/sprint-2/`.
 
 | Métrica | Valor |
 |---|---|
-| PB completados / comprometidos | |
-| Puntos completados (velocidad) | |
-| Casos de prueba automatizados que pasan | |
-| Hallazgos de riesgo alto abiertos en OWASP ZAP | |
+| PB completados / comprometidos | 4 de 12 del borrador (PB-01, PB-02, PB-03, PB-04) |
+| Puntos completados (velocidad) | 21 de 73 del borrador |
+| Casos de prueba automatizados que pasan | 0 de 18 (26 pruebas en verde; CP-01 y CP-03 esperan Selenium) |
+| Hallazgos de riesgo alto abiertos en OWASP ZAP | sin medir |
 | Cambios de requisitos registrados (CR) | CR-13, CR-14 |
-| Decisiones tomadas (DEC) | DEC-01 … DEC-16 |
+| Decisiones tomadas (DEC) | DEC-07 … DEC-16 (16 en total) |
 
 ## Retrospectiva
 
-*(al cierre)*
+Reconstruida el 2026-10-19; **la confirma el equipo**. Qué funcionó: empezar por la base, una puerta para cada rol
+desde el primer día y registrar cada decisión. Qué costó: comprometer 73 puntos y terminar 21, descubrir al probar que
+faltaba crear la cuenta (CR-14) y no registrar las ceremonias. Acciones propuestas para el Sprint 3: comprometer según
+la velocidad medida, construir primero el registro de cuenta, traer los archivos de ejemplo, registrar las ceremonias y
+decidir P-11.

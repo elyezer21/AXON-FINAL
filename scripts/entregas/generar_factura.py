@@ -1,0 +1,151 @@
+# -*- coding: utf-8 -*-
+"""Factura de un sprint, en su propio archivo, con el formato de las facturas del equipo.
+
+Las horas salen del Registro de horas del Excel de costos (la única fuente de datos); el formato, de
+`molde_factura.docx` (la factura 003 tal como se entregó). Se llenan el encabezado, las partidas, las horas por
+integrante, el saldo del presupuesto, la observación y la nota.
+
+Uso: py generar_factura.py <molde_factura.docx> <factura_sprintN.json> <salida.docx>
+
+El JSON dice: numero, fecha, sprint, estado, tarifa, saldo_antes, observacion, nota, integrantes ([nombre, rol]),
+costos (ruta al Excel, relativa al JSON) y registro (el nombre del sprint en el Registro de horas, «Sprint N»).
+"""
+import copy
+import json
+import os
+import sys
+import warnings
+from collections import OrderedDict
+
+import docx
+import openpyxl
+from docx.oxml.ns import qn
+
+MOLDE, CONFIG, OUT = sys.argv[1:4]
+cfg = json.load(open(CONFIG, encoding='utf-8'))
+TARIFA = cfg['tarifa']
+
+# ---------------------------------------------------------------- horas, desde el Excel
+warnings.simplefilter('ignore')  # openpyxl avisa que no lee las validaciones; solo se lee, nunca se guarda
+libro = openpyxl.load_workbook(os.path.join(os.path.dirname(CONFIG), cfg['costos']), data_only=True, read_only=True)
+registro = libro['Registro de horas']
+partidas = OrderedDict()
+for fila in registro.iter_rows(min_row=5, values_only=True):
+    sprint, num, cat, act, quien, _, horas_fila = fila[:7]
+    if sprint != cfg['registro'] or not horas_fila:
+        continue
+    p = partidas.setdefault(num, {'categoria': cat, 'actividad': act, 'horas': 0.0})
+    p['horas'] += horas_fila
+por_integrante = OrderedDict((nombre, 0.0) for nombre, _ in cfg['integrantes'])
+for fila in registro.iter_rows(min_row=5, values_only=True):
+    if fila[0] == cfg['registro'] and fila[6]:
+        por_integrante[fila[4]] += fila[6]
+horas = sum(p['horas'] for p in partidas.values())
+importe = horas * TARIFA
+assert abs(horas - sum(por_integrante.values())) < 1e-9, 'hay horas de alguien que no está en la lista de integrantes'
+
+d = docx.Document(MOLDE)
+body = d.element.body
+
+
+def h(x):
+    return '%.1f' % x
+
+
+def n(x):
+    return '₦{:,.2f}'.format(x)
+
+
+def texto(el):
+    return ''.join(t.text or '' for t in el.iter(qn('w:t')))
+
+
+def parrafo(prefijo):
+    return next(p for p in body.iterchildren(qn('w:p')) if texto(p).startswith(prefijo))
+
+
+def corridas(p):
+    return [r for r in p.findall(qn('w:r')) if r.find(qn('w:t')) is not None]
+
+
+def poner(p, nuevo):
+    """Cambia el texto del párrafo. Si empieza con una etiqueta en su propia corrida («Observación:»), la conserva."""
+    rs = corridas(p)
+    etiqueta = rs[0].find(qn('w:t')).text if rs else ''
+    conserva = 1 if len(rs) > 1 and etiqueta.rstrip().endswith(':') and nuevo.startswith(etiqueta.strip()) else 0
+    if conserva:
+        nuevo = nuevo[len(etiqueta.strip()):].lstrip()
+        nuevo = (' ' if not etiqueta.endswith(' ') else '') + nuevo
+    destino = rs[conserva]
+    for r in rs[conserva + 1:]:
+        p.remove(r)
+    for pe in p.findall(qn('w:proofErr')):
+        p.remove(pe)
+    t = destino.find(qn('w:t'))
+    t.text = nuevo
+    t.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+
+
+def campo(p, etiqueta, valor):
+    """En el encabezado, el valor es la corrida que sigue a la etiqueta en negrita («Fecha: »)."""
+    rs = corridas(p)
+    i = next(i for i, r in enumerate(rs) if r.find(qn('w:t')).text.strip() == etiqueta)
+    rs[i + 1].find(qn('w:t')).text = valor
+
+
+def filas(tbl):
+    return tbl.findall(qn('w:tr'))
+
+
+def fijar_fila(tr, valores):
+    for tc, v in zip(tr.findall(qn('w:tc')), valores):
+        if v is not None:
+            poner(tc.find(qn('w:p')), v)
+
+
+poner(parrafo('FACTURA N.º'), 'FACTURA N.º ' + cfg['numero'])
+cab = parrafo('Fecha:')
+campo(cab, 'Fecha:', cfg['fecha'])
+campo(cab, 'Sprint:', cfg['sprint'])
+campo(cab, 'Estado:', cfg['estado'])
+
+detalle, por_persona = [el for el in body.iterchildren(qn('w:tbl'))]
+fs = filas(detalle)
+molde_partida, subtotal = fs[1], fs[-3]
+for tr in fs[1:-3]:
+    detalle.remove(tr)
+for num, p in partidas.items():
+    tr = copy.deepcopy(molde_partida)
+    fijar_fila(tr, [str(num), p['actividad'], p['categoria'], h(p['horas']), n(p['horas'] * TARIFA)])
+    subtotal.addprevious(tr)
+fs = filas(detalle)
+fijar_fila(fs[-3], ['Subtotal (%s horas a ₦%d c/u)' % (h(horas), TARIFA), n(importe)])
+fijar_fila(fs[-2], [None, n(0)])
+fijar_fila(fs[-1], [None, n(importe)])
+
+fs = filas(por_persona)
+molde_persona, total = fs[1], fs[-1]
+for tr in fs[1:-1]:
+    por_persona.remove(tr)
+for nombre, rol in cfg['integrantes']:
+    tr = copy.deepcopy(molde_persona)
+    fijar_fila(tr, [nombre, rol, h(por_integrante[nombre]), n(por_integrante[nombre] * TARIFA)])
+    total.addprevious(tr)
+fijar_fila(total, [None, None, h(horas), n(importe)])
+
+presupuesto = parrafo('Presupuesto:')
+poner(presupuesto, 'Presupuesto: teníamos %s y con esta factura quedan %s.'
+      % (n(cfg['saldo_antes']), n(cfg['saldo_antes'] - importe)))
+obs = parrafo('Observación:')
+poner(obs, cfg['observacion'])
+if cfg.get('nota'):
+    # La nota se lleva el espacio grande que separa del «Aprobado por»; la observación queda como un párrafo más.
+    nota = copy.deepcopy(obs)
+    poner(nota, cfg['nota'])
+    obs.addnext(nota)
+    obs.replace(obs.find(qn('w:pPr')), copy.deepcopy(presupuesto.find(qn('w:pPr'))))
+
+d.core_properties.title = 'AXON · Factura N.º %s' % cfg['numero']
+d.save(OUT)
+print('listo:', os.path.basename(OUT), '|', cfg['registro'], h(horas), 'horas,', n(importe),
+      '| saldo:', n(cfg['saldo_antes'] - importe))

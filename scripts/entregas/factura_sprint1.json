@@ -1,0 +1,34 @@
+{
+  "numero": "002",
+  "fecha": "1 de octubre de 2026",
+  "sprint": "Sprint 1, replanteamiento enfocado en el paciente",
+  "estado": "Con observaciones",
+  "tarifa": 10,
+  "saldo_antes": 999450.0,
+  "observacion": "Observación: Fue el primer sprint con cinco integrantes. Cambiamos el enfoque según las observaciones del Sprint 0 y la profesora nos dio retroalimentación, que aplicamos en el sprint siguiente.",
+  "nota": "Nota: Las horas son un estimado que hicimos a partir de lo que entregamos, porque todavía no llevábamos un registro. No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante.",
+  "integrantes": [
+    [
+      "Tiphany Díaz",
+      "Product Owner"
+    ],
+    [
+      "María Ferrer",
+      "Scrum Master y Developer"
+    ],
+    [
+      "Justine Hernández",
+      "Developer"
+    ],
+    [
+      "Andrés Mendoza",
+      "Developer"
+    ],
+    [
+      "Hernán Solano",
+      "Developer"
+    ]
+  ],
+  "costos": "../../docs/entregas/sprint-2/factura/AXON_Costos_Sprints_0-2.xlsx",
+  "registro": "Sprint 1"
+}
