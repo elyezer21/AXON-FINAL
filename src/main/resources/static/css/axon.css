@@ -675,6 +675,9 @@ a.record:hover { background: var(--surface-soft); color: var(--ink); }
 .redeem-card .alert-tag { color: oklch(0.5 0.15 25); }
 .deny-box { padding: 14px 16px; border-radius: 14px; background: oklch(0.97 0.006 220); display: flex; flex-direction: column; gap: 4px; }
 .deny-ask { font-size: 15px; line-height: 1.5; color: oklch(0.38 0.03 220); text-wrap: pretty; }
+/* «Pedir que agregue medicamentos y alergias» no cabe en una línea a 375 px: el botón la parte y crece. */
+.redeem-card form .btn { white-space: normal; text-align: center; text-wrap: balance; padding-block: 12px; }
+.redeem-card form .btn .icon { flex: none; }
 .consult { max-width: 1200px; margin: 0 auto; padding: clamp(18px, 3.5vw, 40px); }
 .consult [hidden] { display: none; }
 .consult > [data-consulta-contenido] { display: flex; flex-direction: column; gap: 20px; }
