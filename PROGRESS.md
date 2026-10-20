@@ -8,7 +8,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 4, del 12 al 16 de octubre (`docs/sprints/SPRINT-4.md`); compromiso de 24 puntos confirmado en la Planning del 12. **Hito actual:** H3 y H4 hechos en sus ramas; falta revisarlos, fusionarlos y cerrar el sprint.
+**Sprint actual:** 5, del 19 al 23 de octubre (`docs/sprints/SPRINT-5.md`); propuesta de 18 puntos (H5 y H6, DEC-23), a confirmar en la Planning. **Hito actual:** H5. El Sprint 4 cerró el 16 de octubre con 24 de 24 puntos (`docs/sprints/SPRINT-4.md`).
 
 | Hito | Estado | Commit |
 |---|---|---|
@@ -17,8 +17,8 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H1 Identidad | hecho, en `main` (PR #5); falta Selenium de CP-01 y CP-03 (H6); archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
 | H1b Registro de paciente | hecho, en `main` (PR #6); falta Selenium de CP-17 (H6); reglas provisionales (DEC-17, P-15) | ver `git log` |
 | H2 Cartilla | hecho, en `main` (PR #9); falta Selenium de CP-05 y CP-06 (H6); archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
-| H3 Permisos | hecho, en la rama `pb-09-permisos` (sin PR); falta Selenium de CP-08 y CP-11 (H6) | |
-| H4 Canje y consulta | hecho, en la rama `pb-10-canje` (sin PR); falta Selenium de CP-09, CP-10 y CP-11 (H6) | |
+| H3 Permisos | hecho, en `main` (PR #16); falta Selenium de CP-08 y CP-11 (H6) | ver `git log` |
+| H4 Canje y consulta | hecho, en `main` (PR #17); falta Selenium de CP-09, CP-10 y CP-11 (H6) | ver `git log` |
 | H5 Bitácora | pendiente | |
 | H6 Pruebas y pipeline | pendiente | |
 | H7 Agregar un registro | hecho, en `main` (PR #13); falta Selenium de CP-04 y CP-05 (H6); tope y textos provisionales (P-18, P-07) | ver `git log` |
@@ -62,7 +62,7 @@ El 2026-10-07 (Sprint 3) quedó H7 (PB-05), en `main` por el PR #13:
 - 130 pruebas en verde; probado contra Postgres y en un iPhone real (cámara, galería y campo de fecha).
   Rango provisional de la fecha, 1900 a 2100 (P-20).
 
-El 2026-10-12 (Sprint 4) quedó H3 (PB-09 y PB-11), en la rama `pb-09-permisos`, sin PR todavía:
+El 2026-10-12 (Sprint 4) quedó H3 (PB-09 y PB-11), en `main` por el PR #16:
 - `GET|POST /compartir`, `GET /compartir/{id}`, `GET /permisos` y `POST /permisos/{id}/revocar` con el diseño v4 (DEC-29):
   categorías con su conteo, lo que queda fuera, 15 min, 2 horas o 24 horas, y el propósito; todo se revisa en el servidor.
 - El código sale del alfabeto de ESPEC §4 con `SecureRandom` (CP-16). El estado se calcula con un `Clock` inyectable
@@ -70,7 +70,7 @@ El 2026-10-12 (Sprint 4) quedó H3 (PB-09 y PB-11), en la rama `pb-09-permisos`,
 - Crear y revocar escriben `PERMISO_CREADO` y `PERMISO_REVOCADO` en la bitácora (adelanto de PB-12; la vista llega en H5).
 - 163 pruebas en verde; probado contra Postgres y en tamaño de teléfono.
 
-El 2026-10-13 y 14 (Sprint 4) quedó H4 (PB-10 y PB-19), en la rama `pb-10-canje` (sale de `pb-09-permisos`), sin PR todavía:
+El 2026-10-13 y 14 (Sprint 4) quedó H4 (PB-10 y PB-19), en `main` por el PR #17:
 - `POST /pro/canjear`: sin distinguir mayúsculas ni exigir guion, liga el permiso al profesional y da un mensaje propio para
   inválido, vencido, revocado, ya canjeado por otro, vacío y tope (DEC-34). Tope de 10 fallos en 15 minutos (DEC-32).
 - `/pro/consulta/{id}`: solo las categorías del permiso, filtradas en la consulta a la base. El aviso de que no es un
@@ -83,10 +83,11 @@ El 2026-10-13 y 14 (Sprint 4) quedó H4 (PB-10 y PB-19), en la rama `pb-10-canje
 
 Entregables en `docs/entregas/sprint-N/`, una subcarpeta por tipo (ver `docs/entregas/README.md`; fuera del repo
 público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `openpyxl`) y las capturas de cada sprint:
-- **Facturas**, una por sprint en `sprint-N/factura/` (001 a 004). Las horas salen del Registro de horas de
-  `sprint-3/factura/AXON_Costos_Sprints_0-3.xlsx` y son estimadas hasta el Sprint 3. La 003 se corrigió el 19 de
+- **Facturas**, una por sprint en `sprint-N/factura/` (001 a 005). Las horas salen del Registro de horas de
+  `sprint-4/factura/AXON_Costos_Sprints_0-4.xlsx` y son estimadas hasta el Sprint 3; en el Sprint 4, solo las de la
+  Review, la Retro y los documentos. La 003 se corrigió el 19 de
   octubre: suma 43 horas del esqueleto, el ingreso y el diseño, que no estaban cobradas (Sprint 2: 122.5 horas).
-  Acumulado ₦3,395.00, saldo ₦996,605.00.
+  La 005 (Sprint 4) suma 98.5 horas, ₦985.00. Acumulado ₦4,380.00, saldo ₦995,620.00.
 - **Sprint 2** (hecho el 19 de octubre): `documento/AXON_Sprint_2_v1.docx`, sobre el del Sprint 1 y con el estado al
   cierre del Sprint 2, y `presentacion/AXON_Sprint_2_Review.pptx` (11 diapositivas). Capturas de la app en `c8a4432`; la
   cartilla es solo la tarjeta de Diagnósticos por los registros «(prueba H7)», y el 403 es la del Sprint 3 (misma
@@ -96,11 +97,16 @@ público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `
 - En los documentos de los sprints 2 y 3 faltan los `_______` (encuesta, Planning Poker, acciones de la retro del
   Sprint 1, ceremonias, evidencia de la base) y la captura completa de la cartilla de Ana, que espera borrar sus 4
   registros «(prueba H7)». Sus retros y reflexiones son borrador.
+- **Sprint 4**: `documento/AXON_Sprint_4_v1.docx`, `prototipo/AXON_Prototipo_Sprint_4.pdf` (compartir, canje, consulta,
+  fuera del permiso y revocación, con Ana y la Dra. Rivera), `presentacion/AXON_Sprint_4_Review.pptx` y la factura 005.
+  Las capturas las toma `scripts/entregas/capturar_sprint4.py` (Playwright con el Chrome instalado, contra la app
+  corriendo); comparten Diagnósticos y Otros, las categorías de Ana sin registros «(prueba H7)». Review y Retro con
+  fecha del 16; lo que dijeron el PO y la docente, la duración y la evidencia van en `_______`.
 
-**Lo próximo:** revisar y fusionar el PR de H3 y después el de H4 (en ese orden: H4 sale de la rama de H3), y cerrar el
-Sprint 4 con `/cerrar-sprint`, con la Review y la Retro. Las horas de cada sesión se suman a
-`scripts/entregas/horas_sprint4.json` y se rehace `sprint-4/factura/AXON_Costos_Sprints_0-4.xlsx` con
-`scripts/entregas/anotar_horas.py` (van 80.5 horas: Planning, H3 y H4); al cerrar el sprint, su factura va sola (`/cerrar-sprint`, paso 9).
+**Lo próximo:** que el equipo confirme la Review y la Retro del Sprint 4 y las horas estimadas del cierre, y la
+Planning del Sprint 5: H5 (PB-12, la bitácora, que junta las filas que ya escriben H3 y H4) y H6 (PB-14 y PB-15). Las
+horas de cada sesión van a un `scripts/entregas/horas_sprint5.json`, y `anotar_horas.py` hace
+`sprint-5/factura/AXON_Costos_Sprints_0-5.xlsx` desde el del Sprint 4.
 Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampliar con el mismo código), y para María P-07
 (textos de H7, H3 y H4), P-08 (etiqueta), P-17 (paginación del PDF) y P-19 («Fotografiar el papel» en el detalle).
 
@@ -125,7 +131,8 @@ Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampl
   un `<img>`); sondear ids de permisos ajenos da 404 sin rastro; ni el bloqueo ni las consultas por alcance tienen
   prueba contra Postgres (se probaron a mano).
 - H4: CP-09, CP-10 y CP-11 Selenium en H6. En un panel de menos de 345 px la cabecera del profesional se desborda (en
-  un teléfono de 375 px no).
+  un teléfono de 375 px no). El botón «Pedir que agregue …» de la pantalla 18, que se salía a 375 px, quedó corregido en
+  la rama `pb-19-boton-solicitud`.
 - H3: CP-08 y CP-11 Selenium en H6. «Alcance: laboratorios y estudios y vacunas» repite la «y» porque los nombres
   de las categorías la llevan (así lo arma v4); se verá con María en P-07.
 - En la máquina de Hernán el 8080 lo ocupa un Tomcat 9 de Windows: AXON se levanta con `--server.port=8081`.

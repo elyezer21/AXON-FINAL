@@ -22,9 +22,9 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | PB-06 | Visor de documento con estados de carga, error y ausencia | HU-11, RNF-08 | 5 | María | H2 | CP-05, CP-15 | 3 | hecho (falta Selenium) |
 | PB-07 | Vista de la cartilla agrupada por categoría | HU-04 | 5 | María | H2 | CP-06 | 3 | hecho (falta Selenium) |
 | PB-08 | Corrección y eliminación de registros | HU-05 | 5 | María | H8 | CP-07 | | pendiente |
-| PB-09 | Creación de permiso granular y temporal | HU-07 | 8 | Justine | H3 | CP-08, CP-16 | 4 | en revisión |
-| PB-10 | Canje y vista profesional autorizada | HU-08, HU-11 | 8 | Hernán | H4 | CP-09, CP-10 | 4 | en revisión |
-| PB-11 | Estados de permiso y revocación | HU-09 | 5 | Hernán | H3 | CP-11 | 4 | en revisión |
+| PB-09 | Creación de permiso granular y temporal | HU-07 | 8 | Justine | H3 | CP-08, CP-16 | 4 | hecho (falta Selenium) |
+| PB-10 | Canje y vista profesional autorizada | HU-08, HU-11 | 8 | Hernán | H4 | CP-09, CP-10 | 4 | hecho (falta Selenium) |
+| PB-11 | Estados de permiso y revocación | HU-09 | 5 | Hernán | H3 | CP-11 | 4 | hecho (falta Selenium) |
 | PB-12 | Bitácora de actividad | HU-10 | 5 | Andrés | H5 | CP-12 | 5 | pendiente |
 | PB-13 | Datos sintéticos de prueba de todas las categorías | RF-16 | 3 | Andrés | H1 | revisión del conjunto | 3 | hecho |
 | PB-14 | Repositorio y pipeline de compilación y pruebas | RNF-10 | 5 | Hernán | H6 | — | 5 | en curso |
@@ -38,13 +38,13 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 |---|---|---|---|---|---|---|---|
 | PB-17 | Ficha de emergencia configurable | HU-06 | 5 | se recorta segundo | H9 | CP-13 | pendiente |
 | PB-18 | Apertura de ficha de emergencia con motivo y notificación | HU-12 | 8 | se recorta primero | H9 | CP-14 | pendiente |
-| PB-19 | Solicitud de ampliación de alcance desde la vista profesional | RF-15 | 3 | se recorta tercero | H4 | CP-10 | en revisión |
+| PB-19 | Solicitud de ampliación de alcance desde la vista profesional | RF-15 | 3 | se recorta tercero | H4 | CP-10 | hecho (falta Selenium) |
 
 ## Notas
 
 - La columna **Sprint** dice en qué sprint se hizo cada PB, o a cuál está planificado (borrador de DEC-23,
-  actualizado al cierre del Sprint 3). El Sprint 2 había comprometido además PB-05, PB-07, PB-09, PB-10, PB-14,
-  PB-15 y PB-16, que no se hicieron entonces (`docs/sprints/SPRINT-2.md`). PB-19 (deseable) va al Sprint 4.
+  actualizado al cierre del Sprint 4). El Sprint 2 había comprometido además PB-05, PB-07, PB-09, PB-10, PB-14,
+  PB-15 y PB-16, que no se hicieron entonces (`docs/sprints/SPRINT-2.md`). PB-19 (deseable) se hizo en el Sprint 4. El Sprint 5 lleva PB-12, PB-14 y PB-15 (H5 y H6).
 - PB-14 está `en curso`: el repositorio existe desde el 2026-09-24; falta el pipeline (H6).
 - Estimaciones preliminares; se recalibran con Planning Poker en el Sprint 2 (acción 2 de la retro).
 - PB-13 está `hecho`, en `main` por el PR #12 (2026-10-07): los archivos de ejemplo con marca "SINTÉTICO" en
@@ -59,3 +59,6 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 - PB-20 se agregó al Sprint 2 el 2026-09-29 (CR-14), pero se hizo en el Sprint 3 (2026-10-05).
 - PB-06 y PB-07 (H2) se hicieron en el Sprint 3 (2026-10-06) y están en `main` por el PR #9. Quedan
   `hecho (falta Selenium)`: CP-05 y CP-06 son Selenium (H6); CP-15 y CP-02 ya pasan como pruebas de servicios.
+- PB-09 y PB-11 (H3) y PB-10 y PB-19 (H4) se hicieron en el Sprint 4 y están en `main` por los PR #16 y #17.
+  Quedan `hecho (falta Selenium)`: CP-08, CP-09, CP-10 y CP-11 son Selenium (H6); CP-16 ya pasa como prueba de
+  servicios. PB-19 deja solo la solicitud de ampliación (DEC-33); ampliar con el mismo código queda en P-21.
