@@ -1,0 +1,34 @@
+{
+  "numero": "005",
+  "fecha": "16 de octubre de 2026",
+  "sprint": "Sprint 4, permisos, canje y consulta autorizada",
+  "estado": "Entregado",
+  "tarifa": 10,
+  "saldo_antes": 996605.0,
+  "observacion": "Observación: En este sprint la paciente ya puede compartir su cartilla. Elige qué categorías y por cuánto tiempo, le da un código al médico, el médico ve solo eso y, si ella revoca el código, la consulta se le vacía en pocos segundos. Entregamos los cuatro ítems comprometidos (24 puntos).",
+  "nota": "Nota: Las horas del desarrollo las anotamos al cerrar cada sesión de trabajo. Las de la Review, la retrospectiva y los documentos de cierre son un estimado. No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante.",
+  "integrantes": [
+    [
+      "Tiphany Díaz",
+      "Product Owner"
+    ],
+    [
+      "María Ferrer",
+      "Scrum Master y Developer"
+    ],
+    [
+      "Justine Hernández",
+      "Developer"
+    ],
+    [
+      "Andrés Mendoza",
+      "Developer"
+    ],
+    [
+      "Hernán Solano",
+      "Developer"
+    ]
+  ],
+  "costos": "../../docs/entregas/sprint-4/factura/AXON_Costos_Sprints_0-4.xlsx",
+  "registro": "Sprint 4"
+}
