@@ -131,8 +131,8 @@ Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampl
   un `<img>`); sondear ids de permisos ajenos da 404 sin rastro; ni el bloqueo ni las consultas por alcance tienen
   prueba contra Postgres (se probaron a mano).
 - H4: CP-09, CP-10 y CP-11 Selenium en H6. En un panel de menos de 345 px la cabecera del profesional se desborda (en
-  un teléfono de 375 px no). En la pantalla 18, a 375 px, el botón «Pedir que agregue medicamentos y alergias» se sale
-  del recuadro (visto en las capturas del cierre; acción 4 de la retro).
+  un teléfono de 375 px no). El botón «Pedir que agregue …» de la pantalla 18, que se salía a 375 px, quedó corregido en
+  la rama `pb-19-boton-solicitud`.
 - H3: CP-08 y CP-11 Selenium en H6. «Alcance: laboratorios y estudios y vacunas» repite la «y» porque los nombres
   de las categorías la llevan (así lo arma v4); se verá con María en P-07.
 - En la máquina de Hernán el 8080 lo ocupa un Tomcat 9 de Windows: AXON se levanta con `--server.port=8081`.

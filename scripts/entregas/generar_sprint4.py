@@ -581,15 +581,14 @@ s4 += [H2('3.8 Retrospectiva'),
          '17), y es la segunda vez que la acción queda abierta.'),
        P('Las decisiones que esperan al Product Owner no avanzaron y se sumó una (P-21). La revisión en persona se hizo, '
          'pero no quedó anotada en los pull requests. Y no probamos en un teléfono real: al tomar las capturas del cierre '
-         'vimos que en la pantalla de fuera del permiso el botón «Pedir que agregue…» se sale de su recuadro a 375 px.'),
+         'vimos que en la pantalla de fuera del permiso el botón «Pedir que agregue…» se salía de su recuadro a 375 px; lo corregimos antes de la entrega.'),
        H2('3.8.4 Qué haremos en el Sprint 5'),
        tabla(['#', 'Acción', 'Responsable'],
              [['1', 'Anotar en el pull request quién lo revisó, antes del merge', 'Hernán'],
               ['2', 'Empezar la suite de Selenium el primer día, con CP-08 a CP-11', 'Andrés'],
               ['3', 'Cerrar con el Product Owner P-07, P-18, P-19, P-20 y P-21', 'María y Tiphany'],
-              ['4', 'Arreglar el botón «Pedir que agregue…» en teléfono', 'Hernán'],
-              ['5', 'Probar en un teléfono real cada hito que tenga pantalla', '_______'],
-              ['6', 'Guardar la evidencia de la revisión y la retrospectiva el mismo día', 'María']],
+              ['4', 'Probar en un teléfono real cada hito que tenga pantalla', '_______'],
+              ['5', 'Guardar la evidencia de la revisión y la retrospectiva el mismo día', 'María']],
              [600, 6560, 2200]),
        vacio(),
        P('Compromiso propuesto para el Sprint 5: la bitácora visible para la paciente (PB-12) y el pipeline con la suite de '

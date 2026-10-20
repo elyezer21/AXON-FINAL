@@ -31,9 +31,8 @@ Sugeridas por `/cerrar-sprint` en `SPRINT-4.md`; el equipo las confirma en la Re
 | 1 | Anotar en el PR quién lo revisó, antes del merge | Hernán | |
 | 2 | Empezar PB-15 el primer día, con CP-08 a CP-11 primero | Andrés | |
 | 3 | Cerrar P-07, P-18, P-19, P-20 y P-21 con el PO | María y Tiphany | |
-| 4 | Arreglar el botón «Pedir que agregue …» de la pantalla 18 en teléfono | Hernán | |
-| 5 | Probar en un teléfono real cada hito que tenga pantalla | _______ | |
-| 6 | Guardar la evidencia de la Review y la Retro el mismo día | María | |
+| 4 | Probar en un teléfono real cada hito que tenga pantalla | _______ | |
+| 5 | Guardar la evidencia de la Review y la Retro el mismo día | María | |
 
 ---
 

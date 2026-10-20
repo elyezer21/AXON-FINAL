@@ -165,8 +165,7 @@ pantalla('08-consulta-documento.jpg', 'El documento', [
 titulo('3. Lo que no está en el permiso')
 pantalla('09-fuera-del-permiso.jpg', 'Fuera del alcance', [
     'Al final de la consulta hay un botón por cada categoría que no se compartió. Si la doctora pide Medicamentos, la '
-    'aplicación se lo niega, le explica por qué y anota el intento en la actividad de la paciente.',
-    'En un teléfono de este ancho el botón de abajo se sale de su recuadro. Lo corregimos en el Sprint 5.'])
+    'aplicación se lo niega, le explica por qué y anota el intento en la actividad de la paciente.'])
 pantalla('10-solicitud-enviada.jpg', 'Pedir que lo agregue', [
     'Desde ahí la doctora puede pedirle a la paciente que agregue esa categoría. La solicitud queda anotada para Ana, '
     'que decide desde su teléfono.'])

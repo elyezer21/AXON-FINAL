@@ -108,8 +108,8 @@ Postgres mirando el HTML, no solo la pantalla.
 - Selenium sigue sin empezar (acción 5): ahora esperan CP-01, 03, 04, 05, 06, 08, 09, 10, 11 y 17.
 - Las pendientes del PO no se cerraron (P-07, P-18, P-19, P-20) y se sumó P-21.
 - La revisión en persona se hizo, pero no quedó anotada en los PR (acción 1).
-- Al tomar las capturas vimos que en la pantalla 18 el botón «Pedir que agregue …» se sale del recuadro en un
-  teléfono de 375 px.
+- Al tomar las capturas vimos que en la pantalla 18 el botón «Pedir que agregue …» se salía del recuadro en un
+  teléfono de 375 px. Lo corregimos antes de la entrega (rama `pb-19-boton-solicitud`).
 - No probamos en un teléfono real (acción 6).
 
 **Qué haremos en el Sprint 5 (sugerencias).**
@@ -119,6 +119,5 @@ Postgres mirando el HTML, no solo la pantalla.
 | 1 | Anotar en el PR quién lo revisó, antes del merge | Hernán |
 | 2 | Empezar PB-15 el primer día, con CP-08 a CP-11 primero | Andrés |
 | 3 | Cerrar P-07, P-18, P-19, P-20 y P-21 con el PO | María y Tiphany |
-| 4 | Arreglar el botón «Pedir que agregue …» de la pantalla 18 en teléfono | Hernán |
-| 5 | Probar en un teléfono real cada hito que tenga pantalla | _______ |
-| 6 | Guardar la evidencia de la Review y la Retro el mismo día | María |
+| 4 | Probar en un teléfono real cada hito que tenga pantalla | _______ |
+| 5 | Guardar la evidencia de la Review y la Retro el mismo día | María |
