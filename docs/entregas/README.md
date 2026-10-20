@@ -28,5 +28,6 @@ sola persona. El total de cada partida y los montos no cambiaron. Las horas de c
 
 El 20 de octubre también se intercambiaron los roles Scrum: María Ferrer es Product Owner (y sigue como developer de
 la interfaz del paciente) y Tiphany Díaz es Scrum Master. Se cambió en los JSON de las cinco facturas, en Parámetros
-de los tres Excel y en la tabla de roles de los documentos de los sprints 1 a 4, y se regeneraron las facturas. Las
-horas y los montos no cambiaron.
+de los tres Excel y en la tabla de roles de los documentos de los sprints 1 a 4, y se regeneraron las facturas. La
+tarifa sigue al rol: María pasa a ₦120 por hora y Tiphany a ₦110, así que cambian los montos (la 005 queda en
+₦11,380.00 y el saldo en ₦952,495.00); las horas no cambiaron.

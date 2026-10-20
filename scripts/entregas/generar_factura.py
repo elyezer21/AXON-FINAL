@@ -7,8 +7,9 @@ integrante, el saldo del presupuesto, la observación y la nota.
 
 Uso: py generar_factura.py <molde_factura.docx> <factura_sprintN.json> <salida.docx>
 
-El JSON dice: numero, fecha, sprint, estado, tarifa, saldo_antes, observacion, nota, integrantes ([nombre, rol]),
-costos (ruta al Excel, relativa al JSON) y registro (el nombre del sprint en el Registro de horas, «Sprint N»).
+El JSON dice: numero, fecha, sprint, estado, observacion, nota, integrantes ([nombre, rol]), costos (ruta al Excel,
+relativa al JSON) y registro (el nombre del sprint en el Registro de horas, «Sprint N»). La tarifa de cada integrante
+sale de la columna Tarifa de Parámetros (la de su rol), y el saldo, de lo facturado en los sprints anteriores.
 """
 import copy
 import json
@@ -23,25 +24,33 @@ from docx.oxml.ns import qn
 
 MOLDE, CONFIG, OUT = sys.argv[1:4]
 cfg = json.load(open(CONFIG, encoding='utf-8'))
-TARIFA = cfg['tarifa']
 
-# ---------------------------------------------------------------- horas, desde el Excel
+# ---------------------------------------------------------------- horas y tarifas, desde el Excel
 warnings.simplefilter('ignore')  # openpyxl avisa que no lee las validaciones; solo se lee, nunca se guarda
-libro = openpyxl.load_workbook(os.path.join(os.path.dirname(CONFIG), cfg['costos']), data_only=True, read_only=True)
+libro = openpyxl.load_workbook(os.path.join(os.path.dirname(CONFIG), cfg['costos']), read_only=True)
+param = libro['Parámetros']
+TARIFA = {fila[0]: fila[4] for fila in param.iter_rows(min_row=11, max_row=16, values_only=True) if fila[0]}
+PRESUPUESTO = param['B7'].value
+orden = [fila[0] for fila in param.iter_rows(min_row=19, max_row=24, values_only=True) if fila[0]]
 registro = libro['Registro de horas']
 partidas = OrderedDict()
+por_integrante = OrderedDict((nombre, 0.0) for nombre, _ in cfg['integrantes'])
+anterior = 0.0
 for fila in registro.iter_rows(min_row=5, values_only=True):
     sprint, num, cat, act, quien, _, horas_fila = fila[:7]
-    if sprint != cfg['registro'] or not horas_fila:
+    if not sprint or not horas_fila:
         continue
-    p = partidas.setdefault(num, {'categoria': cat, 'actividad': act, 'horas': 0.0})
+    if orden.index(sprint) < orden.index(cfg['registro']):
+        anterior += horas_fila * TARIFA[quien]
+    if sprint != cfg['registro']:
+        continue
+    p = partidas.setdefault(num, {'categoria': cat, 'actividad': act, 'horas': 0.0, 'importe': 0.0})
     p['horas'] += horas_fila
-por_integrante = OrderedDict((nombre, 0.0) for nombre, _ in cfg['integrantes'])
-for fila in registro.iter_rows(min_row=5, values_only=True):
-    if fila[0] == cfg['registro'] and fila[6]:
-        por_integrante[fila[4]] += fila[6]
+    p['importe'] += horas_fila * TARIFA[quien]
+    por_integrante[quien] += horas_fila
 horas = sum(p['horas'] for p in partidas.values())
-importe = horas * TARIFA
+importe = sum(p['importe'] for p in partidas.values())
+saldo_antes = PRESUPUESTO - anterior
 assert abs(horas - sum(por_integrante.values())) < 1e-9, 'hay horas de alguien que no está en la lista de integrantes'
 
 d = docx.Document(MOLDE)
@@ -116,10 +125,10 @@ for tr in fs[1:-3]:
     detalle.remove(tr)
 for num, p in partidas.items():
     tr = copy.deepcopy(molde_partida)
-    fijar_fila(tr, [str(num), p['actividad'], p['categoria'], h(p['horas']), n(p['horas'] * TARIFA)])
+    fijar_fila(tr, [str(num), p['actividad'], p['categoria'], h(p['horas']), n(p['importe'])])
     subtotal.addprevious(tr)
 fs = filas(detalle)
-fijar_fila(fs[-3], ['Subtotal (%s horas a ₦%d c/u)' % (h(horas), TARIFA), n(importe)])
+fijar_fila(fs[-3], ['Subtotal (%s horas, a la tarifa de cada rol)' % h(horas), n(importe)])
 fijar_fila(fs[-2], [None, n(0)])
 fijar_fila(fs[-1], [None, n(importe)])
 
@@ -129,13 +138,14 @@ for tr in fs[1:-1]:
     por_persona.remove(tr)
 for nombre, rol in cfg['integrantes']:
     tr = copy.deepcopy(molde_persona)
-    fijar_fila(tr, [nombre, rol, h(por_integrante[nombre]), n(por_integrante[nombre] * TARIFA)])
+    fijar_fila(tr, [nombre, '%s · ₦%d/h' % (rol, TARIFA[nombre]), h(por_integrante[nombre]),
+                    n(por_integrante[nombre] * TARIFA[nombre])])
     total.addprevious(tr)
 fijar_fila(total, [None, None, h(horas), n(importe)])
 
 presupuesto = parrafo('Presupuesto:')
 poner(presupuesto, 'Presupuesto: teníamos %s y con esta factura quedan %s.'
-      % (n(cfg['saldo_antes']), n(cfg['saldo_antes'] - importe)))
+      % (n(saldo_antes), n(saldo_antes - importe)))
 obs = parrafo('Observación:')
 poner(obs, cfg['observacion'])
 if cfg.get('nota'):
@@ -148,4 +158,4 @@ if cfg.get('nota'):
 d.core_properties.title = 'AXON · Factura N.º %s' % cfg['numero']
 d.save(OUT)
 print('listo:', os.path.basename(OUT), '|', cfg['registro'], h(horas), 'horas,', n(importe),
-      '| saldo:', n(cfg['saldo_antes'] - importe))
+      '| saldo:', n(saldo_antes - importe))
