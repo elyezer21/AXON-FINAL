@@ -8,6 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import java.time.Instant;
 
 /** Un intento fallido de inicio de sesión (RS-01, DEC-14). Solo se inserta. */
 @Entity
@@ -27,6 +28,10 @@ public class LoginAttempt {
 
     @Column(name = "origen", updatable = false)
     private String origin;
+
+    /** La pone la base al insertar; solo se lee, para el tope de canjes (DEC-32). */
+    @Column(name = "creado_en", insertable = false, updatable = false)
+    private Instant createdAt;
 
     @Column(name = "motivo", nullable = false, updatable = false)
     private String reason;

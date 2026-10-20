@@ -30,6 +30,14 @@ public interface PermissionRepository extends Repository<Permission, Long> {
     @Query("select p from Permission p where p.id = :id and p.patientId = :patientId")
     Optional<Permission> lockOwned(@Param("id") Long id, @Param("patientId") Long patientId);
 
+    /** El canje (H4): la fila queda bloqueada, así una revocación al mismo tiempo espera a que termine. */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select p from Permission p where p.code = :code")
+    Optional<Permission> lockByCode(@Param("code") String code);
+
+    /** La consulta del profesional: solo un permiso que canjeó él. Uno ajeno y uno inexistente dan lo mismo. */
+    Optional<Permission> findByIdAndProfessionalId(Long id, Long professionalId);
+
     /**
      * Revoca solo si es de la paciente y sigue vigente, en una sola sentencia: si el permiso venció o
      * ya estaba revocado no cambia nada y devuelve 0 (RS-06).

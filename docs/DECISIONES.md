@@ -20,18 +20,17 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
 |---|---|---|---|
 | P-01…P-04 | Las cuatro de `docs/ESPEC.md` §9: identificación en emergencia, entrega de la notificación, recuperación de cuenta, verificación de idoneidad | H9 (P-01, P-02) | Equipo + docente |
 | P-05 | Clave del Dr. Solís: ESPEC §8 no la da. El prototipo usaba `axon1234` | H1 | PO |
-| P-07 | Textos que `docs/UI.md` no define y el prototipo tuvo que redactar: error de login («La cédula o la clave no coinciden. Revisa los dos datos.»), formato de cédula e idoneidad, código vacío o incompleto, código ya canjeado por otro profesional, sesión expirada, pantallas 403/404, cartilla vacía. En H7: documento que no es foto ni PDF, que pesa más de 10 MB o que llega doble, volver a adjuntarlo tras un error, largo de los campos, y la etiqueta del adjunto (v4 dice «Foto tomada · papel completo» y «PDF adjunto · 1 página», que la app no puede comprobar; H7 usa «Foto tomada», «Imagen adjunta · nombre» y «PDF adjunto · nombre»). En H3: la lista de permisos vacía y los errores de compartir (DEC-29) | H1–H4, H7 | PO + María |
+| P-07 | Textos que `docs/UI.md` no define y el prototipo tuvo que redactar: error de login («La cédula o la clave no coinciden. Revisa los dos datos.»), formato de cédula e idoneidad, código vacío o incompleto, código ya canjeado por otro profesional, sesión expirada, pantallas 403/404, cartilla vacía. En H7: documento que no es foto ni PDF, que pesa más de 10 MB o que llega doble, volver a adjuntarlo tras un error, largo de los campos, y la etiqueta del adjunto (v4 dice «Foto tomada · papel completo» y «PDF adjunto · 1 página», que la app no puede comprobar; H7 usa «Foto tomada», «Imagen adjunta · nombre» y «PDF adjunto · nombre»). En H3: la lista de permisos vacía y los errores de compartir (DEC-29). En H4: código vacío, ya canjeado por otro, tope de intentos, sesión perdida en la consulta, «Pedir que agregue …» y su aviso, la consulta sin registros, y la edad de la cabecera, que no está en el modelo (DEC-34) | H1–H4, H7 | PO + María |
 | P-08 | Etiqueta «con documento»: la captura 02 usa fondo papel oscuro con borde sólido; UI.md §1 dice fondo `--tinta`. ¿Cuál gana? H2 aplicó, provisional, los colores de v4 (DEC-09) con borde sólido, y el autodeclarado punteado (ESPEC §7) | H2 | María |
 | P-09 | En Actividad, marca para `CONSULTA_DENEGADA`: UI.md solo define ○ ■ ◆. El prototipo usó ■ en `--alerta` | H5 | María |
-| P-10 | ¿Intentar un código vencido, revocado o de otro profesional se anota en la bitácora de la paciente como `CONSULTA_DENEGADA`? El prototipo lo hacía | H4 | Hernán + PO |
 | P-11 | CI: el código vive en GitHub y la rúbrica evalúa GitLab CI. Propuesta: espejo GitHub → GitLab con una GitHub Action y `.gitlab-ci.yml` corriendo en GitLab. Además, los runners de GitLab.com ejecutan en imágenes Docker: ¿choca con "Docker excluido"? (la exclusión era del ambiente de desarrollo) | H6 | Hernán |
 | P-12 | Proteger `main` en `axon-team`: GitHub Free no protege ramas de repos privados. Opción: GitHub Pro gratis con el Student Developer Pack de la cuenta dueña | Trabajo en paralelo | Hernán |
 | P-15 | Reglas del registro de paciente (HU-13): largo mínimo y reglas de la clave (propuesta: 8 caracteres, distinta de la cédula) y si se limita la cantidad de registros por origen. H1b aplicó las propuestas como provisionales (DEC-17). El formato de la cédula ya está decidido (DEC-24) | H1b | Justine + Hernán |
-| P-16 | Cómo se entera la vista del profesional de que el permiso se revocó o venció (DEC-19): consulta periódica a una ruta que solo devuelve el estado (propuesta: cada 5 s, con JS externo por la CSP) o Server-Sent Events. Y el texto que ve al cortarse, que `UI.md` no tiene | H4 | Hernán |
 | P-17 | Paginación del PDF en el detalle: UI.md (03 y 04) pide `pdf · página 1 de 1` y `página siguiente →`. H2 muestra el PDF en el visor nativo del navegador, que pagina solo, con la etiqueta `PDF` (DEC-22). ¿Basta, o se hace el contador propio? | H2 (lo visual) | María |
 | P-18 | Tope de tamaño del documento: ESPEC no lo fija. H7 aplicó 10 MB, provisional (DEC-26); Spring acepta hasta 13 MB para poder nombrar el error, y por encima Tomcat corta la conexión. ¿Alcanzan 10 MB para fotos de teléfono y PDF? | H7 | Hernán + María |
 | P-19 | «Fotografiar el papel» en el detalle de un registro sin documento (UI.md 06) adjunta a un registro ya guardado y cambia su procedencia. ¿Es de H7 o de H8 (corregir)? H7 lo deja deshabilitado, como estaba (DEC-22). Propuesta: H8 | H8 | María + PO |
 | P-20 | Rango de la fecha del registro: ESPEC no lo fija. Por el guardián, H7 acepta del 1900-01-01 al 2100-12-31 (fuera de eso la base guarda absurdos o falla) y lo de afuera cuenta como fecha faltante (DEC-26). ¿Se aceptan fechas futuras? | H7 | PO + María |
+| P-21 | Ampliar un permiso con el mismo código: UI.md 18 dice «marca la categoría y el permiso se amplía con el mismo código», pero ni ESPEC ni UI.md definen dónde ni cómo lo hace la paciente. H4 solo deja la solicitud (DEC-33). ¿Se amplía desde Permisos, desde Compartir, o se pide un código nuevo? | Fase 2 | PO + María |
 
 ---
 
@@ -274,3 +273,32 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
   Ninguna categoría viene marcada y la vigencia empieza en 2 horas. Revocar no pide confirmación, como en v4, y avisa que el código ya no sirve y que la actividad no se borra. El contador lo lleva el navegador y, al llegar a cero, recarga para que el servidor diga el estado.
 - **Descartado:** marcar Medicamentos por defecto, como el prototipo (compartiría algo que la paciente no eligió); confirmar antes de revocar (frena el corte, que es lo urgente).
 - **Consecuencia:** el texto de la lista vacía (`Todavía no has compartido tu cartilla.`) queda provisional en P-07. Las filas de `bitacora` las escribe por ahora el servicio de permisos; la vista llega con H5 (PB-12).
+
+### DEC-30 · 2026-10-13 · La consulta del profesional pregunta su estado cada 5 segundos (resuelve P-16)
+- **Contexto:** DEC-19 y CR-15 piden que la consulta abierta deje de mostrar la cartilla sola al revocarse o vencer el permiso, sin recargar. Faltaba el mecanismo y el texto.
+- **Decisión:** el equipo eligió la consulta periódica: un JS externo pide cada 5 s `GET /pro/consulta/{id}/estado`, que solo devuelve si sigue vigente y cuánto le queda, con la misma validación del servidor. Si se cortó, quita la cartilla del documento y muestra el texto del canje (`Ese código ya venció` o `La paciente revocó este código`).
+  Si la sesión se perdió, también la quita y lo dice (texto provisional en P-07).
+- **Descartado:** Server-Sent Events (una conexión abierta por consulta y avisos desde la revocación: más piezas y más difícil de probar con Selenium); recargar la página (CR-15 pide que no).
+
+### DEC-31 · 2026-10-13 · Canjear un código vencido, revocado o de otro profesional se anota como denegación (resuelve P-10)
+- **Contexto:** el prototipo anotaba esos intentos en la actividad de la paciente; ESPEC no lo decía.
+- **Decisión:** el equipo decidió que se anoten como `CONSULTA_DENEGADA` en la bitácora de la paciente dueña del código, con el profesional, el permiso y el motivo. Un código que no existe no es de nadie: va solo a `intento_fallido`.
+- **Descartado:** anotar solo las categorías pedidas fuera del alcance (la paciente no se enteraría de que alguien probó un código suyo).
+
+### DEC-32 · 2026-10-13 · Tope de 10 canjes fallidos en 15 minutos por profesional
+- **Contexto:** el guardián (H3) advirtió que el código tiene unos 29 bits: sin tope, se puede adivinar probando.
+- **Decisión:** el equipo eligió 10 fallos en 15 minutos. Cada canje fallido queda en `intento_fallido` con el motivo `CANJE_…` y la idoneidad. Con 10 en la ventana, esa cuenta no puede canjear hasta que salgan de ella, ni siquiera un código válido, y el mensaje lo dice (texto provisional en P-07).
+- **Descartado:** 5 fallos (castiga a quien teclea mal); dejarlo para H10.
+
+### DEC-33 · 2026-10-13 · PB-19 deja solo la solicitud de ampliación
+- **Contexto:** UI.md 17 tiene un botón `Pedir …` por categoría no autorizada, y 18 dice que el permiso «se amplía con el mismo código». RF-15 pide que el profesional pueda solicitar la ampliación.
+- **Decisión:** como en v4, `Pedir vacunas` lleva a la pantalla 18, que deniega y anota `CONSULTA_DENEGADA`. Ahí, el botón `Pedir que agregue vacunas` (texto provisional, P-07) anota `SOLICITUD_AMPLIACION` en la bitácora de la paciente y avisa que se envió.
+  Que la paciente amplíe el permiso con el mismo código queda fuera de este sprint (P-21).
+- **Descartado:** ampliar el permiso existente ahora (no hay pantalla ni textos definidos).
+
+### DEC-34 · 2026-10-13 · Cómo quedan las pantallas 15 a 18 (H4)
+- **Contexto:** UI.md y v4 no coinciden en los textos del canje, la cabecera pide la edad y no hay fecha de nacimiento en el modelo, y la ruta `/documento/{id}` está en la cadena de la paciente.
+- **Decisión:** por DEC-09 mandan los textos de v4 en el canje (`Código vencido` · `Ese código ya venció`…), y la cabecera lleva el nombre sin la edad. El canje no distingue mayúsculas ni exige el guion, y el mismo profesional puede volver a canjear su código para reabrir la consulta.
+  Cada carga de la consulta y cada documento que abre el profesional quedan como `CONSULTA`. El documento sale por `/pro/consulta/{id}/documento/{uuid}`, que vuelve a validar el permiso, su vigencia y que el registro esté en el alcance.
+- **Descartado:** abrir `/documento/{id}` al profesional (mezclaría las dos cadenas de seguridad); inventar una edad.
+- **Consecuencia:** la edad de la cabecera queda en P-07, junto con los textos nuevos del canje (vacío, ya canjeado por otro, tope).

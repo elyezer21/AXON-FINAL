@@ -1,5 +1,6 @@
 package pa.axon.security;
 
+import java.time.Instant;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -20,6 +21,17 @@ public class LoginAttemptService {
         this.attempts = attempts;
     }
 
+    /**
+     * Un canje fallido (H4), en la misma transacción del canje, que ya tiene el bloqueo del profesional:
+     * el siguiente canje lo cuenta en cuanto esta termina. Sin segunda conexión, y si no se puede guardar
+     * se deshace todo el canje (falla cerrado; guardián, H4).
+     */
+    public void recordRedeemFailure(AccountType type, String typedIdentifier, String origin, String reason) {
+        String identifier = clean(typedIdentifier);
+        attempts.save(new LoginAttempt(type, identifier, origin, reason));
+        log.warn("Canje fallido ({}): identificador={} motivo={}", type, mask(identifier), reason);
+    }
+
     public void record(AccountType type, String typedIdentifier, String origin, String reason) {
         String identifier = clean(typedIdentifier);
         try {
@@ -28,6 +40,12 @@ public class LoginAttemptService {
         } catch (RuntimeException e) {
             log.error("No se pudo guardar el intento fallido ({}, {}): {}", type, mask(identifier), e.toString());
         }
+    }
+
+    /** Los fallos recientes de una cuenta con ese prefijo de motivo (el tope de canjes, DEC-32). */
+    public long recentFailures(AccountType type, String identifier, String reasonPrefix, Instant since) {
+        return attempts.countByAccountTypeAndIdentifierAndReasonStartingWithAndCreatedAtAfter(
+                type, clean(identifier), reasonPrefix, since);
     }
 
     /** Quita caracteres de control y recorta: el identificador lo escribe quien ataca. */

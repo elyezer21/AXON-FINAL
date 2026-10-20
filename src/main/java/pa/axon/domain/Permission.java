@@ -82,6 +82,19 @@ public class Permission {
         return now.isBefore(expiresAt) ? Status.ACTIVO : Status.VENCIDO;
     }
 
+    /**
+     * Lo asocia al profesional que lo canjea (HU-08, criterio 2). Devuelve true la primera vez; si ya
+     * era suyo no cambia nada. Quien llama comprobó antes que está activo y que no es de otro.
+     */
+    boolean redeem(Long professionalId, Instant now) {
+        if (this.professionalId != null) {
+            return false;
+        }
+        this.professionalId = professionalId;
+        this.redeemedAt = now;
+        return true;
+    }
+
     public Long getId() {
         return id;
     }
