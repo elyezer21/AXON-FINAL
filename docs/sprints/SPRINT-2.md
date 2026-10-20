@@ -51,8 +51,8 @@ la Planning debería recortar. Propuesta de 24 puntos y hoja de ruta: `docs/EQUI
 
 | Fecha | Quién | PB / Hito | Qué se hizo | Rama o PR | Verificación |
 |---|---|---|---|---|---|
-| 2026-09-24 | Hernán | PB-14 | Repos privado y público, hooks de atribución, export filtrado, flujo agéntico por sprints, guía de herramientas. Se borra el prototipo y se renumeran los CP según el docx (CR-13) | `main` (commit inicial de organización) | hooks probados; `publicar.sh` en simulación |
-| 2026-09-28 | Hernán | PB-01, PB-02, PB-03, PB-04 (H0, H1); PB-13 parcial | Esqueleto Spring Boot, esquema V1/V2, seguridad de dos roles, logins y marco de navegación con el diseño v4, cartilla real, botón de registro fuera de alcance, intentos fallidos en tabla propia. Decisiones DEC-09 a DEC-15 | `pb-01-esqueleto-y-login`, PR #5 (en `main` el 29/09) | `mvn clean test`: 26 en verde; verificador de criterios y guardián de acceso sin bloqueos; probado en navegador; `psql dt` corrido por Hernán |
+| 2026-09-24 | Equipo (sesión conjunta, cuenta de Hernán) | PB-14 | Repos privado y público, hooks de atribución, export filtrado, flujo agéntico por sprints, guía de herramientas. Se borra el prototipo y se renumeran los CP según el docx (CR-13) | `main` (commit inicial de organización) | hooks probados; `publicar.sh` en simulación |
+| 2026-09-28 | Equipo (sesión conjunta, cuenta de Hernán) | PB-01, PB-02, PB-03, PB-04 (H0, H1); PB-13 parcial | Esqueleto Spring Boot, esquema V1/V2, seguridad de dos roles, logins y marco de navegación con el diseño v4, cartilla real, botón de registro fuera de alcance, intentos fallidos en tabla propia. Decisiones DEC-09 a DEC-15 | `pb-01-esqueleto-y-login`, PR #5 (en `main` el 29/09) | `mvn clean test`: 26 en verde; verificador de criterios y guardián de acceso sin bloqueos; probado en navegador; `psql dt` corrido por Hernán |
 
 ---
 

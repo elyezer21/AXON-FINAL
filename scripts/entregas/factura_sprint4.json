@@ -1,12 +1,12 @@
 {
   "numero": "005",
-  "fecha": "16 de octubre de 2026",
+  "fecha": "20 de octubre de 2026",
   "sprint": "Sprint 4, permisos, canje y consulta autorizada",
   "estado": "Entregado",
   "tarifa": 10,
   "saldo_antes": 996605.0,
   "observacion": "Observación: En este sprint la paciente ya puede compartir su cartilla. Elige qué categorías y por cuánto tiempo, le da un código al médico, el médico ve solo eso y, si ella revoca el código, la consulta se le vacía en pocos segundos. Entregamos los cuatro ítems comprometidos (24 puntos).",
-  "nota": "Nota: Las horas del desarrollo las anotamos al cerrar cada sesión de trabajo. Las de la Review, la retrospectiva y los documentos de cierre son un estimado. No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante.",
+  "nota": "Nota: Las horas son un estimado que hicimos al cerrar el sprint, a partir de las dos sesiones de trabajo, las ceremonias y lo que quedó en el repositorio. Desde el Sprint 5 las anotamos al cerrar cada sesión. No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante.",
   "integrantes": [
     [
       "Tiphany Díaz",

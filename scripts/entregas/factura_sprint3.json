@@ -6,7 +6,7 @@
   "tarifa": 10,
   "saldo_antes": 997770.0,
   "observacion": "Observación: Fue el primer sprint con funciones completas para la paciente: ya puede crear su cuenta, ver su cartilla, abrir el documento original de cada registro y agregar registros nuevos con una foto. Entregamos los cinco ítems comprometidos (26 puntos).",
-  "nota": "Nota: Las horas son un estimado que hicimos a partir de las sesiones de trabajo y de lo que quedó en el repositorio, porque en este sprint tampoco llegamos a llevar el registro semanal. Desde el Sprint 4 las anotamos al cerrar cada sesión. No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante.",
+  "nota": "Nota: Las horas son un estimado que hicimos a partir de las sesiones de trabajo y de lo que quedó en el repositorio, porque en este sprint tampoco llegamos a llevar el registro semanal. Desde el Sprint 5 las anotamos al cerrar cada sesión. No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante.",
   "integrantes": [
     [
       "Tiphany Díaz",
