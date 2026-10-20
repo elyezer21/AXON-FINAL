@@ -8,6 +8,9 @@ public interface ProfessionalRepository extends Repository<Professional, Long> {
 
     Optional<Professional> findByIdoneidad(String idoneidad);
 
+    /** Quién canjeó un permiso de la paciente; el id sale del permiso, nunca de la solicitud. */
+    Optional<Professional> findById(Long id);
+
     Professional save(Professional professional);
 
     long count();

@@ -32,6 +32,7 @@ import pa.axon.domain.CartillaService.RegistroVista;
 import pa.axon.domain.Category;
 import pa.axon.domain.PatientRegistrationService;
 import pa.axon.domain.PatientRepository;
+import pa.axon.domain.PermissionService;
 import pa.axon.domain.ProfessionalRepository;
 import pa.axon.security.AxonUser;
 import pa.axon.security.LoginAttemptService;
@@ -55,6 +56,9 @@ class CartillaWebTest {
 
     @MockitoBean
     CartillaService cartilla;
+
+    @MockitoBean
+    PermissionService permisos;
 
     @MockitoBean
     LoginAttemptService attempts;

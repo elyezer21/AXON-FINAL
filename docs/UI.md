@@ -187,6 +187,11 @@ aparecen los campos:
 
 ### 09 · Compartir
 
+> **H3 (DEC-29).** En 09, 10 y 11 mandan los textos de v4 donde cambian los de aquí: botón `Generar el código`
+> (`Marca al menos una categoría` sin ninguna marcada), propósitos `Consulta general`, `Entrega de resultados`,
+> `Segunda opinión` y `Control prenatal`, y en 11 el título `Quién puede ver tu cartilla`. Ninguna categoría viene
+> marcada. Lista vacía, provisional (P-07): `Todavía no has compartido tu cartilla.`
+
 Título: `¿Qué le vas a mostrar?`
 
 Las cinco categorías con casilla y conteo debajo de cada una (`2 registros`). Las no marcadas se ven

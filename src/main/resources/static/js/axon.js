@@ -143,3 +143,82 @@ document.addEventListener('click', function (event) {
   // Al volver con el botón atrás, el navegador puede traer el archivo ya elegido.
   actualizar();
 })();
+
+// Compartir (HU-07, UI.md 09). Mientras la paciente marca, el resumen dice qué queda fuera y por
+// cuánto tiempo, con las mismas frases que arma el servidor (PermissionService.resumen). Sin ninguna
+// categoría el botón se apaga; el servidor igual lo rechaza si llega vacío.
+(function () {
+  var form = document.querySelector('[data-compartir]');
+  if (!form) return;
+  var casillas = Array.prototype.slice.call(form.querySelectorAll('input[name="alcance"]'));
+  var quedaFuera = form.querySelector('[data-queda-fuera]');
+  var nota = form.querySelector('[data-queda-fuera-nota]');
+  var vigenciaTexto = form.querySelector('[data-vigencia-texto]');
+  var generar = form.querySelector('[data-generar]');
+  var generarTexto = form.querySelector('[data-generar-texto]');
+
+  function unir(nombres) {
+    if (nombres.length === 1) return nombres[0];
+    return nombres.slice(0, -1).join(', ') + ' y ' + nombres[nombres.length - 1];
+  }
+
+  function actualizar() {
+    var fuera = casillas.filter(function (c) { return !c.checked; })
+      .map(function (c) { return c.getAttribute('data-corto'); });
+    var marcadas = casillas.length - fuera.length;
+    if (fuera.length === 0) {
+      quedaFuera.textContent = 'Nada. Le muestras la cartilla completa.';
+      nota.textContent = 'Puedes desmarcar lo que no haga falta para esta consulta.';
+    } else {
+      var texto = unir(fuera);
+      quedaFuera.textContent = texto.charAt(0).toUpperCase() + texto.slice(1);
+      nota.textContent = 'El médico no lo ve ni sabe que existe.';
+    }
+    var vigencia = form.querySelector('input[name="vigencia"]:checked');
+    if (vigencia) vigenciaTexto.textContent = vigencia.getAttribute('data-largo');
+    generar.disabled = marcadas === 0;
+    generarTexto.textContent = marcadas === 0 ? 'Marca al menos una categoría' : 'Generar el código';
+  }
+
+  form.addEventListener('change', actualizar);
+  actualizar();
+})();
+
+// Contadores de los permisos activos (UI.md 10 y 11). Cuentan desde los segundos que dijo el servidor,
+// no desde el reloj del teléfono. Al llegar a cero la página se recarga y el servidor dice el estado:
+// la pantalla no decide que un permiso venció (DEC-28, DEC-29).
+(function () {
+  var contadores = Array.prototype.slice.call(document.querySelectorAll('[data-contador]'));
+  if (!contadores.length) return;
+  var inicio = Date.now();
+
+  function formato(s) {
+    if (s <= 0) return 'vencido';
+    if (s >= 3600) {
+      var m = Math.floor((s % 3600) / 60);
+      return Math.floor(s / 3600) + ' h ' + (m < 10 ? '0' : '') + m + ' min';
+    }
+    var min = Math.floor(s / 60), seg = s % 60;
+    return (min < 10 ? '0' : '') + min + ':' + (seg < 10 ? '0' : '') + seg;
+  }
+
+  function tic() {
+    var pasados = Math.floor((Date.now() - inicio) / 1000);
+    var vencioAlguno = false;
+    contadores.forEach(function (c) {
+      var total = Number(c.getAttribute('data-total')) || 1;
+      var quedan = Math.max(0, Number(c.getAttribute('data-restante')) - pasados);
+      var texto = c.querySelector('[data-restante-texto]');
+      if (texto) texto.textContent = formato(quedan);
+      var barra = (c.closest('.permit, .code-card') || c).querySelector('[data-barra]');
+      if (barra) barra.style.width = (Math.min(1, quedan / total) * 100).toFixed(2) + '%';
+      if (quedan === 0) vencioAlguno = true;
+    });
+    if (vencioAlguno) {
+      clearInterval(reloj);
+      setTimeout(function () { window.location.reload(); }, 1000);
+    }
+  }
+
+  var reloj = setInterval(tic, 1000);
+})();
