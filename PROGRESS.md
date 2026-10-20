@@ -91,7 +91,8 @@ público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `
   Developer ₦100; antes ₦10 para todos), `scripts/entregas/revalorizar_costos.py`, que además agrega al Excel la hoja
   «Presupuesto por fases» (fase 1 ₦95,000, fase 2 ₦425,000, fase 3 ₦380,000, reserva ₦100,000). La 005 (Sprint 4) suma
   108.5 horas, ₦11,380.00. Acumulado ₦47,505.00 (50 % de la fase 1), saldo ₦952,495.00. Ese día también se
-  intercambiaron los roles Scrum (María Product Owner y Developer, ₦120; Tiphany Scrum Master, ₦110).
+  intercambiaron los roles Scrum (María Product Owner, ₦120; Tiphany Scrum Master, ₦110) y se ajustaron las
+  áreas: Justine backend y calidad, Andrés seguridad y DevOps, Hernán QA (`docs/EQUIPO.md` §2).
 - **Sprint 2** (hecho el 19 de octubre): `documento/AXON_Sprint_2_v1.docx`, sobre el del Sprint 1 y con el estado al
   cierre del Sprint 2, y `presentacion/AXON_Sprint_2_Review.pptx` (11 diapositivas). Capturas de la app en `c8a4432`; la
   cartilla es solo la tarjeta de Diagnósticos por los registros «(prueba H7)», y el 403 es la del Sprint 3 (misma

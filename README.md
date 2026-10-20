@@ -59,9 +59,9 @@ equipo. Merge con "Create a merge commit". Detalle en `docs/EQUIPO.md`.
 | Integrante | Rol |
 |---|---|
 | Tiphany Díaz | Scrum Master |
-| María Ferrer | Product Owner y developer, interfaz del paciente |
-| Justine Hernández | Developer, backend, modelo de datos y permisos |
-| Andrés Mendoza | Developer, calidad y automatización de pruebas |
-| Hernán Solano | Developer, seguridad, control de acceso, vista profesional y DevOps |
+| María Ferrer | Product Owner |
+| Justine Hernández | Developer, backend, modelo de datos, permisos y calidad |
+| Andrés Mendoza | Developer, seguridad, control de acceso y DevOps |
+| Hernán Solano | Developer, QA (Selenium y casos de prueba) |
 
 Docente: María Félix Mosquera · Grupo 1SF142.

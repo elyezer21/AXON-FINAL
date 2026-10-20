@@ -31,3 +31,9 @@ la interfaz del paciente) y Tiphany Díaz es Scrum Master. Se cambió en los JSO
 de los tres Excel y en la tabla de roles de los documentos de los sprints 1 a 4, y se regeneraron las facturas. La
 tarifa sigue al rol: María pasa a ₦120 por hora y Tiphany a ₦110, así que cambian los montos (la 005 queda en
 ₦11,380.00 y el saldo en ₦952,495.00); las horas no cambiaron.
+
+Después se ajustaron las áreas: María queda solo como Product Owner (sus PB hechos siguen a su nombre), Justine
+suma calidad a backend, Andrés pasa a seguridad, control de acceso y DevOps, y Hernán a QA (Developer (QA)). Se
+cambió en los JSON de las facturas, en Parámetros de los Excel, en la tabla de roles de los documentos de los sprints
+y en la factura de la presentación del Sprint 4. Las tarifas siguen iguales (PO ₦120, SM ₦110, Developer ₦100), así
+que los montos no cambiaron.

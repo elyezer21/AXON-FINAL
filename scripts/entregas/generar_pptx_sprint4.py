@@ -260,7 +260,7 @@ cuadro(s, 0.6, 1.45, [2.6, 1.0, 8.5], [
     ['ISO 25010 · Rendimiento', 'Sí', 'Al revocar, la consulta tiene que vaciarse en segundos'],
     ['ISO 25010 · Compatibilidad', 'En parte', 'Navegadores de teléfono; no interopera con instituciones, por diseño'],
 ], size=12, alto=0.4)
-notas(s, 'Propuesta: lo dice Andrés (calidad). Para AXON pesan Seguridad, Adecuación funcional y Confiabilidad, porque '
+notas(s, 'Propuesta: lo dice Hernán (QA). Para AXON pesan Seguridad, Adecuación funcional y Confiabilidad, porque '
          'un fallo de acceso deja ver la cartilla de otra persona. Puntos de función no lo usamos porque ya estimamos en '
          'puntos de historia.')
 
@@ -297,7 +297,7 @@ for parte, filas_qa in enumerate([
     s = nueva()
     titulo(s, 'Indicadores aplicados al Sprint 4 (%d de 2)' % (parte + 1))
     cuadro(s, 0.6, 1.45, ANCHOS_QA, [CAB_QA] + filas_qa, size=11, alto=0.88)
-    notas(s, 'Propuesta: lo dice Andrés. Lo que dice «previsto» es la herramienta del curso que vamos a usar para medirlo '
+    notas(s, 'Propuesta: lo dice Hernán. Lo que dice «previsto» es la herramienta del curso que vamos a usar para medirlo '
              'mejor; el resultado de hoy sale de lo que ya tenemos.')
 
 # Impacto de la triple restricción -----------------------------------
@@ -343,10 +343,10 @@ titulo(s, 'Factura del Sprint 4 · N.º 005')
 cuadro(s, 0.6, 1.45, [2.3, 2.6, 1.0, 1.4], [
     ['Integrante', 'Rol', 'Horas', 'Importe'],
     ['Tiphany Díaz', 'Scrum Master', '17.0', '₦1,870'],
-    ['María Ferrer', 'Product Owner y Developer', '18.0', '₦2,160'],
+    ['María Ferrer', 'Product Owner', '18.0', '₦2,160'],
     ['Justine Hernández', 'Developer', '23.5', '₦2,350'],
     ['Andrés Mendoza', 'Developer', '19.0', '₦1,900'],
-    ['Hernán Solano', 'Developer', '31.0', '₦3,100'],
+    ['Hernán Solano', 'Developer (QA)', '31.0', '₦3,100'],
     ['Total', '', '108.5', '₦11,380'],
 ], size=13, alto=0.5, derecha=(2, 3))
 texto(s, 8.3, 1.45, 4.4, 5.5, [

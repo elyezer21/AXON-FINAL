@@ -18,7 +18,7 @@ import warnings
 import openpyxl
 from openpyxl.worksheet.datavalidation import DataValidation
 
-TARIFAS = {'Product Owner y Developer': 120, 'Scrum Master': 110, 'Developer': 100}
+TARIFAS = {'Product Owner': 120, 'Scrum Master': 110, 'Developer': 100, 'Developer (QA)': 100}
 FASES = [
     ('Fase 1', 'MVP académico: los sprints 0 a 8, con las horas del equipo a tarifa de consultoría',
      'Sprints 0 a 8', 95000),
