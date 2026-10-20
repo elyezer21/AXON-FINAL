@@ -668,3 +668,50 @@ a.record:hover { background: var(--surface-soft); color: var(--ink); }
 .state-activo .state-mark { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 .state-vencido { border: 1px dashed oklch(0.72 0.01 215); color: oklch(0.5 0.02 215); font-weight: 600; }
 .state-revocado { background: oklch(0.96 0.025 25); color: oklch(0.48 0.16 25); border-color: oklch(0.48 0.16 25); }
+
+/* ---------- Canje y consulta del profesional (pantallas 15 a 18, H4) ---------- */
+.redeem-head { display: flex; flex-direction: column; gap: 8px; }
+.redeem-card .key.deny { border-radius: 50%; background: oklch(0.96 0.025 25); color: var(--danger-ink); }
+.redeem-card .alert-tag { color: oklch(0.5 0.15 25); }
+.deny-box { padding: 14px 16px; border-radius: 14px; background: oklch(0.97 0.006 220); display: flex; flex-direction: column; gap: 4px; }
+.deny-ask { font-size: 15px; line-height: 1.5; color: oklch(0.38 0.03 220); text-wrap: pretty; }
+.consult { max-width: 1200px; margin: 0 auto; padding: clamp(18px, 3.5vw, 40px); }
+.consult [hidden] { display: none; }
+.consult > [data-consulta-contenido] { display: flex; flex-direction: column; gap: 20px; }
+.consult-head { padding: clamp(16px, 3vw, 24px); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.consult-head .avatar { width: 56px; height: 56px; font-size: 19px; }
+.consult-who { flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px; }
+.consult-name { font-family: var(--font-serif); font-size: clamp(28px, 3.5vw, 36px); line-height: 1.05; }
+.consult-meta { font-size: 14.5px; color: oklch(0.48 0.025 220); }
+.consult-time { display: flex; flex-direction: column; gap: 6px; min-width: 180px; }
+.consult-time .state { align-self: flex-start; }
+.bar-ok { background: var(--ok); }
+.consult-note {
+  display: flex; gap: 12px; align-items: flex-start; padding: 14px 18px; border-radius: 16px;
+  background: var(--warn-bg); color: var(--warn-ink); font-size: 15px; line-height: 1.5; text-wrap: pretty;
+}
+.consult-note .icon { font-size: 20px; line-height: 1.2; }
+.consult-body { display: flex; flex-wrap: wrap; gap: clamp(18px, 3vw, 28px); align-items: flex-start; }
+.consult-main { flex: 999 1 460px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.consult-scope { font-size: 16.5px; font-weight: 700; line-height: 1.35; }
+.consult-group { padding: 8px 20px; }
+.consult-group .group-head { padding: 12px 0; }
+.consult-record { border-top: 1px solid oklch(0.94 0.006 220); padding: 16px 0; display: flex; flex-direction: column; gap: 8px; }
+.consult-record-title { font-size: 20px; font-weight: 700; line-height: 1.25; text-wrap: pretty; }
+.consult-record-note { font-size: 16px; line-height: 1.45; color: oklch(0.38 0.03 220); }
+.consult-record-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.consult-doc summary { list-style: none; align-self: flex-start; display: inline-flex; cursor: pointer; }
+.consult-doc summary::-webkit-details-marker { display: none; }
+.consult-doc[open] summary { margin-bottom: 10px; }
+.consult-doc .viewer-frame { min-height: 260px; border-radius: 14px; }
+.consult-side { flex: 1 1 300px; position: sticky; top: 20px; display: flex; flex-direction: column; gap: 14px; }
+.consult-ask { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.consult-ask-title { font-size: 16px; font-weight: 700; }
+.ask-btn {
+  display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px 0 14px; border-radius: 12px;
+  border: 1px solid oklch(0.9 0.01 220); background: oklch(0.98 0.004 220); color: var(--ink);
+  font-size: 14.5px; font-weight: 500; text-decoration: none;
+}
+.ask-btn:hover { background: oklch(0.955 0.01 220); color: var(--ink); }
+.ask-btn span:first-child { flex: 1; }
+.ask-btn .icon { font-size: 18px; color: oklch(0.55 0.02 220); }

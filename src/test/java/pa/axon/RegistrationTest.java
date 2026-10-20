@@ -37,6 +37,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import pa.axon.config.SecurityConfig;
 import pa.axon.domain.CartillaService;
+import pa.axon.domain.ConsultaService;
 import pa.axon.domain.Patient;
 import pa.axon.domain.PatientRegistrationService;
 import pa.axon.domain.PatientRepository;
@@ -75,6 +76,9 @@ class RegistrationTest {
 
     @MockitoBean
     PermissionService permisos;
+
+    @MockitoBean
+    ConsultaService consultas;
 
     @MockitoBean
     LoginAttemptService attempts;

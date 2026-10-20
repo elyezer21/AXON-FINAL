@@ -54,7 +54,18 @@ document.addEventListener('click', function (event) {
     if (boton) cargar(boton.closest('[data-visor]'));
   });
 
-  document.querySelectorAll('[data-visor]').forEach(cargar);
+  // En la consulta del profesional el documento se pide solo cuando abre el registro.
+  document.querySelectorAll('[data-visor]:not([data-visor-diferido])').forEach(cargar);
+  document.querySelectorAll('[data-visor-diferido]').forEach(function (visor) {
+    var abrir = visor.closest('details');
+    if (!abrir) return;
+    abrir.addEventListener('toggle', function () {
+      if (abrir.open && !visor._pedido) {
+        visor._pedido = true;
+        cargar(visor);
+      }
+    });
+  });
 })();
 
 // Agregar un registro (HU-03, UI.md 07). La foto entra por el input de archivo con capture, que abre
@@ -212,7 +223,8 @@ document.addEventListener('click', function (event) {
       if (texto) texto.textContent = formato(quedan);
       var barra = (c.closest('.permit, .code-card') || c).querySelector('[data-barra]');
       if (barra) barra.style.width = (Math.min(1, quedan / total) * 100).toFixed(2) + '%';
-      if (quedan === 0) vencioAlguno = true;
+      // La consulta del profesional no se recarga: de su corte se encarga la pregunta de estado (DEC-30).
+      if (quedan === 0 && !c.hasAttribute('data-sin-recarga')) vencioAlguno = true;
     });
     if (vencioAlguno) {
       clearInterval(reloj);
@@ -221,4 +233,44 @@ document.addEventListener('click', function (event) {
   }
 
   var reloj = setInterval(tic, 1000);
+})();
+
+// Consulta del profesional (HU-08, CR-15, DEC-30). Cada 5 s pregunta al servidor si el permiso sigue
+// vigente. Si se revocó o venció, quita la cartilla del documento sin recargar y dice por qué; la
+// pantalla solo se entera, el corte lo decide el servidor, que además vuelve a validar cada solicitud.
+(function () {
+  var consulta = document.querySelector('[data-consulta]');
+  if (!consulta) return;
+  var url = consulta.getAttribute('data-estado-url');
+  var contenido = consulta.querySelector('[data-consulta-contenido]');
+  var corte = consulta.querySelector('[data-consulta-corte]');
+
+  function cortar(titulo, texto, motivo) {
+    clearInterval(reloj);
+    // Los documentos ya abiertos tampoco quedan en memoria (guardián, H4).
+    contenido.querySelectorAll('[data-visor]').forEach(function (v) { if (v._url) URL.revokeObjectURL(v._url); });
+    contenido.remove();
+    corte.querySelector('[data-corte-titulo]').textContent = titulo;
+    corte.querySelector('[data-corte-texto]').textContent = texto;
+    corte.querySelector('[data-testid="consulta-cortada"]').setAttribute('data-motivo', motivo);
+    corte.hidden = false;
+  }
+
+  function preguntar() {
+    fetch(url, { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } })
+      .then(function (respuesta) {
+        // Sin sesión, la cadena del profesional redirige al login: eso tampoco es una consulta vigente.
+        if (respuesta.redirected || respuesta.status === 401 || respuesta.status === 403 || respuesta.status === 404) {
+          cortar('La sesión se cerró', 'Vuelva a entrar con su cuenta para canjear un código.', 'sesion');
+          return null;
+        }
+        return respuesta.ok ? respuesta.json() : null;
+      })
+      .then(function (estado) {
+        if (estado && !estado.vigente) cortar(estado.titulo, estado.texto, estado.motivo);
+      })
+      .catch(function () { /* Sin red no se decide nada: la próxima pregunta lo intenta de nuevo. */ });
+  }
+
+  var reloj = setInterval(preguntar, 5000);
 })();

@@ -11,6 +11,9 @@ public interface PatientRepository extends Repository<Patient, Long> {
 
     Optional<Patient> findByCedula(String cedula);
 
+    /** El nombre en la cabecera de la consulta; el id sale del permiso canjeado, nunca de la solicitud. */
+    Optional<Patient> findById(Long id);
+
     boolean existsByCedula(String cedula);
 
     Patient save(Patient patient);

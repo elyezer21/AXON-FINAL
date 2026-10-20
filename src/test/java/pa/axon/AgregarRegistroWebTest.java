@@ -41,6 +41,7 @@ import pa.axon.domain.CartillaService;
 import pa.axon.domain.CartillaService.CartillaVista;
 import pa.axon.domain.CartillaService.NuevoRegistro;
 import pa.axon.domain.Category;
+import pa.axon.domain.ConsultaService;
 import pa.axon.domain.DocumentUpload;
 import pa.axon.domain.PatientRegistrationService;
 import pa.axon.domain.PatientRepository;
@@ -78,6 +79,9 @@ class AgregarRegistroWebTest {
 
     @MockitoBean
     PermissionService permisos;
+
+    @MockitoBean
+    ConsultaService consultas;
 
     @MockitoBean
     LoginAttemptService attempts;

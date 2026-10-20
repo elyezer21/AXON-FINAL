@@ -8,7 +8,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 4, del 12 al 16 de octubre (`docs/sprints/SPRINT-4.md`); compromiso de 24 puntos confirmado en la Planning del 12. **Hito actual:** H3 hecho en su rama; lo siguiente es H4 (DEC-23).
+**Sprint actual:** 4, del 12 al 16 de octubre (`docs/sprints/SPRINT-4.md`); compromiso de 24 puntos confirmado en la Planning del 12. **Hito actual:** H3 y H4 hechos en sus ramas; falta revisarlos, fusionarlos y cerrar el sprint.
 
 | Hito | Estado | Commit |
 |---|---|---|
@@ -18,7 +18,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H1b Registro de paciente | hecho, en `main` (PR #6); falta Selenium de CP-17 (H6); reglas provisionales (DEC-17, P-15) | ver `git log` |
 | H2 Cartilla | hecho, en `main` (PR #9); falta Selenium de CP-05 y CP-06 (H6); archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
 | H3 Permisos | hecho, en la rama `pb-09-permisos` (sin PR); falta Selenium de CP-08 y CP-11 (H6) | |
-| H4 Canje y consulta | pendiente | |
+| H4 Canje y consulta | hecho, en la rama `pb-10-canje` (sin PR); falta Selenium de CP-09, CP-10 y CP-11 (H6) | |
 | H5 Bitácora | pendiente | |
 | H6 Pruebas y pipeline | pendiente | |
 | H7 Agregar un registro | hecho, en `main` (PR #13); falta Selenium de CP-04 y CP-05 (H6); tope y textos provisionales (P-18, P-07) | ver `git log` |
@@ -70,6 +70,17 @@ El 2026-10-12 (Sprint 4) quedó H3 (PB-09 y PB-11), en la rama `pb-09-permisos`,
 - Crear y revocar escriben `PERMISO_CREADO` y `PERMISO_REVOCADO` en la bitácora (adelanto de PB-12; la vista llega en H5).
 - 163 pruebas en verde; probado contra Postgres y en tamaño de teléfono.
 
+El 2026-10-13 y 14 (Sprint 4) quedó H4 (PB-10 y PB-19), en la rama `pb-10-canje` (sale de `pb-09-permisos`), sin PR todavía:
+- `POST /pro/canjear`: sin distinguir mayúsculas ni exigir guion, liga el permiso al profesional y da un mensaje propio para
+  inválido, vencido, revocado, ya canjeado por otro, vacío y tope (DEC-34). Tope de 10 fallos en 15 minutos (DEC-32).
+- `/pro/consulta/{id}`: solo las categorías del permiso, filtradas en la consulta a la base. El aviso de que no es un
+  expediente y el tiempo restante. Documento por `/pro/consulta/{id}/documento/{uuid}`. Cada 5 s pregunta su estado y,
+  si el permiso se cortó, quita la cartilla sin recargar (DEC-30, CR-15).
+- Lo fuera del alcance se deniega con la pantalla 18 y se anota; desde ahí, la solicitud de ampliación (DEC-33, PB-19).
+  Canje, consulta, documento, denegación (incluidos los códigos vencidos, revocados o ajenos, DEC-31) y solicitud van a la bitácora.
+- 216 pruebas en verde; contra Postgres, el HTML de un permiso de Medicamentos no trae nada de Laboratorios, y revocar
+  vació la consulta abierta en el navegador en menos de 6 segundos.
+
 Entregables en `docs/entregas/sprint-N/`, una subcarpeta por tipo (ver `docs/entregas/README.md`; fuera del repo
 público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `openpyxl`) y las capturas de cada sprint:
 - **Facturas**, una por sprint en `sprint-N/factura/` (001 a 004). Las horas salen del Registro de horas de
@@ -86,11 +97,12 @@ público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `
   Sprint 1, ceremonias, evidencia de la base) y la captura completa de la cartilla de Ana, que espera borrar sus 4
   registros «(prueba H7)». Sus retros y reflexiones son borrador.
 
-**Lo próximo:** el PR de H3 y después H4 (PB-10 y PB-19): antes, P-16 (cómo se entera la consulta de que el permiso se
-cortó) y P-10 (si un código vencido o revocado se anota como denegación). Desde el Sprint 4, anotar las horas reales al
-cerrar cada sesión; al cerrarlo, su factura va sola (`/cerrar-sprint`, paso 9).
-Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), y para María P-07 (textos de H7 y H3), P-08 (etiqueta), P-17
-(paginación del PDF) y P-19 («Fotografiar el papel» en el detalle).
+**Lo próximo:** revisar y fusionar el PR de H3 y después el de H4 (en ese orden: H4 sale de la rama de H3), y cerrar el
+Sprint 4 con `/cerrar-sprint`, con la Review y la Retro. Las horas de cada sesión se suman a
+`scripts/entregas/horas_sprint4.json` y se rehace `sprint-4/factura/AXON_Costos_Sprints_0-4.xlsx` con
+`scripts/entregas/anotar_horas.py` (van 80.5 horas: Planning, H3 y H4); al cerrar el sprint, su factura va sola (`/cerrar-sprint`, paso 9).
+Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampliar con el mismo código), y para María P-07
+(textos de H7, H3 y H4), P-08 (etiqueta), P-17 (paginación del PDF) y P-19 («Fotografiar el papel» en el detalle).
 
 ---
 
@@ -105,9 +117,15 @@ Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), y para Mar
 - El servicio de bitácora adelantado de PB-12 (`EQUIPO.md`, Andrés) aún no existe: H3 escribe sus filas con
   `AuditRepository` desde `PermissionService`; PB-12 debería juntarlas en un servicio cuando llegue H5.
 - Del guardián (H3): el `UPDATE` de `revoke` (dueña, estado y vigencia) no tiene prueba contra Postgres; se probó a
-  mano con uno propio, uno revocado y uno inexistente. El código tiene unos 29 bits: H4 tiene que limitar los intentos
-  de canje por profesional y anotar las denegaciones (P-10), o se puede adivinar. Un choque de códigos entre dos
-  solicitudes a la vez da 500 (lo frena el `UNIQUE`; probabilidad despreciable).
+  mano con uno propio, uno revocado y uno inexistente. El tope de canjes por los 29 bits del código quedó en H4
+  (DEC-32). Un choque de códigos entre dos solicitudes a la vez da 500 (lo frena el `UNIQUE`; probabilidad despreciable).
+- Del guardián (H4), corregido: documento negado a la bitácora, bloqueo por profesional para el tope
+  (`pg_advisory_xact_lock`), solicitud una vez por permiso y categoría, intento fallido en la transacción del canje. Queda:
+  `GET /pro/consulta/{id}/{categoria}` anota una denegación sin CSRF (con `SameSite=Lax` solo desde un enlace, no desde
+  un `<img>`); sondear ids de permisos ajenos da 404 sin rastro; ni el bloqueo ni las consultas por alcance tienen
+  prueba contra Postgres (se probaron a mano).
+- H4: CP-09, CP-10 y CP-11 Selenium en H6. En un panel de menos de 345 px la cabecera del profesional se desborda (en
+  un teléfono de 375 px no).
 - H3: CP-08 y CP-11 Selenium en H6. «Alcance: laboratorios y estudios y vacunas» repite la «y» porque los nombres
   de las categorías la llevan (así lo arma v4); se verá con María en P-07.
 - En la máquina de Hernán el 8080 lo ocupa un Tomcat 9 de Windows: AXON se levanta con `--server.port=8081`.

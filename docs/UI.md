@@ -295,6 +295,12 @@ fuera; está documentado como evolución.
 
 ### 15 · Canjear
 
+> **H4 (DEC-34).** En 15 a 18 mandan los textos de v4 donde cambian los de aquí: en 16, `Ese código ya venció` con «El
+> permiso tenía una duración fijada por la paciente y se cumplió…» y `La paciente revocó este código` con «Lo cortó antes
+> de que venciera…», cada uno con su etiqueta (`Código inválido`, `Código vencido`, `Código revocado`). La cabecera de 17
+> lleva el nombre sin la edad. El botón de emergencia de 15 llega con H9. Con la consulta abierta, si el permiso se corta,
+> la pantalla muestra esos mismos textos (DEC-30).
+
 > **Teclea el código del paciente**
 > Seis caracteres, sin distinguir mayúsculas. Solo verás lo que ese código autorice, mientras esté
 > vigente.

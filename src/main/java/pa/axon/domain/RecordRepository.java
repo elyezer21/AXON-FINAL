@@ -1,5 +1,6 @@
 package pa.axon.domain;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.Query;
@@ -21,6 +22,9 @@ public interface RecordRepository extends Repository<Record, Long> {
 
         long getTotal();
     }
+
+    /** Lo que ve el profesional: el filtro por alcance va en la consulta, no en la vista (RS-04, HU-08). */
+    List<Record> findByPatientIdAndCategoryInOrderByDocumentDateDescIdDesc(Long patientId, Collection<Category> categories);
 
     /** Un registro ajeno y uno que no existe dan lo mismo: vacío. */
     Optional<Record> findByIdAndPatientId(Long id, Long patientId);

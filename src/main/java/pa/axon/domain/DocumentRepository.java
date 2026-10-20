@@ -19,5 +19,11 @@ public interface DocumentRepository extends Repository<Document, Long> {
             + " and d.storagePath = :storagePath and r.patientId = :patientId")
     Optional<Document> findOwned(@Param("storagePath") UUID storagePath, @Param("patientId") Long patientId);
 
+    /** Para el profesional: además de la paciente, el registro tiene que estar en el alcance del permiso (RS-04). */
+    @Query("select d from Document d, Record r where r.id = d.recordId and d.storagePath = :storagePath"
+            + " and r.patientId = :patientId and r.category in :alcance")
+    Optional<Document> findInScope(@Param("storagePath") UUID storagePath, @Param("patientId") Long patientId,
+                                   @Param("alcance") Collection<Category> alcance);
+
     Document save(Document document);
 }

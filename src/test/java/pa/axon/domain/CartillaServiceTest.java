@@ -225,6 +225,38 @@ class CartillaServiceTest {
         return captor;
     }
 
+    @Test
+    void laVistaDelProfesionalPideALaBaseSoloLasCategoriasDelAlcanceYLlevaElIdDelDocumento() {
+        // H4 (HU-08, RS-04): el filtro va en la consulta; lo de fuera del alcance ni se lee.
+        when(records.findByPatientIdAndCategoryInOrderByDocumentDateDescIdDesc(ANA, List.of(Category.MEDICAMENTOS)))
+                .thenReturn(List.of(losartan));
+        when(documents.findByRecordIdIn(List.of(10L))).thenReturn(List.of(recetaPdf));
+
+        var vista = cartilla.autorizada(ANA, List.of(Category.MEDICAMENTOS));
+
+        assertEquals(1, vista.grupos().size());
+        assertEquals(Category.MEDICAMENTOS, vista.grupos().get(0).categoria());
+        assertEquals(receta, vista.grupos().get(0).registros().get(0).documentoId());
+        verify(records, never()).findByPatientIdOrderByDocumentDateDescIdDesc(any());
+    }
+
+    @Test
+    void laCartillaDeLaPacienteNoExponeElIdDelDocumento() {
+        when(records.findByPatientIdOrderByDocumentDateDescIdDesc(ANA)).thenReturn(List.of(losartan));
+        when(documents.findByRecordIdIn(List.of(10L))).thenReturn(List.of(recetaPdf));
+        assertNull(cartilla.deLaPaciente(ANA).grupos().get(0).registros().get(0).documentoId());
+    }
+
+    @Test
+    void unDocumentoFueraDelAlcanceNoSaleParaElProfesional() {
+        when(documents.findInScope(receta, ANA, List.of(Category.VACUNAS))).thenReturn(Optional.empty());
+        assertTrue(cartilla.documentoAutorizado(ANA, List.of(Category.VACUNAS), receta).isEmpty());
+        assertTrue(cartilla.documentoAutorizado(ANA, List.of(), receta).isEmpty());
+        when(documents.findInScope(receta, ANA, List.of(Category.MEDICAMENTOS))).thenReturn(Optional.of(recetaPdf));
+        assertArrayEquals(new byte[] {1, 2, 3, 4},
+                cartilla.documentoAutorizado(ANA, List.of(Category.MEDICAMENTOS), receta).orElseThrow().contenido());
+    }
+
     private static Record record(Long id, Long patientId, Category category, String title, LocalDate date, String institution) {
         Record record = new Record(patientId, category, title, null, date, institution);
         ReflectionTestUtils.setField(record, "id", id);

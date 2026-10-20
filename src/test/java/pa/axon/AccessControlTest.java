@@ -31,6 +31,7 @@ import pa.axon.domain.CartillaService.CartillaVista;
 import pa.axon.domain.CartillaService.GrupoVista;
 import pa.axon.domain.CartillaService.RegistroVista;
 import pa.axon.domain.Category;
+import pa.axon.domain.ConsultaService;
 import pa.axon.domain.Patient;
 import pa.axon.domain.PatientRegistrationService;
 import pa.axon.domain.PatientRepository;
@@ -68,6 +69,9 @@ class AccessControlTest {
 
     @MockitoBean
     PermissionService permisos;
+
+    @MockitoBean
+    ConsultaService consultas;
 
     @MockitoBean
     LoginAttemptService attempts;

@@ -3,6 +3,7 @@ package pa.axon.domain;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
@@ -38,8 +39,17 @@ public class CartillaService {
         this.storage = storage;
     }
 
+    /** {@code documentoId} solo lo lleva la vista del profesional, que abre el documento por su propia ruta. */
     public record RegistroVista(Long id, String titulo, String detalle, String meta,
-                                boolean conDocumento, String tipoDocumento) {
+                                boolean conDocumento, String tipoDocumento, UUID documentoId) {
+
+        public RegistroVista(Long id, String titulo, String detalle, String meta, boolean conDocumento, String tipoDocumento) {
+            this(id, titulo, detalle, meta, conDocumento, tipoDocumento, null);
+        }
+
+        public boolean esPdf() {
+            return "PDF".equals(tipoDocumento);
+        }
     }
 
     public record GrupoVista(Category categoria, String conteo, List<RegistroVista> registros) {
@@ -76,7 +86,22 @@ public class CartillaService {
 
     @Transactional(readOnly = true)
     public CartillaVista deLaPaciente(Long patientId) {
-        List<Record> mine = records.findByPatientIdOrderByDocumentDateDescIdDesc(patientId);
+        return agrupar(records.findByPatientIdOrderByDocumentDateDescIdDesc(patientId), false);
+    }
+
+    /**
+     * Lo que ve el profesional (HU-08): solo las categorías del alcance. El filtro va en la consulta a
+     * la base, así lo demás ni se lee ni puede llegar a la vista (RS-04, RS-05).
+     */
+    @Transactional(readOnly = true)
+    public CartillaVista autorizada(Long patientId, Collection<Category> alcance) {
+        if (alcance.isEmpty()) {
+            return new CartillaVista(0, count(0, "registro"), List.of());
+        }
+        return agrupar(records.findByPatientIdAndCategoryInOrderByDocumentDateDescIdDesc(patientId, alcance), true);
+    }
+
+    private CartillaVista agrupar(List<Record> mine, boolean conIdDeDocumento) {
         Map<Long, Document> byRecord = documents.findByRecordIdIn(mine.stream().map(Record::getId).toList()).stream()
                 .collect(Collectors.toMap(Document::getRecordId, Function.identity()));
 
@@ -86,7 +111,7 @@ public class CartillaService {
             grouped.computeIfAbsent(r.getCategory(), k -> new ArrayList<>()).add(new RegistroVista(
                     r.getId(), r.getTitle(), r.getDetail(),
                     r.getDocumentDate().format(MES_ANIO) + " · " + origin(r),
-                    doc != null, type(doc)));
+                    doc != null, type(doc), conIdDeDocumento && doc != null ? doc.getStoragePath() : null));
         }
         List<GrupoVista> groups = grouped.entrySet().stream()
                 .map(e -> new GrupoVista(e.getKey(), count(e.getValue().size(), "registro"), e.getValue()))
@@ -109,11 +134,25 @@ public class CartillaService {
     /**
      * El archivo solo sale si el documento es de un registro de esta paciente y sigue en el disco.
      * Inexistente, ajeno o borrado del disco: vacío, y el controlador responde 404 igual.
-     * El acceso del profesional con permiso vigente llega con H4 (REVISION.md, R-08).
+     * El profesional entra por {@link #documentoAutorizado}, que además exige el alcance (H4).
      */
     @Transactional(readOnly = true)
     public Optional<ArchivoVista> documento(Long patientId, UUID documentId) {
         return documents.findOwned(documentId, patientId)
+                .flatMap(doc -> storage.read(doc.getStoragePath())
+                        .map(bytes -> new ArchivoVista(doc.getMimeType(), bytes)));
+    }
+
+    /**
+     * El documento solo sale si su registro es de la paciente del permiso y está en una categoría del
+     * alcance. La vigencia y quién canjeó los revisa antes {@link ConsultaService}.
+     */
+    @Transactional(readOnly = true)
+    public Optional<ArchivoVista> documentoAutorizado(Long patientId, Collection<Category> alcance, UUID documentId) {
+        if (alcance.isEmpty()) {
+            return Optional.empty();
+        }
+        return documents.findInScope(documentId, patientId, alcance)
                 .flatMap(doc -> storage.read(doc.getStoragePath())
                         .map(bytes -> new ArchivoVista(doc.getMimeType(), bytes)));
     }
