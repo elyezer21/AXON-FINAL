@@ -1,0 +1,18 @@
+{
+  "numero": "004",
+  "fecha": "19 de octubre de 2026",
+  "sprint": "Sprint 3, cuenta, cartilla y carga de registros (primer incremento con código)",
+  "estado": "Entregado",
+  "tarifa": 10,
+  "saldo_antes": 998200.00,
+  "observacion": "Observación: Fue el primer sprint con código funcionando. La paciente ya puede crear su cuenta, ver su cartilla, abrir el documento original de cada registro y agregar registros nuevos con una foto. Entregamos los cinco ítems comprometidos (26 puntos) y, por eso, es la primera factura con horas de desarrollo.",
+  "nota": "Nota: Las horas son un estimado que hicimos a partir de las sesiones de trabajo y de lo que quedó en el repositorio, porque en este sprint tampoco llegamos a llevar el registro semanal. Desde el Sprint 4 las anotamos al cerrar cada sesión. No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante.",
+  "integrantes": [
+    ["Tiphany Díaz", "Product Owner"],
+    ["María Ferrer", "Scrum Master y Developer"],
+    ["Justine Hernández", "Developer"],
+    ["Andrés Mendoza", "Developer"],
+    ["Hernán Solano", "Developer"]
+  ],
+  "horas": "horas_sprint3.json"
+}

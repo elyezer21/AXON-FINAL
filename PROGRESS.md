@@ -69,9 +69,13 @@ Entregables del Sprint 3 (`docs/entregas/`, fuera del repo público):
 - `AXON_Prototipo_Sprint_3.pdf` (y su `.docx`): recorrido por la app real con la paciente sintética Lucía Batista
   (`PE-8-2026`, creada en la base local); sin numeración de figuras ni introducción, portada sin logo ni integrantes.
 - Capturas en `capturas-sprint-3/`; los documentos se regeneran con `scripts/entregas/` (requieren `python-docx`).
+- Factura 004 en `AXON_Factura_Sprint_3.docx` (solo la de este sprint) y costos en `AXON_Costos_Sprints_0-3.xlsx`: 116.5 horas (₦1,165.00),
+  estimadas a partir de lo entregado porque no se llevó el registro semanal; acumulado ₦2,965.00, saldo ₦997,035.00.
+  El Excel suma la categoría «Desarrollo». Las horas del Sprint 3 están en `scripts/entregas/horas_sprint3.json`.
+- `AXON_Sprint_3_Review.pptx`: 12 diapositivas para la revisión, con la demo en capturas y notas para quien presenta.
 
-**Lo próximo:** terminar los entregables del Sprint 3: la factura (modelo `AXON_Facturas_Sprints_0-2.docx` y el Excel
-de costos) y la presentación PPTX. Después, H3 y H4 juntos en el Sprint 4: antes, P-16 y la decisión del reloj inyectable.
+**Lo próximo:** H3 y H4 juntos en el Sprint 4: antes, P-16 y la decisión del reloj inyectable. Desde el Sprint 4,
+anotar las horas reales al cerrar cada sesión; al cerrarlo, su factura va sola (`/cerrar-sprint`, paso 9).
 El Sprint 4 conserva las fechas del curso (12 al 16 de octubre); por el atraso de la clase, se trabaja desde el 19.
 Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), y para María P-07 (textos de H7), P-08 (etiqueta), P-17
 (paginación del PDF) y P-19 («Fotografiar el papel» en el detalle).
