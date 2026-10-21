@@ -8,7 +8,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 5, del 19 al 23 de octubre (`docs/sprints/SPRINT-5.md`); propuesta de 18 puntos (H5 y H6, DEC-23), a confirmar en la Planning. **Hito actual:** H5 y H6 en revisión (faltan los PR y el primer pipeline en GitLab). El Sprint 4 cerró el 16 de octubre con 24 de 24 puntos (`docs/sprints/SPRINT-4.md`).
+**Sprint actual:** 5, del 19 al 23 de octubre (`docs/sprints/SPRINT-5.md`); 18 puntos (H5 y H6, DEC-23), confirmados en la Planning del 19. **Hito actual:** H5 y H6 en revisión (faltan los PR y el primer pipeline en GitLab). El Sprint 4 cerró el 16 de octubre con 24 de 24 puntos (`docs/sprints/SPRINT-4.md`).
 
 | Hito | Estado | Commit |
 |---|---|---|
@@ -96,6 +96,8 @@ El 2026-10-20 (Sprint 5) quedó H6 (PB-14 y PB-15), en la rama `pb-15-suite-sele
   `.github/workflows/espejo-gitlab.yml` (DEC-36, resuelve P-11), en `gitlab.com/grupo-axon/axon`. El primer pipeline completo
   (#2970181746) quedó en verde: 227 pruebas y 28 de Selenium.
 - 227 pruebas y 28 de Selenium en verde contra Postgres; la suite se corrió tres veces seguidas sin fallos.
+- `RecorridoFase1E2E` corre el recorrido de aceptación de `PLAN.md` de principio a fin (el guion del video de la Review).
+  Fuentes e iconos alojados en `static/fonts/` (DEC-10): ninguna página pide nada a un tercero.
 
 Entregables en `docs/entregas/sprint-N/`, una subcarpeta por tipo (ver `docs/entregas/README.md`; fuera del repo
 público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `openpyxl`) y las capturas de cada sprint:
@@ -153,8 +155,8 @@ Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampl
 - H4: en un panel de menos de 345 px la cabecera del profesional se desborda (en
   un teléfono de 375 px no). El botón «Pedir que agregue …» de la pantalla 18, que se salía a 375 px, quedó corregido en
   la rama `pb-19-boton-solicitud`.
-- H3 (del verificador, H6): `POST /compartir` sin `proposito` responde 500, porque `PROPOSITOS.contains(null)` lanza
-  NullPointerException en `PermissionController`; debería nombrar el dato. Sin prueba que lo cubra.
+- H3: el 500 de `POST /compartir` sin `proposito` y el botón «Compartir mi cartilla» descuadrado en PC están corregidos en
+  la rama `pb-09-arreglos-compartir` (sin PR todavía).
 - H3: «Alcance: laboratorios y estudios y vacunas» repite la «y» porque los nombres
   de las categorías la llevan (así lo arma v4); se verá con María en P-07.
 - En la máquina de Hernán el 8080 lo ocupa un Tomcat 9 de Windows: AXON se levanta con `--server.port=8081`.
