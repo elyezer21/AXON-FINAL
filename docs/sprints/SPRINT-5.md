@@ -16,8 +16,8 @@ que H3 y H4 ya escriben. PB-15 empieza por CP-08 a CP-11.
 | PB | Ítem | Pts | Responsable | Hito | Estado al cierre |
 |---|---|---|---|---|---|
 | PB-12 | Bitácora de actividad | 5 | Andrés | H5 | |
-| PB-14 | Repositorio y pipeline de compilación y pruebas | 5 | Hernán | H6 | |
-| PB-15 | Suite de pruebas de extremo a extremo con Selenium | 8 | Andrés | H6 | |
+| PB-14 | Repositorio y pipeline de compilación y pruebas | 5 | Andrés | H6 | |
+| PB-15 | Suite de pruebas de extremo a extremo con Selenium | 8 | Hernán | H6 | |
 
 **Puntos comprometidos:** 18. Velocidad observada: 21 (Sprint 2), 26 (Sprint 3) y 24 (Sprint 4).
 
@@ -38,10 +38,10 @@ Sugeridas por `/cerrar-sprint` en `SPRINT-4.md`; el equipo las confirma en la Re
 | # | Acción | Responsable | Estado |
 |---|---|---|---|
 | 1 | Anotar en el PR quién lo revisó, antes del merge | Hernán | abierta: los PR de H5 y H6 todavía no se abren |
-| 2 | Empezar PB-15 el primer día, con CP-08 a CP-11 primero | Andrés | en parte: PB-15 empezó el 20 (segundo día), después de H5, y cubrió todos los CP de fase 1 |
+| 2 | Empezar PB-15 el primer día, con CP-08 a CP-11 primero | Hernán | en parte: PB-15 empezó el 20 (segundo día), después de H5, y cubrió todos los CP de fase 1 |
 | 3 | Cerrar P-07, P-18, P-19, P-20 y P-21 con el PO | María y Tiphany | abierta: siguen pendientes; en el sprint se cerraron P-09 y P-11 (DEC-35, DEC-36) |
 | 4 | Probar en un teléfono real cada hito que tenga pantalla | Equipo | hecha para H5: el equipo probó Actividad en un teléfono |
-| 5 | Guardar la evidencia de la Review y la Retro el mismo día | María | hecha: las actas de la Review y la Retro del 23 quedaron en este archivo |
+| 5 | Guardar la evidencia de la Review y la Retro el mismo día | Tiphany | hecha: las actas de la Review y la Retro del 23 quedaron en este archivo |
 
 ---
 
@@ -80,7 +80,7 @@ Mostramos en la app, con Ana, la Dra. Rivera y datos sintéticos:
 4. **Arreglos.** El botón «Compartir mi cartilla» ya se ve bien en PC, compartir sin propósito ya no da error, y la
    app no depende de Google Fonts (sirve sin internet).
 
-**Qué dijo el PO y la docente:** se aceptan H5 y H6 con lo comprometido (18 de 18 puntos). Tiphany pidió cerrar los
+**Qué dijo el PO y la docente:** se aceptan H5 y H6 con lo comprometido (18 de 18 puntos). María (PO) pidió cerrar los
 textos provisionales (P-07) antes de que el equipo grabe la versión final de las pantallas.
 **Cambios al backlog que salieron de la Review:** ninguno nuevo. La ampliación del permiso con el mismo código (P-21)
 sigue fuera, y el Sprint 6 arranca la fase 2.
@@ -117,8 +117,8 @@ sigue fuera, y el Sprint 6 arranca la fase 2.
 
 | # | Acción | Responsable |
 |---|---|---|
-| 1 | Revisar cada pantalla nueva en PC y en teléfono antes de cerrar el hito | Andrés |
+| 1 | Revisar cada pantalla nueva en PC y en teléfono antes de cerrar el hito | Hernán (QA) |
 | 2 | Abrir los PR de H5, H6 y el arreglo de H3, y anotar en cada uno quién lo revisó | Hernán |
-| 3 | Cerrar P-07, P-18, P-19, P-20 y P-21 con el PO antes de empezar H8 | Tiphany y María |
-| 4 | Darle a la suite de Selenium una base propia o limpiar sus datos al terminar | Andrés |
-| 5 | Guardar la evidencia de la Review y la Retro el mismo día | María |
+| 3 | Cerrar P-07, P-18, P-19, P-20 y P-21 antes de empezar H8 | María (PO) y Tiphany (SM) |
+| 4 | Darle a la suite de Selenium una base propia o limpiar sus datos al terminar | Hernán (QA) |
+| 5 | Guardar la evidencia de la Review y la Retro el mismo día | Tiphany (SM) |
