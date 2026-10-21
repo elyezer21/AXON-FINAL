@@ -72,8 +72,10 @@ deploy-test:
   script:
     - $MVN package -DskipTests
     - *levantar-app
-    # El login de la paciente responde y la cartilla sin sesión manda al login.
-    - curl -sf http://localhost:8080/ | grep -q 'data-testid="campo-cedula"'
+    # El login de la paciente responde y la cartilla sin sesión manda al login. La página va a un archivo:
+    # con `curl | grep -q`, grep cierra el tubo al encontrar el texto y curl falla con el código 23.
+    - curl -sf http://localhost:8080/ -o login.html
+    - grep -q 'data-testid="campo-cedula"' login.html
     - test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/cartilla)" = "302"
   artifacts:
     when: always
