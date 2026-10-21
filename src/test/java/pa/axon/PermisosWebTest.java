@@ -153,6 +153,18 @@ class PermisosWebTest {
     }
 
     @Test
+    void sinPropositoNiVigenciaEnLaSolicitudNombraLoQueFaltaEnVezDeFallar() throws Exception {
+        // Una solicitud armada a mano, sin los campos: antes daba 500 por List.of().contains(null).
+        mvc.perform(post("/compartir").with(user(ana)).with(csrf()).param("alcance", "MEDICAMENTOS"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(allOf(
+                        containsString("data-testid=\"alerta-compartir\""),
+                        stringContainsInOrder("Por cuánto tiempo: 15 min, 2 horas o 24 horas.",
+                                "Para qué: elige una de las opciones de la lista."))));
+        verify(permisos, never()).crear(any(), any());
+    }
+
+    @Test
     void unaCategoriaQueNoExisteSeRechazaYLoMarcadoSeConserva() throws Exception {
         String html = mvc.perform(post("/compartir").with(user(ana)).with(csrf())
                         .param("alcance", "VACUNAS", "TODO").param("vigencia", "1440").param("proposito", "Consulta general"))

@@ -14,7 +14,7 @@
             </div>
         </div>
 
-        <form class="share" th:action="@{/compartir}" method="post" novalidate data-compartir>
+        <form class="share-form" th:action="@{/compartir}" method="post" novalidate data-compartir>
             <div class="share-main">
                 <div class="alert" th:unless="${problemas.isEmpty()}" role="alert" data-testid="alerta-compartir">
                     <span class="icon fill" aria-hidden="true">error</span>

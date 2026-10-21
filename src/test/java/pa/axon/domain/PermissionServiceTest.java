@@ -114,6 +114,9 @@ class PermissionServiceTest {
                 new NuevoPermiso(Set.of(), ShareDuration.HORAS_2, "Consulta general")));
         assertThrows(IllegalArgumentException.class, () -> service.crear(ANA,
                 new NuevoPermiso(Set.of(Category.VACUNAS), ShareDuration.HORAS_2, "Ver todo")));
+        // Sin propósito es un rechazo como los demás, no un NullPointerException.
+        assertThrows(IllegalArgumentException.class, () -> service.crear(ANA,
+                new NuevoPermiso(Set.of(Category.VACUNAS), ShareDuration.HORAS_2, null)));
         verify(permissions, never()).save(any());
         verify(audit, never()).save(any());
     }
