@@ -16,8 +16,8 @@ escriben. PB-15 empieza por CP-08 a CP-11.
 | PB | Ítem | Pts | Responsable | Hito | Estado al cierre |
 |---|---|---|---|---|---|
 | PB-12 | Bitácora de actividad | 5 | Andrés | H5 | |
-| PB-14 | Repositorio y pipeline de compilación y pruebas | 5 | Hernán | H6 | |
-| PB-15 | Suite de pruebas de extremo a extremo con Selenium | 8 | Andrés | H6 | |
+| PB-14 | Repositorio y pipeline de compilación y pruebas | 5 | Andrés | H6 | |
+| PB-15 | Suite de pruebas de extremo a extremo con Selenium | 8 | Hernán | H6 | |
 
 **Puntos comprometidos:** 18, a confirmar en la Planning. Velocidad observada: 21 (Sprint 2), 26 (Sprint 3) y
 24 (Sprint 4).
@@ -29,10 +29,10 @@ Sugeridas por `/cerrar-sprint` en `SPRINT-4.md`; el equipo las confirma en la Re
 | # | Acción | Responsable | Estado |
 |---|---|---|---|
 | 1 | Anotar en el PR quién lo revisó, antes del merge | Hernán | |
-| 2 | Empezar PB-15 el primer día, con CP-08 a CP-11 primero | Andrés | |
+| 2 | Empezar PB-15 el primer día, con CP-08 a CP-11 primero | Hernán | |
 | 3 | Cerrar P-07, P-18, P-19, P-20 y P-21 con el PO | María y Tiphany | |
 | 4 | Probar en un teléfono real cada hito que tenga pantalla | _______ | |
-| 5 | Guardar la evidencia de la Review y la Retro el mismo día | María | |
+| 5 | Guardar la evidencia de la Review y la Retro el mismo día | Tiphany | |
 
 ---
 

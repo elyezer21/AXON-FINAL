@@ -98,7 +98,8 @@ público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `
   cartilla es solo la tarjeta de Diagnósticos por los registros «(prueba H7)», y el 403 es la del Sprint 3 (misma
   plantilla). La retro está reconstruida: la confirma el equipo.
 - **Sprint 3**: `documento/AXON_Sprint_3_v1.docx`, `prototipo/AXON_Prototipo_Sprint_3.pdf` (recorrido con la paciente
-  sintética Lucía Batista, `PE-8-2026`) y `presentacion/AXON_Sprint_3_Review.pptx` (12 diapositivas).
+  sintética Lucía Batista, `PE-8-2026`) y `presentacion/AXON_Sprint_3_Review.pptx` (16 diapositivas desde el 20 de octubre: se sumaron el sprint anterior, el
+  Daily, las historias del sprint y la factura 004).
 - En los documentos de los sprints 2 y 3 faltan los `_______` (encuesta, Planning Poker, acciones de la retro del
   Sprint 1, ceremonias, evidencia de la base) y la captura completa de la cartilla de Ana, que espera borrar sus 4
   registros «(prueba H7)». Sus retros y reflexiones son borrador.
@@ -110,7 +111,9 @@ público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `
   La presentación se rehízo el 20 de octubre con la consigna del Sprint 4 (video de 6 minutos, 12 diapositivas): Daily,
   historias corregidas, matriz de triple restricción, indicadores GQM e ISO 25010 aplicados, impacto, evidencias y
   factura; las notas proponen quién habla en cada una. La evolución del MVP y el presupuesto son de la consigna del
-  Sprint 5 y quedan para su entrega.
+  Sprint 5 y quedan para su entrega. Ese mismo día se le sumaron el sprint anterior, las historias del sprint y el
+  plan del Sprint 5 (15 diapositivas). Desde el Sprint 3, toda presentación lleva: portada, sprint anterior, Daily
+  (qué hicimos, qué haremos, qué problemas tuvimos), historias del sprint, el contenido, siguiente sprint y factura.
 
 **Lo próximo:** que el equipo confirme la Review y la Retro del Sprint 4 y las horas estimadas del cierre, y la
 Planning del Sprint 5: H5 (PB-12, la bitácora, que junta las filas que ya escriben H3 y H4) y H6 (PB-14 y PB-15). Las

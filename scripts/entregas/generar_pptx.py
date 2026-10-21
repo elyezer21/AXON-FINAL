@@ -179,6 +179,73 @@ notas(s, 'Presentamos el Sprint 3. Es el primer sprint en el que la aplicación 
          'la paciente: guardar sus papeles médicos y volver a encontrarlos. Todo lo que van a ver sale de la aplicación '
          'corriendo, con datos inventados.')
 
+# 1b --------------------------------------------------------------- sprint anterior
+s = nueva()
+titulo(s, 'Dónde quedó el Sprint 2')
+for i, (num, etq, sub) in enumerate([('4 de 12', 'ítems del backlog', 'todos integrados en la rama principal'),
+                                      ('21', 'puntos de historia', 'de 73 que comprometimos'),
+                                      ('26', 'pruebas automáticas', 'todas en verde')]):
+    x = 0.6 + i * 4.1
+    tarjeta(s, x, 1.55, 3.8, 1.85)
+    texto(s, x + 0.35, 1.75, 3.2, 0.9, num, size=48, font=SERIF, color=PETROLEO)
+    texto(s, x + 0.35, 2.65, 3.2, 0.7, [[(etq, {'bold': True, 'size': 16})], [(sub, {'size': 13, 'color': GRIS})]], espacio=0)
+for i, (cab, items) in enumerate([
+        ('Qué entregamos', ['El esqueleto de la aplicación y la navegación de los cinco módulos (PB-01).',
+                            'El modelo de datos en PostgreSQL (PB-04).',
+                            'El ingreso de la paciente y el del profesional, cada uno solo a lo suyo (PB-02 y PB-03).']),
+        ('Qué nos dejó para este sprint', ['Comprometer según la velocidad medida: 26 puntos, no 73.',
+                                           'Construir primero el registro de cuenta, que faltaba (CR-14).',
+                                           'Traer los documentos de ejemplo para la cartilla (PB-13).'])]):
+    x = 0.6 + i * 6.15
+    tarjeta(s, x, 3.75, 5.95, 3.1)
+    texto(s, x + 0.4, 3.95, 5.2, 0.5, cab, size=20, font=SERIF, color=PETROLEO)
+    texto(s, x + 0.4, 4.6, 5.2, 2.2, items, size=15, espacio=10)
+notas(s, 'Antes de empezar, dónde quedamos. En el Sprint 2 comprometimos 73 puntos y terminamos 21: la base, los datos y '
+         'el ingreso de cada rol. Al probar descubrimos que faltaba que la paciente creara su cuenta. De ahí sale este '
+         'sprint: un compromiso a la medida de lo que hacemos y el registro de cuenta primero.')
+
+# 1c --------------------------------------------------------------- daily scrum
+s = nueva()
+titulo(s, 'Daily Scrum')
+for i, (cab, items) in enumerate([
+        ('Qué hicimos', ['La paciente crea su cuenta (H1b).',
+                         'Ve su cartilla ordenada y abre el documento original (H2).',
+                         'Agrega registros con foto, galería o PDF (H7).']),
+        ('Qué haremos', ['Compartir por categorías y por tiempo (H3).',
+                         'El canje y la consulta del profesional (H4).',
+                         'Empezar el montaje de Selenium (PB-15).']),
+        ('Qué problemas tuvimos', ['Los casos de Selenium se acumulan.',
+                                   'Decisiones provisionales que esperan al Product Owner.',
+                                   'La regla de la cédula se rehízo y la fecha falló en iPhone.'])]):
+    x = 0.6 + i * 4.1
+    tarjeta(s, x, 1.6, 3.85, 3.4)
+    texto(s, x + 0.35, 1.85, 3.2, 0.6, cab, size=20, font=SERIF, color=PETROLEO)
+    texto(s, x + 0.35, 2.6, 3.2, 2.3, items, size=16, espacio=14)
+notas(s, 'En un minuto: hicimos la cuenta, la cartilla con su documento y la carga de registros. Haremos los permisos y '
+         'el canje, y empezamos Selenium. Lo que nos frena: las pruebas de navegador se juntan y hay decisiones que el '
+         'Product Owner todavía tiene que cerrar.')
+
+# 1d --------------------------------------------------------------- historias de usuario
+s = nueva()
+titulo(s, 'Historias de usuario del Sprint 3')
+cuadro(s, 0.6, 1.5, [1.9, 6.3, 0.9, 0.7, 2.3], [
+    ['Historia', 'Enunciado', 'Ítem', 'Pts', 'Estado'],
+    ['HU-13 · Crear mi cuenta', 'Como paciente, quiero crear mi propia cuenta con mi cédula y una clave, para empezar '
+     'a guardar mi cartilla sin depender de que alguien más me registre.', 'PB-20', '5', 'Hecha (falta Selenium)'],
+    ['HU-04 · Ver la cartilla', 'Como paciente, quiero ver mi cartilla organizada, para encontrar rápido lo que me '
+     'piden en la consulta.', 'PB-07', '5', 'Hecha (falta Selenium)'],
+    ['HU-11 · Procedencia', 'Como profesional de salud, quiero distinguir de dónde viene cada dato, para saber cuánto '
+     'peso darle durante la atención.', 'PB-06', '5', 'Hecha (falta Selenium)'],
+    ['HU-03 · Guardar un registro', 'Como paciente, quiero guardar un registro con la foto o el archivo del papel, para '
+     'conservar información que hoy recibo suelta y termino perdiendo.', 'PB-05', '8', 'Hecha (falta Selenium)'],
+    ['RF-16 · Datos sintéticos', 'Usar únicamente datos sintéticos: documentos de ejemplo marcados como tales.',
+     'PB-13', '3', 'Hecho'],
+], size=12, alto=0.85, derecha=(3,))
+texto(s, 0.6, 6.4, 12.1, 0.6, 'PB-13 no es una historia: cumple el requisito RF-16. La prueba de Selenium de las cuatro '
+      'historias llega con PB-15.', size=13, color=GRIS)
+notas(s, 'Estas son las historias del sprint, con el enunciado tal como está en el backlog. Las cuatro quedaron hechas; '
+         'les falta su prueba de navegador, que llega con la suite de Selenium.')
+
 # 2 ---------------------------------------------------------------- objetivo
 s = nueva()
 titulo(s, 'Lo que nos propusimos')
