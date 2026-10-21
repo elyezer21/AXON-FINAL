@@ -8,7 +8,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 5, del 19 al 23 de octubre (`docs/sprints/SPRINT-5.md`); 18 puntos (H5 y H6, DEC-23), confirmados en la Planning del 19. **Hito actual:** H5 y H6 en revisión (faltan los PR y el primer pipeline en GitLab). El Sprint 4 cerró el 16 de octubre con 24 de 24 puntos (`docs/sprints/SPRINT-4.md`).
+**Sprint actual:** 5, del 19 al 23 de octubre (`docs/sprints/SPRINT-5.md`); 18 puntos (H5 y H6, DEC-23), confirmados en la Planning del 19. **Hito actual:** H5 y H6 hechos, con el pipeline de GitLab en verde; faltan los PR. El Sprint 4 cerró el 16 de octubre con 24 de 24 puntos (`docs/sprints/SPRINT-4.md`).
 
 | Hito | Estado | Commit |
 |---|---|---|
@@ -139,9 +139,7 @@ Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampl
 
 ## Deuda técnica
 
-- Proteger `main` en `axon-team` (P-12) y el camino de GitHub a GitLab CI (P-11).
-- CP-01, CP-03 y la parte de navegador de CP-17 (Selenium) sin automatizar: el montaje llega en H6. Hoy los
-  cubren pruebas MockMvc; la cartilla vacía de una cuenta nueva solo se vio a mano.
+- Proteger `main` en `axon-team` (P-12). El camino de GitHub a GitLab CI quedó resuelto (DEC-36).
 - Del guardián de acceso, para el despliegue: cookie `secure`, revocar `TRUNCATE` sobre las tablas de
   solo inserción, tope a los intentos fallidos y validación de longitud en servidor.
 - Del guardián (H3): el `UPDATE` de `revoke` (dueña, estado y vigencia) no tiene prueba contra Postgres; se probó a
