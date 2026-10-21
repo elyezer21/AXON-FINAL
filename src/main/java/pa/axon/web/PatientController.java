@@ -28,8 +28,8 @@ import pa.axon.security.AxonUser;
 
 /**
  * Pantallas del paciente. La cartilla, su detalle y agregar un registro leen y escriben datos;
- * compartir y permisos están en {@link PermissionController}. Emergencia y actividad son el marco de
- * navegación y se conectan en H5 y H9 (ver PLAN.md).
+ * compartir y permisos están en {@link PermissionController}, y actividad en {@link ActivityController}.
+ * Emergencia es el marco de navegación y se conecta en H9 (ver PLAN.md).
  */
 @Controller
 public class PatientController {
@@ -157,12 +157,6 @@ public class PatientController {
         return pendiente(model, "emergencia", "Emergencia", "Ficha de emergencia",
                 "Si llegas a una urgencia y no puedes hablar, esto es lo único que un médico podrá ver, "
                         + "sin código de por medio. Lo eliges tú, línea por línea.", "H9");
-    }
-
-    @GetMapping("/actividad")
-    public String actividad(Model model) {
-        return pendiente(model, "actividad", "Actividad", "Quién vio qué, y cuándo",
-                "No se puede editar ni borrar.", "H5");
     }
 
     private static String pendiente(Model model, String activo, String etiqueta, String titulo,

@@ -25,7 +25,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | PB-09 | Creación de permiso granular y temporal | HU-07 | 8 | Justine | H3 | CP-08, CP-16 | 4 | hecho (falta Selenium) |
 | PB-10 | Canje y vista profesional autorizada | HU-08, HU-11 | 8 | Hernán | H4 | CP-09, CP-10 | 4 | hecho (falta Selenium) |
 | PB-11 | Estados de permiso y revocación | HU-09 | 5 | Hernán | H3 | CP-11 | 4 | hecho (falta Selenium) |
-| PB-12 | Bitácora de actividad | HU-10 | 5 | Andrés | H5 | CP-12 | 5 | pendiente |
+| PB-12 | Bitácora de actividad | HU-10 | 5 | Andrés | H5 | CP-12 | 5 | en revisión (falta Selenium) |
 | PB-13 | Datos sintéticos de prueba de todas las categorías | RF-16 | 3 | Andrés | H1 | revisión del conjunto | 3 | hecho |
 | PB-14 | Repositorio y pipeline de compilación y pruebas | RNF-10 | 5 | Hernán | H6 | — | 5 | en curso |
 | PB-15 | Suite de pruebas de extremo a extremo con Selenium | Técnico | 8 | Andrés | H6 | CP-01…CP-12 | 5 | pendiente |

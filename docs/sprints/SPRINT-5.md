@@ -43,7 +43,7 @@ La escribe `/cerrar-hito` o `/abrir-pr`; también a mano.
 
 | Fecha | Quién | PB / Hito | Qué se hizo | Rama o PR | Verificación |
 |---|---|---|---|---|---|
-| | | | | | |
+| 2026-10-20 | Equipo | PB-12 / H5 | Actividad de la paciente: bitácora en orden con quién, qué y cuándo, marcas de v4 (DEC-35), sin nada que edite ni borre | `pb-12-bitacora` | PLAN H5 en verde; 227 pruebas; verificador y guardián: APTO; CP-12 Selenium en H6 |
 
 ---
 

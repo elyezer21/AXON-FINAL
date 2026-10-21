@@ -8,7 +8,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 5, del 19 al 23 de octubre (`docs/sprints/SPRINT-5.md`); propuesta de 18 puntos (H5 y H6, DEC-23), a confirmar en la Planning. **Hito actual:** H5. El Sprint 4 cerró el 16 de octubre con 24 de 24 puntos (`docs/sprints/SPRINT-4.md`).
+**Sprint actual:** 5, del 19 al 23 de octubre (`docs/sprints/SPRINT-5.md`); propuesta de 18 puntos (H5 y H6, DEC-23), a confirmar en la Planning. **Hito actual:** H6 (H5 hecho, falta PR). El Sprint 4 cerró el 16 de octubre con 24 de 24 puntos (`docs/sprints/SPRINT-4.md`).
 
 | Hito | Estado | Commit |
 |---|---|---|
@@ -19,7 +19,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H2 Cartilla | hecho, en `main` (PR #9); falta Selenium de CP-05 y CP-06 (H6); archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
 | H3 Permisos | hecho, en `main` (PR #16); falta Selenium de CP-08 y CP-11 (H6) | ver `git log` |
 | H4 Canje y consulta | hecho, en `main` (PR #17); falta Selenium de CP-09, CP-10 y CP-11 (H6) | ver `git log` |
-| H5 Bitácora | pendiente | |
+| H5 Bitácora | hecho, en la rama `pb-12-bitacora` (falta PR); falta Selenium de CP-12 (H6) | ver `git log` |
 | H6 Pruebas y pipeline | pendiente | |
 | H7 Agregar un registro | hecho, en `main` (PR #13); falta Selenium de CP-04 y CP-05 (H6); tope y textos provisionales (P-18, P-07) | ver `git log` |
 | H8 Corregir y eliminar | pendiente | |
@@ -81,6 +81,13 @@ El 2026-10-13 y 14 (Sprint 4) quedó H4 (PB-10 y PB-19), en `main` por el PR #17
 - 216 pruebas en verde; contra Postgres, el HTML de un permiso de Medicamentos no trae nada de Laboratorios, y revocar
   vació la consulta abierta en el navegador en menos de 6 segundos.
 
+El 2026-10-20 (Sprint 5) quedó H5 (PB-12), en la rama `pb-12-bitacora`:
+- `GET /actividad` con el diseño v4: la bitácora de la paciente de la sesión, de la más reciente a la más antigua, con
+  quién, qué vio y cuándo. `ActivityService` junta en un lugar la lectura de las filas que H3 y H4 ya escribían.
+- Marcas de v4 por icono y etiqueta: lo tuyo, consulta autorizada, intento denegado, solicitud y emergencia (DEC-35, resuelve P-09).
+- Solo GET: ni formularios ni botones en la página, y POST, PUT, PATCH o DELETE dan 405 o 404 (CP-12 por MockMvc; Selenium en H6).
+- 227 pruebas en verde; contra Postgres, 94 entradas reales en orden, también en tamaño de teléfono.
+
 Entregables en `docs/entregas/sprint-N/`, una subcarpeta por tipo (ver `docs/entregas/README.md`; fuera del repo
 público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `openpyxl`) y las capturas de cada sprint:
 - **Facturas**, una por sprint en `sprint-N/factura/` (001 a 005). Las horas salen del Registro de horas de
@@ -127,8 +134,6 @@ Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampl
 - Fuentes e iconos vienen de Google Fonts: alojarlos en `/static` antes de H6 (DEC-10).
 - Del guardián de acceso, para el despliegue: cookie `secure`, revocar `TRUNCATE` sobre las tablas de
   solo inserción, tope a los intentos fallidos y validación de longitud en servidor.
-- El servicio de bitácora adelantado de PB-12 (`EQUIPO.md`, Andrés) aún no existe: H3 escribe sus filas con
-  `AuditRepository` desde `PermissionService`; PB-12 debería juntarlas en un servicio cuando llegue H5.
 - Del guardián (H3): el `UPDATE` de `revoke` (dueña, estado y vigencia) no tiene prueba contra Postgres; se probó a
   mano con uno propio, uno revocado y uno inexistente. El tope de canjes por los 29 bits del código quedó en H4
   (DEC-32). Un choque de códigos entre dos solicitudes a la vez da 500 (lo frena el `UNIQUE`; probabilidad despreciable).
@@ -147,6 +152,8 @@ Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampl
   `LoginAttemptService`). El resultado del registro revela si una cédula tiene cuenta (DEC-17).
 - Guía de la demo en vivo (DEC-18): hotspot, firewall, IP y qué dispositivo hace cada rol. Tarea `varios-`.
 - H2: CP-05 y CP-06 Selenium en H6.
+- H5: el disparador `bitacora_sin_cambios` no tiene prueba contra Postgres (RS-07 en la base solo por la migración). Las
+  frases de Actividad son provisionales (P-07) y la emergencia solo se probó con datos simulados hasta H9.
 - PB-13: que `tamano_bytes` se corrige al reponer no se comprobó contra Postgres (nada lo lee aún). Confirmar que
   la cédula `8-912-2043` de ESPEC §8, impresa en `semilla/` y pública, no es de una persona real.
 - H7: CP-04 y CP-05 Selenium en H6. Una subida de más de 13 MB que se salta el aviso del navegador corta la conexión

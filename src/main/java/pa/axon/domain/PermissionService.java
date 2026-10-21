@@ -4,6 +4,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Collection;
@@ -228,13 +229,17 @@ public class PermissionService {
                 .orElse("Sin canjear");
     }
 
-    /** «ahora mismo», «hoy 8:55», «ayer 16:10» o «12 oct, 9:30», en la hora de Panamá. */
     private String generado(Instant creado, Instant now) {
+        return cuando(creado, now, clock.getZone());
+    }
+
+    /** «ahora mismo», «hoy 8:55», «ayer 16:10» o «12 oct, 9:30», en la hora de Panamá. También lo usa Actividad. */
+    static String cuando(Instant creado, Instant now, ZoneId zona) {
         if (Duration.between(creado, now).toSeconds() < 60) {
             return "ahora mismo";
         }
-        ZonedDateTime c = creado.atZone(clock.getZone());
-        LocalDate hoy = now.atZone(clock.getZone()).toLocalDate();
+        ZonedDateTime c = creado.atZone(zona);
+        LocalDate hoy = now.atZone(zona).toLocalDate();
         if (c.toLocalDate().equals(hoy)) {
             return "hoy " + c.format(HORA);
         }

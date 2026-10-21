@@ -37,6 +37,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMultipartHttpServletRequestBuilder;
 import pa.axon.config.SecurityConfig;
+import pa.axon.domain.ActivityService;
 import pa.axon.domain.CartillaService;
 import pa.axon.domain.CartillaService.CartillaVista;
 import pa.axon.domain.CartillaService.NuevoRegistro;
@@ -88,6 +89,9 @@ class AgregarRegistroWebTest {
 
     @MockitoBean
     PatientRegistrationService registration;
+
+    @MockitoBean
+    ActivityService actividad;
 
     AxonUser ana = AxonUser.patient(1L, "8-912-2043", "Ana Cedeño", "x");
     AxonUser rivera = AxonUser.professional(1L, "MED-4471", "Dra. Rivera", "Clínica del Este", "x");
