@@ -8,20 +8,20 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 5, del 19 al 23 de octubre (`docs/sprints/SPRINT-5.md`); propuesta de 18 puntos (H5 y H6, DEC-23), a confirmar en la Planning. **Hito actual:** H6 (H5 hecho, falta PR). El Sprint 4 cerró el 16 de octubre con 24 de 24 puntos (`docs/sprints/SPRINT-4.md`).
+**Sprint actual:** 5, del 19 al 23 de octubre (`docs/sprints/SPRINT-5.md`); propuesta de 18 puntos (H5 y H6, DEC-23), a confirmar en la Planning. **Hito actual:** H5 y H6 en revisión (faltan los PR y el primer pipeline en GitLab). El Sprint 4 cerró el 16 de octubre con 24 de 24 puntos (`docs/sprints/SPRINT-4.md`).
 
 | Hito | Estado | Commit |
 |---|---|---|
 | Organización del repo y flujo de trabajo | hecho | ver `git log` |
 | H0 Esqueleto | hecho, en `main` (PR #5) | ver `git log` |
-| H1 Identidad | hecho, en `main` (PR #5); falta Selenium de CP-01 y CP-03 (H6); archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
-| H1b Registro de paciente | hecho, en `main` (PR #6); falta Selenium de CP-17 (H6); reglas provisionales (DEC-17, P-15) | ver `git log` |
-| H2 Cartilla | hecho, en `main` (PR #9); falta Selenium de CP-05 y CP-06 (H6); archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
-| H3 Permisos | hecho, en `main` (PR #16); falta Selenium de CP-08 y CP-11 (H6) | ver `git log` |
-| H4 Canje y consulta | hecho, en `main` (PR #17); falta Selenium de CP-09, CP-10 y CP-11 (H6) | ver `git log` |
-| H5 Bitácora | hecho, en la rama `pb-12-bitacora` (falta PR); falta Selenium de CP-12 (H6) | ver `git log` |
-| H6 Pruebas y pipeline | pendiente | |
-| H7 Agregar un registro | hecho, en `main` (PR #13); falta Selenium de CP-04 y CP-05 (H6); tope y textos provisionales (P-18, P-07) | ver `git log` |
+| H1 Identidad | hecho, en `main` (PR #5); Selenium de CP-01 y CP-03 en `pb-15-suite-selenium`; archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
+| H1b Registro de paciente | hecho, en `main` (PR #6); Selenium de CP-17 en `pb-15-suite-selenium`; reglas provisionales (DEC-17, P-15) | ver `git log` |
+| H2 Cartilla | hecho, en `main` (PR #9); Selenium de CP-05 y CP-06 en `pb-15-suite-selenium`; archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
+| H3 Permisos | hecho, en `main` (PR #16); Selenium de CP-08 y CP-11 en `pb-15-suite-selenium` | ver `git log` |
+| H4 Canje y consulta | hecho, en `main` (PR #17); Selenium de CP-09, CP-10 y CP-11 en `pb-15-suite-selenium` | ver `git log` |
+| H5 Bitácora | hecho, en la rama `pb-12-bitacora` (falta PR); Selenium de CP-12 en `pb-15-suite-selenium` | ver `git log` |
+| H6 Pruebas y pipeline | hecho en local, en la rama `pb-15-suite-selenium` (falta PR); el pipeline falta correrlo en GitLab (proyecto y token, DEC-36) | ver `git log` |
+| H7 Agregar un registro | hecho, en `main` (PR #13); Selenium de CP-04 y CP-05 en `pb-15-suite-selenium`; tope y textos provisionales (P-18, P-07) | ver `git log` |
 | H8 Corregir y eliminar | pendiente | |
 | H9 Emergencia | pendiente | |
 | H10 Seguridad y PWA | pendiente | |
@@ -88,6 +88,14 @@ El 2026-10-20 (Sprint 5) quedó H5 (PB-12), en la rama `pb-12-bitacora`:
 - Solo GET: ni formularios ni botones en la página, y POST, PUT, PATCH o DELETE dan 405 o 404 (CP-12 por MockMvc; Selenium en H6).
 - 227 pruebas en verde; contra Postgres, 94 entradas reales en orden, también en tamaño de teléfono.
 
+El 2026-10-20 (Sprint 5) quedó H6 (PB-14 y PB-15), en la rama `pb-15-suite-selenium` (parte de `pb-12-bitacora`):
+- `mvn verify -Pe2e` corre la suite Selenium de `src/test/java/pa/axon/e2e/` contra la app levantada (`-Daxon.e2e.url`):
+  CP-01, 03, 04, 05, 06, 08, 09, 10, 11, 12 y 17, una clase por CP, con captura en `target/failsafe-reports/capturas` si falla.
+  CP-02, 15, 16 y 18 siguen en las pruebas de servicios. CP-09 se mira en el HTML crudo y CP-11 sin recargar.
+- `.gitlab-ci.yml` con `build`, `test`, `deploy-test` (levanta el jar y comprueba `/salud`) y `e2e`; el código llega a GitLab con
+  `.github/workflows/espejo-gitlab.yml` (DEC-36, resuelve P-11). Falta crear el proyecto y el token para verlo correr.
+- 227 pruebas y 28 de Selenium en verde contra Postgres; la suite se corrió tres veces seguidas sin fallos.
+
 Entregables en `docs/entregas/sprint-N/`, una subcarpeta por tipo (ver `docs/entregas/README.md`; fuera del repo
 público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `openpyxl`) y las capturas de cada sprint:
 - **Facturas**, una por sprint en `sprint-N/factura/` (001 a 005). Las horas salen del Registro de horas de
@@ -142,21 +150,25 @@ Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampl
   `GET /pro/consulta/{id}/{categoria}` anota una denegación sin CSRF (con `SameSite=Lax` solo desde un enlace, no desde
   un `<img>`); sondear ids de permisos ajenos da 404 sin rastro; ni el bloqueo ni las consultas por alcance tienen
   prueba contra Postgres (se probaron a mano).
-- H4: CP-09, CP-10 y CP-11 Selenium en H6. En un panel de menos de 345 px la cabecera del profesional se desborda (en
+- H4: en un panel de menos de 345 px la cabecera del profesional se desborda (en
   un teléfono de 375 px no). El botón «Pedir que agregue …» de la pantalla 18, que se salía a 375 px, quedó corregido en
   la rama `pb-19-boton-solicitud`.
-- H3: CP-08 y CP-11 Selenium en H6. «Alcance: laboratorios y estudios y vacunas» repite la «y» porque los nombres
+- H3 (del verificador, H6): `POST /compartir` sin `proposito` responde 500, porque `PROPOSITOS.contains(null)` lanza
+  NullPointerException en `PermissionController`; debería nombrar el dato. Sin prueba que lo cubra.
+- H3: «Alcance: laboratorios y estudios y vacunas» repite la «y» porque los nombres
   de las categorías la llevan (así lo arma v4); se verá con María en P-07.
 - En la máquina de Hernán el 8080 lo ocupa un Tomcat 9 de Windows: AXON se levanta con `--server.port=8081`.
 - Del guardián (H1b): limitar los registros por origen antes de cerrar P-15 (patrón de
   `LoginAttemptService`). El resultado del registro revela si una cédula tiene cuenta (DEC-17).
 - Guía de la demo en vivo (DEC-18): hotspot, firewall, IP y qué dispositivo hace cada rol. Tarea `varios-`.
-- H2: CP-05 y CP-06 Selenium en H6.
+- H6: el pipeline no ha corrido en GitLab: falta el proyecto, el token (`GITLAB_TOKEN`, `GITLAB_PROYECTO`) y validar la cuenta para los
+  runners. La suite e2e escribe en la base dev en cada corrida (permisos, registros «Prueba e2e …» y cuentas 9-…), y cada
+  corrida le suma un canje fallido al Dr. Solís (tope DEC-32). Fuentes e iconos siguen saliendo de Google Fonts (DEC-10).
 - H5: el disparador `bitacora_sin_cambios` no tiene prueba contra Postgres (RS-07 en la base solo por la migración). Las
   frases de Actividad son provisionales (P-07) y la emergencia solo se probó con datos simulados hasta H9.
 - PB-13: que `tamano_bytes` se corrige al reponer no se comprobó contra Postgres (nada lo lee aún). Confirmar que
   la cédula `8-912-2043` de ESPEC §8, impresa en `semilla/` y pública, no es de una persona real.
-- H7: CP-04 y CP-05 Selenium en H6. Una subida de más de 13 MB que se salta el aviso del navegador corta la conexión
+- H7: una subida de más de 13 MB que se salta el aviso del navegador corta la conexión
   en lugar de mostrar el mensaje (P-18). «Fotografiar el papel» del detalle sigue deshabilitado (P-19).
 - H2: las consultas por dueña (`findByIdAndPatientId`, `findOwned`) no tienen prueba contra Postgres; hoy
   las cubren MockMvc y la prueba a mano. Fotografiar, Corregir y Eliminar están deshabilitados hasta H7 y H8.

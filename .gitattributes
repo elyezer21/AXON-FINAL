@@ -17,6 +17,7 @@ githooks/* text eol=lf
 /.claude/**               export-ignore
 /.github                  export-ignore
 /.github/**               export-ignore
+/.gitlab-ci.yml          export-ignore
 /githooks                  export-ignore
 /githooks/**               export-ignore
 /scripts                  export-ignore
