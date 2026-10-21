@@ -137,6 +137,32 @@ def columnas_de_telefonos(s, items, y=1.5, h=4.75, x0=0.6, ancho=12.13):
               [[(t, {'bold': True, 'size': 15})], [(d, {'size': 13, 'color': GRIS})]], espacio=2)
 
 
+def cuadro(s, x, y, anchos, filas, size=12, alto=0.4, derecha=()):
+    """Tabla sobria: encabezado menta en negrita, filas blancas. derecha: columnas alineadas a la derecha."""
+    t = s.shapes.add_table(len(filas), len(anchos), Inches(x), Inches(y), Inches(sum(anchos)),
+                           Inches(alto * len(filas))).table
+    for c, a in enumerate(anchos):
+        t.columns[c].width = Inches(a)
+    for r, fila in enumerate(filas):
+        t.rows[r].height = Inches(min(alto, 0.45) if r == 0 else alto)
+        for c, valor in enumerate(fila):
+            cel = t.cell(r, c)
+            cel.text = valor
+            cel.fill.solid()
+            cel.fill.fore_color.rgb = MENTA if r == 0 else BLANCO
+            cel.margin_left = cel.margin_right = Inches(0.08)
+            cel.margin_top = cel.margin_bottom = Inches(0.04)
+            for p in cel.text_frame.paragraphs:
+                p.alignment = PP_ALIGN.RIGHT if c in derecha else PP_ALIGN.LEFT
+                for run in p.runs:
+                    run.font.name, run.font.size, run.font.bold = SANS, Pt(size), r == 0
+                    run.font.color.rgb = TINTA
+    tbl_pr = s.shapes[-1]._element.graphic.graphicData.tbl.tblPr
+    tbl_pr.set('bandRow', '0')
+    tbl_pr.set('firstRow', '0')
+    return t
+
+
 def notas(s, t):
     s.notes_slide.notes_text_frame.text = t
 
@@ -355,7 +381,30 @@ notas(s, 'El próximo sprint junta la creación de permisos con el canje, para p
          'la paciente y el profesional. Antes hay que decidir cómo se entera la pantalla del profesional de que el '
          'permiso se revocó.')
 
-# 12 --------------------------------------------------------------- cierre
+# 12 --------------------------------------------------------------- factura
+s = nueva()
+titulo(s, 'Factura del Sprint 3 · N.º 004')
+cuadro(s, 0.6, 1.45, [2.3, 2.6, 1.0, 1.4], [
+    ['Integrante', 'Rol', 'Horas', 'Importe'],
+    ['Tiphany Díaz', 'Scrum Master', '20.5', '₦2,255'],
+    ['María Ferrer', 'Product Owner', '27.5', '₦3,300'],
+    ['Justine Hernández', 'Developer', '22.5', '₦2,250'],
+    ['Andrés Mendoza', 'Developer', '20.5', '₦2,050'],
+    ['Hernán Solano', 'Developer (QA)', '25.5', '₦2,550'],
+    ['Total', '', '116.5', '₦12,405'],
+], size=13, alto=0.5, derecha=(2, 3))
+texto(s, 8.3, 1.45, 4.4, 5.5, [
+    [('Qué se cobra', {'bold': True, 'color': PETROLEO})],
+    'Sprint 3: cuenta, cartilla y carga de registros (26 puntos).',
+    'Los cinco ítems comprometidos, integrados en la rama principal.',
+    'Evidencias: 130 pruebas en verde, capturas de la app y el repositorio.',
+    [('Valor del sprint: ₦12,405.', {'bold': True})]], size=14, espacio=8)
+texto(s, 0.6, 5.3, 7.3, 1.5, 'Horas estimadas a partir de las sesiones de trabajo y del repositorio, a la tarifa de cada '
+      'rol (₦1 = $1). No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante.', size=13, color=GRIS)
+notas(s, 'La factura 004 cobra ₦12,405 por 116.5 horas, a la tarifa de cada rol. Las horas son estimadas porque en este '
+         'sprint todavía no llevábamos el registro por sesión.')
+
+# 13 --------------------------------------------------------------- cierre
 s = nueva(OSCURO)
 texto(s, 0.8, 2.6, 11.7, 1.4, '¿Preguntas?', size=60, font=SERIF, color=BLANCO)
 texto(s, 0.8, 4.0, 11.0, 0.6, 'AXON · Revisión del Sprint 3', size=18, color=RGBColor(0x9A, 0xAE, 0xB8))
