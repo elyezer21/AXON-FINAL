@@ -100,6 +100,7 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
   (`fragments/fuentes`). Antes de H6 se alojan en `/static` para no depender de terceros en ZAP y
   en una demo sin internet; el cambio toca solo ese fragmento y `base.css`.
 - **Descartado:** alojarlos desde ya (descargar y subir archivos binarios sin necesidad todavía).
+- **Cumplida (2026-10-20, H6):** el fragmento es `fragments/head.html` y la hoja `css/fuentes.css`. Se alojó el subconjunto «latin» de cada familia y Material Symbols Rounded completo (3.2 MB en `static/fonts/`, licencias en `LICENCIAS.md`); `/fonts/**` no exige sesión porque el login también las usa.
 
 ### DEC-11 · 2026-09-28 · Los `data-testid` siguen `UI.md` §5, no los ids del prototipo v4
 - **Decisión:** `campo-cedula`, `campo-clave`, `boton-entrar`, `nav-cartilla`… según `UI.md` §5.

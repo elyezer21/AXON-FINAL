@@ -250,6 +250,18 @@ class AccessControlTest {
     }
 
     @Test
+    void lasFuentesSeSirvenSinSesionYNingunaPaginaLasPideAUnTercero() throws Exception {
+        // DEC-10: el login también las usa, así que no pueden exigir sesión; y nada sale a Google Fonts.
+        mvc.perform(get("/css/fuentes.css")).andExpect(status().isOk());
+        mvc.perform(get("/fonts/figtree/_Xms-HUzqDCFdgfMm4S9DQ.woff2")).andExpect(status().isOk());
+        for (String pagina : List.of("/", "/pro")) {
+            mvc.perform(get(pagina))
+                    .andExpect(content().string(containsString("/css/fuentes.css")))
+                    .andExpect(content().string(not(containsString("fonts.googleapis.com"))));
+        }
+    }
+
+    @Test
     void elProfesionalNoTieneBarraDeNavegacion() throws Exception {
         mvc.perform(get("/pro/canjear").with(user(rivera)))
                 .andExpect(status().isOk())

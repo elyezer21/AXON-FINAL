@@ -140,7 +140,6 @@ Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampl
 - Proteger `main` en `axon-team` (P-12) y el camino de GitHub a GitLab CI (P-11).
 - CP-01, CP-03 y la parte de navegador de CP-17 (Selenium) sin automatizar: el montaje llega en H6. Hoy los
   cubren pruebas MockMvc; la cartilla vacía de una cuenta nueva solo se vio a mano.
-- Fuentes e iconos vienen de Google Fonts: alojarlos en `/static` antes de H6 (DEC-10).
 - Del guardián de acceso, para el despliegue: cookie `secure`, revocar `TRUNCATE` sobre las tablas de
   solo inserción, tope a los intentos fallidos y validación de longitud en servidor.
 - Del guardián (H3): el `UPDATE` de `revoke` (dueña, estado y vigencia) no tiene prueba contra Postgres; se probó a
@@ -165,7 +164,7 @@ Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampl
 - H6: en GitLab, `main` quedó sin protección para que el espejo la copie (la protección real está en GitHub). Los
   runners de GitLab.com son Kubernetes: los servicios están en localhost y el puente socat sobra, pero no estorba.
   La suite e2e escribe en la base dev en cada corrida (permisos, registros «Prueba e2e …» y cuentas 9-…), y cada
-  corrida le suma un canje fallido al Dr. Solís (tope DEC-32). Fuentes e iconos siguen saliendo de Google Fonts (DEC-10).
+  corrida le suma un canje fallido al Dr. Solís (tope DEC-32).
 - H5: el disparador `bitacora_sin_cambios` no tiene prueba contra Postgres (RS-07 en la base solo por la migración). Las
   frases de Actividad son provisionales (P-07) y la emergencia solo se probó con datos simulados hasta H9.
 - PB-13: que `tamano_bytes` se corrige al reponer no se comprobó contra Postgres (nada lo lee aún). Confirmar que
