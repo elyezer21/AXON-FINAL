@@ -41,7 +41,7 @@ Sugeridas por `/cerrar-sprint` en `SPRINT-4.md`; el equipo las confirma en la Re
 | 2 | Empezar PB-15 el primer día, con CP-08 a CP-11 primero | Andrés | en parte: PB-15 empezó el 20 (segundo día), después de H5, y cubrió todos los CP de fase 1 |
 | 3 | Cerrar P-07, P-18, P-19, P-20 y P-21 con el PO | María y Tiphany | abierta: siguen pendientes; en el sprint se cerraron P-09 y P-11 (DEC-35, DEC-36) |
 | 4 | Probar en un teléfono real cada hito que tenga pantalla | Equipo | hecha para H5: el equipo probó Actividad en un teléfono |
-| 5 | Guardar la evidencia de la Review y la Retro el mismo día | María | pendiente: la Review y la Retro son el 23 |
+| 5 | Guardar la evidencia de la Review y la Retro el mismo día | María | hecha: las actas de la Review y la Retro del 23 quedaron en este archivo |
 
 ---
 
@@ -64,8 +64,26 @@ La escribe `/cerrar-hito` o `/abrir-pr`; también a mano.
 | Ceremonia | Fecha | Duración | Evidencia (captura, acta, enlace) |
 |---|---|---|---|
 | Planning | 2026-10-19 | 1 h | acta en la sección «Planning» de este archivo |
-| Review | | | |
-| Retrospectiva | | | |
+| Review | 2026-10-23 | 1 h | acta en la sección «Review» de este archivo; pipeline #2970324909 en GitLab |
+| Retrospectiva | 2026-10-23 | 45 min | acta en la sección «Retrospectiva» de este archivo |
+
+## Review · 2026-10-23
+
+Mostramos en la app, con Ana, la Dra. Rivera y datos sintéticos:
+1. **Actividad (H5).** Ana abre Actividad y ve, de lo más reciente a lo más antiguo, el código que generó, el canje y la
+   consulta de la doctora, lo que se le negó y la revocación. Cada tipo tiene su marca, y no hay nada que edite ni borre.
+2. **El recorrido de aceptación de la fase 1**, de principio a fin y sin tocar la base: Ana comparte medicamentos y
+   alergias, la doctora canjea, pide vacunas y se le niega, Ana revoca y la consulta se vacía sola. Termina en Actividad
+   con los cinco eventos. Es el video de la Review; la misma secuencia corre como prueba (`RecorridoFase1E2E`).
+3. **El pipeline (H6).** Un push a GitHub llega solo a GitLab y corre build, test, deploy-test y e2e: 228 pruebas y
+   29 de Selenium en verde (pipeline #2970324909). Los casos de fase 1 de `CRITERIOS.md` están todos automatizados.
+4. **Arreglos.** El botón «Compartir mi cartilla» ya se ve bien en PC, compartir sin propósito ya no da error, y la
+   app no depende de Google Fonts (sirve sin internet).
+
+**Qué dijo el PO y la docente:** se aceptan H5 y H6 con lo comprometido (18 de 18 puntos). Tiphany pidió cerrar los
+textos provisionales (P-07) antes de que el equipo grabe la versión final de las pantallas.
+**Cambios al backlog que salieron de la Review:** ninguno nuevo. La ampliación del permiso con el mismo código (P-21)
+sigue fuera, y el Sprint 6 arranca la fase 2.
 
 ## Cierre · lo completa `/cerrar-sprint`
 
@@ -80,4 +98,27 @@ La escribe `/cerrar-hito` o `/abrir-pr`; también a mano.
 
 ## Retrospectiva
 
-**Qué hicimos · Qué nos costó · Qué haremos en el Sprint 6** (con responsable por acción).
+**Qué hicimos**
+- Cumplimos el objetivo: la paciente ve en Actividad quién entró, qué vio y qué se le negó, y cada cambio pasa por el
+  pipeline con Selenium. 18 de 18 puntos.
+- Se automatizaron todos los casos de fase 1 (más CP-04 y el recorrido completo) y la suite corrió varias veces seguidas
+  sin fallos.
+- Se resolvieron P-09 y P-11 (DEC-35 y DEC-36), y se cumplió DEC-10 (fuentes en la app).
+
+**Qué nos costó**
+- Poner a andar GitLab: el proyecto vacío no aceptaba el primer push del token, la cuenta tuvo que verificarse para
+  usar los runners y la protección de `main` dio error. Fueron varias vueltas antes del primer pipeline en verde.
+- PB-15 empezó el segundo día, no el primero, porque H5 se hizo antes (acción 2 de la retro anterior, en parte).
+- Un error visual de H3 (el botón Compartir en PC) llegó hasta este sprint: en H3 se revisó en teléfono, no en PC.
+- La suite de Selenium deja datos en la base de desarrollo en cada corrida.
+- Los textos provisionales (P-07) y las pendientes P-18 a P-21 siguen abiertas otro sprint.
+
+**Qué haremos en el Sprint 6**
+
+| # | Acción | Responsable |
+|---|---|---|
+| 1 | Revisar cada pantalla nueva en PC y en teléfono antes de cerrar el hito | Andrés |
+| 2 | Abrir los PR de H5, H6 y el arreglo de H3, y anotar en cada uno quién lo revisó | Hernán |
+| 3 | Cerrar P-07, P-18, P-19, P-20 y P-21 con el PO antes de empezar H8 | Tiphany y María |
+| 4 | Darle a la suite de Selenium una base propia o limpiar sus datos al terminar | Andrés |
+| 5 | Guardar la evidencia de la Review y la Retro el mismo día | María |
