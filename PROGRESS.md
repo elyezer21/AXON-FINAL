@@ -20,7 +20,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H3 Permisos | hecho, en `main` (PR #16); Selenium de CP-08 y CP-11 en `pb-15-suite-selenium` | ver `git log` |
 | H4 Canje y consulta | hecho, en `main` (PR #17); Selenium de CP-09, CP-10 y CP-11 en `pb-15-suite-selenium` | ver `git log` |
 | H5 Bitácora | hecho, en la rama `pb-12-bitacora` (falta PR); Selenium de CP-12 en `pb-15-suite-selenium` | ver `git log` |
-| H6 Pruebas y pipeline | hecho en local, en la rama `pb-15-suite-selenium` (falta PR); el pipeline falta correrlo en GitLab (proyecto y token, DEC-36) | ver `git log` |
+| H6 Pruebas y pipeline | hecho, en la rama `pb-15-suite-selenium` (falta PR); pipeline de GitLab en verde (#2970181746) | ver `git log` |
 | H7 Agregar un registro | hecho, en `main` (PR #13); Selenium de CP-04 y CP-05 en `pb-15-suite-selenium`; tope y textos provisionales (P-18, P-07) | ver `git log` |
 | H8 Corregir y eliminar | pendiente | |
 | H9 Emergencia | pendiente | |
@@ -93,7 +93,8 @@ El 2026-10-20 (Sprint 5) quedó H6 (PB-14 y PB-15), en la rama `pb-15-suite-sele
   CP-01, 03, 04, 05, 06, 08, 09, 10, 11, 12 y 17, una clase por CP, con captura en `target/failsafe-reports/capturas` si falla.
   CP-02, 15, 16 y 18 siguen en las pruebas de servicios. CP-09 se mira en el HTML crudo y CP-11 sin recargar.
 - `.gitlab-ci.yml` con `build`, `test`, `deploy-test` (levanta el jar y comprueba `/salud`) y `e2e`; el código llega a GitLab con
-  `.github/workflows/espejo-gitlab.yml` (DEC-36, resuelve P-11). Falta crear el proyecto y el token para verlo correr.
+  `.github/workflows/espejo-gitlab.yml` (DEC-36, resuelve P-11), en `gitlab.com/grupo-axon/axon`. El primer pipeline completo
+  (#2970181746) quedó en verde: 227 pruebas y 28 de Selenium.
 - 227 pruebas y 28 de Selenium en verde contra Postgres; la suite se corrió tres veces seguidas sin fallos.
 
 Entregables en `docs/entregas/sprint-N/`, una subcarpeta por tipo (ver `docs/entregas/README.md`; fuera del repo
@@ -161,8 +162,9 @@ Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampl
 - Del guardián (H1b): limitar los registros por origen antes de cerrar P-15 (patrón de
   `LoginAttemptService`). El resultado del registro revela si una cédula tiene cuenta (DEC-17).
 - Guía de la demo en vivo (DEC-18): hotspot, firewall, IP y qué dispositivo hace cada rol. Tarea `varios-`.
-- H6: el pipeline no ha corrido en GitLab: falta el proyecto, el token (`GITLAB_TOKEN`, `GITLAB_PROYECTO`) y validar la cuenta para los
-  runners. La suite e2e escribe en la base dev en cada corrida (permisos, registros «Prueba e2e …» y cuentas 9-…), y cada
+- H6: en GitLab, `main` quedó sin protección para que el espejo la copie (la protección real está en GitHub). Los
+  runners de GitLab.com son Kubernetes: los servicios están en localhost y el puente socat sobra, pero no estorba.
+  La suite e2e escribe en la base dev en cada corrida (permisos, registros «Prueba e2e …» y cuentas 9-…), y cada
   corrida le suma un canje fallido al Dr. Solís (tope DEC-32). Fuentes e iconos siguen saliendo de Google Fonts (DEC-10).
 - H5: el disparador `bitacora_sin_cambios` no tiene prueba contra Postgres (RS-07 en la base solo por la migración). Las
   frases de Actividad son provisionales (P-07) y la emergencia solo se probó con datos simulados hasta H9.
