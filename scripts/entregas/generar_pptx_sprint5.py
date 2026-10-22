@@ -140,15 +140,6 @@ def cuadro(s, x, y, anchos, filas, size=12, alto=0.4, derecha=()):
 
 
 
-def tabla_pipeline(s, x, y):
-    """Las cuatro etapas del pipeline de main, como cajas en fila con su tiempo."""
-    for i, (etapa, tiempo) in enumerate([('build', '32 s'), ('test', '53 s'), ('deploy-test', '67 s'), ('e2e', '164 s')]):
-        bx = x + i * 1.55
-        c = tarjeta(s, bx, y, 1.38, 0.95, fondo=MENTA)
-        texto(s, bx + 0.12, y + 0.12, 1.15, 0.4, etapa, size=13, bold=True, color=PETROLEO)
-        texto(s, bx + 0.12, y + 0.5, 1.15, 0.35, '✓ ' + tiempo, size=12, color=TINTA)
-
-
 # Portada ------------------------------------------------------------
 s = nueva(OSCURO)
 texto(s, 0.8, 1.7, 7.0, 0.4, 'REVISIÓN DEL SPRINT 5', size=14, bold=True, color=TURQUESA)
@@ -182,23 +173,6 @@ for i, (cab, items) in enumerate([
     texto(s, x + 0.35, 2.6, 3.2, 2.5, items, size=15, espacio=12)
 notas(s, 'Tiphany (Scrum Master), 40 segundos. Hicimos la Actividad, Selenium y el pipeline. Haremos seguridad con ZAP, '
          'corregir registros y la ficha de emergencia. Lo que más nos costó fue dejar GitLab corriendo solo.')
-
-# Resumen para el cliente --------------------------------------------
-s = nueva()
-titulo(s, 'Resumen para el cliente')
-for i, (num, etq, sub) in enumerate([('18 de 18', 'puntos entregados', 'el MVP de la fase 1 queda completo'),
-                                     ('258', 'pruebas en cada cambio', '29 en el navegador; eran 216 sin Selenium'),
-                                     ('15 de 18', 'casos de prueba automatizados', 'eran 4 en el Sprint 4'),
-                                     ('₦69,400', 'costo del MVP a la Review #2', 'dentro de los ₦95,000 de la fase 1')]):
-    x = 0.6 + i * 3.08
-    tarjeta(s, x, 1.6, 2.88, 2.6)
-    texto(s, x + 0.3, 1.85, 2.4, 0.9, num, size=34, font=SERIF, color=PETROLEO)
-    texto(s, x + 0.3, 2.8, 2.4, 1.3, [[(etq, {'bold': True, 'size': 15})], [(sub, {'size': 12, 'color': GRIS})]], espacio=2)
-texto(s, 0.6, 4.7, 12.1, 1.6,
-      'Recomendamos cerrar el MVP en el Sprint 6 con la seguridad medida (OWASP ZAP) y la trazabilidad completa, y dejar la '
-      'apertura de emergencia para cuando se decida cómo se identifica a la paciente.', size=19, font=SERIF, color=PETROLEO)
-notas(s, 'María (Product Owner), 30 segundos. Como consultores, empezamos por lo que el cliente quiere saber: qué recibió, '
-         'con qué calidad y cuánto cuesta.')
 
 # Historias corregidas ---------------------------------------------------
 s = nueva()
@@ -340,7 +314,7 @@ notas(s, 'Justine, 40 segundos. En el Sprint 3 cobrábamos ₦10 la hora y el pr
          'como consultora, por rol, y el millón está repartido por fases: el MVP académico es la fase 1.')
 
 s = nueva()
-titulo(s, 'Costo por historia, del MVP y del Sprint 6')
+titulo(s, 'Costo por historia y del MVP, con el Sprint 6 estimado')
 cuadro(s, 0.6, 1.45, [4.6, 0.9, 1.4], [
     ['Historia del MVP', 'Pts', 'Costo'],
     ['HU-01 · HU-02 · HU-13 · HU-04 · HU-11 · HU-09 · HU-10', '5 c/u', '₦2,680 c/u'],
@@ -352,8 +326,8 @@ cuadro(s, 0.6, 1.45, [4.6, 0.9, 1.4], [
 ], size=12, alto=0.52, derecha=(1, 2))
 for i, (num, etq, sub) in enumerate([
         ('₦536.5', 'por punto de historia', '₦47,750 de los sprints 2 a 5 entre 89 puntos'),
-        ('₦69,400', 'el MVP para la Review #2', 'lo ejecutado más el Sprint 6; la fase 1 completa ≈ ₦91,400'),
-        ('₦11,000', 'el Sprint 6', '≈ 105 horas: ZAP, corregir y eliminar, ficha de emergencia')]):
+        ('₦69,400', 'el MVP a la Review #2', 'lo facturado más el Sprint 6 estimado; la fase 1 completa ≈ ₦91,400'),
+        ('≈ ₦11,000', 'Sprint 6, estimado', 'unas 105 horas a la tarifa media; se factura al cerrarlo')]):
     y = 1.45 + i * 1.32
     tarjeta(s, 7.8, y, 4.95, 1.18)
     texto(s, 8.1, y + 0.12, 4.5, 0.6, [[(num, {'size': 30, 'font': SERIF, 'color': PETROLEO}),
@@ -364,50 +338,9 @@ texto(s, 0.6, 5.75, 12.1, 1.2, [
      ('cobrar a tarifa de consultoría llevó el costo del MVP de ≈ ₦9,000 a ≈ ₦91,400. Selenium y el pipeline (13 puntos) '
       'suman ≈ ₦7,000: el 12 % de lo ejecutado. El registro de cuenta (CR-14) sumó 5 puntos, ≈ ₦2,700.', {})]],
     size=14)
-notas(s, 'Justine, 40 segundos. El costo por historia sale de lo que costó cada punto. Con el Sprint 6, el MVP para la '
+notas(s, 'Justine, 40 segundos. El costo por historia sale de lo que costó cada punto. El Sprint 6 es una estimación, '
+         'no una factura: se cobra al cerrarlo. Con él, el MVP para la '
          'segunda revisión cuesta ≈ ₦69,400, y la fase 1 completa queda 3.8 % por debajo de lo presupuestado.')
-
-# Evidencias ---------------------------------------------------------
-s = nueva()
-titulo(s, 'Evidencias')
-telefono(s, '02-actividad.jpg', 0.6, 1.45, h=4.6)
-texto(s, 0.6, 6.2, 2.4, 0.6, 'Actividad: los cinco eventos', size=13, color=GRIS)
-telefono(s, '01-consulta-cortada.jpg', 3.35, 1.45, h=4.6)
-texto(s, 3.35, 6.2, 2.4, 0.6, 'Revocar vacía la consulta', size=13, color=GRIS)
-texto(s, 6.4, 1.5, 6.3, 0.5, 'Pipeline de main en GitLab, después de los merges', size=16, bold=True, color=PETROLEO)
-tabla_pipeline(s, 6.4, 2.1)
-texto(s, 6.4, 3.35, 6.3, 3.4, [
-    [('258', {'size': 36, 'font': SERIF, 'color': PETROLEO}), ('  pruebas en verde en cada cambio', {'size': 15})],
-    [('15 de 18', {'size': 36, 'font': SERIF, 'color': PETROLEO}), ('  casos de prueba automatizados', {'size': 15})],
-    [('< 6 s', {'size': 36, 'font': SERIF, 'color': PETROLEO}), ('  hasta que la consulta se vacía', {'size': 15})]],
-    espacio=6)
-notas(s, 'Hernán, 20 segundos. Todo sale de la aplicación corriendo contra PostgreSQL y del pipeline de GitLab, '
-         'con datos inventados.')
-
-# Sprint 6 ---------------------------------------------------------------
-s = nueva()
-titulo(s, 'Sprint 6 · Review #2: lo que haremos')
-texto(s, 0.6, 1.55, 7.6, 1.4,
-      'El MVP funcional, con sus métricas, calidad, trazabilidad, seguridad y DevOps, listo para la segunda revisión.',
-      size=19, font=SERIF, color=PETROLEO)
-for i, (pb, t, quien, pts) in enumerate([('PB-16', 'OWASP ZAP dentro del pipeline (H10)', 'Andrés', '5'),
-                                         ('PB-08', 'Corregir y eliminar sin borrar la bitácora (H8)', 'Justine', '5'),
-                                         ('PB-17', 'Ficha de emergencia de la paciente (H9)', 'Justine', '5'),
-                                         ('PB-18', 'Abrir la ficha con motivo, si se decide P-01 y P-02', 'Andrés', '8')]):
-    y = 3.1 + i * 0.8
-    tarjeta(s, 0.6, y, 7.6, 0.66)
-    texto(s, 0.85, y + 0.16, 1.2, 0.4, pb, size=15, bold=True, color=PETROLEO)
-    texto(s, 2.05, y + 0.16, 4.6, 0.4, t, size=14)
-    texto(s, 6.0, y + 0.16, 2.0, 0.4, quien + ' · ' + pts + ' pts', size=14, color=GRIS, align=PP_ALIGN.RIGHT)
-texto(s, 0.6, 6.4, 7.6, 0.5, '15 puntos, o 23 con PB-18; ≈ ₦11,000.', size=14, color=GRIS)
-tarjeta(s, 8.8, 1.55, 3.95, 5.0, fondo=MENTA)
-texto(s, 9.15, 1.8, 3.3, 0.5, 'Además', size=20, font=SERIF, color=PETROLEO)
-texto(s, 9.15, 2.45, 3.3, 3.9, ['Revisar cada pantalla en PC y en teléfono.',
-                                'Cerrar P-07 y P-18 a P-21 con la Product Owner.',
-                                'Darle a Selenium una base de datos propia.',
-                                'Anotar en cada PR quién lo revisó.'], size=15, espacio=12)
-notas(s, 'Tiphany, 20 segundos. El Sprint 6 completa lo que pide la segunda revisión: seguridad medida con ZAP y la '
-         'trazabilidad de corregir y eliminar.')
 
 # Factura ------------------------------------------------------------
 s = nueva()
