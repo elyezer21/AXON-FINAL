@@ -37,7 +37,7 @@ Sugeridas por `/cerrar-sprint` en `SPRINT-4.md`; el equipo las confirma en la Re
 
 | # | Acción | Responsable | Estado |
 |---|---|---|---|
-| 1 | Anotar en el PR quién lo revisó, antes del merge | Hernán | abierta: los PR de H5 y H6 todavía no se abren |
+| 1 | Anotar en el PR quién lo revisó, antes del merge | Hernán | en curso: PR #23, #24 y #25 abiertos el 21; falta anotar quién revisó cada uno |
 | 2 | Empezar PB-15 el primer día, con CP-08 a CP-11 primero | Hernán | en parte: PB-15 empezó el 20 (segundo día), después de H5, y cubrió todos los CP de fase 1 |
 | 3 | Cerrar P-07, P-18, P-19, P-20 y P-21 con el PO | María y Tiphany | abierta: siguen pendientes; en el sprint se cerraron P-09 y P-11 (DEC-35, DEC-36) |
 | 4 | Probar en un teléfono real cada hito que tenga pantalla | Equipo | hecha para H5: el equipo probó Actividad en un teléfono |
@@ -52,10 +52,10 @@ La escribe `/cerrar-hito` o `/abrir-pr`; también a mano.
 
 | Fecha | Quién | PB / Hito | Qué se hizo | Rama o PR | Verificación |
 |---|---|---|---|---|---|
-| 2026-10-20 | Equipo | PB-12 / H5 | Actividad de la paciente: bitácora en orden con quién, qué y cuándo, marcas de v4 (DEC-35), sin nada que edite ni borre | `pb-12-bitacora` | PLAN H5 en verde; 227 pruebas; verificador y guardián: APTO; CP-12 Selenium en H6 |
-| 2026-10-20 | Equipo | PB-14 y PB-15 / H6 | Suite Selenium de CP-01, 03, 04, 05, 06, 08, 09, 10, 11, 12 y 17 y pipeline de GitLab con espejo desde GitHub (DEC-36) | `pb-15-suite-selenium` | `mvn verify -Pe2e`: 227 + 28 pruebas en verde; pipeline de GitLab #2970181746 en verde (build, test, deploy-test, e2e) |
-| 2026-10-20 | Equipo | PB-09 / H3 (arreglo) | Botón «Compartir mi cartilla» del menú en PC (heredaba el estilo del formulario) y 500 de `POST /compartir` sin propósito | `pb-09-arreglos-compartir` | 228 pruebas en verde; revisado a 1440 px y 375 px |
-| 2026-10-20 | Equipo | PB-15 / H6 | Fuentes e iconos alojados en la app (DEC-10) y prueba del recorrido de aceptación de la fase 1 de principio a fin | `pb-15-suite-selenium` | recorrido en verde; ningún pedido a terceros en el login |
+| 2026-10-20 | Equipo | PB-12 / H5 | Actividad de la paciente: bitácora en orden con quién, qué y cuándo, marcas de v4 (DEC-35), sin nada que edite ni borre | `pb-12-bitacora`, PR #25 | PLAN H5 en verde; 227 pruebas; verificador y guardián: APTO; CP-12 Selenium en H6 |
+| 2026-10-20 | Equipo | PB-14 y PB-15 / H6 | Suite Selenium de CP-01, 03, 04, 05, 06, 08, 09, 10, 11, 12 y 17 y pipeline de GitLab con espejo desde GitHub (DEC-36) | `pb-15-suite-selenium`, PR #25 | `mvn verify -Pe2e`: 227 + 28 pruebas en verde; pipeline de GitLab #2970181746 en verde (build, test, deploy-test, e2e) |
+| 2026-10-20 | Equipo | PB-09 / H3 (arreglo) | Botón «Compartir mi cartilla» del menú en PC (heredaba el estilo del formulario) y 500 de `POST /compartir` sin propósito | `pb-09-arreglos-compartir`, PR #24 | 228 pruebas en verde; revisado a 1440 px y 375 px |
+| 2026-10-20 | Equipo | PB-15 / H6 | Fuentes e iconos alojados en la app (DEC-10) y prueba del recorrido de aceptación de la fase 1 de principio a fin | `pb-15-suite-selenium`, PR #25 | recorrido en verde; ningún pedido a terceros en el login |
 
 ---
 
