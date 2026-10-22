@@ -8,20 +8,20 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 5, del 19 al 23 de octubre (`docs/sprints/SPRINT-5.md`); 18 puntos (H5 y H6, DEC-23), confirmados en la Planning del 19. **Hito actual:** H5 y H6 hechos, con el pipeline de GitLab en verde; faltan los PR. El Sprint 4 cerró el 16 de octubre con 24 de 24 puntos (`docs/sprints/SPRINT-4.md`).
+**Sprint actual:** 6 (`docs/sprints/SPRINT-6.md`); propuesta de 15 puntos: PB-08, PB-16 y PB-17, y PB-18 si se deciden P-01 y P-02. **Hito actual:** H10 (ZAP en el pipeline) y H8. El Sprint 5 cerró el 23 de octubre con 18 de 18 puntos (`docs/sprints/SPRINT-5.md`).
 
 | Hito | Estado | Commit |
 |---|---|---|
 | Organización del repo y flujo de trabajo | hecho | ver `git log` |
 | H0 Esqueleto | hecho, en `main` (PR #5) | ver `git log` |
-| H1 Identidad | hecho, en `main` (PR #5); Selenium de CP-01 y CP-03 en `pb-15-suite-selenium`; archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
-| H1b Registro de paciente | hecho, en `main` (PR #6); Selenium de CP-17 en `pb-15-suite-selenium`; reglas provisionales (DEC-17, P-15) | ver `git log` |
-| H2 Cartilla | hecho, en `main` (PR #9); Selenium de CP-05 y CP-06 en `pb-15-suite-selenium`; archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
-| H3 Permisos | hecho, en `main` (PR #16); Selenium de CP-08 y CP-11 en `pb-15-suite-selenium` | ver `git log` |
-| H4 Canje y consulta | hecho, en `main` (PR #17); Selenium de CP-09, CP-10 y CP-11 en `pb-15-suite-selenium` | ver `git log` |
-| H5 Bitácora | hecho, en la rama `pb-12-bitacora` (falta PR); Selenium de CP-12 en `pb-15-suite-selenium` | ver `git log` |
-| H6 Pruebas y pipeline | hecho, en la rama `pb-15-suite-selenium` (falta PR); pipeline de GitLab en verde (#2970181746) | ver `git log` |
-| H7 Agregar un registro | hecho, en `main` (PR #13); Selenium de CP-04 y CP-05 en `pb-15-suite-selenium`; tope y textos provisionales (P-18, P-07) | ver `git log` |
+| H1 Identidad | hecho, en `main` (PR #5); Selenium de CP-01 y CP-03 en `main` (PR #25); archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
+| H1b Registro de paciente | hecho, en `main` (PR #6); Selenium de CP-17 en `main` (PR #25); reglas provisionales (DEC-17, P-15) | ver `git log` |
+| H2 Cartilla | hecho, en `main` (PR #9); Selenium de CP-05 y CP-06 en `main` (PR #25); archivos de ejemplo de PB-13 en `main` (PR #12, DEC-25) | ver `git log` |
+| H3 Permisos | hecho, en `main` (PR #16); Selenium de CP-08 y CP-11 en `main` (PR #25) | ver `git log` |
+| H4 Canje y consulta | hecho, en `main` (PR #17); Selenium de CP-09, CP-10 y CP-11 en `main` (PR #25) | ver `git log` |
+| H5 Bitácora | hecho, en `main` (PR #25), con su Selenium (CP-12) | ver `git log` |
+| H6 Pruebas y pipeline | hecho, en `main` (PR #25); pipeline de GitLab en verde en `main` (258 pruebas) | ver `git log` |
+| H7 Agregar un registro | hecho, en `main` (PR #13); Selenium de CP-04 y CP-05 en `main` (PR #25); tope y textos provisionales (P-18, P-07) | ver `git log` |
 | H8 Corregir y eliminar | pendiente | |
 | H9 Emergencia | pendiente | |
 | H10 Seguridad y PWA | pendiente | |
@@ -81,14 +81,14 @@ El 2026-10-13 y 14 (Sprint 4) quedó H4 (PB-10 y PB-19), en `main` por el PR #17
 - 216 pruebas en verde; contra Postgres, el HTML de un permiso de Medicamentos no trae nada de Laboratorios, y revocar
   vació la consulta abierta en el navegador en menos de 6 segundos.
 
-El 2026-10-20 (Sprint 5) quedó H5 (PB-12), en la rama `pb-12-bitacora`:
+El 2026-10-20 (Sprint 5) quedó H5 (PB-12), en `main` por el PR #25:
 - `GET /actividad` con el diseño v4: la bitácora de la paciente de la sesión, de la más reciente a la más antigua, con
   quién, qué vio y cuándo. `ActivityService` junta en un lugar la lectura de las filas que H3 y H4 ya escribían.
 - Marcas de v4 por icono y etiqueta: lo tuyo, consulta autorizada, intento denegado, solicitud y emergencia (DEC-35, resuelve P-09).
 - Solo GET: ni formularios ni botones en la página, y POST, PUT, PATCH o DELETE dan 405 o 404 (CP-12 por MockMvc; Selenium en H6).
 - 227 pruebas en verde; contra Postgres, 94 entradas reales en orden, también en tamaño de teléfono.
 
-El 2026-10-20 (Sprint 5) quedó H6 (PB-14 y PB-15), en la rama `pb-15-suite-selenium` (parte de `pb-12-bitacora`):
+El 2026-10-20 (Sprint 5) quedó H6 (PB-14 y PB-15), en `main` por el PR #25:
 - `mvn verify -Pe2e` corre la suite Selenium de `src/test/java/pa/axon/e2e/` contra la app levantada (`-Daxon.e2e.url`):
   CP-01, 03, 04, 05, 06, 08, 09, 10, 11, 12 y 17, una clase por CP, con captura en `target/failsafe-reports/capturas` si falla.
   CP-02, 15, 16 y 18 siguen en las pruebas de servicios. CP-09 se mira en el HTML crudo y CP-11 sin recargar.
@@ -98,10 +98,13 @@ El 2026-10-20 (Sprint 5) quedó H6 (PB-14 y PB-15), en la rama `pb-15-suite-sele
 - 227 pruebas y 28 de Selenium en verde contra Postgres; la suite se corrió tres veces seguidas sin fallos.
 - `RecorridoFase1E2E` corre el recorrido de aceptación de `PLAN.md` de principio a fin (el guion del video de la Review).
   Fuentes e iconos alojados en `static/fonts/` (DEC-10): ninguna página pide nada a un tercero.
+- Arreglos de H3 en `main` por el PR #24: el botón «Compartir mi cartilla» del menú en PC y el 500 de compartir sin
+  propósito. Cierre del Sprint 5 (2026-10-21): horas en `horas_sprint5.json` (104.5 h), factura 006 (₦10,920; saldo
+  ₦941,575), documento y presentación en `docs/entregas/sprint-5/`.
 
 Entregables en `docs/entregas/sprint-N/`, una subcarpeta por tipo (ver `docs/entregas/README.md`; fuera del repo
 público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `openpyxl`) y las capturas de cada sprint:
-- **Facturas**, una por sprint en `sprint-N/factura/` (001 a 005). Las horas salen del Registro de horas de
+- **Facturas**, una por sprint en `sprint-N/factura/` (001 a 006). Las horas salen del Registro de horas de
   `sprint-4/factura/AXON_Costos_Sprints_0-4.xlsx` y son estimadas hasta el Sprint 3; en el Sprint 4, solo las de la
   Review, la Retro y los documentos. La 003 se corrigió el 19 de
   octubre: suma 43 horas del esqueleto, el ingreso y el diseño, que no estaban cobradas (Sprint 2: 122.5 horas).
@@ -158,8 +161,6 @@ Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampl
 - H4: en un panel de menos de 345 px la cabecera del profesional se desborda (en
   un teléfono de 375 px no). El botón «Pedir que agregue …» de la pantalla 18, que se salía a 375 px, quedó corregido en
   la rama `pb-19-boton-solicitud`.
-- H3: el 500 de `POST /compartir` sin `proposito` y el botón «Compartir mi cartilla» descuadrado en PC están corregidos en
-  la rama `pb-09-arreglos-compartir` (sin PR todavía).
 - H3: «Alcance: laboratorios y estudios y vacunas» repite la «y» porque los nombres
   de las categorías la llevan (así lo arma v4); se verá con María en P-07.
 - En la máquina de Hernán el 8080 lo ocupa un Tomcat 9 de Windows: AXON se levanta con `--server.port=8081`.

@@ -1,0 +1,32 @@
+{
+  "numero": "006",
+  "fecha": "23 de octubre de 2026",
+  "sprint": "Sprint 5, MVP refinado: Actividad de la paciente, pruebas Selenium y pipeline en GitLab",
+  "estado": "Entregado",
+  "observacion": "Observación: La paciente ya ve en Actividad quién entró a su cartilla, qué vio y qué se le negó, y cada cambio pasa por un pipeline en GitLab que corre las 258 pruebas, 29 de ellas en el navegador con Selenium. Entregamos los tres ítems (18 de 18 puntos) y, para la revisión, las historias corregidas, el MVP refinado, la triple restricción, los indicadores de calidad aplicados y el presupuesto actualizado. Evidencias: pipelines en verde, capturas de la app y el repositorio.",
+  "nota": "Nota: Horas estimadas al cierre del sprint a partir del registro de sesiones, a la tarifa de consultoría de cada rol (₦1 = $1). No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante.",
+  "integrantes": [
+    [
+      "Tiphany Díaz",
+      "Scrum Master"
+    ],
+    [
+      "María Ferrer",
+      "Product Owner"
+    ],
+    [
+      "Justine Hernández",
+      "Developer"
+    ],
+    [
+      "Andrés Mendoza",
+      "Developer"
+    ],
+    [
+      "Hernán Solano",
+      "Developer (QA)"
+    ]
+  ],
+  "costos": "../../docs/entregas/sprint-5/factura/AXON_Costos_Sprints_0-5.xlsx",
+  "registro": "Sprint 5"
+}
