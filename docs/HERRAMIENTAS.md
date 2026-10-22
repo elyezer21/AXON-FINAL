@@ -19,26 +19,26 @@ con Spring Boot, PostgreSQL, JUnit y Maven.
 | Maven 3.9 | Compilar, dependencias, correr pruebas | Developers | H0 |
 | Spring Boot 3, Thymeleaf, Spring Security, Flyway | La app. **No se instalan**: los baja Maven | Developers | H0 |
 | PostgreSQL 17 + `psql` | Base de datos local | Developers | H0 |
-| JUnit 5 | Pruebas de servicios | Developers; dueño Andrés | H1 |
-| Selenium 4 | Pruebas de extremo a extremo | Andrés | H6 |
+| JUnit 5 | Pruebas de servicios | Developers; dueño Hernán | H1 |
+| Selenium 4 | Pruebas de extremo a extremo | Hernán | H6 |
 | Chrome y Firefox | Correr la app y Selenium en dos navegadores (RNF-03) | Todos | Ya |
-| OWASP ZAP | Análisis dinámico de seguridad | Hernán | Exploración manual desde H4; pipeline en H10 |
-| GitLab CI | Pipeline evaluado | Hernán | H6 |
+| OWASP ZAP | Análisis dinámico de seguridad | Andrés | Exploración manual desde H4; pipeline en H10 |
+| GitLab CI | Pipeline evaluado | Andrés | H6 |
 | GitHub | Código, pull requests, tablero Scrum | Todos | Ya |
 | Claude Code | Agente de desarrollo, con las skills del repo | Developers | Ya |
 | IntelliJ IDEA Community | IDE | Developers | H0 |
 | DBeaver | Ver y consultar la base | Justine; opcional el resto | H0 |
-| gitleaks | Detectar secretos antes de publicar | Hernán | Ya |
+| gitleaks | Detectar secretos antes de publicar | Andrés y Hernán | Ya |
 | Bitwarden | Compartir claves entre el equipo | Todos | Cuando haya la primera clave |
 | Modo dispositivo de Chrome (F12, `Ctrl+Shift+M`) | Probar la web en tamaño de teléfono (RNF-04) | Todos | H1 en adelante |
-| Android Studio (emulador) | **Opcional.** Un Chrome de celular dentro de la PC, solo para probar la PWA en H10 | Hernán | H10 |
+| Android Studio (emulador) | **Opcional.** Un Chrome de celular dentro de la PC, solo para probar la PWA en H10 | Andrés | H10 |
 | GitHub CLI (`gh`) | Abrir PR desde la terminal | Opcional | — |
 
 ---
 
 ## 1. Lo que instalan todos los developers
 
-María, Justine, Andrés y Hernán. Java 21, Maven, PostgreSQL 17, Git y `gh` se instalan siguiendo
+Justine, Andrés y Hernán. Java 21, Maven, PostgreSQL 17, Git y `gh` se instalan siguiendo
 `INICIO.md` §1 paso por paso: **Maven no está en winget**, PostgreSQL necesita `--interactive` y hay
 que ajustar `JAVA_HOME` y el PATH, así que no basta con una lista de `winget install`. El resto, en
 PowerShell:
@@ -71,32 +71,17 @@ git config core.hooksPath githooks
   rechaza commits con otro autor. Es por clon: cada quien lo corre en el suyo.
 - Luego prepara la base con `INICIO.md` §2 y copia `.env.example` a `.env` con tus valores.
 
-### Tiphany (Product Owner)
+### Tiphany y María (Scrum Master y Product Owner)
 
-No necesita el entorno de desarrollo. Le basta una cuenta de GitHub con acceso a `axon-team` y el
-navegador. Si quiere editar los `.md` con Claude, el entorno de arriba sin Maven ni PostgreSQL.
+No necesitan el entorno de desarrollo. Les basta una cuenta de GitHub con acceso a `axon-team` y el
+navegador. Si quieren editar los `.md` con Claude, el entorno de arriba sin Maven ni PostgreSQL.
 
 ---
 
 ## 2. Por rol
 
-### Tiphany Díaz · Product Owner
+### Tiphany Díaz · Scrum Master
 
-**Herramientas:** GitHub web (Issues y Projects), Microsoft Forms o Google Forms.
-
-- **Backlog vivo:** cada PB de `docs/BACKLOG.md` es un issue en `axon-team`, con etiquetas
-  `PB-NN`, `HU-NN` y `sprint-N`. El criterio de "hecho" es el de `docs/CRITERIOS.md`, no el diseño.
-- **Criterios y cambios:** todo PR que toque `CRITERIOS.md` o `CAMBIOS.md` necesita su aprobación.
-  Un cambio de requisito siempre deja un CR.
-- **Decisiones que le tocan:** P-05, P-06, P-07 y P-13 de `docs/DECISIONES.md`.
-- **Encuesta del Anexo A:** Forms, mínimo 25 respuestas. Los resultados que confirmen o refuten un
-  requisito van como CR.
-- **Validación funcional:** antes de cada Review recorre en la app el "Recorrido de aceptación" de
-  `PLAN.md`, paso por paso.
-
-### María Ferrer · Scrum Master y UI del paciente
-
-**Como Scrum Master:**
 - **Tablero:** GitHub Projects en `axon-team`, con las columnas Backlog, Sprint, En curso,
   En revisión y Hecho. Un issue pasa a *En revisión* cuando tiene PR, y a *Hecho* cuando su PR está
   en `main` y sus CP pasan.
@@ -105,14 +90,21 @@ navegador. Si quiere editar los `.md` con Claude, el entorno de arriba sin Maven
 - **Registro del sprint:** `docs/sprints/SPRINT-N.md`. Al cierre corre `/cerrar-sprint` en Claude
   Code, que arma las tablas del documento de entrega.
 
-**Como developer:**
-- Plantillas Thymeleaf en `src/main/resources/templates/`, con las variables CSS y los textos
-  **exactos** de `docs/UI.md`.
-- Todo lo que Selenium toca lleva `data-testid="..."` en kebab-case. Coordínalo con Andrés.
-- **Vista móvil (RNF-04):** AXON es una web adaptable, no una app. Se prueba en Chrome con F12 y
-  luego `Ctrl+Shift+M` (modo dispositivo), y de vez en cuando desde un celular real en el mismo WiFi.
+### María Ferrer · Product Owner
 
-### Justine Hernández · Backend, modelo de datos, permisos
+**Herramientas:** GitHub web (Issues y Projects), Microsoft Forms o Google Forms.
+
+- **Backlog vivo:** cada PB de `docs/BACKLOG.md` es un issue en `axon-team`, con etiquetas
+  `PB-NN`, `HU-NN` y `sprint-N`. El criterio de "hecho" es el de `docs/CRITERIOS.md`, no el diseño.
+- **Criterios y cambios:** todo PR que toque `CRITERIOS.md` o `CAMBIOS.md` necesita su aprobación.
+  Un cambio de requisito siempre deja un CR.
+- **Decisiones que le tocan:** P-05, P-06, P-07, P-08, P-09 y P-13 de `docs/DECISIONES.md`.
+- **Encuesta del Anexo A:** Forms, mínimo 25 respuestas. Los resultados que confirmen o refuten un
+  requisito van como CR.
+- **Validación funcional:** antes de cada Review recorre en la app el "Recorrido de aceptación" de
+  `PLAN.md`, paso por paso.
+
+### Justine Hernández · Backend, modelo de datos, permisos y calidad
 
 **Herramientas:** PostgreSQL, `psql`, DBeaver (`winget install DBeaver.DBeaver.Community`), Flyway vía
 Maven, JUnit 5.
@@ -125,10 +117,52 @@ Maven, JUnit 5.
   son de este tipo. CP-16 corre con `mvn test -Dtest=CodigoGeneratorTest`.
 - **DBeaver:** conexión a `localhost:5432`, base `axon`, usuario `axon`. Úsalo para mirar la base,
   no para cambiarla a mano: los datos de arranque salen de las migraciones.
+- **Plantillas e interfaz (desde el Sprint 5):** Thymeleaf en `src/main/resources/templates/`, con
+  las variables CSS y los textos **exactos** de `docs/UI.md`. Todo lo que Selenium toca lleva
+  `data-testid="..."` en kebab-case; coordínalo con Hernán.
+- **Vista móvil (RNF-04):** AXON es una web adaptable, no una app. Se prueba en Chrome con F12 y
+  luego `Ctrl+Shift+M` (modo dispositivo), y de vez en cuando desde un celular real en el mismo WiFi.
 
-### Andrés Mendoza · Calidad
+### Andrés Mendoza · Seguridad, control de acceso y DevOps
 
-**Herramientas:** Selenium 4 y JUnit 5 (dependencias Maven), Chrome y Firefox.
+**Herramientas:** OWASP ZAP, gitleaks, GitLab y Bitwarden.
+
+```powershell
+winget install ZAP.ZAP
+winget install Gitleaks.Gitleaks
+winget install Bitwarden.Bitwarden
+```
+
+- **GitLab CI (DEC-36):**
+  - se crea el proyecto en GitLab.com, **privado** y vacío, y en *Settings → CI/CD → General pipelines* se
+    desmarca *Public pipelines*: el espejo lleva todo el repo privado y los artefactos traen el log de la app
+    y capturas (guardián, H6);
+  - en GitLab, *Settings → Access tokens*: un token de proyecto con rol Developer, alcance
+    `write_repository` y fecha de vencimiento;
+  - en GitHub (`axon-team`), *Settings → Secrets and variables → Actions*: el secreto `GITLAB_TOKEN` con
+    ese token y la variable `GITLAB_PROYECTO` con la ruta del proyecto (`grupo-axon/axon`);
+  - desde ahí, `.github/workflows/espejo-gitlab.yml` empuja cada rama a GitLab, y allí corre
+    `.gitlab-ci.yml` con las etapas `build`, `test`, `deploy-test` y `e2e` (`security` llega con H10);
+  - GitLab.com pide validar la cuenta (teléfono o tarjeta) para usar sus runners compartidos. La
+    alternativa es registrar un runner propio.
+- **OWASP ZAP:**
+  - **Manual (desde H4):** ZAP de escritorio como proxy, recorriendo los cinco puntos de la
+    sección 3.5.2 del docx (rutas sin sesión, cartilla ajena por id, código vencido o revocado,
+    documento por dirección predecible, categoría fuera de alcance).
+  - **Pipeline (H10):** `zap-baseline.py` contra el ambiente levantado, con el reporte HTML como
+    artefacto.
+- **Secretos:** los del pipeline van en *CI/CD Variables* de GitLab (enmascarados) y en *Secrets* de
+  GitHub. Entre el equipo, Bitwarden (`winget install Bitwarden.Bitwarden`).
+- **PWA en H10 (opcional):** para comprobar que la web se puede agregar a la pantalla de inicio, un
+  celular real en el mismo WiFi o, si no hay, el emulador de Android Studio
+  (`winget install Google.AndroidStudio`, varios GB) con Chrome en `http://10.0.2.2:8080`.
+  Sigue siendo la misma web, no una app nativa.
+- **Revisión de acceso:** el agente `guardian-acceso` revisa todo PR que toque permisos, canje,
+  documentos o bitácora, sea de quien sea.
+
+### Hernán Solano · QA y dueño del repo
+
+**Herramientas:** Selenium 4 y JUnit 5 (dependencias Maven), Chrome y Firefox, GitHub y `gh`.
 
 - **No descargues ChromeDriver ni GeckoDriver.** Selenium 4 trae Selenium Manager, que baja el
   driver correcto la primera vez.
@@ -145,17 +179,6 @@ Maven, JUnit 5.
   pantalla automática cuando una prueba falla.
 - **CP-09** se verifica sobre el HTML crudo (`driver.getPageSource()` o una petición HTTP), no
   sobre lo que se ve.
-
-### Hernán Solano · Seguridad, control de acceso, vista profesional, DevOps
-
-**Herramientas:** OWASP ZAP, gitleaks, GitHub, GitLab y, opcionalmente, `gh`.
-
-```powershell
-winget install ZAP.ZAP
-winget install Gitleaks.Gitleaks
-winget install GitHub.cli
-```
-
 - **GitHub (`axon-team`):** en *Settings → Collaborators* se invita a los cuatro. Protección de
   `main` (P-12):
   - GitHub Free no la da en repos privados;
@@ -164,34 +187,8 @@ winget install GitHub.cli
   - reglas: exigir PR, al menos una aprobación y el pipeline en verde.
 - **Merge de PRs:** usar *Create a merge commit*. El *squash* de GitHub agrega líneas
   `Co-authored-by` cuando hay varios autores.
-- **GitLab CI (DEC-36):**
-  - se crea el proyecto en GitLab.com, **privado** y vacío, y en *Settings → CI/CD → General pipelines* se
-    desmarca *Public pipelines*: el espejo lleva todo el repo privado y los artefactos traen el log de la app
-    y capturas (guardián, H6);
-  - en GitLab, *Settings → Access tokens*: un token de proyecto con rol Developer, alcance
-    `write_repository` y fecha de vencimiento;
-  - en GitHub (`axon-team`), *Settings → Secrets and variables → Actions*: el secreto `GITLAB_TOKEN` con
-    ese token y la variable `GITLAB_PROYECTO` con la ruta del proyecto (por ejemplo `hernansolano/axon-team`);
-  - desde ahí, `.github/workflows/espejo-gitlab.yml` empuja cada rama a GitLab, y allí corre
-    `.gitlab-ci.yml` con las etapas `build`, `test`, `deploy-test` y `e2e` (`security` llega con H10);
-  - GitLab.com pide validar la cuenta (teléfono o tarjeta) para usar sus runners compartidos. La
-    alternativa es registrar un runner propio.
-- **OWASP ZAP:**
-  - **Manual (desde H4):** ZAP de escritorio como proxy, recorriendo los cinco puntos de la
-    sección 3.5.2 del docx (rutas sin sesión, cartilla ajena por id, código vencido o revocado,
-    documento por dirección predecible, categoría fuera de alcance).
-  - **Pipeline (H10):** `zap-baseline.py` contra el ambiente levantado, con el reporte HTML como
-    artefacto.
-- **Secretos:** los del pipeline van en *CI/CD Variables* de GitLab (enmascarados) y en *Secrets* de
-  GitHub. Entre el equipo, Bitwarden (`winget install Bitwarden.Bitwarden`).
 - **Publicar el repo público:** `bash scripts/publicar.sh "versión Sprint N"` en simulación, y con
   `--enviar` para publicar. Exige gitleaks.
-- **PWA en H10 (opcional):** para comprobar que la web se puede agregar a la pantalla de inicio, un
-  celular real en el mismo WiFi o, si no hay, el emulador de Android Studio
-  (`winget install Google.AndroidStudio`, varios GB) con Chrome en `http://10.0.2.2:8080`.
-  Sigue siendo la misma web, no una app nativa.
-- **Revisión de acceso:** el agente `guardian-acceso` revisa todo PR que toque permisos, canje,
-  documentos o bitácora, sea de quien sea.
 
 ---
 
@@ -203,10 +200,10 @@ winget install GitHub.cli
 | Terminar un hito o PB | `/cerrar-hito`: verifica, revisa criterios y acceso, actualiza registros, hace el commit |
 | Mandar a revisión | `/abrir-pr`. Otra persona revisa; el autor no aprueba su propio PR |
 | Anotar una decisión | `/registrar-decision` |
-| Cambiar un requisito, criterio o CP | Un CR en `docs/CAMBIOS.md` y la aprobación de Tiphany |
+| Cambiar un requisito, criterio o CP | Un CR en `docs/CAMBIOS.md` y la aprobación de María |
 | Usar una clave nueva | El nombre va a `.env.example`, el valor a Bitwarden y a las variables del CI. Nunca al repo |
 | Crear un archivo que no debe ser público | Marcarlo `export-ignore` en `.gitattributes`, en el mismo commit |
-| Cerrar el sprint | `/cerrar-sprint` (María), y después `publicar.sh` (Hernán) |
+| Cerrar el sprint | `/cerrar-sprint` (Tiphany), y después `publicar.sh` (Hernán) |
 | Probar la web en tamaño de teléfono | Chrome, F12 y `Ctrl+Shift+M`; o un celular en el mismo WiFi (`INICIO.md` §6) |
 
 ---

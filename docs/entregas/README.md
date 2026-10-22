@@ -7,7 +7,7 @@ sprint-N/
   documento/      el docx del sprint (AXON_Sprint_N_vX.docx)
   prototipo/      el recorrido por la app, en PDF y su docx
   factura/        la factura de ese sprint sola (AXON_Factura_Sprint_N.docx) y el Excel de costos al cierre
-  presentacion/   la presentación de la revisión (.pptx)
+  presentacion/   la presentación de la revisión (.pptx; la del Sprint 1 solo existe en el PDF entregado)
   capturas/       las capturas de la app usadas en los documentos
 ```
 
@@ -25,3 +25,15 @@ cinco facturas y en los tres Excel, el reparto de horas entre integrantes: como 
 conjuntas, en cada partida participan varios y el dueño de la tarea lleva un poco más; ninguna queda a nombre de una
 sola persona. El total de cada partida y los montos no cambiaron. Las horas de cada sprint están en
 `scripts/entregas/horas_sprintN.json`, y `anotar_horas.py` reemplaza las filas de un sprint que ya esté en el Excel.
+
+El 20 de octubre también se intercambiaron los roles Scrum: María Ferrer es Product Owner (y sigue como developer de
+la interfaz del paciente) y Tiphany Díaz es Scrum Master. Se cambió en los JSON de las cinco facturas, en Parámetros
+de los tres Excel y en la tabla de roles de los documentos de los sprints 1 a 4, y se regeneraron las facturas. La
+tarifa sigue al rol: María pasa a ₦120 por hora y Tiphany a ₦110, así que cambian los montos (la 005 queda en
+₦11,380.00 y el saldo en ₦952,495.00); las horas no cambiaron.
+
+Después se ajustaron las áreas: María queda solo como Product Owner (sus PB hechos siguen a su nombre), Justine
+suma calidad a backend, Andrés pasa a seguridad, control de acceso y DevOps, y Hernán a QA (Developer (QA)). Se
+cambió en los JSON de las facturas, en Parámetros de los Excel, en la tabla de roles de los documentos de los sprints
+y en la factura de la presentación del Sprint 4. Las tarifas siguen iguales (PO ₦120, SM ₦110, Developer ₦100), así
+que los montos no cambiaron.
