@@ -15,9 +15,9 @@ que H3 y H4 ya escriben. PB-15 empieza por CP-08 a CP-11.
 
 | PB | Ítem | Pts | Responsable | Hito | Estado al cierre |
 |---|---|---|---|---|---|
-| PB-12 | Bitácora de actividad | 5 | Andrés | H5 | |
-| PB-14 | Repositorio y pipeline de compilación y pruebas | 5 | Andrés | H6 | |
-| PB-15 | Suite de pruebas de extremo a extremo con Selenium | 8 | Hernán | H6 | |
+| PB-12 | Bitácora de actividad | 5 | Andrés | H5 | hecho (PR #25) |
+| PB-14 | Repositorio y pipeline de compilación y pruebas | 5 | Andrés | H6 | hecho (PR #25) |
+| PB-15 | Suite de pruebas de extremo a extremo con Selenium | 8 | Hernán | H6 | hecho (PR #25) |
 
 **Puntos comprometidos:** 18. Velocidad observada: 21 (Sprint 2), 26 (Sprint 3) y 24 (Sprint 4).
 
@@ -56,6 +56,7 @@ La escribe `/cerrar-hito` o `/abrir-pr`; también a mano.
 | 2026-10-20 | Equipo | PB-14 y PB-15 / H6 | Suite Selenium de CP-01, 03, 04, 05, 06, 08, 09, 10, 11, 12 y 17 y pipeline de GitLab con espejo desde GitHub (DEC-36) | `pb-15-suite-selenium`, PR #25 | `mvn verify -Pe2e`: 227 + 28 pruebas en verde; pipeline de GitLab #2970181746 en verde (build, test, deploy-test, e2e) |
 | 2026-10-20 | Equipo | PB-09 / H3 (arreglo) | Botón «Compartir mi cartilla» del menú en PC (heredaba el estilo del formulario) y 500 de `POST /compartir` sin propósito | `pb-09-arreglos-compartir`, PR #24 | 228 pruebas en verde; revisado a 1440 px y 375 px |
 | 2026-10-20 | Equipo | PB-15 / H6 | Fuentes e iconos alojados en la app (DEC-10) y prueba del recorrido de aceptación de la fase 1 de principio a fin | `pb-15-suite-selenium`, PR #25 | recorrido en verde; ningún pedido a terceros en el login |
+| 2026-10-21 | Equipo | Cierre del Sprint 5 | PR #22 a #25 integrados; horas del sprint (104.5), factura 006, documento y presentación según la consigna del Sprint 5 | `varios-cierre-sprint-5` | pipeline de `main` en verde: 258 pruebas |
 
 ---
 
@@ -89,12 +90,12 @@ sigue fuera, y el Sprint 6 arranca la fase 2.
 
 | Métrica | Valor |
 |---|---|
-| PB completados / comprometidos | |
-| Puntos completados (velocidad) | |
-| Casos de prueba automatizados que pasan | |
-| Hallazgos de riesgo alto abiertos en OWASP ZAP | |
-| Cambios de requisitos registrados (CR) | |
-| Decisiones tomadas (DEC) | |
+| PB completados / comprometidos | 3 de 3 (PB-12, PB-14, PB-15), más dos arreglos de PB-09 (PR #24) |
+| Puntos completados (velocidad) | 18 de 18 (antes 21, 26 y 24; promedio 22) |
+| Casos de prueba automatizados que pasan | 15 de 18 (los 14 de la fase 1 y CP-04); 258 pruebas en verde en el pipeline de `main` |
+| Hallazgos de riesgo alto abiertos en OWASP ZAP | Sin medir: ZAP entra con PB-16 en el Sprint 6 |
+| Cambios de requisitos registrados (CR) | Ninguno nuevo (15 en total) |
+| Decisiones tomadas (DEC) | DEC-35 y DEC-36 (resuelven P-09 y P-11) y DEC-10 cumplida |
 
 ## Retrospectiva
 

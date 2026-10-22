@@ -1,0 +1,84 @@
+{
+  "sprint": "Sprint 5",
+  "corto": "S5",
+  "entregable": "Actividad de la paciente, suite Selenium y pipeline de GitLab (H5 y H6)",
+  "resultado": "Entregado",
+  "nota": "Nota: las horas de los sprints 0 a 4 son un estimado a partir de lo que entregamos; las del Sprint 5, a partir del registro de sesiones de SPRINT-5.md (dos sesiones conjuntas, el 20 y el 21 de octubre), las ceremonias y lo que quedó en el repositorio. Las del código del Sprint 2 (esqueleto, ingreso y diseño, partidas 16 a 23) se agregaron el 19 de octubre: no estaban facturadas. Desde el 20 de octubre todas se valoran a la tarifa de consultoría de cada rol (columna Tarifa del equipo); antes era ₦10 la hora para todos.",
+  "actividades": [
+    {
+      "categoria": "Gestión",
+      "actividad": "Planning del Sprint 5",
+      "horas": {"Tiphany Díaz": 1, "María Ferrer": 1, "Justine Hernández": 1, "Andrés Mendoza": 1, "Hernán Solano": 1}
+    },
+    {
+      "categoria": "Desarrollo",
+      "actividad": "Actividad de la paciente: la bitácora con quién, qué y cuándo, y sus marcas (H5)",
+      "horas": {"Tiphany Díaz": 1, "María Ferrer": 2, "Justine Hernández": 3, "Andrés Mendoza": 4, "Hernán Solano": 2}
+    },
+    {
+      "categoria": "Calidad",
+      "actividad": "Pruebas automáticas y revisión de criterios de H5",
+      "horas": {"Tiphany Díaz": 1, "María Ferrer": 1, "Justine Hernández": 1, "Andrés Mendoza": 1.5, "Hernán Solano": 1.5}
+    },
+    {
+      "categoria": "Seguridad",
+      "actividad": "Revisión de acceso de H5: bitácora de solo lectura",
+      "horas": {"Justine Hernández": 0.5, "Andrés Mendoza": 1.5, "Hernán Solano": 1}
+    },
+    {
+      "categoria": "Gestión",
+      "actividad": "Decisiones del sprint: marcas de Actividad (DEC-35) y camino de GitHub a GitLab (DEC-36)",
+      "horas": {"Tiphany Díaz": 1, "María Ferrer": 1, "Justine Hernández": 0.5, "Andrés Mendoza": 1, "Hernán Solano": 0.5}
+    },
+    {
+      "categoria": "Calidad",
+      "actividad": "Suite Selenium de los casos de la fase 1 (PB-15)",
+      "horas": {"Tiphany Díaz": 1.5, "María Ferrer": 2, "Justine Hernández": 3, "Andrés Mendoza": 3.5, "Hernán Solano": 10}
+    },
+    {
+      "categoria": "DevOps",
+      "actividad": "Pipeline de GitLab CI, espejo desde GitHub y puesta a punto del proyecto en GitLab (PB-14)",
+      "horas": {"Tiphany Díaz": 1, "María Ferrer": 1, "Justine Hernández": 2, "Andrés Mendoza": 5.5, "Hernán Solano": 2.5}
+    },
+    {
+      "categoria": "Calidad",
+      "actividad": "Prueba del recorrido de aceptación de la fase 1, de principio a fin",
+      "horas": {"Tiphany Díaz": 0.5, "María Ferrer": 0.5, "Justine Hernández": 0.5, "Andrés Mendoza": 0.5, "Hernán Solano": 1}
+    },
+    {
+      "categoria": "Desarrollo",
+      "actividad": "Arreglos de Compartir: botón del menú en PC y error 500 sin propósito",
+      "horas": {"María Ferrer": 0.5, "Justine Hernández": 1.5, "Andrés Mendoza": 0.5, "Hernán Solano": 0.5}
+    },
+    {
+      "categoria": "Desarrollo",
+      "actividad": "Fuentes e iconos alojados en la app (DEC-10)",
+      "horas": {"María Ferrer": 0.5, "Justine Hernández": 1, "Andrés Mendoza": 0.5, "Hernán Solano": 0.5}
+    },
+    {
+      "categoria": "Seguridad",
+      "actividad": "Revisión de acceso de H6, de las fuentes y de los arreglos",
+      "horas": {"Justine Hernández": 0.5, "Andrés Mendoza": 1.5, "Hernán Solano": 1}
+    },
+    {
+      "categoria": "DevOps",
+      "actividad": "Ramas, pull requests y merges (#22 a #25), con sus conflictos",
+      "horas": {"Tiphany Díaz": 0.5, "María Ferrer": 0.5, "Justine Hernández": 0.5, "Andrés Mendoza": 0.5, "Hernán Solano": 1}
+    },
+    {
+      "categoria": "Gestión",
+      "actividad": "Review y retrospectiva del Sprint 5",
+      "horas": {"Tiphany Díaz": 2, "María Ferrer": 2, "Justine Hernández": 2, "Andrés Mendoza": 2, "Hernán Solano": 2}
+    },
+    {
+      "categoria": "Análisis",
+      "actividad": "Historias corregidas, MVP refinado, triple restricción, indicadores de calidad y presupuesto refinado",
+      "horas": {"Tiphany Díaz": 2, "María Ferrer": 3, "Justine Hernández": 1.5, "Andrés Mendoza": 1.5, "Hernán Solano": 2}
+    },
+    {
+      "categoria": "Documentación",
+      "actividad": "Documento del Sprint 5, presentación y factura",
+      "horas": {"Tiphany Díaz": 2.5, "María Ferrer": 1.5, "Justine Hernández": 1, "Andrés Mendoza": 1, "Hernán Solano": 2}
+    }
+  ]
+}
