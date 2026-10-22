@@ -7,7 +7,7 @@ sprint-N/
   documento/      el docx del sprint (AXON_Sprint_N_vX.docx)
   prototipo/      el recorrido por la app, en PDF y su docx
   factura/        la factura de ese sprint sola (AXON_Factura_Sprint_N.docx) y el Excel de costos al cierre
-  presentacion/   la presentación de la revisión (.pptx)
+  presentacion/   la presentación de la revisión (.pptx; la del Sprint 1 solo existe en el PDF entregado)
   capturas/       las capturas de la app usadas en los documentos
 ```
 
