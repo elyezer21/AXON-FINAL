@@ -21,5 +21,5 @@
 <!-- DEC, P o CR que genera este PR. "Ninguno" si no hay. -->
 
 ### Revisión
-<!-- Revisor según la matriz de docs/EQUIPO.md §6. Si toca acceso, además Hernán.
+<!-- Revisor según la matriz de docs/EQUIPO.md §6. Si toca acceso, además Andrés.
      Merge con "Create a merge commit", nunca squash. -->

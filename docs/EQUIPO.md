@@ -19,13 +19,13 @@ Qué instala cada quien y cómo se usa cada herramienta: `docs/HERRAMIENTAS.md`.
 2. **Primero los cimientos, después en paralelo.** Mientras no existan el esqueleto, el esquema, el
    layout, la seguridad base y el servicio de bitácora, nadie más puede avanzar sin pisarse (§4).
 3. **A `main` solo se entra por pull request**, revisado por otra persona según la matriz del §6.
-   Todo lo que toca acceso lo revisa también el agente `guardian-acceso` y, siempre, Hernán.
+   Todo lo que toca acceso lo revisa también el agente `guardian-acceso` y, siempre, Andrés.
 4. **Un PB está hecho** cuando cumple la Definición de Hecho (§6), no cuando la pantalla se parece
    al diseño.
 5. **Cada quien responde por su código en la defensa.** El agente ayuda a escribirlo; entenderlo y
    poder explicarlo es de quien firma el commit.
 6. **La seguridad no es un PB aparte:** cada responsable implementa los RS de su parte (§8) y
-   Hernán los verifica.
+   Andrés los verifica.
 
 ---
 
@@ -35,59 +35,60 @@ Del docx (sección 1 y backlog 2.10). Las pantallas se reparten según el PB que
 
 | | Tiphany | María | Justine | Andrés | Hernán |
 |---|---|---|---|---|---|
-| **Rol Scrum** | Product Owner | Scrum Master + Developer | Developer | Developer | Developer |
-| **Área técnica** | Requisitos y validación funcional | Interfaz del paciente | Backend, modelo de datos, permisos | Calidad: Selenium, pruebas de servicios, datos de prueba | Seguridad, acceso, vista profesional, DevOps |
-| **PB núcleo** | — | PB-01, 05, 06, 07, 08 | PB-02, 04, 09 | PB-12, 13, 15 | PB-03, 10, 11, 14, 16 |
-| **Puntos núcleo** | — | 26 | 21 | 16 | 28 |
-| **PB deseables** *(propuesta)* | — | PB-17 | — | — | PB-18, PB-19 |
-| **Pantallas** | Valida todas | 02–06 cartilla y visor, 07/07b agregar, 12 ficha (deseable), layout común | 01 login paciente, 09 compartir, 10 código | 13 actividad | 14 login profesional, 11 permisos, 15–18 canje y consulta, 19–20 emergencia (deseable) |
-| **Hitos principales** | Aceptación de cada uno | H0 (base), H2, H7, H8 | H0 (esquema), H1, H3 | H1 (datos), H5, H6 | H1, H3 (revocar), H4, H6 (CI), H10 |
-| **Casos de prueba que automatiza o garantiza** | Valida el recorrido de aceptación | CP-05, 06 (con Andrés) | CP-02, 08, 16 | Toda la suite; dueño de CP-01, 12 | CP-03, 09, 10, 11, 15 |
-| **Decisiones que le tocan** | P-05, 06, 07, 13 | P-08, 09 | P-14, migraciones | — | P-10, 11, 12 |
-| **Secciones del docx de entrega** | 2 (requisitos, HU, trazabilidad, cambios) y 3.9 riesgos | 3.1, 3.2, 3.7 métricas, 3.8 retro, ceremonias | 3.6.1 modelo de datos | 3.4 evidencias de calidad | 3.5 seguridad, 3.6.2 CI |
+| **Rol Scrum** | Scrum Master | Product Owner | Developer | Developer | Developer (QA) |
+| **Área técnica** | Gestión Scrum, documentación y seguimiento | Requisitos y validación funcional | Backend, modelo de datos, permisos y calidad | Seguridad, control de acceso y DevOps | QA: Selenium, casos de prueba y reportes |
+| **PB núcleo** | — | PB-01, 05, 06, 07 (hechos, como developer hasta el Sprint 4) | PB-02, 04, 09, 08 | PB-13, 12, 14, 16 | PB-03, 10, 11, 15 |
+| **Puntos núcleo** | — | 21 | 26 | 18 | 26 |
+| **PB deseables** | — | — | PB-17 | PB-18 | PB-19 |
+| **Pantallas** | — | Valida todas; hizo 02–06 cartilla y visor, 07/07b agregar y el layout común | 01 login paciente, 09 compartir, 10 código, 12 ficha (deseable), layout común desde el Sprint 5 | 13 actividad, 19–20 emergencia (deseable) | 14 login profesional, 11 permisos, 15–18 canje y consulta |
+| **Hitos principales** | Seguimiento de cada uno | Aceptación de cada uno | H0 (esquema), H1, H3, H8, H9 (ficha) | H1 (datos), H5, H6 (CI), H9 (apertura), H10 | H1, H3 (revocar), H4, H6 (suite) |
+| **Casos de prueba que automatiza o garantiza** | — | Valida el recorrido de aceptación | CP-02, 07, 08, 13, 16 | CP-12, 14; ZAP baseline | Toda la suite Selenium; dueño de CP-01, 03, 09, 10, 11, 15 |
+| **Decisiones que le tocan** | — | P-05, 06, 07, 08, 09, 13 | P-14, migraciones | P-10, 11 | P-12 |
+| **Secciones del docx de entrega** | 3.1, 3.2, 3.7 métricas, 3.8 retro, ceremonias | 2 (requisitos, HU, trazabilidad, cambios) y 3.9 riesgos | 3.6.1 modelo de datos | 3.5 seguridad, 3.6.2 CI | 3.4 evidencias de calidad |
 
-**Carga.** Hernán (28 puntos, más la revisión de seguridad de todos los PR) y María (26 puntos, más
-la facilitación) son los más cargados. Andrés es el menos cargado (16). *Propuesta:* Andrés apoya a
-Hernán en la exploración manual con ZAP y en la etapa `e2e` del pipeline, y Tiphany apoya a María
-en la redacción del docx. El docx ya declara el riesgo de que la facilitación se postergue.
+**Carga.** Desde el Sprint 5, María es solo Product Owner: sus PB hechos siguen a su nombre y los
+pendientes pasaron a Justine (PB-08, PB-17). Andrés toma la seguridad y DevOps de Hernán (PB-14,
+PB-16, PB-18 y la revisión de seguridad de los PR), y Hernán pasa a QA con la suite Selenium
+(PB-15). Andrés es el más cargado. *Propuesta:* Hernán lo apoya en la etapa `e2e` del pipeline, y
+Tiphany, como Scrum Master, lleva la redacción del docx y le da seguimiento a las decisiones
+pendientes de María.
 
 ---
 
 ## 3. Qué hace cada uno
 
-### Hernán Solano (tú) · Seguridad, acceso, vista profesional, DevOps
+### Hernán Solano (tú) · QA y dueño del repo
 
 **Antes de empezar el Sprint 2, como dueño del repo:**
 - [ ] Verificar `hernansolano@ieee.org` en GitHub (*Settings → Emails*).
 - [ ] Invitar a los cuatro a `axon-team` (*Settings → Collaborators*). Pedirles su usuario de GitHub.
 - [ ] Pedir el GitHub Student Developer Pack. Con Pro: proteger `main`, exigir un PR con una
       aprobación, activar `CODEOWNERS` y el tablero en *Projects* (resuelve P-12).
-- [ ] Definir con el equipo cómo llega el código a GitLab CI y crear el proyecto en GitLab
-      (P-11). No hace falta el pipeline completo todavía: basta con `build` y `test` en el Sprint 2.
-- [ ] Crear la organización de Bitwarden y guardar ahí la primera clave que aparezca.
-- [ ] Instalar gitleaks.
 - [ ] Preguntar a la docente, junto con Tiphany, si el repo público puede abrirse antes del cierre
       del semestre.
 
-**En el desarrollo:**
-- **PB-03 · login profesional (H1).** Pantalla 14 con fondo `--tinta`; la configuración de Spring
-  Security con los dos roles separados y los dos formularios de login (`/login` y `/pro/login`).
-  Paciente en `/pro/**` → 403; profesional en `/cartilla/**` → 403.
-- **PB-11 · revocación (H3).** Pantalla 11, `POST /permisos/{id}/revocar`, efecto inmediato y evento
-  `PERMISO_REVOCADO`.
-- **PB-10 · canje y consulta (H4).** Pantallas 15–18. Es el hito que demuestra el producto. El
-  filtrado por alcance va en la consulta a la base, no en la plantilla. Tres mensajes distintos:
-  inválido, vencido y revocado.
-- **PB-14 · repo y pipeline (H6).** `.gitlab-ci.yml` con `build → test → deploy-test → e2e →
-  security`.
-- **PB-16 · ZAP (H10).** Exploración manual desde H4 y baseline en el pipeline al final.
+**Lo que hizo como developer hasta el Sprint 4:** PB-03 (login profesional y la configuración de
+Spring Security con los dos roles), PB-11 (revocación) y PB-10 (canje y consulta), todos hechos.
 
-**Como responsable de seguridad, de forma continua:**
-- Revisar todo PR que toque acceso (lista en el §6), sea de quien sea.
-- Llevar la matriz de RS del §8 al día: cada RS con su evidencia.
-- Revisar cada semana que no haya secretos ni datos reales en el repo.
+**Como QA, desde el Sprint 5:**
+- **PB-15 · suite Selenium (H6).** Perfil Maven `e2e`, Page Objects y el navegador elegido por
+  propiedad (Chrome y Firefox, RNF-03). Automatiza CP-01 a CP-12, empezando por los de lo que él
+  mismo construyó (CP-03, 09, 10, 11, 15).
+- **Catálogo de `data-testid`** a partir de `UI.md` §5. Revisa que cada PR de pantallas los traiga.
+- Automatizar los CP de lo que se cerró cada sprint y mantener la suite en verde.
+- Revisar los PR de Justine (§6).
+- Redactar la sección 3.4 del docx con la lista de CP automatizados y los reportes.
 
-### Tiphany Díaz · Product Owner
+### Tiphany Díaz · Scrum Master
+
+- [ ] Armar el tablero con las columnas Backlog → Sprint → En curso → En revisión → Hecho.
+- [ ] Facilitar la Planning con Planning Poker y guardar la captura (acción 2 de la retro).
+- [ ] Juntar el daily asíncrono (§7) y anotar los bloqueos.
+- [ ] Al cierre: `/cerrar-sprint`, velocidad real y recalibración (acción 9 de la retro), y las
+      secciones de proceso del docx.
+- [ ] Cuidar la duración fija de las ceremonias (§7). Es la mitigación que declaró el docx.
+
+### María Ferrer · Product Owner
 
 **Antes y al inicio del Sprint 2:**
 - [ ] Validar con la docente el enfoque reformulado y la regla de acceso de emergencia (acción 1 de
@@ -107,30 +108,13 @@ en la redacción del docx. El docx ya declara el riesgo de que la facilitación 
 - Antes de la Review, recorrer en la app el "Recorrido de aceptación" de `PLAN.md` y marcar qué
   pasos funcionan.
 - Redactar la sección 2 del docx (requisitos, historias, trazabilidad, cambios) y los riesgos.
-
-### María Ferrer · Scrum Master e interfaz del paciente
-
-**Como Scrum Master:**
-- [ ] Armar el tablero con las columnas Backlog → Sprint → En curso → En revisión → Hecho.
-- [ ] Facilitar la Planning con Planning Poker y guardar la captura (acción 2 de la retro).
-- [ ] Juntar el daily asíncrono (§7) y anotar los bloqueos.
-- [ ] Al cierre: `/cerrar-sprint`, velocidad real y recalibración (acción 9 de la retro), y las
-      secciones de proceso del docx.
-- [ ] Cuidar la duración fija de las ceremonias (§7). Es la mitigación que declaró el docx.
-
-**Como developer:**
-- **PB-01 · base (H0).** Es el esqueleto Spring Boot, el layout Thymeleaf común, la navegación de
-  los cinco módulos y la hoja CSS con las variables y las dos pilas tipográficas de `UI.md`.
-  *Propuesta:* se hace en pareja con Hernán, en una sesión en la máquina que ya tenga Maven y
-  Postgres, porque es el cuello de botella de todo el equipo.
-- **PB-07 y PB-06 · cartilla y visor (H2).** Pantallas 02–06: agrupar por categoría, orden
-  descendente, procedencia y los tres estados del visor.
-- **PB-05 · agregar registro (H7)** y **PB-08 · corregir y eliminar (H8).**
-- Cuidar la coherencia visual: los demás usan los fragmentos y las variables que ella define. Si
-  alguien necesita un componente nuevo, se lo pide a ella.
 - Decidir P-08 (etiqueta «con documento») y P-09 (marca de `CONSULTA_DENEGADA`).
 
-### Justine Hernández · Backend, modelo de datos, permisos
+**Lo que hizo como developer hasta el Sprint 4:** PB-01 (base, layout, navegación y CSS), PB-07 y
+PB-06 (cartilla y visor) y PB-05 (agregar registro), todos hechos. Desde el Sprint 5 no programa:
+el layout, los fragmentos y el CSS pasan a Justine.
+
+### Justine Hernández · Backend, modelo de datos, permisos y calidad
 
 - **PB-04 · modelo (H0–H1).** `V1__esquema_inicial.sql` con las siete tablas de `ESPEC.md` §2, las
   entidades JPA y los repositorios. Es dueña de las migraciones: nadie crea un archivo `V<n>` sin
@@ -142,27 +126,33 @@ en la redacción del docx. El docx ya declara el riesgo de que la facilitación 
   neutro si la cédula existe (CP-17, CP-18). Reglas del formulario: P-15.
 - **PB-09 · permisos (H3).** Pantallas 09 y 10, el generador de códigos con el alfabeto de
   `ESPEC.md` §4 (CP-16), y la vigencia calculada al vuelo, nunca guardada como "vencido" por un job.
+- **PB-08 · corregir y eliminar (H8)** y **PB-17 · ficha de emergencia (H9, deseable)**, que eran de
+  María. Desde el Sprint 5 también cuida el layout, los fragmentos y el CSS: si alguien necesita un
+  componente nuevo, se lo pide a ella.
+- **Calidad:** pruebas de servicios con JUnit de todo lo que construye (CP-02, 07, 16) y apoyo a
+  Hernán con la suite Selenium.
 - Todas las consultas del paciente filtran por el paciente de la sesión. Un registro ajeno
   devuelve 404 (CP-02).
 
-### Andrés Mendoza · Calidad
+### Andrés Mendoza · Seguridad, control de acceso y DevOps
 
-**En el Sprint 2:**
-- [ ] **PB-13 · datos sintéticos.** Los datos de `ESPEC.md` §8 en el sembrado de `dev` (DEC-25: no en
-      Flyway), y los archivos de ejemplo (imágenes y PDF) con una marca visible de "SINTÉTICO".
-- [ ] **Servicio de bitácora, adelantado de PB-12.** Solo inserción, con un único método
-      `registrar(...)`. Lo usan H1, H3 y H4, así que tiene que existir antes que ellos. La pantalla
-      de Actividad (13) llega en H5.
-- [ ] **Base de Selenium.** Perfil Maven `e2e`, Page Objects y el navegador elegido por propiedad
-      (Chrome y Firefox, RNF-03). Primeros casos: CP-01 y CP-03.
-- [ ] **Catálogo de `data-testid`** a partir de `UI.md` §5. Revisa que cada PR de pantallas los
-      traiga.
+**Lo que hizo en el Sprint 2 y 3:** PB-13 (datos sintéticos de `ESPEC.md` §8 en el sembrado de
+`dev`, con archivos de ejemplo marcados "SINTÉTICO") y el servicio de bitácora, solo inserción, con
+un único método `registrar(...)`.
 
-**Cada sprint:**
-- Automatizar los CP de lo que se cerró ese sprint y mantener la suite en verde.
-- Revisar los PR de María (§6).
-- Redactar la sección 3.4 del docx con la lista de CP automatizados y los reportes.
-- *Propuesta:* apoyar a Hernán en ZAP.
+**Desde el Sprint 5:**
+- **PB-12 · bitácora (H5).** La pantalla de Actividad (13) sobre el servicio que ya existe.
+- **PB-14 · repo y pipeline (H6).** `.gitlab-ci.yml` con `build → test → deploy-test → e2e →
+  security`. Define con el equipo cómo llega el código a GitLab CI (P-11).
+- **PB-16 · ZAP (H10).** Exploración manual sobre los cinco puntos de la sección 3.5.2 del docx y
+  baseline en el pipeline al final.
+- **PB-18 · apertura de emergencia (H9, deseable).** Motivo y notificación (RS-09).
+- Bitwarden y gitleaks: guarda ahí la primera clave que aparezca.
+
+**Como responsable de seguridad, de forma continua:**
+- Revisar todo PR que toque acceso (lista en el §6), sea de quien sea.
+- Llevar la matriz de RS del §8 al día: cada RS con su evidencia.
+- Revisar cada semana que no haya secretos ni datos reales en el repo.
 
 ---
 
@@ -186,13 +176,13 @@ en la redacción del docx. El docx ya declara el riesgo de que la facilitación 
      H4  canje y consulta ─── Hernán   ◄── necesita permisos (H3) y registros (H2)
       │
       ▼
-     H5  actividad ─── Andrés            H6  pipeline completo ─── Hernán + Andrés
+     H5  actividad ─── Andrés            H6  pipeline (Andrés) y suite Selenium (Hernán)
       │
       ▼
    Recorrido de aceptación de la fase 1 = video de la Review
       │
       ▼
-   Fase 2: H7 agregar (María) · H8 corregir (María) · H9 emergencia (deseable) · H10 ZAP y PWA
+   Fase 2: H7 agregar (María, hecho) · H8 corregir (Justine) · H9 emergencia (deseable) · H10 ZAP y PWA (Andrés)
 ```
 
 ### Lo que debe existir antes de trabajar en paralelo
@@ -205,10 +195,10 @@ va en un PR propio, revisado por el dueño.
 | `pom.xml`, estructura de paquetes, perfil `dev`, `/salud` | María (con Hernán) | H0 |
 | Esquema `V1`, entidades y repositorios | Justine | H0 |
 | Layout, fragmentos, navegación y CSS con las variables de `UI.md` | María | H0 |
-| Configuración de Spring Security con los dos roles | Hernán | H1 |
+| Configuración de Spring Security con los dos roles | Hernán (desde el Sprint 5, Andrés) | H1 |
 | Servicio de bitácora, solo inserción | Andrés | H1 |
 | Datos sintéticos sembrados | Andrés | H1 |
-| Catálogo de `data-testid` | Andrés | H1 |
+| Catálogo de `data-testid` | Andrés (desde el Sprint 5, Hernán) | H1 |
 
 *Propuesta de paquetes, para confirmar en H0.* Separar por área reduce los conflictos. Los nombres
 van en inglés, según la convención del repo:
@@ -275,22 +265,23 @@ dejarlas registradas:
 
 | Autor | Revisor | Además, si aplica |
 |---|---|---|
-| María | Andrés (testids y comportamiento) | Tiphany, si cambia textos o pantallas |
-| Justine | Hernán | — |
-| Hernán | Justine | El guardián de acceso siempre |
-| Andrés | María | — |
+| Justine | Hernán (testids y comportamiento) | María, si cambia textos o pantallas |
+| Andrés | Justine | El guardián de acceso siempre |
+| Hernán | Andrés | — |
 
-**Siempre pasan por Hernán** los PR que tocan seguridad, login o roles, permisos, canje, consulta
-profesional, documentos, bitácora o migraciones. Si el autor es Hernán, los revisa Justine y el
+Desde el Sprint 5 María no programa, así que no aparece como autora.
+
+**Siempre pasan por Andrés** los PR que tocan seguridad, login o roles, permisos, canje, consulta
+profesional, documentos, bitácora o migraciones. Si el autor es Andrés, los revisa Justine y el
 guardián debe dar `APTO`.
-**Siempre pasan por Tiphany** los cambios en `CRITERIOS.md`, `CAMBIOS.md` o textos de `UI.md`.
+**Siempre pasan por María** los cambios en `CRITERIOS.md`, `CAMBIOS.md` o textos de `UI.md`.
 
 ### Definición de Hecho
 - [ ] La verificación del hito en `PLAN.md` pasa.
 - [ ] Todos los criterios de sus HU en `CRITERIOS.md` pasan (agente `verificador-criterios`).
 - [ ] Cada CP del PB tiene su prueba automática, y pasa.
 - [ ] Los textos salen tal cual de `UI.md` y todo lo interactivo lleva `data-testid`.
-- [ ] Si toca acceso: el guardián da `APTO` y Hernán aprueba.
+- [ ] Si toca acceso: el guardián da `APTO` y Andrés aprueba.
 - [ ] Sin secretos ni datos reales. Si hay archivos privados nuevos, están marcados `export-ignore`.
 - [ ] Revisado por otra persona y ya en `main`.
 - [ ] `BACKLOG.md`, `PROGRESS.md` (si cierra hito) y el registro del sprint actualizados.
@@ -303,18 +294,18 @@ Calendario semanal *(propuesta; ajustar a los horarios del grupo)*:
 
 | Cuándo | Qué | Quién | Duración | Evidencia, en `docs/sprints/SPRINT-N.md` |
 |---|---|---|---|---|
-| Lunes | **Planning** con Planning Poker | Todos; facilita María; prioriza Tiphany | 60 min máx. | Captura del Poker y compromiso con puntos |
-| Mar–jue | **Daily asíncrono** en el chat del grupo antes de las 10 p. m.: *qué hice · qué haré · qué me bloquea* | Todos; María lo junta | 2 min c/u | Resumen semanal de bloqueos |
+| Lunes | **Planning** con Planning Poker | Todos; facilita Tiphany; prioriza María | 60 min máx. | Captura del Poker y compromiso con puntos |
+| Mar–jue | **Daily asíncrono** en el chat del grupo antes de las 10 p. m.: *qué hice · qué haré · qué me bloquea* | Todos; Tiphany lo junta | 2 min c/u | Resumen semanal de bloqueos |
 | Jueves noche | **Corte de código:** lo que no tenga PR aprobado no entra al sprint | Todos | — | — |
-| Viernes | **Review:** demo del recorrido de aceptación que ya funcione | Todos; valida Tiphany | 30 min | Video o capturas del recorrido |
-| Viernes | **Retrospectiva** | Todos; facilita María | 30 min | Qué hicimos · qué nos costó · acciones con responsable |
-| Viernes | `/cerrar-sprint` y armado del docx | María + Tiphany; cada dueño su sección (§2) | — | El docx del sprint en `docs/entregas/sprint-N/documento/` |
+| Viernes | **Review:** demo del recorrido de aceptación que ya funcione | Todos; valida María | 30 min | Video o capturas del recorrido |
+| Viernes | **Retrospectiva** | Todos; facilita Tiphany | 30 min | Qué hicimos · qué nos costó · acciones con responsable |
+| Viernes | `/cerrar-sprint` y armado del docx | Tiphany + María; cada dueño su sección (§2) | — | El docx del sprint en `docs/entregas/sprint-N/documento/` |
 
 **Evidencias que pide la rúbrica, por criterio** (detalle en `HERRAMIENTAS.md` §4):
-- **Calidad:** Andrés, con la suite y los reportes.
-- **Seguridad:** Hernán, con ZAP y la matriz del §8.
-- **Agilidad y DevOps:** María con el tablero, el Poker y la velocidad; Hernán con el pipeline.
-- **Gestión:** Tiphany, con requisitos, cambios y riesgos.
+- **Calidad:** Hernán, con la suite y los reportes; Justine, con las pruebas de servicios.
+- **Seguridad:** Andrés, con ZAP y la matriz del §8.
+- **Agilidad y DevOps:** Tiphany con el tablero, el Poker y la velocidad; Andrés con el pipeline.
+- **Gestión:** María, con requisitos, cambios y riesgos.
 
 ---
 
@@ -328,29 +319,29 @@ Calendario semanal *(propuesta; ajustar a los horarios del grupo)*:
 | RS-02 | El paciente accede solo a su cartilla | Justine + María | H2 | CP-02: registro ajeno → 404 |
 | RS-03 | Tener cuenta profesional no da acceso a nada | Hernán | H1, H4 | CP-03 |
 | RS-04 | El permiso se valida en el servidor antes de entregar datos | Hernán + Justine | H4 | CP-09 sobre el HTML crudo |
-| RS-05 | Ocultar en la interfaz no es control de acceso | Todos; verifica Hernán | H4 | `curl` + `grep` del HTML servido; guardián |
+| RS-05 | Ocultar en la interfaz no es control de acceso | Todos; verifica Andrés | H4 | `curl` + `grep` del HTML servido; guardián |
 | RS-06 | Vigencia y revocación con efecto inmediato | Justine (vigencia), Hernán (revocar) | H3 | CP-11; verificación de H3 |
 | RS-07 | Bitácora de solo inserción | Andrés | H1 (servicio), H5 (vista) | CP-12; `rg` sin update/delete; sin rutas de escritura |
-| RS-08 | La ficha de emergencia expone solo lo definido | María (deseable) | H9 | CP-13 |
-| RS-09 | Emergencia con motivo y notificación | Hernán (deseable) | H9 | CP-14 |
-| RS-10 | HTTPS/TLS donde el despliegue lo permita | Hernán | H10 | Se declara: el ambiente local es HTTP |
+| RS-08 | La ficha de emergencia expone solo lo definido | Justine (deseable) | H9 | CP-13 |
+| RS-09 | Emergencia con motivo y notificación | Andrés (deseable) | H9 | CP-14 |
+| RS-10 | HTTPS/TLS donde el despliegue lo permita | Andrés | H10 | Se declara: el ambiente local es HTTP |
 | RS-11 | Contraseñas con BCrypt | Justine | H1, H1b | Prueba de servicio: la clave guardada empieza con `$2`; también la del registro (CP-18) |
 | RS-12 | Validación de entrada en todas las rutas | Cada dueño en sus formularios | Todos | Bean Validation, consultas parametrizadas, ZAP |
 | RS-13 | Documentos sin dirección adivinable | María (visor) + Justine (almacén) | H2 | CP-15 |
-| RS-14 | Sin rutas de búsqueda ni listado de pacientes | Todos; verifica Hernán | Todos | Guardián en cada PR; `rg` sobre las rutas. El registro no confirma qué cédulas existen (CP-18) |
+| RS-14 | Sin rutas de búsqueda ni listado de pacientes | Todos; verifica Andrés | Todos | Guardián en cada PR; `rg` sobre las rutas. El registro no confirma qué cédulas existen (CP-18) |
 | RS-15 | Solo datos sintéticos | Andrés | H1 | Revisión del conjunto de datos |
 
 ### Lo que nadie desactiva
 Spring Security trae de fábrica varias protecciones: el token CSRF en los formularios, las
 cabeceras de seguridad, la cookie de sesión `HttpOnly` y la renovación de sesión al iniciar sesión.
-**No se apagan para "hacer que funcione".** Si algo choca con ellas, se consulta con Hernán.
+**No se apagan para "hacer que funcione".** Si algo choca con ellas, se consulta con Andrés.
 Qué hacer con los hallazgos de ZAP sobre cabeceras (por ejemplo, CSP) se decide en H10.
 
 ### Tres niveles de revisión
 1. **Mientras se escribe:** el dueño aplica los RS de su parte.
 2. **Antes del PR:** `/cerrar-hito` lanza `guardian-acceso` sobre el diff. Un hallazgo `BLOQUEA`
    impide abrir el PR.
-3. **En el PR:** Hernán revisa todo lo que toca acceso. Desde H4, ZAP manual sobre los cinco puntos
+3. **En el PR:** Andrés revisa todo lo que toca acceso. Desde H4, ZAP manual sobre los cinco puntos
    de la sección 3.5.2 del docx.
 
 ### Secretos y datos
@@ -360,10 +351,10 @@ Qué hacer con los hallazgos de ZAP sobre cabeceras (por ejemplo, CSP) se decide
 - Solo datos sintéticos. Ningún documento real, tampoco "solo para probar".
 
 ### Si pasa algo
-- **Se subió una clave:** avisar a Hernán en el momento y **rotarla**, es decir, dar de baja la
+- **Se subió una clave:** avisar a Andrés en el momento y **rotarla**, es decir, dar de baja la
   clave y crear otra. Borrarla del repo no alcanza: ya quedó en el historial y en los clones.
-- **Apareció un dato real:** se borra, se avisa a Hernán y a Tiphany, y se revisa cómo llegó.
-- **Se encontró una vulnerabilidad:** issue privado con la etiqueta `seguridad`, asignado a Hernán.
+- **Apareció un dato real:** se borra, se avisa a Andrés y a Tiphany, y se revisa cómo llegó.
+- **Se encontró una vulnerabilidad:** issue privado con la etiqueta `seguridad`, asignado a Andrés.
   No se discute en público.
 
 ---
@@ -377,8 +368,8 @@ Qué hacer con los hallazgos de ZAP sobre cabeceras (por ejemplo, CSP) se decide
 | `docs/DECISIONES.md` y `CAMBIOS.md` | Si dos PR usan el mismo número, quien hace merge segundo renumera el suyo |
 | `docs/BACKLOG.md` | Cada quien cambia solo el estado de sus PB |
 | Migraciones de Flyway | Número asignado por Justine; una migración ya en `main` **nunca** se edita, se crea otra. La base local se puede rehacer (`flyway:clean` + `migrate`, solo en `dev`) |
-| Layout, CSS y fragmentos | Los cambia María, o se le pide un PR a ella |
-| Configuración de seguridad | La cambia Hernán, o pasa por su revisión |
+| Layout, CSS y fragmentos | Los cambia Justine, o se le pide un PR a ella |
+| Configuración de seguridad | La cambia Andrés, o pasa por su revisión |
 | `.claude/` (skills, agentes, permisos) | Cambios por PR revisado por Hernán, porque afectan a los cinco |
 
 ---
@@ -447,10 +438,10 @@ Complementan los riesgos del producto del docx (3.9).
 | Riesgo | Mitigación | Responsable |
 |---|---|---|
 | H0 se retrasa y bloquea a los cinco | Sesión en pareja el primer día; mientras tanto, Justine escribe el SQL, Andrés los datos y Tiphany los issues, porque nada de eso depende de Maven | María + Hernán |
-| Solo una máquina tiene el ambiente listo | Todos instalan según `HERRAMIENTAS.md` antes de la Planning; María lo pregunta en el primer daily | Cada uno |
-| Hernán es cuello de botella de revisión | Revisión en menos de 24 h; si no puede, revisa Justine y el guardián debe dar `APTO` | Hernán |
-| La facilitación se posterga por el desarrollo | Ceremonias con duración fija; Tiphany apoya el docx | María + Tiphany |
-| Conflictos de merge en migraciones o layout | Dueños únicos (§9) y ramas cortas | Justine, María |
+| Solo una máquina tiene el ambiente listo | Todos instalan según `HERRAMIENTAS.md` antes de la Planning; Tiphany lo pregunta en el primer daily | Cada uno |
+| Andrés es cuello de botella de revisión | Revisión en menos de 24 h; si no puede, revisa Justine y el guardián debe dar `APTO` | Andrés |
+| Las decisiones de Product Owner se postergan | Tiempo fijo en la Planning para cerrar pendientes; Tiphany les da seguimiento en el daily | María + Tiphany |
+| Conflictos de merge en migraciones o layout | Dueños únicos (§9) y ramas cortas | Justine |
 | Nadie entiende el código de otro en la defensa | Revisión cruzada real; cada revisor puede explicar lo que aprobó | Todos |
 | La velocidad real es menor que la planificada | Orden de recorte del docx (PB-18, PB-17, PB-19) y recalibración al cierre del Sprint 2 | María + Tiphany |
 

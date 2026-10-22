@@ -149,6 +149,31 @@ telefono(s, '06-consulta.jpg', 9.35, 0.75, h=6.0)
 notas(s, 'Presentamos el Sprint 4. Es el sprint de la regla que sostiene todo el producto: tener cuenta de profesional '
          'no da acceso a nada si la paciente no lo abre. Todo sale de la aplicación corriendo, con datos inventados.')
 
+# Sprint anterior ----------------------------------------------------
+s = nueva()
+titulo(s, 'Dónde quedó el Sprint 3')
+for i, (num, etq, sub) in enumerate([('5 de 5', 'ítems del backlog', 'todos integrados en la rama principal'),
+                                      ('26', 'puntos de historia', 'en el Sprint 2 fueron 21'),
+                                      ('130', 'pruebas automáticas', 'todas en verde')]):
+    x = 0.6 + i * 4.1
+    tarjeta(s, x, 1.55, 3.8, 1.85)
+    texto(s, x + 0.35, 1.75, 3.2, 0.9, num, size=48, font=SERIF, color=PETROLEO)
+    texto(s, x + 0.35, 2.65, 3.2, 0.7, [[(etq, {'bold': True, 'size': 16})], [(sub, {'size': 13, 'color': GRIS})]], espacio=0)
+for i, (cab, items) in enumerate([
+        ('Qué entregamos', ['La paciente crea su cuenta (PB-20).',
+                            'Ve su cartilla ordenada y abre el documento original (PB-07 y PB-06).',
+                            'Agrega registros con foto, galería o PDF (PB-05).']),
+        ('Qué nos dejó para este sprint', ['Compartir y canjear en el mismo sprint, para mostrar el recorrido completo.',
+                                           'Decidir P-16: cómo se entera el profesional de una revocación.',
+                                           'Empezar Selenium para no acumular más casos de prueba.'])]):
+    x = 0.6 + i * 6.15
+    tarjeta(s, x, 3.75, 5.95, 3.1)
+    texto(s, x + 0.4, 3.95, 5.2, 0.5, cab, size=20, font=SERIF, color=PETROLEO)
+    texto(s, x + 0.4, 4.6, 5.2, 2.2, items, size=15, espacio=10)
+notas(s, 'Antes de empezar, dónde quedamos. En el Sprint 3 entregamos los cinco ítems: la paciente crea su cuenta, ve '
+         'su cartilla, abre el papel original y agrega registros. De ahí sale este sprint: compartir y canjear juntos, '
+         'para que el recorrido entre la paciente y el profesional se pueda mostrar completo.')
+
 # Daily Scrum --------------------------------------------------------
 s = nueva()
 titulo(s, 'Daily Scrum')
@@ -166,9 +191,29 @@ for i, (cab, items) in enumerate([
     tarjeta(s, x, 1.6, 3.85, 3.4)
     texto(s, x + 0.35, 1.85, 3.2, 0.6, cab, size=20, font=SERIF, color=PETROLEO)
     texto(s, x + 0.35, 2.6, 3.2, 2.3, items, size=16, espacio=14)
-notas(s, 'Propuesta: lo dice María (Scrum Master), en un minuto. Hicimos los permisos y el canje. Haremos la bitácora, '
+notas(s, 'Propuesta: lo dice Tiphany (Scrum Master), en un minuto. Hicimos los permisos y el canje. Haremos la bitácora, '
          'el pipeline y Selenium. El problema que más nos frena es que Selenium no ha empezado y que el pipeline depende '
          'de conectar GitHub con GitLab.')
+
+# Historias de usuario del sprint ------------------------------------
+s = nueva()
+titulo(s, 'Historias de usuario del Sprint 4')
+cuadro(s, 0.6, 1.5, [1.9, 6.3, 0.9, 0.7, 2.3], [
+    ['Historia', 'Enunciado', 'Ítem', 'Pts', 'Estado'],
+    ['HU-07 · Autorizar', 'Como paciente, quiero autorizar por categorías y por un tiempo limitado, para no tener que '
+     'entregar toda mi cartilla.', 'PB-09', '8', 'Hecha (falta Selenium)'],
+    ['HU-09 · Revocar', 'Como paciente, quiero revocar un permiso activo, para cortar un acceso que ya no quiero '
+     'mantener.', 'PB-11', '5', 'Hecha (falta Selenium)'],
+    ['HU-08 · Canjear y consultar', 'Como profesional de salud, quiero canjear una autorización después de entrar con '
+     'mi cuenta, para consultar solo lo que el paciente decidió mostrarme.', 'PB-10', '8', 'Hecha (falta Selenium)'],
+    ['RF-15 · Pedir más alcance', 'Permitir al profesional solicitar la ampliación del alcance (criterio 5 de HU-08).',
+     'PB-19', '3', 'Hecho (falta Selenium)'],
+], size=12, alto=0.85, derecha=(3,))
+texto(s, 0.6, 5.6, 12.1, 0.6, 'PB-19 no es una historia propia: cumple el requisito RF-15. La prueba de Selenium de las '
+      'cuatro llega con PB-15 en el Sprint 5.', size=13, color=GRIS)
+notas(s, 'Propuesta: lo dice María (Product Owner). Estas son las historias del sprint, con el enunciado tal como está en '
+         'el backlog: compartir, revocar y canjear, más el pedido de ampliación. Las cuatro quedaron hechas; les falta '
+         'su prueba de navegador.')
 
 # Historias corregidas -----------------------------------------------
 CAB_HU = ['Historia: rol, necesidad y beneficio', 'Corrección y validación', 'Seguridad y trazabilidad',
@@ -214,7 +259,7 @@ for parte, filas_hu in enumerate([
                                         ('¿quién alimenta un diario personal? La paciente.', {'italic': True})]],
               size=15, color=PETROLEO)
     cuadro(s, 0.6, 1.7, ANCHOS_HU, [CAB_HU] + filas_hu, size=11, alto=1.2)
-    notas(s, 'Propuesta: lo dice Tiphany (Product Owner). Cada historia dice quién la usa, qué necesita y para qué; '
+    notas(s, 'Propuesta: lo dice María (Product Owner). Cada historia dice quién la usa, qué necesita y para qué; '
              'su criterio quedó medible, con su regla de seguridad, lo que deja anotado y el caso de prueba que la '
              'comprueba. Y cada una responde a la pregunta del cliente: la cartilla la alimenta y la controla la paciente.')
 
@@ -260,7 +305,7 @@ cuadro(s, 0.6, 1.45, [2.6, 1.0, 8.5], [
     ['ISO 25010 · Rendimiento', 'Sí', 'Al revocar, la consulta tiene que vaciarse en segundos'],
     ['ISO 25010 · Compatibilidad', 'En parte', 'Navegadores de teléfono; no interopera con instituciones, por diseño'],
 ], size=12, alto=0.4)
-notas(s, 'Propuesta: lo dice Andrés (calidad). Para AXON pesan Seguridad, Adecuación funcional y Confiabilidad, porque '
+notas(s, 'Propuesta: lo dice Hernán (QA). Para AXON pesan Seguridad, Adecuación funcional y Confiabilidad, porque '
          'un fallo de acceso deja ver la cartilla de otra persona. Puntos de función no lo usamos porque ya estimamos en '
          'puntos de historia.')
 
@@ -297,7 +342,7 @@ for parte, filas_qa in enumerate([
     s = nueva()
     titulo(s, 'Indicadores aplicados al Sprint 4 (%d de 2)' % (parte + 1))
     cuadro(s, 0.6, 1.45, ANCHOS_QA, [CAB_QA] + filas_qa, size=11, alto=0.88)
-    notas(s, 'Propuesta: lo dice Andrés. Lo que dice «previsto» es la herramienta del curso que vamos a usar para medirlo '
+    notas(s, 'Propuesta: lo dice Hernán. Lo que dice «previsto» es la herramienta del curso que vamos a usar para medirlo '
              'mejor; el resultado de hoy sale de lo que ya tenemos.')
 
 # Impacto de la triple restricción -----------------------------------
@@ -337,17 +382,41 @@ texto(s, 9.0, 1.6, 3.7, 5.0, [
     size=14, espacio=4)
 notas(s, 'Propuesta: lo dice Hernán. Todo sale de la aplicación corriendo contra PostgreSQL, con datos inventados.')
 
+# Siguiente sprint ---------------------------------------------------
+s = nueva()
+titulo(s, 'Sprint 5: lo que haremos')
+texto(s, 0.6, 1.55, 7.6, 1.4,
+      'La paciente ve en Actividad quién entró a su cartilla, qué vio y qué se le negó, y el pipeline corre las pruebas '
+      'de cada cambio, Selenium incluido.', size=19, font=SERIF, color=PETROLEO)
+for i, (pb, t, quien, pts) in enumerate([('PB-12', 'Bitácora de actividad (H5)', 'Andrés', '5'),
+                                         ('PB-14', 'Pipeline de compilación y pruebas en GitLab CI (H6)', 'Andrés', '5'),
+                                         ('PB-15', 'Suite de pruebas con Selenium (H6)', 'Hernán', '8')]):
+    y = 3.35 + i * 0.85
+    tarjeta(s, 0.6, y, 7.6, 0.68)
+    texto(s, 0.85, y + 0.17, 1.2, 0.4, pb, size=15, bold=True, color=PETROLEO)
+    texto(s, 2.05, y + 0.17, 4.5, 0.4, t, size=15)
+    texto(s, 6.0, y + 0.17, 2.0, 0.4, quien + ' · ' + pts + ' pts', size=15, color=GRIS, align=PP_ALIGN.RIGHT)
+texto(s, 0.6, 6.05, 7.6, 0.5, '18 puntos, según la velocidad de 21, 26 y 24.', size=14, color=GRIS)
+tarjeta(s, 8.8, 1.55, 3.95, 5.0, fondo=MENTA)
+texto(s, 9.15, 1.8, 3.3, 0.5, 'Además', size=20, font=SERIF, color=PETROLEO)
+texto(s, 9.15, 2.45, 3.3, 3.9, ['Anotar en cada PR quién lo revisó, antes del merge.',
+                                'Cerrar P-07, P-18, P-19, P-20 y P-21 con el Product Owner.',
+                                'Probar en un teléfono real cada pantalla nueva.',
+                                'Guardar la evidencia de la revisión y la retro el mismo día.'], size=15, espacio=12)
+notas(s, 'Propuesta: lo dice Tiphany (Scrum Master). El Sprint 5 cierra la fase 1: la bitácora que la paciente puede '
+         'leer, y el pipeline que corre todas las pruebas, Selenium incluido, en cada cambio.')
+
 # Factura ------------------------------------------------------------
 s = nueva()
 titulo(s, 'Factura del Sprint 4 · N.º 005')
 cuadro(s, 0.6, 1.45, [2.3, 2.6, 1.0, 1.4], [
     ['Integrante', 'Rol', 'Horas', 'Importe'],
-    ['Tiphany Díaz', 'Product Owner', '17.0', '₦2,040'],
-    ['María Ferrer', 'Scrum Master y Developer', '18.0', '₦1,980'],
+    ['Tiphany Díaz', 'Scrum Master', '17.0', '₦1,870'],
+    ['María Ferrer', 'Product Owner', '18.0', '₦2,160'],
     ['Justine Hernández', 'Developer', '23.5', '₦2,350'],
     ['Andrés Mendoza', 'Developer', '19.0', '₦1,900'],
-    ['Hernán Solano', 'Developer', '31.0', '₦3,100'],
-    ['Total', '', '108.5', '₦11,370'],
+    ['Hernán Solano', 'Developer (QA)', '31.0', '₦3,100'],
+    ['Total', '', '108.5', '₦11,380'],
 ], size=13, alto=0.5, derecha=(2, 3))
 texto(s, 8.3, 1.45, 4.4, 5.5, [
     [('Qué se cobra', {'bold': True, 'color': PETROLEO})],
@@ -355,10 +424,10 @@ texto(s, 8.3, 1.45, 4.4, 5.5, [
     'Historias corregidas.',
     'Triple restricción e indicadores de calidad aplicados.',
     'Evidencias: 216 pruebas en verde, capturas de la app y el repositorio.',
-    [('Valor del sprint: ₦11,370.', {'bold': True})]], size=14, espacio=8)
+    [('Valor del sprint: ₦11,380.', {'bold': True})]], size=14, espacio=8)
 texto(s, 0.6, 5.3, 7.3, 1.5, 'Horas estimadas al cierre del sprint, a la tarifa de cada rol (₦1 = $1). No hubo otros '
       'gastos: todo lo que usamos es gratis o con licencia de estudiante.', size=13, color=GRIS)
-notas(s, 'Propuesta: lo dice Justine. La factura 005 cobra ₦11,370 por 108.5 horas, a la tarifa de cada rol.')
+notas(s, 'Propuesta: lo dice Justine. La factura 005 cobra ₦11,380 por 108.5 horas, a la tarifa de cada rol.')
 
 # Cierre -------------------------------------------------------------
 s = nueva(OSCURO)
