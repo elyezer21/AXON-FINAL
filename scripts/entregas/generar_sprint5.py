@@ -395,7 +395,7 @@ s5 += [H2('3.3 Incremento entregado'),
 s5 += [H2('3.4 Historias corregidas y MVP'),
        P('Después de la primera revisión, cada historia del MVP quedó con su regla de negocio, su validación en el '
          'servidor, la métrica que la comprueba y el riesgo que cubre. Todas responden a la pregunta del cliente: '
-         '¿quién alimenta un diario personal? La paciente.'),
+         '¿quién alimenta un diario personal? Su dueño. En AXON, la dueña de la cartilla es la paciente.'),
        H2('3.4.1 Historias corregidas'),
        tabla(['Historia', 'Criterio y regla de negocio', 'Validación', 'Métrica (QA)', 'Riesgo y cómo se cubre'],
              [['HU-01 · Como paciente, quiero que solo yo abra mi cartilla, para que no quede expuesta',
@@ -406,6 +406,10 @@ s5 += [H2('3.4 Historias corregidas y MVP'),
                'Clave de 8 o más, distinta de la cédula; crear la cuenta no abre sesión',
                'El error nombra cada dato que falta; cédula repetida, mensaje neutro', 'CP-17 y CP-18',
                'Cuentas en masa desde un origen: límite pendiente (P-15)'],
+              ['HU-03 · Como paciente, quiero guardar un registro con su papel, para tener mi cartilla al día',
+               'Foto o PDF, con categoría, fecha e institución; con documento o sin él, y se marca cuál',
+               'Sin categoría o sin fecha no se guarda, y se nombra el dato que falta', 'CP-04, ahora en el navegador',
+               'Archivos que no son documentos: solo imagen o PDF, con tope de tamaño (P-18)'],
               ['HU-04 y HU-11 · Como paciente, quiero mi cartilla ordenada y saber qué tiene su papel',
                'Por categoría y fecha; lo que dijo la paciente se marca distinto de lo que tiene documento',
                'Documento ajeno, inexistente o borrado: la misma respuesta', 'CP-05, CP-06 y CP-15',
@@ -431,7 +435,7 @@ s5 += [H2('3.4 Historias corregidas y MVP'),
              [2200, 2000, 1800, 1560, 1800]),
        vacio(),
        H2('3.4.2 MVP y su evolución'),
-       P([('MVP: ', True), ('la cartilla que la paciente alimenta y controla. Guarda sus papeles con su procedencia '
+       P([('MVP: ', True), ('la cartilla que alimenta y controla su dueña, la paciente. Guarda sus papeles con su procedencia '
                            '(HU-13, HU-01, HU-03, HU-04, HU-11), comparte por categoría y por tiempo con un médico que no '
                            'puede buscar a nadie (HU-07, HU-02, HU-08), corta el acceso cuando quiere y ve quién entró '
                            '(HU-09, HU-10). Es funcional, se mide con quince casos de prueba automatizados y se demuestra '
@@ -439,9 +443,9 @@ s5 += [H2('3.4 Historias corregidas y MVP'),
        tabla(['Decisión', 'Qué', 'Cómo responde a la pregunta'],
              [['MVP inicial (Sprint 3)', 'Cuenta propia, cartilla ordenada con el documento original y agregar registros con una foto. Compartir era solo diseño', 'Ella ya podía alimentar su cartilla, pero no controlar quién la veía'],
               ['Se agregó', 'Compartir, canje y revocación; la consulta que se vacía sola (CR-15); Actividad; las pruebas Selenium y el pipeline', 'Ella decide quién ve qué, lo corta cuando quiere y ve quién usó lo que alimentó'],
-              ['Se eliminó', 'La credencial firmada, entrar con huella y depender de Google Fonts', 'No hacen falta para alimentar ni controlar la cartilla'],
-              ['Se postergó', 'Ficha de emergencia (H9), corregir y eliminar (H8) y ampliar con el mismo código (P-21)', 'Primero lo que ella usa todos los días; emergencia espera dos decisiones (P-01, P-02)'],
-              ['Se priorizó', 'Control de acceso y trazabilidad: todo se valida en el servidor y queda anotado', 'Si ella alimenta la cartilla, solo ella decide quién la ve']],
+              ['Se eliminó', 'Entrar con huella y cambiar de sesión, que venían en el diseño', 'No hacen falta para alimentar ni controlar la cartilla'],
+              ['Se postergó', 'Corregir y eliminar registros (H8) y la ficha de emergencia (H9), al Sprint 6; ampliar un permiso con el mismo código (P-21)', 'Primero lo que ella usa todos los días; abrir la ficha en una emergencia espera decidir cómo el médico identifica a la paciente y cómo se le avisa (P-01, P-02)'],
+              ['Se priorizó', 'Control de acceso y trazabilidad: todo se valida en el servidor y queda anotado', 'Es su cartilla: solo ella decide quién la ve']],
              [1700, 4060, 3600]),
        vacio()]
 
@@ -473,9 +477,9 @@ s5 += [H2('3.5 Triple restricción'),
              [['LOC / ELOC', 'Líneas agregadas en el sprint y líneas efectivas', 'git diff y un script de conteo',
                '+370 de producto y +1,368 de pruebas; 5,029 efectivas (2,130 de producto)', 'Sprint de calidad: 3.7 líneas de prueba por línea nueva'],
               ['Número de defectos', 'Hallazgos de la revisión de acceso, del verificador y del uso', 'Revisión del PR y verificador de criterios',
-               '6 hallados y 6 corregidos; 5 abiertos de severidad baja', 'Ningún defecto alto abierto'],
+               '2 hallados y 2 corregidos (el botón de compartir en PC y el error 500 sin propósito); siguen 5 abiertos de severidad baja', 'Ningún defecto alto abierto'],
               ['Edad de defectos', 'Días entre que se detecta y se cierra', 'Registro del sprint',
-               'Corregidos: el mismo día. Abiertos: de 9 a 16 días', 'Lo que bloquea se cierra antes de integrar'],
+               'Corregidos: los 2 venían del Sprint 4 y se cerraron en este. Abiertos: de 9 a 16 días', 'Se escaparon por revisar solo en teléfono; ahora se revisa en los dos tamaños'],
               ['Adecuación funcional', 'Ítems con sus criterios y casos automatizados', 'JUnit 5, MockMvc y Selenium 4',
                '3 de 3 ítems; 15 de 18 casos (eran 4)', 'Faltan CP-07, 13 y 14, de la fase 2'],
               ['Seguridad', 'Altos abiertos, rutas que listan pacientes y datos ajenos en el HTML', 'Revisión de acceso y CP-09; OWASP ZAP en el Sprint 6',
@@ -500,7 +504,7 @@ s5 += [H2('3.6 Presupuesto'),
              [['Costo por hora', '₦10 para todos', 'Consultoría por rol: Product Owner ₦120, Scrum Master ₦110, developer ₦100'],
               ['Horas facturadas', '339.5 (sprints 0 a 3)', '552.5 (sprints 0 a 5)'],
               ['Costo facturado', '₦3,395', '₦58,425, una media de ₦105.7 por hora'],
-              ['Costo del MVP', 'Unos ₦9,000 (900 horas a ₦10)', 'Unos ₦91,400 proyectados, de ₦95,000 de la fase 1'],
+              ['Costo de la fase 1 (sprints 0 a 8)', 'Unos ₦9,000 (900 horas a ₦10)', 'Unos ₦91,400 proyectados, de ₦95,000'],
               ['Reparto', '₦1,000,000 sin repartir', 'Fase 1 ₦95,000; fase 2, preparación para producción, ₦425,000; fase 3, piloto, ₦380,000; reserva ₦100,000'],
               ['Consumido', '0.3 %', '5.8 % del total y 61.5 % de la fase 1']],
              [2000, 2700, 4660]),
@@ -527,7 +531,7 @@ s5 += [H2('3.6 Presupuesto'),
            'el MVP que se presenta en la segunda revisión cuesta unos ₦69,400. La fase 1 completa, hasta el Sprint 8, queda '
            'en unos ₦91,400: 3.8 % por debajo de lo presupuestado.', False)]),
        P([('Ajustes por los cambios del Review: ', True),
-          ('cobrar a tarifa de consultoría llevó el costo del MVP de unos ₦9,000 a unos ₦91,400. La suite de Selenium y el '
+          ('cobrar a tarifa de consultoría llevó el costo de la fase 1 de unos ₦9,000 a unos ₦91,400. La suite de Selenium y el '
            'pipeline (13 puntos) suman unos ₦7,000, el 12 % de lo ejecutado, y el registro de cuenta (CR-14) sumó 5 '
            'puntos, unos ₦2,700.', False)])]
 
