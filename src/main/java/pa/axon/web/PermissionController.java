@@ -69,7 +69,8 @@ public class PermissionController {
         if (duracion.isEmpty()) {
             problemas.add("Por cuánto tiempo: 15 min, 2 horas o 24 horas.");
         }
-        boolean propositoValido = PermissionService.PROPOSITOS.contains(proposito);
+        // List.of no acepta preguntar por null: sin propósito, contains lanzaría NullPointerException y daría 500.
+        boolean propositoValido = proposito != null && PermissionService.PROPOSITOS.contains(proposito);
         if (!propositoValido) {
             problemas.add("Para qué: elige una de las opciones de la lista.");
         }

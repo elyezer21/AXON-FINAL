@@ -555,7 +555,8 @@ a.record:hover { background: var(--surface-soft); color: var(--ink); }
 .error-card p { font-size: 15.5px; line-height: 1.5; color: oklch(0.42 0.025 220); text-wrap: pretty; }
 
 /* ---------- Compartir, el código y permisos (pantallas 09 a 11, H3) ---------- */
-.share { display: flex; flex-wrap: wrap; gap: clamp(18px, 3vw, 32px); align-items: flex-start; }
+/* El formulario lleva su propio nombre: con `.share` le daba su separación y alineación al botón Compartir del menú (`nav-link share`). */
+.share-form { display: flex; flex-wrap: wrap; gap: clamp(18px, 3vw, 32px); align-items: flex-start; }
 .share-main { flex: 999 1 420px; display: flex; flex-direction: column; gap: 22px; min-width: 0; }
 .share-cats { margin: 0; padding: 6px; display: flex; flex-direction: column; min-width: 0; }
 .share-cat {

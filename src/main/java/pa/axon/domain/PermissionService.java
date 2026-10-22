@@ -147,7 +147,7 @@ public class PermissionService {
         if (nuevo.alcance() == null || nuevo.alcance().isEmpty()) {
             throw new IllegalArgumentException("Un permiso necesita al menos una categoría");
         }
-        if (nuevo.vigencia() == null || !PROPOSITOS.contains(nuevo.proposito())) {
+        if (nuevo.vigencia() == null || nuevo.proposito() == null || !PROPOSITOS.contains(nuevo.proposito())) {
             throw new IllegalArgumentException("Vigencia o propósito fuera de la lista");
         }
         Instant now = clock.instant();
