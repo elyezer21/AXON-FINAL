@@ -143,7 +143,7 @@ un único método `registrar(...)`.
 **Desde el Sprint 5:**
 - **PB-12 · bitácora (H5).** La pantalla de Actividad (13) sobre el servicio que ya existe.
 - **PB-14 · repo y pipeline (H6).** `.gitlab-ci.yml` con `build → test → deploy-test → e2e →
-  security`. Define con el equipo cómo llega el código a GitLab CI (P-11).
+  security`. El código llega a GitLab CI con el espejo de DEC-36 (resolvió P-11).
 - **PB-16 · ZAP (H10).** Exploración manual sobre los cinco puntos de la sección 3.5.2 del docx y
   baseline en el pipeline al final.
 - **PB-18 · apertura de emergencia (H9, deseable).** Motivo y notificación (RS-09).

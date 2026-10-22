@@ -133,10 +133,16 @@ winget install Gitleaks.Gitleaks
 winget install Bitwarden.Bitwarden
 ```
 
-- **GitLab CI (P-11):**
-  - se crea el proyecto en GitLab.com, privado;
-  - una GitHub Action empuja `main` y las ramas a GitLab con un token guardado como *secret*;
-  - allí corre `.gitlab-ci.yml` con las etapas `build`, `test`, `deploy-test`, `e2e` y `security`;
+- **GitLab CI (DEC-36):**
+  - se crea el proyecto en GitLab.com, **privado** y vacío, y en *Settings → CI/CD → General pipelines* se
+    desmarca *Public pipelines*: el espejo lleva todo el repo privado y los artefactos traen el log de la app
+    y capturas (guardián, H6);
+  - en GitLab, *Settings → Access tokens*: un token de proyecto con rol Developer, alcance
+    `write_repository` y fecha de vencimiento;
+  - en GitHub (`axon-team`), *Settings → Secrets and variables → Actions*: el secreto `GITLAB_TOKEN` con
+    ese token y la variable `GITLAB_PROYECTO` con la ruta del proyecto (`grupo-axon/axon`);
+  - desde ahí, `.github/workflows/espejo-gitlab.yml` empuja cada rama a GitLab, y allí corre
+    `.gitlab-ci.yml` con las etapas `build`, `test`, `deploy-test` y `e2e` (`security` llega con H10);
   - GitLab.com pide validar la cuenta (teléfono o tarjeta) para usar sus runners compartidos. La
     alternativa es registrar un runner propio.
 - **OWASP ZAP:**

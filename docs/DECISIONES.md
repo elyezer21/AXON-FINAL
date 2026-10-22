@@ -14,23 +14,22 @@ caso de prueba ya entregado, además va un CR en `CAMBIOS.md`.
 
 ## Pendientes
 
-Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
+Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC. «Quién decide» sigue los roles del
+equipo desde el 20 de octubre (PR #22): María es la PO y Justine lleva la interfaz y el backend.
 
 | ID | Pregunta | Bloquea | Quién decide |
 |---|---|---|---|
 | P-01…P-04 | Las cuatro de `docs/ESPEC.md` §9: identificación en emergencia, entrega de la notificación, recuperación de cuenta, verificación de idoneidad | H9 (P-01, P-02) | Equipo + docente |
 | P-05 | Clave del Dr. Solís: ESPEC §8 no la da. El prototipo usaba `axon1234` | H1 | PO |
-| P-07 | Textos que `docs/UI.md` no define y el prototipo tuvo que redactar: error de login («La cédula o la clave no coinciden. Revisa los dos datos.»), formato de cédula e idoneidad, código vacío o incompleto, código ya canjeado por otro profesional, sesión expirada, pantallas 403/404, cartilla vacía. En H7: documento que no es foto ni PDF, que pesa más de 10 MB o que llega doble, volver a adjuntarlo tras un error, largo de los campos, y la etiqueta del adjunto (v4 dice «Foto tomada · papel completo» y «PDF adjunto · 1 página», que la app no puede comprobar; H7 usa «Foto tomada», «Imagen adjunta · nombre» y «PDF adjunto · nombre»). En H3: la lista de permisos vacía y los errores de compartir (DEC-29). En H4: código vacío, ya canjeado por otro, tope de intentos, sesión perdida en la consulta, «Pedir que agregue …» y su aviso, la consulta sin registros, y la edad de la cabecera, que no está en el modelo (DEC-34) | H1–H4, H7 | PO + María |
-| P-08 | Etiqueta «con documento»: la captura 02 usa fondo papel oscuro con borde sólido; UI.md §1 dice fondo `--tinta`. ¿Cuál gana? H2 aplicó, provisional, los colores de v4 (DEC-09) con borde sólido, y el autodeclarado punteado (ESPEC §7) | H2 | María |
-| P-09 | En Actividad, marca para `CONSULTA_DENEGADA`: UI.md solo define ○ ■ ◆. El prototipo usó ■ en `--alerta` | H5 | María |
-| P-11 | CI: el código vive en GitHub y la rúbrica evalúa GitLab CI. Propuesta: espejo GitHub → GitLab con una GitHub Action y `.gitlab-ci.yml` corriendo en GitLab. Además, los runners de GitLab.com ejecutan en imágenes Docker: ¿choca con "Docker excluido"? (la exclusión era del ambiente de desarrollo) | H6 | Hernán |
+| P-07 | Textos que `docs/UI.md` no define y el prototipo tuvo que redactar: error de login («La cédula o la clave no coinciden. Revisa los dos datos.»), formato de cédula e idoneidad, código vacío o incompleto, código ya canjeado por otro profesional, sesión expirada, pantallas 403/404, cartilla vacía. En H7: documento que no es foto ni PDF, que pesa más de 10 MB o que llega doble, volver a adjuntarlo tras un error, largo de los campos, y la etiqueta del adjunto (v4 dice «Foto tomada · papel completo» y «PDF adjunto · 1 página», que la app no puede comprobar; H7 usa «Foto tomada», «Imagen adjunta · nombre» y «PDF adjunto · nombre»). En H3: la lista de permisos vacía y los errores de compartir (DEC-29). En H4: código vacío, ya canjeado por otro, tope de intentos, sesión perdida en la consulta, «Pedir que agregue …» y su aviso, la consulta sin registros, y la edad de la cabecera, que no está en el modelo (DEC-34). En H5: la frase de cada entrada de Actividad, la etiqueta de la solicitud y la lista vacía (`Todavía no hay nada en tu actividad.`, DEC-35) | H1–H5, H7 | María (PO) + Justine |
+| P-08 | Etiqueta «con documento»: la captura 02 usa fondo papel oscuro con borde sólido; UI.md §1 dice fondo `--tinta`. ¿Cuál gana? H2 aplicó, provisional, los colores de v4 (DEC-09) con borde sólido, y el autodeclarado punteado (ESPEC §7) | H2 | Justine |
 | P-12 | Proteger `main` en `axon-team`: GitHub Free no protege ramas de repos privados. Opción: GitHub Pro gratis con el Student Developer Pack de la cuenta dueña | Trabajo en paralelo | Hernán |
-| P-15 | Reglas del registro de paciente (HU-13): largo mínimo y reglas de la clave (propuesta: 8 caracteres, distinta de la cédula) y si se limita la cantidad de registros por origen. H1b aplicó las propuestas como provisionales (DEC-17). El formato de la cédula ya está decidido (DEC-24) | H1b | Justine + Hernán |
-| P-17 | Paginación del PDF en el detalle: UI.md (03 y 04) pide `pdf · página 1 de 1` y `página siguiente →`. H2 muestra el PDF en el visor nativo del navegador, que pagina solo, con la etiqueta `PDF` (DEC-22). ¿Basta, o se hace el contador propio? | H2 (lo visual) | María |
-| P-18 | Tope de tamaño del documento: ESPEC no lo fija. H7 aplicó 10 MB, provisional (DEC-26); Spring acepta hasta 13 MB para poder nombrar el error, y por encima Tomcat corta la conexión. ¿Alcanzan 10 MB para fotos de teléfono y PDF? | H7 | Hernán + María |
-| P-19 | «Fotografiar el papel» en el detalle de un registro sin documento (UI.md 06) adjunta a un registro ya guardado y cambia su procedencia. ¿Es de H7 o de H8 (corregir)? H7 lo deja deshabilitado, como estaba (DEC-22). Propuesta: H8 | H8 | María + PO |
-| P-20 | Rango de la fecha del registro: ESPEC no lo fija. Por el guardián, H7 acepta del 1900-01-01 al 2100-12-31 (fuera de eso la base guarda absurdos o falla) y lo de afuera cuenta como fecha faltante (DEC-26). ¿Se aceptan fechas futuras? | H7 | PO + María |
-| P-21 | Ampliar un permiso con el mismo código: UI.md 18 dice «marca la categoría y el permiso se amplía con el mismo código», pero ni ESPEC ni UI.md definen dónde ni cómo lo hace la paciente. H4 solo deja la solicitud (DEC-33). ¿Se amplía desde Permisos, desde Compartir, o se pide un código nuevo? | Fase 2 | PO + María |
+| P-15 | Reglas del registro de paciente (HU-13): largo mínimo y reglas de la clave (propuesta: 8 caracteres, distinta de la cédula) y si se limita la cantidad de registros por origen. H1b aplicó las propuestas como provisionales (DEC-17). El formato de la cédula ya está decidido (DEC-24) | H1b | Justine + Andrés |
+| P-17 | Paginación del PDF en el detalle: UI.md (03 y 04) pide `pdf · página 1 de 1` y `página siguiente →`. H2 muestra el PDF en el visor nativo del navegador, que pagina solo, con la etiqueta `PDF` (DEC-22). ¿Basta, o se hace el contador propio? | H2 (lo visual) | Justine |
+| P-18 | Tope de tamaño del documento: ESPEC no lo fija. H7 aplicó 10 MB, provisional (DEC-26); Spring acepta hasta 13 MB para poder nombrar el error, y por encima Tomcat corta la conexión. ¿Alcanzan 10 MB para fotos de teléfono y PDF? | H7 | Justine + Andrés |
+| P-19 | «Fotografiar el papel» en el detalle de un registro sin documento (UI.md 06) adjunta a un registro ya guardado y cambia su procedencia. ¿Es de H7 o de H8 (corregir)? H7 lo deja deshabilitado, como estaba (DEC-22). Propuesta: H8 | H8 | María (PO) + Justine |
+| P-20 | Rango de la fecha del registro: ESPEC no lo fija. Por el guardián, H7 acepta del 1900-01-01 al 2100-12-31 (fuera de eso la base guarda absurdos o falla) y lo de afuera cuenta como fecha faltante (DEC-26). ¿Se aceptan fechas futuras? | H7 | María (PO) + Justine |
+| P-21 | Ampliar un permiso con el mismo código: UI.md 18 dice «marca la categoría y el permiso se amplía con el mismo código», pero ni ESPEC ni UI.md definen dónde ni cómo lo hace la paciente. H4 solo deja la solicitud (DEC-33). ¿Se amplía desde Permisos, desde Compartir, o se pide un código nuevo? | Fase 2 | María (PO) + Justine |
 
 ---
 
@@ -102,6 +101,7 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
   (`fragments/fuentes`). Antes de H6 se alojan en `/static` para no depender de terceros en ZAP y
   en una demo sin internet; el cambio toca solo ese fragmento y `base.css`.
 - **Descartado:** alojarlos desde ya (descargar y subir archivos binarios sin necesidad todavía).
+- **Cumplida (2026-10-20, H6):** el fragmento es `fragments/head.html` y la hoja `css/fuentes.css`. Se alojó el subconjunto «latin» de cada familia y Material Symbols Rounded completo (3.2 MB en `static/fonts/`, licencias en `LICENCIAS.md`); `/fonts/**` no exige sesión porque el login también las usa.
 
 ### DEC-11 · 2026-09-28 · Los `data-testid` siguen `UI.md` §5, no los ids del prototipo v4
 - **Decisión:** `campo-cedula`, `campo-clave`, `boton-entrar`, `nav-cartilla`… según `UI.md` §5.
@@ -302,3 +302,16 @@ Lo que falta decidir. Quien lo resuelva lo mueve a "Tomadas" con número DEC.
   Cada carga de la consulta y cada documento que abre el profesional quedan como `CONSULTA`. El documento sale por `/pro/consulta/{id}/documento/{uuid}`, que vuelve a validar el permiso, su vigencia y que el registro esté en el alcance.
 - **Descartado:** abrir `/documento/{id}` al profesional (mezclaría las dos cadenas de seguridad); inventar una edad.
 - **Consecuencia:** la edad de la cabecera queda en P-07, junto con los textos nuevos del canje (vacío, ya canjeado por otro, tope).
+
+### DEC-35 · 2026-10-20 · Actividad usa las marcas de v4 (resuelve P-09)
+- **Contexto:** UI.md 13 define tres marcas (○ ■ ◆) y no dice cuál lleva `CONSULTA_DENEGADA`; el diseño v4, que manda en lo visual (DEC-09), tiene cuatro.
+- **Decisión:** como en v4, un círculo con icono por entrada: `person` gris para lo tuyo, `visibility` para la consulta autorizada (canje, consulta y documento), `block` rojo para el intento denegado y `emergency` rojo lleno para la emergencia, con su etiqueta (`Acción tuya`, `Consulta autorizada`, `Intento denegado`, `Acceso de emergencia`).
+  `SOLICITUD_AMPLIACION`, que v4 no tiene, lleva `playlist_add` con borde punteado y `Solicitud de ampliación` (provisional). Las frases de cada entrada y la lista vacía quedan provisionales en P-07.
+- **Descartado:** los símbolos ○ ■ ◆ de UI.md (v4 los reemplazó); anotar la solicitud como denegada (no es un intento de ver).
+
+### DEC-36 · 2026-10-20 · El pipeline corre en GitLab con un espejo desde GitHub (resuelve P-11)
+- **Contexto:** el código vive en GitHub (`axon-team`) y la rúbrica evalúa GitLab CI. Los runners compartidos de GitLab.com corren cada job en una imagen de contenedor.
+- **Decisión:** Hernán eligió la propuesta de `HERRAMIENTAS.md`: la Action `.github/workflows/espejo-gitlab.yml` empuja cada rama a un proyecto privado de GitLab.com con un token guardado como secreto, y allí corre `.gitlab-ci.yml` (`build`, `test`, `deploy-test`, `e2e`).
+  Usar imágenes en los runners no choca con «nada de Docker»: esa exclusión es del ambiente de desarrollo; en el repo no hay Dockerfile y nadie instala Docker. La base del CI es un Postgres desechable sin clave.
+- **Descartado:** subir a GitLab a mano (se olvida y el pipeline queda atrás); un runner propio en una máquina del equipo (depende de que esté encendida).
+- **Consecuencia:** Hernán crea el proyecto, el token y valida la cuenta de GitLab; `deploy-test` levanta la app dentro del job y comprueba `/salud`, porque no hay servidor de pruebas (DEC-18). La etapa `security` (ZAP) llega con H10.

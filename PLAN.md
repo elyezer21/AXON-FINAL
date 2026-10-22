@@ -189,7 +189,8 @@ y acceso de emergencia. Sin edición ni borrado.
 
 ## H6 · Pruebas y pipeline
 
-Los casos de fase 1 de `docs/CRITERIOS.md`: CP-01, 02, 03, 05, 06, 08, 09, 10, 11, 12, 15 y 16.
+Los casos de fase 1 de `docs/CRITERIOS.md`: CP-01, 02, 03, 05, 06, 08, 09, 10, 11, 12, 15, 16, 17 y 18
+(CRITERIOS manda: CP-17 y CP-18 entraron con CR-14). Además, el recorrido de aceptación de abajo en una sola prueba.
 `.gitlab-ci.yml` con build, test, deploy-test y e2e. Antes de empezar, resuelve P-11 de
 `docs/DECISIONES.md`: cómo llega el código de GitHub a GitLab.
 
@@ -199,7 +200,7 @@ Los casos de fase 1 de `docs/CRITERIOS.md`: CP-01, 02, 03, 05, 06, 08, 09, 10, 1
 mvn verify -Pe2e
 ```
 
-Los doce casos pasan y el pipeline termina en verde.
+Los catorce casos y el recorrido pasan, y el pipeline termina en verde.
 
 ---
 

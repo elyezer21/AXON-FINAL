@@ -16,7 +16,7 @@ import org.hibernate.type.SqlTypes;
 
 /**
  * Una fila de la bitácora. Solo se inserta: Hibernate no la actualiza ({@link Immutable}) y la base
- * rechaza cambios y borrados con un disparador (RS-07). La vista de Actividad llega con H5.
+ * rechaza cambios y borrados con un disparador (RS-07). La paciente la ve en Actividad (H5).
  */
 @Entity
 @Immutable

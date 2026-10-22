@@ -40,7 +40,7 @@
                    th:attr="data-testid='registro-' + ${r.id}">
                     <div class="record-body">
                         <span class="record-title" th:text="${r.titulo}">Título</span>
-                        <span class="record-meta" th:text="${r.meta}">agosto 2026 · Clínica</span>
+                        <span class="record-meta" data-testid="registro-fecha" th:text="${r.meta}">agosto 2026 · Clínica</span>
                         <span class="chip chip-doc" th:if="${r.conDocumento}"
                               th:attr="data-testid='procedencia-' + ${r.id}" data-procedencia="con-documento">
                             <span class="icon fill" aria-hidden="true">description</span>Con documento · <span th:text="${r.tipoDocumento}">PDF</span>

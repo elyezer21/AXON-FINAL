@@ -26,6 +26,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import pa.axon.config.SecurityConfig;
+import pa.axon.domain.ActivityService;
 import pa.axon.domain.CartillaService;
 import pa.axon.domain.CartillaService.CartillaVista;
 import pa.axon.domain.CartillaService.GrupoVista;
@@ -78,6 +79,9 @@ class AccessControlTest {
 
     @MockitoBean
     PatientRegistrationService registration;
+
+    @MockitoBean
+    ActivityService actividad;
 
     AxonUser ana = AxonUser.patient(1L, "8-912-2043", "Ana Cedeño", "x");
     AxonUser rivera = AxonUser.professional(1L, "MED-4471", "Dra. Rivera", "Clínica del Este", "x");
@@ -242,6 +246,18 @@ class AccessControlTest {
                     .andExpect(content().string(containsString("data-testid=\"nav-permisos\"")))
                     .andExpect(content().string(containsString("data-testid=\"nav-emergencia\"")))
                     .andExpect(content().string(containsString("data-testid=\"nav-actividad\"")));
+        }
+    }
+
+    @Test
+    void lasFuentesSeSirvenSinSesionYNingunaPaginaLasPideAUnTercero() throws Exception {
+        // DEC-10: el login también las usa, así que no pueden exigir sesión; y nada sale a Google Fonts.
+        mvc.perform(get("/css/fuentes.css")).andExpect(status().isOk());
+        mvc.perform(get("/fonts/figtree/_Xms-HUzqDCFdgfMm4S9DQ.woff2")).andExpect(status().isOk());
+        for (String pagina : List.of("/", "/pro")) {
+            mvc.perform(get(pagina))
+                    .andExpect(content().string(containsString("/css/fuentes.css")))
+                    .andExpect(content().string(not(containsString("fonts.googleapis.com"))));
         }
     }
 

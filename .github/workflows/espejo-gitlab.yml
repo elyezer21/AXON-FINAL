@@ -1,0 +1,33 @@
+# Espejo de GitHub a GitLab (H6, PB-14, DEC-36). El código vive en axon-team (GitHub) y el pipeline
+# evaluado corre en GitLab CI: cada push a cualquier rama se empuja igual al proyecto de GitLab, y allí
+# corre .gitlab-ci.yml. Nunca con --force: aquí la historia no se reescribe.
+#
+# Configuración (una vez, en GitHub → Settings → Secrets and variables → Actions):
+#   secreto  GITLAB_TOKEN     token de proyecto de GitLab con rol Developer, alcance write_repository
+#                             y fecha de vencimiento; quien tenga push aquí puede usarlo, así que no más
+#   variable GITLAB_PROYECTO  ruta del proyecto en GitLab, por ejemplo hernansolano/axon-team
+# Sin la variable el job no corre, así que el repo funciona igual antes de configurarlo.
+name: espejo-gitlab
+
+on:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  espejo:
+    if: ${{ vars.GITLAB_PROYECTO != '' }}
+    runs-on: ubuntu-latest
+    # El token de GitHub del job solo lee; lo que escribe en GitLab va con GITLAB_TOKEN.
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Empujar la rama a GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GITLAB_PROYECTO: ${{ vars.GITLAB_PROYECTO }}
+        run: |
+          git push "https://oauth2:${GITLAB_TOKEN}@gitlab.com/${GITLAB_PROYECTO}.git" "HEAD:refs/heads/${GITHUB_REF_NAME}"

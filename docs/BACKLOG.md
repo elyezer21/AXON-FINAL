@@ -15,22 +15,22 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | ID | Ítem | Relación | Pts | Responsable | Hito | CP | Sprint | Estado |
 |---|---|---|---|---|---|---|---|---|
 | PB-01 | Base Spring Boot, navegación de cinco módulos y roles | RF-01, RF-02 | 3 | María | H0, H1 | — | 2 | hecho |
-| PB-02 | Autenticación del paciente | HU-01 | 5 | Justine | H1 | CP-01, CP-02 | 2 | hecho (falta Selenium) |
-| PB-03 | Autenticación del profesional | HU-02 | 5 | Hernán | H1 | CP-03 | 2 | hecho (falta Selenium) |
+| PB-02 | Autenticación del paciente | HU-01 | 5 | Justine | H1 | CP-01, CP-02 | 2 | hecho (Selenium en revisión, H6) |
+| PB-03 | Autenticación del profesional | HU-02 | 5 | Hernán | H1 | CP-03 | 2 | hecho (Selenium en revisión, H6) |
 | PB-04 | Modelo de datos y persistencia en PostgreSQL | RF-03, RF-07, RF-11 | 8 | Justine | H0, H1 | — | 2 | hecho |
-| PB-05 | Carga de registro con documento, imagen o PDF | HU-03 | 8 | María | H7 | CP-04, CP-05 | 3 | hecho (falta Selenium) |
-| PB-06 | Visor de documento con estados de carga, error y ausencia | HU-11, RNF-08 | 5 | María | H2 | CP-05, CP-15 | 3 | hecho (falta Selenium) |
-| PB-07 | Vista de la cartilla agrupada por categoría | HU-04 | 5 | María | H2 | CP-06 | 3 | hecho (falta Selenium) |
+| PB-05 | Carga de registro con documento, imagen o PDF | HU-03 | 8 | María | H7 | CP-04, CP-05 | 3 | hecho (Selenium en revisión, H6) |
+| PB-06 | Visor de documento con estados de carga, error y ausencia | HU-11, RNF-08 | 5 | María | H2 | CP-05, CP-15 | 3 | hecho (Selenium en revisión, H6) |
+| PB-07 | Vista de la cartilla agrupada por categoría | HU-04 | 5 | María | H2 | CP-06 | 3 | hecho (Selenium en revisión, H6) |
 | PB-08 | Corrección y eliminación de registros | HU-05 | 5 | Justine | H8 | CP-07 | | pendiente |
-| PB-09 | Creación de permiso granular y temporal | HU-07 | 8 | Justine | H3 | CP-08, CP-16 | 4 | hecho (falta Selenium) |
-| PB-10 | Canje y vista profesional autorizada | HU-08, HU-11 | 8 | Hernán | H4 | CP-09, CP-10 | 4 | hecho (falta Selenium) |
-| PB-11 | Estados de permiso y revocación | HU-09 | 5 | Hernán | H3 | CP-11 | 4 | hecho (falta Selenium) |
-| PB-12 | Bitácora de actividad | HU-10 | 5 | Andrés | H5 | CP-12 | 5 | pendiente |
+| PB-09 | Creación de permiso granular y temporal | HU-07 | 8 | Justine | H3 | CP-08, CP-16 | 4 | hecho (Selenium en revisión, H6) |
+| PB-10 | Canje y vista profesional autorizada | HU-08, HU-11 | 8 | Hernán | H4 | CP-09, CP-10 | 4 | hecho (Selenium en revisión, H6) |
+| PB-11 | Estados de permiso y revocación | HU-09 | 5 | Hernán | H3 | CP-11 | 4 | hecho (Selenium en revisión, H6) |
+| PB-12 | Bitácora de actividad | HU-10 | 5 | Andrés | H5 | CP-12 | 5 | en revisión |
 | PB-13 | Datos sintéticos de prueba de todas las categorías | RF-16 | 3 | Andrés | H1 | revisión del conjunto | 3 | hecho |
-| PB-14 | Repositorio y pipeline de compilación y pruebas | RNF-10 | 5 | Andrés | H6 | — | 5 | en curso |
-| PB-15 | Suite de pruebas de extremo a extremo con Selenium | Técnico | 8 | Hernán | H6 | CP-01…CP-12 | 5 | pendiente |
+| PB-14 | Repositorio y pipeline de compilación y pruebas | RNF-10 | 5 | Andrés | H6 | — | 5 | en revisión |
+| PB-15 | Suite de pruebas de extremo a extremo con Selenium | Técnico | 8 | Hernán | H6 | CP-01…CP-12 | 5 | en revisión |
 | PB-16 | Etapa de análisis dinámico con OWASP ZAP | Técnico | 5 | Andrés | H10 | ZAP baseline | fase 2 | pendiente |
-| PB-20 | Registro de cuenta del paciente (CR-14) | HU-13, RF-17 | 5 (provisional) | equipo (sesión conjunta) | H1b | CP-17, CP-18 | 3 | hecho (falta Selenium) |
+| PB-20 | Registro de cuenta del paciente (CR-14) | HU-13, RF-17 | 5 (provisional) | equipo (sesión conjunta) | H1b | CP-17, CP-18 | 3 | hecho (Selenium en revisión, H6) |
 
 ## Deseable · 16 puntos
 
@@ -38,14 +38,15 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 |---|---|---|---|---|---|---|---|
 | PB-17 | Ficha de emergencia configurable | HU-06 | 5 | se recorta segundo | H9 | CP-13 | pendiente |
 | PB-18 | Apertura de ficha de emergencia con motivo y notificación | HU-12 | 8 | se recorta primero | H9 | CP-14 | pendiente |
-| PB-19 | Solicitud de ampliación de alcance desde la vista profesional | RF-15 | 3 | se recorta tercero | H4 | CP-10 | hecho (falta Selenium) |
+| PB-19 | Solicitud de ampliación de alcance desde la vista profesional | RF-15 | 3 | se recorta tercero | H4 | CP-10 | hecho (Selenium en revisión, H6) |
 
 ## Notas
 
 - La columna **Sprint** dice en qué sprint se hizo cada PB, o a cuál está planificado (borrador de DEC-23,
   actualizado al cierre del Sprint 4). El Sprint 2 había comprometido además PB-05, PB-07, PB-09, PB-10, PB-14,
   PB-15 y PB-16, que no se hicieron entonces (`docs/sprints/SPRINT-2.md`). PB-19 (deseable) se hizo en el Sprint 4. El Sprint 5 lleva PB-12, PB-14 y PB-15 (H5 y H6).
-- PB-14 está `en curso`: el repositorio existe desde el 2026-09-24; falta el pipeline (H6).
+- PB-14 está `en revisión`: el repositorio existe desde el 2026-09-24 y el pipeline (H6) está escrito en `.gitlab-ci.yml` con el espejo de DEC-36; el primer pipeline completo en `gitlab.com/grupo-axon/axon` (#2970181746) quedó en verde el 2026-10-20.
+- PB-15 (H6) automatiza en Selenium CP-01, 03, 04, 05, 06, 08, 09, 10, 11, 12 y 17 (`src/test/java/pa/axon/e2e/`); CP-02, 15, 16 y 18 siguen en las pruebas de servicios. Los `hecho (Selenium en revisión, H6)` pasan a `hecho` cuando entre el PR de H6.
 - Estimaciones preliminares; se recalibran con Planning Poker en el Sprint 2 (acción 2 de la retro).
 - PB-13 está `hecho`, en `main` por el PR #12 (2026-10-07): los archivos de ejemplo con marca "SINTÉTICO" en
   `semilla/`, y el sembrado de `dev` queda como mecanismo definitivo en lugar de una migración de Flyway (DEC-25).
