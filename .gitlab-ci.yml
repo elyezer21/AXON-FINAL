@@ -107,12 +107,15 @@ e2e:
 # Análisis dinámico con OWASP ZAP baseline (H10, PB-16). Levanta el jar de deploy-test, deja que ZAP lo
 # recorra sin atacar y guarda el reporte. Falla solo si hay hallazgos de riesgo alto; los medios y bajos
 # quedan en el reporte para revisarlos. La imagen de ZAP trae Java 17 y la app pide 21, así que baja un
-# JRE 21 de Adoptium. Sin socat (el job no corre como root), la app busca la base por el alias del servicio.
+# JRE 21 de Adoptium. La app busca la base por el alias del servicio, sin el puente socat de los otros jobs.
 zap-baseline:
   stage: security
   image:
     name: ghcr.io/zaproxy/zaproxy:stable
     entrypoint: [""]
+    # La imagen corre como el usuario zap, que no puede escribir en la carpeta del proyecto (reportes y log).
+    docker:
+      user: root
   services:
     - name: postgres:17
       alias: postgres
