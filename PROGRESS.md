@@ -8,7 +8,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 6 (`docs/sprints/SPRINT-6.md`); 15 puntos comprometidos en la Planning del 26 de octubre: PB-16, PB-08 y PB-17. PB-18 pasa al Sprint 7 (P-01 y P-02 sin decidir). **Hito actual:** H10 (ZAP en el pipeline) y H8. El Sprint 5 cerró el 23 de octubre con 18 de 18 puntos (`docs/sprints/SPRINT-5.md`).
+**Sprint actual:** 6 (`docs/sprints/SPRINT-6.md`); 15 puntos comprometidos en la Planning del 26 de octubre: PB-16, PB-08 y PB-17, los tres hechos y en revisión (PR en cadena: 16, 08, 17). PB-18 pasa al Sprint 7 (P-01 y P-02 sin decidir). **Hito actual:** H9 (abrir la ficha, PB-18) y la PWA de H10. El Sprint 5 cerró el 23 de octubre con 18 de 18 puntos (`docs/sprints/SPRINT-5.md`).
 
 | Hito | Estado | Commit |
 |---|---|---|
@@ -23,7 +23,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H6 Pruebas y pipeline | hecho, en `main` (PR #25); pipeline de GitLab en verde en `main` (258 pruebas) | ver `git log` |
 | H7 Agregar un registro | hecho, en `main` (PR #13); Selenium de CP-04 y CP-05 en `main` (PR #25); tope y textos provisionales (P-18, P-07) | ver `git log` |
 | H8 Corregir y eliminar | hecho, en revisión (rama `pb-08-corregir-eliminar`); Selenium de CP-07 | ver `git log` |
-| H9 Emergencia | pendiente | |
+| H9 Emergencia | ficha configurable hecha, en revisión (rama `pb-17-ficha-emergencia`, PB-17); falta abrirla (PB-18, P-01, P-02) | ver `git log` |
 | H10 Seguridad y PWA | ZAP en el pipeline hecho, en revisión (rama `pb-16-zap`, PB-16); falta la PWA | ver `git log` |
 
 ---
@@ -116,6 +116,13 @@ El 2026-10-26 (Sprint 6) quedó H8 (PB-08), en la rama `pb-08-corregir-eliminar`
 - Fecha futura rechazada al crear y al corregir con su mensaje (DEC-39). Textos nuevos en UI.md §6 (DEC-37).
 - 248 pruebas en verde; Selenium de CP-07 (3 pruebas, incluida la consulta del profesional que pierde el registro) contra
   Postgres; guardián APTO; revisado a 375 px.
+
+El 2026-10-26 (Sprint 6) quedó la ficha configurable de H9 (PB-17), en la rama `pb-17-ficha-emergencia` (sale de `pb-08`):
+- `GET|POST /emergencia` con la pantalla 12: cada registro de la paciente es una línea (categoría y título, DEC-42), el
+  resumen dice lo único que verá urgencias mientras se marca y, vacía, que no se verá nada. Guarda exactamente lo marcado.
+- `fichaParaUrgencias` deja lista la vista para HU-12 (PB-18): solo lo marcado, sin documentos; vacía, no lee registros (CP-13).
+- Grupo sanguíneo y contacto de emergencia de v4 no están en el modelo: P-22. La suite Selenium completa (33) pasa
+  con la CSP de PB-16.
 
 Entregables en `docs/entregas/sprint-N/`, una subcarpeta por tipo (ver `docs/entregas/README.md`; fuera del repo
 público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `openpyxl`) y las capturas de cada sprint:

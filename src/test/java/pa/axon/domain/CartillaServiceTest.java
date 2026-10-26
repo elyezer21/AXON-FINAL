@@ -37,7 +37,8 @@ import pa.axon.domain.CartillaService.NuevoRegistro;
  * del documento y un archivo borrado del disco no se lleva el registro. H7: un registro nuevo queda
  * con documento o autodeclarado, y su archivo se guarda por UUID (HU-03). Repositorios simulados y un
  * almacén real en una carpeta temporal. H8: corregir y eliminar solo lo propio, y eliminar anota en la
- * bitácora sin tocar lo anterior (HU-05, CP-07).
+ * bitácora sin tocar lo anterior (HU-05, CP-07). H9: la ficha de emergencia solo lleva registros propios y
+ * vacía no expone nada (HU-06, CP-13).
  */
 class CartillaServiceTest {
 
@@ -50,6 +51,7 @@ class CartillaServiceTest {
     RecordRepository records = mock(RecordRepository.class);
     DocumentRepository documents = mock(DocumentRepository.class);
     AuditRepository audit = mock(AuditRepository.class);
+    EmergencyItemRepository emergencia = mock(EmergencyItemRepository.class);
     /** 26 de octubre de 2026 al mediodía en Panamá. */
     Clock reloj = Clock.fixed(Instant.parse("2026-10-26T17:00:00Z"), ZoneId.of("America/Panama"));
     DocumentStorage storage;
@@ -63,7 +65,7 @@ class CartillaServiceTest {
     @BeforeEach
     void datos() {
         storage = new DocumentStorage(almacen);
-        cartilla = new CartillaService(records, documents, storage, audit, reloj);
+        cartilla = new CartillaService(records, documents, storage, audit, emergencia, reloj);
         when(records.findByIdAndPatientId(10L, ANA)).thenReturn(Optional.of(losartan));
         when(records.findByIdAndPatientId(11L, ANA)).thenReturn(Optional.of(lumbar));
         when(documents.findByRecordId(10L)).thenReturn(Optional.of(recetaPdf));
@@ -346,6 +348,63 @@ class CartillaServiceTest {
         assertFalse(cartilla.esFutura(LocalDate.of(2026, 10, 26)));
         assertTrue(cartilla.esFutura(LocalDate.of(2026, 10, 27)));
         assertFalse(cartilla.esFutura(null));
+    }
+
+    @Test
+    void unaFichaVaciaNoExponeNingunDatoNiLeeLosRegistros() {
+        // CP-13 (HU-06, criterio 4; verificación de H9 en PLAN.md): sin nada marcado, vista vacía.
+        when(emergencia.findByPatientId(ANA)).thenReturn(List.of());
+        assertTrue(cartilla.fichaParaUrgencias(ANA).isEmpty());
+        verify(records, never()).findByPatientIdAndIdIn(any(), anyCollection());
+        verify(records, never()).findByPatientIdOrderByDocumentDateDescIdDesc(any());
+        verify(documents, never()).findByRecordIdIn(anyCollection());
+    }
+
+    @Test
+    void laFichaParaUrgenciasLlevaSoloLoMarcadoSinDocumentos() {
+        when(emergencia.findByPatientId(ANA)).thenReturn(List.of(new EmergencyItem(ANA, 10L)));
+        when(records.findByPatientIdAndIdIn(ANA, List.of(10L))).thenReturn(List.of(losartan));
+        var ficha = cartilla.fichaParaUrgencias(ANA);
+        assertEquals(List.of(new CartillaService.LineaUrgencias("medicamentos y alergias", "Losartán 50 mg", "Enero 2026")), ficha);
+        verify(documents, never()).findByRecordId(any());
+    }
+
+    @Test
+    void laConfiguracionMuestraTodosLosRegistrosYCualesVanEnLaFicha() {
+        when(records.findByPatientIdOrderByDocumentDateDescIdDesc(ANA)).thenReturn(List.of(lumbar, losartan));
+        when(emergencia.findByPatientId(ANA)).thenReturn(List.of(new EmergencyItem(ANA, 10L)));
+        var ficha = cartilla.ficha(ANA);
+        // Por categoría, como la cartilla: diagnósticos antes que medicamentos.
+        assertEquals(List.of(11L, 10L), ficha.lineas().stream().map(CartillaService.LineaFicha::registroId).toList());
+        assertFalse(ficha.lineas().get(0).marcada());
+        assertTrue(ficha.lineas().get(1).marcada());
+        assertEquals("Losartán 50 mg", ficha.marcadas());
+        assertFalse(ficha.vacia());
+    }
+
+    @Test
+    void guardarLaFichaDescartaLoAjenoYSoloCambiaLoQueCambio() {
+        // Ana tenía Losartán (10); ahora marca el lumbar (11) y un id de otra paciente (99).
+        EmergencyItem teniaLosartan = new EmergencyItem(ANA, 10L);
+        when(emergencia.findByPatientId(ANA)).thenReturn(List.of(teniaLosartan));
+        when(records.findByPatientIdAndIdIn(ANA, List.of(11L, 99L))).thenReturn(List.of(lumbar));
+
+        cartilla.guardarFicha(ANA, List.of(11L, 99L));
+
+        verify(emergencia).delete(teniaLosartan);
+        ArgumentCaptor<EmergencyItem> nuevo = ArgumentCaptor.forClass(EmergencyItem.class);
+        verify(emergencia).save(nuevo.capture());
+        assertEquals(11L, nuevo.getValue().getRecordId());
+        assertEquals(ANA, nuevo.getValue().getPatientId());
+    }
+
+    @Test
+    void guardarLaFichaSinNadaLaVacia() {
+        EmergencyItem teniaLosartan = new EmergencyItem(ANA, 10L);
+        when(emergencia.findByPatientId(ANA)).thenReturn(List.of(teniaLosartan));
+        cartilla.guardarFicha(ANA, List.of());
+        verify(emergencia).delete(teniaLosartan);
+        verify(emergencia, never()).save(any());
     }
 
     private static Record record(Long id, Long patientId, Category category, String title, LocalDate date, String institution) {
