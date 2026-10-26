@@ -24,7 +24,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H7 Agregar un registro | hecho, en `main` (PR #13); Selenium de CP-04 y CP-05 en `main` (PR #25); tope y textos provisionales (P-18, P-07) | ver `git log` |
 | H8 Corregir y eliminar | pendiente | |
 | H9 Emergencia | pendiente | |
-| H10 Seguridad y PWA | pendiente | |
+| H10 Seguridad y PWA | ZAP en el pipeline hecho, en revisión (rama `pb-16-zap`, PB-16); falta la PWA | ver `git log` |
 
 ---
 
@@ -101,6 +101,12 @@ El 2026-10-20 (Sprint 5) quedó H6 (PB-14 y PB-15), en `main` por el PR #25:
 - Arreglos de H3 en `main` por el PR #24: el botón «Compartir mi cartilla» del menú en PC y el 500 de compartir sin
   propósito. Cierre del Sprint 5 (2026-10-21): horas en `horas_sprint5.json` (104.5 h), factura 006 (₦10,920; saldo
   ₦941,575), documento y presentación en `docs/entregas/sprint-5/`.
+
+El 2026-10-26 (Sprint 6) quedó la parte de ZAP de H10 (PB-16), en la rama `pb-16-zap`:
+- Etapa `security` en `.gitlab-ci.yml`: el job `zap-baseline` levanta el jar de `deploy-test` y corre el baseline de OWASP ZAP;
+  guarda `zap-reporte.html` y `.json` y falla solo si hay riesgo alto (`ci/zap/`, DEC-43).
+- Primer baseline en verde (pipeline #2991639392): 0 altos, 2 medios, 4 bajos y 3 informativos. La app ahora manda CSP,
+  Permissions-Policy, COOP y CORP en las dos cadenas; el medio que queda es un falso positivo (`<form method="dialog">`).
 
 Entregables en `docs/entregas/sprint-N/`, una subcarpeta por tipo (ver `docs/entregas/README.md`; fuera del repo
 público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `openpyxl`) y las capturas de cada sprint:
