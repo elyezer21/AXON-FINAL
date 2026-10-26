@@ -36,9 +36,13 @@ registro = libro['Registro de horas']
 otros = libro['Otros costos']
 
 # ---------------------------------------------------------------- el sprint en Parámetros
-sprints = {param.cell(f, 1).value: f for f in range(19, 25)}
+# Los sprints van de la fila 19 hasta antes de «Categoría de costo»: 6 filas en el Excel original, 10 desde el
+# Sprint 6 (ampliar_costos.py). Las 10 categorías y la nota van debajo de ese encabezado.
+CAT = next(f for f in range(19, 60) if param.cell(f, 1).value == 'Categoría de costo')
+FILAS_SPRINT = range(19, CAT - 1)
+sprints = {param.cell(f, 1).value: f for f in FILAS_SPRINT}
 if cfg['sprint'] not in sprints:
-    libre = next(f for f in range(19, 25) if param.cell(f, 1).value is None)
+    libre = next(f for f in FILAS_SPRINT if param.cell(f, 1).value is None)
     for col in range(1, 5):
         param.cell(libre, col)._style = copy.copy(param.cell(libre - 1, col)._style)
     param.cell(libre, 1).value = cfg['sprint']
@@ -78,8 +82,13 @@ registro.auto_filter.ref = f'A4:I{fila}'
 
 # ---------------------------------------------------------------- Otros costos y la nota de Parámetros
 # Cada sprint lleva su fila en Otros costos, aunque sea en cero; si el JSON no dice otra cosa, copia la anterior.
+# Si el sprint ya tiene su fila y el JSON trae «otros» (gastos varios, desde el Sprint 6), se reemplaza.
 ultima_otros = max(f for f in range(5, otros.max_row + 1) if otros.cell(f, 1).value)
-if not any(otros.cell(f, 1).value == cfg['sprint'] for f in range(5, ultima_otros + 1)):
+propia = next((f for f in range(5, ultima_otros + 1) if otros.cell(f, 1).value == cfg['sprint']), None)
+if propia and cfg.get('otros'):
+    for col, clave in ((2, 'concepto'), (3, 'importe'), (4, 'nota')):
+        otros.cell(propia, col).value = cfg['otros'][clave]
+if not propia:
     gasto = cfg.get('otros', {})
     valores = [cfg['sprint'], gasto.get('concepto', otros.cell(ultima_otros, 2).value),
                gasto.get('importe', 0), gasto.get('nota', otros.cell(ultima_otros, 4).value)]
@@ -88,7 +97,7 @@ if not any(otros.cell(f, 1).value == cfg['sprint'] for f in range(5, ultima_otro
         celda.value = valor
         celda._style = copy.copy(otros.cell(ultima_otros, col)._style)
 if cfg.get('nota'):
-    param['A37'].value = cfg['nota']
+    param.cell(CAT + 11, 1).value = cfg['nota']
 
 # ---------------------------------------------------------------- listas desplegables
 registro.data_validations.dataValidation = []  # si el Excel ya pasó por aquí, no se duplican
@@ -100,10 +109,10 @@ def lista(hoja, formula, rango):
     v.add(rango)
     hoja.add_data_validation(v)
 
-lista(registro, '=Parámetros!$A$19:$A$24', 'A5:A521')
-lista(registro, '=Parámetros!$A$27:$A$36', 'C5:C521')
+lista(registro, f'=Parámetros!$A$19:$A${CAT - 2}', 'A5:A521')
+lista(registro, f'=Parámetros!$A${CAT + 1}:$A${CAT + 10}', 'C5:C521')
 lista(registro, '=Parámetros!$A$11:$A$16', 'E5:E521')
-lista(otros, '=Parámetros!$A$19:$A$24', 'A5:A200')
+lista(otros, f'=Parámetros!$A$19:$A${CAT - 2}', 'A5:A200')
 
 libro.save(SALIDA)
 total = sum(sum(a['horas'].values()) for a in cfg['actividades'])

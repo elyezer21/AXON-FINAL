@@ -106,7 +106,9 @@ El 2026-10-26 (Sprint 6) quedó la parte de ZAP de H10 (PB-16), en la rama `pb-1
 - Etapa `security` en `.gitlab-ci.yml`: el job `zap-baseline` levanta el jar de `deploy-test` y corre el baseline de OWASP ZAP;
   guarda `zap-reporte.html` y `.json` y falla solo si hay riesgo alto (`ci/zap/`, DEC-43).
 - Primer baseline en verde (pipeline #2991639392): 0 altos, 2 medios, 4 bajos y 3 informativos. La app ahora manda CSP,
-  Permissions-Policy, COOP y CORP en las dos cadenas; el medio que queda es un falso positivo (`<form method="dialog">`).
+  Permissions-Policy, COOP y CORP en las dos cadenas. Con ellas (pipeline #2991692202): 0 altos, 2 medios, 1 bajo y 62
+  reglas que pasan. Los medios: un falso positivo (`<form method="dialog">`) y `style-src 'unsafe-inline'` de la CSP, por
+  los estilos en línea de v4 (acción del Sprint 7); el bajo es COEP.
 
 El 2026-10-26 (Sprint 6) quedó H8 (PB-08), en la rama `pb-08-corregir-eliminar` (sale de `pb-16-zap`):
 - `GET|POST /cartilla/{id}/editar` corrige categoría, fecha y origen con las reglas y mensajes de agregar; el título no.
@@ -157,13 +159,19 @@ público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `
   Sprint 5 y quedan para su entrega. Ese mismo día se le sumaron el sprint anterior, las historias del sprint y el
   plan del Sprint 5 (15 diapositivas). Desde el Sprint 3, toda presentación lleva: portada, sprint anterior, Daily
   (qué hicimos, qué haremos, qué problemas tuvimos), historias del sprint, el contenido, siguiente sprint y factura.
+- **Sprint 6** (preparado el 26 de octubre, con fecha del 30): `documento/AXON_Sprint_6_v1.docx`,
+  `presentacion/AXON_Sprint_6_Review.pptx` (12 diapositivas, 6 minutos, sin códigos en pantalla: van explicados en las notas), la factura 007 (74.5 h,
+  ₦7,785, más ₦118 de gastos varios: ₦7,903; saldo ₦933,672) y `factura/AXON_Costos_Sprints_0-6.xlsx`. Desde el Sprint 6
+  cada factura cobra también gastos varios (electricidad, internet, suscripciones, transporte, desgaste de equipos), en la
+  hoja Otros costos con su desglose en la nota y en la factura como una sola fila. El Excel se amplió a diez sprints
+  (`ampliar_costos.py`); `anotar_horas.py` y `generar_factura.py` sirven para los dos formatos. Las capturas
+  (`capturar_sprint6.py`) usan una paciente sintética propia, Elena Vergara, para no mostrar los registros de prueba de
+  Ana; cada corrida necesita una cédula nueva. Los textos de la Review y la Retro son la propuesta: el equipo los
+  confirma el 30, y el documento da por fusionados los PR #28 a #32.
 
-**Lo próximo:** que el equipo confirme la Review y la Retro del Sprint 4 y las horas estimadas del cierre, y la
-Planning del Sprint 5: H5 (PB-12, la bitácora, que junta las filas que ya escriben H3 y H4) y H6 (PB-14 y PB-15). Las
-horas de cada sesión van a un `scripts/entregas/horas_sprint5.json`, y `anotar_horas.py` hace
-`sprint-5/factura/AXON_Costos_Sprints_0-5.xlsx` desde el del Sprint 4.
-Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampliar con el mismo código), y para María P-07
-(textos de H7, H3 y H4), P-08 (etiqueta), P-17 (paginación del PDF) y P-19 («Fotografiar el papel» en el detalle).
+**Lo próximo:** fusionar en orden los PR #28 a #32 (y el #27), con quién revisó cada uno; la Review y la Retro del 30;
+y la Planning del Sprint 7: PB-18 si se deciden P-01 y P-02, y la PWA de H10, que necesita PB y estimación.
+Abiertas: P-01 y P-02 (docente), P-22 (grupo sanguíneo y contacto en la ficha), P-05, P-08, P-12, P-15 y P-17.
 
 ---
 

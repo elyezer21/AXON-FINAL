@@ -31,7 +31,13 @@ libro = openpyxl.load_workbook(os.path.join(os.path.dirname(CONFIG), cfg['costos
 param = libro['Parámetros']
 TARIFA = {fila[0]: fila[4] for fila in param.iter_rows(min_row=11, max_row=16, values_only=True) if fila[0]}
 PRESUPUESTO = param['B7'].value
-orden = [fila[0] for fila in param.iter_rows(min_row=19, max_row=24, values_only=True) if fila[0]]
+# Los sprints, de la fila 19 hasta «Categoría de costo» (6 filas en el Excel original, 10 desde el Sprint 6).
+orden = []
+for fila in param.iter_rows(min_row=19, max_row=60, values_only=True):
+    if fila[0] == 'Categoría de costo':
+        break
+    if fila[0]:
+        orden.append(fila[0])
 registro = libro['Registro de horas']
 partidas = OrderedDict()
 por_integrante = OrderedDict((nombre, 0.0) for nombre, _ in cfg['integrantes'])
@@ -48,6 +54,17 @@ for fila in registro.iter_rows(min_row=5, values_only=True):
     p['horas'] += horas_fila
     p['importe'] += horas_fila * TARIFA[quien]
     por_integrante[quien] += horas_fila
+# Otros costos (gastos varios desde el Sprint 6): los del sprint van en su fila de la factura, y los anteriores
+# también restan del presupuesto.
+otros = 0.0
+for fila in libro['Otros costos'].iter_rows(min_row=5, values_only=True):
+    sprint, _, importe_otros = fila[:3]
+    if not sprint or not importe_otros:
+        continue
+    if orden.index(sprint) < orden.index(cfg['registro']):
+        anterior += importe_otros
+    elif sprint == cfg['registro']:
+        otros += importe_otros
 horas = sum(p['horas'] for p in partidas.values())
 importe = sum(p['importe'] for p in partidas.values())
 saldo_antes = PRESUPUESTO - anterior
@@ -129,8 +146,8 @@ for num, p in partidas.items():
     subtotal.addprevious(tr)
 fs = filas(detalle)
 fijar_fila(fs[-3], ['Subtotal (%s horas, a la tarifa de cada rol)' % h(horas), n(importe)])
-fijar_fila(fs[-2], [None, n(0)])
-fijar_fila(fs[-1], [None, n(importe)])
+fijar_fila(fs[-2], ['Gastos varios' if otros else None, n(otros)])
+fijar_fila(fs[-1], [None, n(importe + otros)])
 
 fs = filas(por_persona)
 molde_persona, total = fs[1], fs[-1]
@@ -145,7 +162,7 @@ fijar_fila(total, [None, None, h(horas), n(importe)])
 
 presupuesto = parrafo('Presupuesto:')
 poner(presupuesto, 'Presupuesto: teníamos %s y con esta factura quedan %s.'
-      % (n(saldo_antes), n(saldo_antes - importe)))
+      % (n(saldo_antes), n(saldo_antes - importe - otros)))
 obs = parrafo('Observación:')
 poner(obs, cfg['observacion'])
 if cfg.get('nota'):
@@ -157,5 +174,5 @@ if cfg.get('nota'):
 
 d.core_properties.title = 'AXON · Factura N.º %s' % cfg['numero']
 d.save(OUT)
-print('listo:', os.path.basename(OUT), '|', cfg['registro'], h(horas), 'horas,', n(importe),
-      '| saldo:', n(saldo_antes - importe))
+print('listo:', os.path.basename(OUT), '|', cfg['registro'], h(horas), 'horas,', n(importe), '+ gastos', n(otros),
+      '| saldo:', n(saldo_antes - importe - otros))

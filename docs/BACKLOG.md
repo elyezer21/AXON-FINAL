@@ -37,7 +37,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | ID | Ítem | Relación | Pts | Orden de recorte | Hito | CP | Estado |
 |---|---|---|---|---|---|---|---|
 | PB-17 | Ficha de emergencia configurable | HU-06 | 5 | se recorta segundo | H9 | CP-13 | en revisión (Sprint 6) |
-| PB-18 | Apertura de ficha de emergencia con motivo y notificación | HU-12 | 8 | se recorta primero | H9 | CP-14 | pendiente |
+| PB-18 | Apertura de ficha de emergencia con motivo y notificación | HU-12 | 8 | se recorta primero | H9 | CP-14 | pendiente (Sprint 7, si se deciden P-01 y P-02) |
 | PB-19 | Solicitud de ampliación de alcance desde la vista profesional | RF-15 | 3 | se recorta tercero | H4 | CP-10 | hecho |
 
 ## Notas

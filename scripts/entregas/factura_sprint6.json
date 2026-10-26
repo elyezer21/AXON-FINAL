@@ -1,0 +1,32 @@
+{
+  "numero": "007",
+  "fecha": "30 de octubre de 2026",
+  "sprint": "Sprint 6, MVP de la segunda revisión",
+  "estado": "Entregado",
+  "observacion": "Observación: La paciente ya corrige o elimina un registro sin perder el historial de quién lo vio, y elige qué verá urgencias. Cada cambio pasa por OWASP ZAP, sin hallazgos de riesgo alto. Entregamos 15 de 15 puntos. Evidencias: pipeline con su reporte de seguridad, 293 pruebas en verde y el repositorio.",
+  "nota": "Nota: Horas al cierre del sprint según el registro de sesiones, a la tarifa de consultoría de cada rol (₦1 = $1). Desde este sprint cobramos también los gastos varios del proyecto (electricidad, internet, suscripciones, transporte y desgaste de equipos), prorrateados al sprint.",
+  "integrantes": [
+    [
+      "Tiphany Díaz",
+      "Scrum Master"
+    ],
+    [
+      "María Ferrer",
+      "Product Owner"
+    ],
+    [
+      "Justine Hernández",
+      "Developer"
+    ],
+    [
+      "Andrés Mendoza",
+      "Developer"
+    ],
+    [
+      "Hernán Solano",
+      "Developer (QA)"
+    ]
+  ],
+  "costos": "../../docs/entregas/sprint-6/factura/AXON_Costos_Sprints_0-6.xlsx",
+  "registro": "Sprint 6"
+}
