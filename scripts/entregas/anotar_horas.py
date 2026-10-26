@@ -82,8 +82,13 @@ registro.auto_filter.ref = f'A4:I{fila}'
 
 # ---------------------------------------------------------------- Otros costos y la nota de Parámetros
 # Cada sprint lleva su fila en Otros costos, aunque sea en cero; si el JSON no dice otra cosa, copia la anterior.
+# Si el sprint ya tiene su fila y el JSON trae «otros» (gastos varios, desde el Sprint 6), se reemplaza.
 ultima_otros = max(f for f in range(5, otros.max_row + 1) if otros.cell(f, 1).value)
-if not any(otros.cell(f, 1).value == cfg['sprint'] for f in range(5, ultima_otros + 1)):
+propia = next((f for f in range(5, ultima_otros + 1) if otros.cell(f, 1).value == cfg['sprint']), None)
+if propia and cfg.get('otros'):
+    for col, clave in ((2, 'concepto'), (3, 'importe'), (4, 'nota')):
+        otros.cell(propia, col).value = cfg['otros'][clave]
+if not propia:
     gasto = cfg.get('otros', {})
     valores = [cfg['sprint'], gasto.get('concepto', otros.cell(ultima_otros, 2).value),
                gasto.get('importe', 0), gasto.get('nota', otros.cell(ultima_otros, 4).value)]

@@ -465,7 +465,7 @@ s6 += [H2('3.5 Triple restricción'),
                           'Horas del Sprint 6: 74.5, frente a unas 105 estimadas; el estimado contaba con PB-18.',
                           'Rendimiento: 5.1 horas por punto en los sprints 2 a 6 (526.5 horas entre 104 puntos), estable desde el Sprint 5.']],
               ['Recursos', ['Los mismos cinco roles; Andrés llevó la etapa de seguridad y Justine las dos historias.',
-                            'Se sumó OWASP ZAP como imagen dentro del pipeline; no hubo compras.',
+                            'Se sumó OWASP ZAP como imagen dentro del pipeline, sin costo; desde este sprint se cobran los gastos varios (₦118).',
                             'Dependencia nueva: la imagen de ZAP y la descarga del entorno Java en cada análisis.']],
               ['Calidad', ['293 pruebas en cada cambio: 260 de servicios y de la capa web, y 33 en el navegador.',
                            '17 de 18 casos de prueba automatizados; falta CP-14, que llega con PB-18.',
@@ -490,14 +490,17 @@ s6 += [H2('3.5 Triple restricción'),
 
 # 3.6 Presupuesto -------------------------------------------------------
 s6 += [H2('3.6 Presupuesto'),
-       P('El Sprint 6 costó ₦7,785 (74.5 horas a la tarifa de cada rol). Con él, el proyecto lleva ₦66,210 de ₦1,000,000: '
-         'el 6.6 % del total y el 69.7 % de la fase 1, que cubre el MVP académico hasta el Sprint 8.'),
+       P('El Sprint 6 costó ₦7,903: ₦7,785 de mano de obra (74.5 horas a la tarifa de cada rol) y ₦118 de gastos varios. '
+         'Con él, el proyecto lleva ₦66,328 de ₦1,000,000: el 6.6 % del total y el 69.8 % de la fase 1, que cubre el MVP '
+         'académico hasta el Sprint 8.'),
        tabla(['Concepto', 'Al cierre del Sprint 5', 'Al cierre del Sprint 6'],
              [['Horas facturadas (sprints 0 a N)', '552.5', '627.0'],
-              ['Costo facturado', '₦58,425', '₦66,210 (media de ₦105.6 por hora)'],
-              ['Costo por punto (sprints 2 a N)', '₦536.5', '₦534.0 (₦55,535 entre 104 puntos)'],
-              ['Proyección de la fase 1', 'Unos ₦91,400', 'Unos ₦84,000, con dos sprints más de unos ₦9,000'],
-              ['Saldo del presupuesto', '₦941,575', '₦933,790']],
+              ['Mano de obra facturada', '₦58,425', '₦66,210 (media de ₦105.6 por hora)'],
+              ['Gastos varios', '—', '₦118 (desde este sprint)'],
+              ['Costo total facturado', '₦58,425', '₦66,328'],
+              ['Costo por punto (sprints 2 a N)', '₦536.5', '₦534.0 de mano de obra (₦55,535 entre 104 puntos)'],
+              ['Proyección de la fase 1', 'Unos ₦91,400', 'Unos ₦84,500, con dos sprints más de unos ₦9,100'],
+              ['Saldo del presupuesto', '₦941,575', '₦933,672']],
              [3500, 2300, 3560]),
        vacio(),
        tabla(['Rol', 'Horas (sprints 0 a 6)', 'Tarifa', 'Costo'],
@@ -505,16 +508,21 @@ s6 += [H2('3.6 Presupuesto'),
               ['Scrum Master', '112.0', '₦110', '₦12,320'],
               ['Developers', '243.0', '₦100', '₦24,300'],
               ['Developer (QA)', '152.5', '₦100', '₦15,250']],
-             [3360, 2200, 1600, 2200], total=['Total', '627.0', '', '₦66,210']),
+             [3360, 2200, 1600, 2200], total=['Total de mano de obra', '627.0', '', '₦66,210']),
        vacio(),
+       P([('Gastos varios: ', True),
+          ('desde este sprint cobramos también lo que el proyecto gasta fuera de las horas, prorrateado a la semana del '
+           'sprint: electricidad de equipos y sesiones (₦18), internet de los cinco hogares (₦16), suscripciones y '
+           'almacenamiento en la nube (₦12), transporte y alimentación de la sesión conjunta y la revisión (₦62) y desgaste '
+           'de los equipos (₦10). En los sprints anteriores no los registramos.', False)]),
        P([('Desvío del sprint: ', True),
-          ('estimamos unos ₦11,000 contando con PB-18. Sin ella el sprint quedó en 15 puntos y costó ₦7,785, un 29 % menos. '
-           'El ahorro baja la proyección de la fase 1 de ₦91,400 a unos ₦84,000, 11.6 % por debajo de lo presupuestado, '
-           'y deja margen para PB-18 y la aplicación instalable en el Sprint 7.', False)]),
+          ('estimamos unos ₦11,000 contando con PB-18. Sin ella el sprint quedó en 15 puntos y costó ₦7,903, un 28 % menos. '
+           'El ahorro baja la proyección de la fase 1 de ₦91,400 a unos ₦84,500, 11 % por debajo de lo presupuestado, y '
+           'deja margen para PB-18 y la aplicación instalable en el Sprint 7.', False)]),
        P([('Costo de lo construido en el sprint: ', True),
           ('a ₦534 por punto, corregir y eliminar, la ficha de emergencia y la etapa de ZAP costaron unos ₦2,670 cada una. '
-           'La gestión y la documentación (planificación, revisión, retrospectiva, documento y factura) fueron el 32 % del '
-           'costo del sprint (₦2,475).', False)])]
+           'La gestión y la documentación (planificación, revisión, retrospectiva, documento y factura) fueron el 32 % de '
+           'la mano de obra del sprint (₦2,475).', False)])]
 
 # 3.7 Evidencias de calidad ------------------------------------------------
 casos = [

@@ -150,6 +150,9 @@ def cifra(s, x, y, w, numero, etiqueta, sub):
     texto(s, x + 0.3, y + 0.74, w - 0.5, 0.45, sub, size=12, color=GRIS)
 
 
+# Las diapositivas hablan para cualquier público. Los códigos del proyecto (PB, HU, CP, DEC, P-NN) no aparecen en
+# pantalla: si hacen falta para responder preguntas, están explicados en las notas del orador.
+
 # Portada ------------------------------------------------------------
 s = nueva(OSCURO)
 texto(s, 0.8, 1.7, 7.0, 0.4, 'REVISIÓN DEL SPRINT 6', size=14, bold=True, color=TURQUESA)
@@ -162,70 +165,76 @@ texto(s, 0.8, 6.2, 7.0, 0.6, ['Tópicos Especiales I · Grupo 1SF142', 'Universi
       size=13, color=RGBColor(0x9A, 0xAE, 0xB8), espacio=2)
 telefono(s, '06-ficha-emergencia.jpg', 9.35, 0.75, h=6.0)
 notas(s, 'Tiphany abre, 10 segundos. Tiempo total: 6 minutos. Mostramos la aplicación real con una paciente inventada, '
-         'Elena Vergara, y cerramos con números: calidad, seguridad y costo.')
+         'Elena Vergara, y cerramos con números: calidad, seguridad y costo. MVP: producto mínimo viable, lo mínimo que '
+         'ya resuelve el problema de la paciente.')
 
 # Daily Scrum --------------------------------------------------------
 s = nueva()
 titulo(s, 'Daily Scrum')
 for i, (cab, items) in enumerate([
-        ('Qué hicimos', ['Corregir y eliminar un registro sin borrar quién lo vio (H8).',
-                         'La ficha de emergencia, elegida línea por línea (H9).',
-                         'OWASP ZAP en cada cambio, con 0 hallazgos altos (H10). 15 de 15 puntos.']),
-        ('Qué haremos', ['Llevar a la docente cómo un médico identifica a una paciente inconsciente (P-01, P-02).',
-                         'Abrir la ficha con motivo y aviso a la paciente (PB-18).',
-                         'AXON instalable en el teléfono.']),
-        ('Qué problemas tuvimos', ['La etapa de ZAP necesitó cuatro intentos hasta entender el runner de GitLab.',
-                                   'El diseño de la ficha pedía datos que el modelo no tiene (P-22).',
-                                   'Una prueba de Selenium falló una vez por tiempo.'])]):
+        ('Qué hicimos', ['La paciente corrige o elimina un registro sin borrar quién lo vio.',
+                         'Arma su ficha de emergencia eligiendo qué se verá.',
+                         'Cada cambio pasa por un análisis de seguridad automático. Todo lo comprometido, hecho.']),
+        ('Qué haremos', ['Que un médico pueda abrir la ficha en una urgencia, y que la paciente reciba un aviso.',
+                         'Que AXON se pueda instalar en el teléfono.',
+                         'Cerrar el único aviso de seguridad que quedó abierto.']),
+        ('Qué problemas tuvimos', ['Poner a andar el análisis de seguridad en el servidor de pruebas costó cuatro intentos.',
+                                   'El diseño de la ficha mostraba datos que la aplicación todavía no guarda.',
+                                   'Una prueba automática falló una vez por lentitud del equipo.'])]):
     x = 0.6 + i * 4.1
     tarjeta(s, x, 1.6, 3.85, 3.9)
     texto(s, x + 0.35, 1.85, 3.2, 0.6, cab, size=20, font=SERIF, color=PETROLEO)
     texto(s, x + 0.35, 2.6, 3.2, 2.8, items, size=15, espacio=12)
 texto(s, 0.6, 5.85, 12.1, 0.8, [[('Planificación del 26 de octubre: ', {'bold': True}),
-                                 ('cerramos cinco preguntas que venían desde el Sprint 3 antes de tocar el código '
-                                  '(DEC-37 a DEC-41). PB-18 quedó fuera hasta que se decidan P-01 y P-02.', {})]],
+                                 ('antes de programar, cerramos cinco dudas sobre textos y reglas que venían de sprints '
+                                  'anteriores. Abrir la ficha en una urgencia quedó para el Sprint 7.', {})]],
       size=14, color=GRIS)
 notas(s, 'Tiphany (Scrum Master), 35 segundos. Lo que hicimos, lo que haremos y lo que nos costó. Destaco la '
-         'planificación: cerrar las cinco preguntas pendientes antes de empezar evitó que corregir y eliminar se frenara.')
+         'planificación: cerrar las cinco dudas pendientes antes de empezar evitó que corregir y eliminar se frenara. '
+         'Si preguntan: las cinco dudas son las decisiones DEC-37 a DEC-41; abrir la ficha en una urgencia es el ítem '
+         'PB-18, que espera que la profesora defina cómo se identifica a la paciente y cómo se le avisa (preguntas P-01 y '
+         'P-02). Los datos que la app no guarda, grupo sanguíneo y contacto, están anotados como P-22.')
 
 # Historias del sprint -------------------------------------------------
 s = nueva()
-titulo(s, 'Historias del sprint')
-cuadro(s, 0.6, 1.45, [3.0, 3.6, 2.9, 2.6], [
-    ['Historia', 'Regla de negocio', 'Riesgo que cubre', 'Cómo se mide'],
-    ['HU-05 · Corregir o eliminar un registro mío', 'Se corrige categoría, fecha y lugar; eliminar pide confirmación',
-     'Borrar el rastro de quién vio un dato', 'CP-07: la Actividad suma y no pierde'],
-    ['HU-06 · Elegir qué verá urgencias', 'Línea por línea, con el resumen de lo único que se verá',
-     'Que la ficha muestre de más', 'CP-13: vacía, no expone nada'],
-    ['PB-16 · Seguridad medida en cada cambio', 'OWASP ZAP contra la aplicación levantada; falla por riesgo alto',
-     'Descubrir un problema al final', '0 altos en cada pipeline'],
+titulo(s, 'Lo que entregamos en este sprint')
+cuadro(s, 0.6, 1.45, [2.9, 3.7, 2.8, 2.7], [
+    ['Qué', 'Regla', 'Qué riesgo evita', 'Cómo lo comprobamos'],
+    ['Corregir o eliminar un registro', 'Se corrige el tipo, la fecha y el lugar; eliminar pide confirmación',
+     'Que se borre el rastro de quién vio un dato', 'Una prueba automática: el historial suma y no pierde'],
+    ['Elegir qué verá urgencias', 'Línea por línea, con un resumen de lo único que se verá',
+     'Que la ficha muestre de más', 'Una prueba automática: vacía, no muestra nada'],
+    ['Seguridad revisada en cada cambio', 'Un análisis automático recorre la app; un riesgo alto detiene el cambio',
+     'Descubrir un problema al final', '0 riesgos altos'],
 ], size=13, alto=0.85)
 for i, (num, etq, sub) in enumerate([
-        ('15 / 15', 'puntos', 'tres ítems comprometidos, tres hechos'),
-        ('17 / 18', 'casos automatizados', 'falta CP-14, que llega con PB-18'),
-        ('96 / 96', 'puntos de núcleo', 'el núcleo del backlog quedó completo')]):
+        ('15 / 15', 'puntos', 'todo lo comprometido, hecho'),
+        ('17 / 18', 'pruebas de aceptación', 'automatizadas; falta la de abrir la ficha'),
+        ('100 %', 'de lo esencial', 'el núcleo del producto quedó completo')]):
     cifra(s, 0.6 + i * 4.1, 5.1, 3.85, num, etq, sub)
-notas(s, 'María (Product Owner), 35 segundos. Dos historias de la paciente y una técnica. Con ellas se completa el núcleo '
-         'del backlog: lo que falta depende de decisiones con la docente.')
+notas(s, 'María (Product Owner), 35 segundos. Dos funciones para la paciente y una de seguridad. Con ellas queda '
+         'completo el núcleo del producto: lo que falta depende de definiciones con la profesora. Referencias: corregir y '
+         'eliminar es la historia HU-05 (ítem PB-08); la ficha, HU-06 (PB-17); el análisis de seguridad, PB-16. Las '
+         'pruebas de aceptación son los casos CP-07 y CP-13; la que falta, CP-14. El núcleo suma 96 puntos.')
 
-# Demostración H8 ------------------------------------------------------
+# Demostración: corregir y eliminar -----------------------------------
 s = nueva()
 titulo(s, 'Corregir y eliminar, sin perder el historial')
 for i, (archivo, cab, sub) in enumerate([
         ('01-registro-sin-documento.jpg', 'Sin papel', 'Elena anotó su alergia sin el documento.'),
-        ('02-corregir-con-papel.jpg', 'Corregir y adjuntar', 'Fotografía la nota; el registro pasa a «con documento».'),
-        ('04-confirmar-eliminar.jpg', 'Eliminar pide confirmación', 'Dice qué pasa con los permisos y con la Actividad.'),
+        ('02-corregir-con-papel.jpg', 'Corregir y adjuntar', 'Fotografía la nota; el registro queda «con documento».'),
+        ('04-confirmar-eliminar.jpg', 'Eliminar pide confirmación', 'Avisa qué pasa con lo compartido y con el historial.'),
         ('05-actividad-eliminacion.jpg', 'El historial queda', 'La eliminación arriba; la consulta de la doctora sigue.')]):
     x = 0.75 + i * 3.1
     telefono(s, archivo, x, 1.35, h=4.55)
     texto(s, x - 0.1, 6.05, 2.5, 0.35, cab, size=14, bold=True, color=PETROLEO)
     texto(s, x - 0.1, 6.42, 2.5, 0.7, sub, size=11, color=GRIS, espacio=0)
 notas(s, 'Justine, 45 segundos. Elena anotó su alergia sin el papel. Desde el registro lo fotografía y pasa a «con '
-         'documento». Luego elimina una constancia que no necesita: la app pide confirmación y avisa que la Actividad no se '
+         'documento». Luego elimina una constancia que no necesita: la app pide confirmación y avisa que el historial no se '
          'borra. Arriba queda la eliminación y debajo sigue la consulta de la Dra. Rivera. Si la doctora tenía la consulta '
          'abierta, al recargar ya no ve lo eliminado.')
 
-# Demostración H9 ------------------------------------------------------
+# Demostración: la ficha ------------------------------------------------
 s = nueva()
 titulo(s, 'La ficha de emergencia: lo único que verá urgencias')
 pic = s.shapes.add_picture(os.path.join(CAPS, '07-ficha-emergencia-pc.jpg'), Inches(0.6), Inches(1.4), width=Inches(8.3))
@@ -235,71 +244,82 @@ sombra(pic)
 texto(s, 9.3, 1.45, 3.5, 5.4, [
     [('Ella decide, línea por línea.', {'bold': True, 'color': PETROLEO, 'size': 17})],
     'Cada registro de su cartilla puede ir o no en la ficha.',
-    'El resumen dice qué se verá «y nada más»: ni documentos, ni la bitácora, ni el resto de la cartilla.',
-    'Sin nada marcado, la ficha no expone ningún dato, y lo prueba CP-13.',
-    [('Pendiente: ', {'bold': True}), ('quién la abre y cómo se avisa a la paciente (PB-18, P-01, P-02).', {})]],
+    'El resumen dice qué se verá «y nada más»: ni documentos, ni el historial, ni el resto de la cartilla.',
+    'Sin nada marcado, la ficha no muestra ningún dato, y una prueba automática lo comprueba.',
+    [('Lo que sigue: ', {'bold': True}), ('que un médico pueda abrirla en una urgencia, y que la paciente reciba un '
+                                          'aviso.', {})]],
     size=14, espacio=10)
 notas(s, 'María, 30 segundos. Elena marcó su hipertensión, el Losartán y la alergia. El hemograma y la vacuna quedan '
-         'fuera. Lo que no está es quién abre la ficha en una urgencia: eso depende de dos decisiones con la docente.')
+         'fuera. Lo que todavía no está es la apertura por un médico en una urgencia (PB-18), que espera dos definiciones de '
+         'la profesora: cómo se identifica a la paciente y cómo se le avisa (P-01 y P-02).')
 
-# Seguridad: ZAP ---------------------------------------------------------
+# Seguridad -----------------------------------------------------------
 s = nueva()
-titulo(s, 'Seguridad medida en cada cambio: OWASP ZAP')
+titulo(s, 'Seguridad revisada en cada cambio')
 cuadro(s, 0.6, 1.45, [1.5, 1.5, 1.7, 3.0], [
-    ['Riesgo', 'Primer análisis', 'Con las cabeceras', 'Qué queda'],
+    ['Riesgo', 'Primer análisis', 'Después del ajuste', 'Qué queda'],
     ['Alto', '0', '0', '—'],
-    ['Medio', '2', '2', 'Un falso positivo y los estilos en línea'],
-    ['Bajo', '4', '1', 'Una cabecera opcional'],
+    ['Medio', '2', '2', 'Una falsa alarma y un ajuste de diseño'],
+    ['Bajo', '4', '1', 'Un ajuste opcional'],
     ['Informativo', '3', '3', 'Sin riesgo'],
 ], size=13, alto=0.5, derecha=(1, 2))
 texto(s, 0.6, 4.25, 7.7, 2.7, [
-    [('Cómo funciona: ', {'bold': True}), ('el pipeline levanta la aplicación y ZAP la recorre sin atacarla. Si '
-                                           'aparece un riesgo alto, el cambio no pasa.', {})],
-    [('Qué corregimos: ', {'bold': True}), ('la aplicación ahora le dice al navegador qué puede cargar y ejecutar (CSP, '
-                                            'Permissions-Policy, COOP y CORP).', {})],
-    [('Qué sigue: ', {'bold': True}), ('mover los estilos en línea a la hoja de estilos para cerrar el aviso medio real.', {})]],
+    [('Cómo funciona: ', {'bold': True}), ('cada vez que subimos un cambio, el servidor de pruebas levanta la aplicación '
+                                           'y una herramienta de seguridad la recorre como lo haría un atacante, sin '
+                                           'dañarla. Si encuentra un riesgo alto, el cambio no pasa.', {})],
+    [('Qué corregimos: ', {'bold': True}), ('ahora la aplicación le indica al navegador qué puede cargar y ejecutar, '
+                                            'lo que cierra la puerta a ataques comunes.', {})],
+    [('Qué sigue: ', {'bold': True}), ('ajustar cómo el diseño aplica sus estilos, para cerrar el aviso medio que sí es '
+                                       'real.', {})]],
     size=14, espacio=10)
 pic = s.shapes.add_picture(os.path.join(CAPS, '09-reporte-zap-resumen.jpg'), Inches(8.55), Inches(1.45), width=Inches(4.2))
 pic.line.color.rgb = BORDE
 pic.line.width = Pt(1)
 sombra(pic)
-notas(s, 'Andrés (seguridad y DevOps), 45 segundos. El primer análisis no encontró nada alto pero sí cabeceras que '
-         'faltaban; las agregamos ese día y el segundo lo confirmó. De los dos medios, uno es un falso positivo y el otro es '
-         'real: los estilos en línea del diseño. Lo cerramos en el Sprint 7.')
+texto(s, 8.55, 3.75, 4.2, 0.4, 'Resumen del reporte del último análisis', size=11, color=GRIS)
+notas(s, 'Andrés (seguridad y DevOps), 45 segundos. La herramienta es OWASP ZAP, en modo baseline, dentro del pipeline '
+         'de GitLab (la cadena automática que compila, prueba y levanta la app en cada cambio). El primer análisis no '
+         'encontró nada alto pero sí cabeceras de seguridad que faltaban; las agregamos ese día (CSP, Permissions-Policy, '
+         'COOP y CORP) y el segundo análisis lo confirmó. De los dos avisos medios, uno es una falsa alarma (un formulario '
+         'que solo cierra un diálogo) y el otro es real: la CSP todavía permite estilos escritos dentro de las pantallas. '
+         'El bajo es la cabecera COEP, opcional. Lo cerramos en el Sprint 7.')
 
-# Calidad: Sprint 5 contra Sprint 6 ------------------------------------
+# Calidad -------------------------------------------------------------
 s = nueva()
 titulo(s, 'Calidad: Sprint 5 → Sprint 6')
-cuadro(s, 0.6, 1.4, [2.2, 3.0, 3.0, 3.9], [
-    ['Indicador', 'Sprint 5', 'Sprint 6', 'Lectura'],
-    ['Pruebas en cada cambio', '258 (29 en el navegador)', '293 (33 en el navegador)', 'CP-07 y CP-13 también de punta a punta'],
-    ['Casos automatizados', '15 de 18', '17 de 18', 'Solo falta el de la historia que no entró'],
-    ['Riesgo alto en ZAP', 'Sin análisis', '0, en cada pipeline', 'La seguridad dejó de revisarse al final'],
-    ['Defectos', '6 hallados, 6 corregidos', '9 hallados: 6 corregidos, 3 abiertos', 'ZAP encontró seis'],
-    ['Pipelines en verde', '10 de 12', '7 de 10', 'Los 3 rojos: configurar ZAP, no el producto'],
-    ['Pantallas en teléfono y PC', 'Actividad', '3 de 3, a 375 y 1440 px', 'Acción de la retro cumplida'],
-    ['Duración del pipeline', '5 min 15 s', '5 min 19 s', 'ZAP corre en paralelo a Selenium'],
+cuadro(s, 0.6, 1.4, [2.9, 2.3, 2.8, 4.1], [
+    ['Indicador', 'Sprint 5', 'Sprint 6', 'Qué significa'],
+    ['Pruebas automáticas en cada cambio', '258', '293', 'Las funciones nuevas se prueban como las usaría la paciente'],
+    ['Pruebas de aceptación automatizadas', '15 de 18', '17 de 18', 'Solo falta la de la función que no entró'],
+    ['Riesgos altos de seguridad', 'Sin medir', '0', 'Ahora se mide en cada cambio'],
+    ['Defectos', '6 hallados, 6 corregidos', '9 hallados, 6 corregidos', 'El análisis de seguridad encontró seis'],
+    ['Integraciones exitosas', '10 de 12', '7 de 10', 'Las 3 fallidas fueron al configurar, no del producto'],
+    ['Pantallas revisadas en teléfono y PC', '1', '3 de 3', 'Ninguna pantalla nueva sin revisar en los dos'],
+    ['Tiempo de cada verificación', '5 min 15 s', '5 min 19 s', 'La seguridad se revisa en paralelo'],
 ], size=13, alto=0.56)
-notas(s, 'Hernán (QA), 40 segundos. Sumamos 35 pruebas y dos casos automatizados. El pipeline tiene una etapa más y '
-         'tarda solo 4 segundos más, porque ZAP corre al mismo tiempo que Selenium. Los tres pipelines en rojo fueron mientras '
-         'configurábamos ZAP, ninguno por el producto.')
+notas(s, 'Hernán (QA), 40 segundos. Sumamos 35 pruebas y dos pruebas de aceptación. La verificación automática de cada '
+         'cambio (el pipeline) tiene un paso más y tarda solo 4 segundos más, porque la seguridad corre al mismo tiempo '
+         'que las pruebas en el navegador (Selenium). Las pruebas de aceptación son los 18 casos de prueba (CP) del '
+         'proyecto. Los tres defectos abiertos: el aviso medio de seguridad, el ajuste opcional y una prueba que falló una '
+         'vez por tiempo.')
 
 # Triple restricción ----------------------------------------------------
 s = nueva()
 titulo(s, 'Triple restricción al cierre del Sprint 6')
 cuadro(s, 0.6, 1.45, [1.55, 4.6, 5.95], [
     ['', 'Dónde estamos', 'Qué decidimos y qué riesgo queda'],
-    ['Alcance', 'Núcleo completo (96 puntos). Deseables: 8 de 16 hechos',
-     'PB-18 espera P-01 y P-02; si no se deciden, la ficha se entrega configurable sin quien la abra'],
-    ['Tiempo', 'Velocidad 21, 26, 24, 18 y 15; 5.1 horas por punto',
-     'Comprometimos menos donde el trabajo era nuevo; desde el Sprint 3 completamos todo lo comprometido'],
-    ['Recursos', 'Los mismos cinco roles; ZAP dentro del pipeline, sin compras',
-     'Depende de la imagen de ZAP y de una descarga en cada análisis'],
-    ['Calidad', '293 pruebas, 17 de 18 casos y 0 altos en ZAP',
-     'Queda un aviso medio real (estilos en línea) para el Sprint 7'],
+    ['Alcance', 'Lo esencial del producto, completo. De lo opcional, la mitad',
+     'Abrir la ficha en una urgencia espera dos definiciones; si no llegan, la ficha se entrega lista para configurar'],
+    ['Tiempo', 'Velocidad de 21, 26, 24, 18 y 15 puntos; unas 5 horas por punto',
+     'Comprometimos menos cuando el trabajo era nuevo; desde el Sprint 3 entregamos todo lo comprometido'],
+    ['Recursos', 'Los mismos cinco roles; la herramienta de seguridad es gratuita',
+     'Depende de servicios externos gratuitos que se descargan en cada análisis'],
+    ['Calidad', '293 pruebas automáticas, 17 de 18 de aceptación y 0 riesgos altos',
+     'Queda un aviso medio de seguridad, para el Sprint 7'],
 ], size=13, alto=0.9)
-notas(s, 'Andrés, 30 segundos. Alcance: el núcleo está completo y lo que falta no es técnico. Tiempo: bajamos el '
-         'compromiso donde el trabajo era nuevo y lo cumplimos. Calidad: medida en cada cambio.')
+notas(s, 'Andrés, 30 segundos. Alcance: lo esencial está completo (96 puntos de núcleo) y lo opcional va en 8 de 16 '
+         'puntos; lo que falta no es técnico. Tiempo: bajamos el compromiso donde el trabajo era nuevo y lo cumplimos. '
+         'Calidad: medida en cada cambio.')
 
 # Presupuesto ---------------------------------------------------------
 s = nueva()
@@ -307,21 +327,26 @@ titulo(s, 'Presupuesto al cierre del Sprint 6')
 cuadro(s, 0.6, 1.45, [2.9, 2.1, 2.1], [
     ['', 'Sprint 5', 'Sprint 6'],
     ['Horas acumuladas', '552.5', '627.0'],
-    ['Costo acumulado', '₦58,425', '₦66,210'],
-    ['Costo por punto', '₦536.5', '₦534.0'],
-    ['Proyección de la fase 1', '≈ ₦91,400', '≈ ₦84,000'],
-    ['Saldo del presupuesto', '₦941,575', '₦933,790'],
-], size=13, alto=0.55, derecha=(1, 2))
+    ['Mano de obra acumulada', '₦58,425', '₦66,210'],
+    ['Gastos varios', '—', '₦118'],
+    ['Costo total acumulado', '₦58,425', '₦66,328'],
+    ['Proyección del MVP académico', '≈ ₦91,400', '≈ ₦84,500'],
+    ['Saldo del presupuesto', '₦941,575', '₦933,672'],
+], size=13, alto=0.52, derecha=(1, 2))
 for i, (num, etq, sub) in enumerate([
-        ('₦7,785', 'el Sprint 6', '74.5 horas; estimábamos ≈ ₦11,000 con PB-18'),
-        ('69.7 %', 'de la fase 1', '₦66,210 de ₦95,000; 6.6 % del millón'),
-        ('11.6 %', 'por debajo', 'la fase 1 cerraría en ≈ ₦84,000 con dos sprints más')]):
+        ('₦7,903', 'el Sprint 6', '₦7,785 de horas y ₦118 de gastos varios'),
+        ('69.8 %', 'del MVP académico', '₦66,328 de ₦95,000; 6.6 % del millón'),
+        ('11 %', 'por debajo', 'el MVP académico cerraría en ≈ ₦84,500')]):
     cifra(s, 8.25, 1.45 + i * 1.35, 4.5, num, etq, sub)
-texto(s, 0.6, 5.2, 7.4, 1.6, [
-    [('Desvío: ', {'bold': True}), ('sin PB-18 el sprint costó un 29 % menos de lo estimado. Ese margen cubre PB-18 y la '
-                                    'aplicación instalable en el Sprint 7.', {})]], size=14)
-notas(s, 'Justine, 35 segundos. El sprint costó ₦7,785. Llevamos el 69.7 % de la fase 1 y, al ritmo actual, la cerramos '
-         '11.6 % por debajo de lo presupuestado. El desvío se explica porque PB-18 no entró.')
+texto(s, 0.6, 5.35, 7.4, 1.6, [
+    [('Desvío: ', {'bold': True}), ('estimábamos ≈ ₦11,000 contando con abrir la ficha en una urgencia; sin ella, el '
+                                    'sprint costó 28 % menos.', {})],
+    [('Gastos varios: ', {'bold': True}), ('desde este sprint cobramos también lo que gasta el proyecto fuera de las '
+                                           'horas.', {})]], size=14, espacio=8)
+notas(s, 'Justine, 35 segundos. El sprint costó ₦7,903: ₦7,785 de horas y ₦118 de gastos varios (electricidad, '
+         'internet, suscripciones, transporte de la sesión conjunta y desgaste de equipos, prorrateados al sprint). '
+         'Llevamos el 69.8 % de la fase 1 del presupuesto, que es el MVP académico, y al ritmo actual la cerramos 11 % por '
+         'debajo. El desvío se explica porque la apertura de la ficha (PB-18) no entró.')
 
 # Factura ------------------------------------------------------------
 s = nueva()
@@ -333,37 +358,43 @@ cuadro(s, 0.6, 1.45, [2.3, 2.6, 1.0, 1.4], [
     ['Justine Hernández', 'Developer', '18.0', '₦1,800'],
     ['Andrés Mendoza', 'Developer', '17.0', '₦1,700'],
     ['Hernán Solano', 'Developer (QA)', '17.5', '₦1,750'],
-    ['Total', '', '74.5', '₦7,785'],
-], size=13, alto=0.5, derecha=(2, 3))
+    ['Gastos varios', '', '', '₦118'],
+    ['Total', '', '74.5', '₦7,903'],
+], size=13, alto=0.47, derecha=(2, 3))
 texto(s, 8.3, 1.45, 4.4, 5.6, [
     [('Qué se cobra', {'bold': True, 'color': PETROLEO})],
-    'Corregir y eliminar registros (PB-08).',
-    'Ficha de emergencia configurable (PB-17).',
-    'Análisis OWASP ZAP en el pipeline y cabeceras de seguridad (PB-16).',
-    'Pruebas, revisiones de acceso, revisión, retrospectiva y documentos.',
-    [('Valor del sprint: ₦7,785.', {'bold': True})],
-    'Saldo del presupuesto: ₦933,790.'], size=14, espacio=7)
-texto(s, 0.6, 5.3, 7.3, 1.5, 'Horas al cierre del sprint según el registro de sesiones, a la tarifa de cada rol '
-      '(₦1 = $1). No hubo otros gastos: todo lo que usamos es gratis o con licencia de estudiante.', size=13, color=GRIS)
-notas(s, 'Justine, 15 segundos. La factura 007 cobra ₦7,785 por 74.5 horas, a la tarifa de cada rol.')
+    'Corregir y eliminar registros.',
+    'La ficha de emergencia.',
+    'El análisis de seguridad en cada cambio y sus ajustes.',
+    'Pruebas, revisiones, la revisión del sprint, la retrospectiva y los documentos.',
+    'Gastos varios del proyecto.',
+    [('Valor del sprint: ₦7,903.', {'bold': True})],
+    'Saldo del presupuesto: ₦933,672.'], size=14, espacio=7)
+texto(s, 0.6, 5.55, 7.3, 1.3, 'Horas al cierre del sprint según el registro de sesiones, a la tarifa de cada rol '
+      '(₦1 = $1), más los gastos varios del proyecto prorrateados al sprint.', size=13, color=GRIS)
+notas(s, 'Justine, 15 segundos. La factura 007 cobra ₦7,903: 74.5 horas a la tarifa de cada rol y ₦118 de gastos varios.')
 
 # Sprint 7 -------------------------------------------------------------
 s = nueva()
-titulo(s, 'Sprint 7: lo que falta y de qué depende')
-cuadro(s, 0.6, 1.45, [2.3, 5.2, 1.3, 3.3], [
-    ['Ítem', 'Qué', 'Pts', 'Depende de'],
-    ['PB-18', 'Abrir la ficha en urgencias con motivo y aviso a la paciente', '8', 'P-01 y P-02, con la docente'],
-    ['Nuevo (H10)', 'Instalar AXON en el teléfono como aplicación web', 'Por estimar', 'La Planning'],
-    ['Acción de la retro', 'Quitar los estilos en línea que ZAP marca', '—', 'Andrés'],
-    ['Acción de la retro', 'Base de datos propia para la suite de Selenium', '—', 'Hernán'],
-], size=13, alto=0.62)
-texto(s, 0.6, 4.75, 12.1, 1.6, [
-    [('Para la docente: ', {'bold': True}), ('¿cómo identifica un médico a una paciente inconsciente sin poder buscarla, '
-                                             'y cómo le avisamos a ella que abrieron su ficha?', {'italic': True})],
-    [('Para la Product Owner: ', {'bold': True}), ('¿la ficha suma grupo sanguíneo y contacto de emergencia (P-22)?', {})]],
-    size=15, espacio=10, color=PETROLEO)
-notas(s, 'Tiphany, 25 segundos. Lo que queda depende de dos preguntas que traemos hoy: cómo se identifica a la paciente '
-         'en una urgencia y cómo se le avisa. Con eso, PB-18 entra al Sprint 7.')
+titulo(s, 'Lo que viene en el Sprint 7')
+for i, (cab, t) in enumerate([
+        ('Abrir la ficha en una urgencia', 'Un médico la abre con un motivo, y la paciente recibe un aviso de que '
+                                           'alguien la vio.'),
+        ('AXON en el teléfono', 'Que se pueda instalar desde el navegador y abrir desde la pantalla de inicio, como '
+                                'cualquier app.'),
+        ('Seguridad sin pendientes', 'Cerrar el aviso medio que quedó, para que el análisis de cada cambio quede '
+                                     'limpio.'),
+        ('Pruebas más estables', 'Darle a las pruebas automáticas su propia base de datos, separada de la de '
+                                 'desarrollo.')]):
+    x = 0.6 + (i % 2) * 6.15
+    y = 1.5 + (i // 2) * 2.45
+    tarjeta(s, x, y, 5.95, 2.15)
+    texto(s, x + 0.35, y + 0.25, 5.3, 0.5, cab, size=20, font=SERIF, color=PETROLEO)
+    texto(s, x + 0.35, y + 0.9, 5.3, 1.1, t, size=15)
+notas(s, 'Tiphany, 25 segundos. Esto es lo que planificaremos el 2 de noviembre. Abrir la ficha en una urgencia es el '
+         'ítem PB-18 (8 puntos); para empezarlo necesitamos que la profesora defina cómo se identifica a la paciente y '
+         'cómo se le avisa (P-01 y P-02), y lo llevamos antes de la planificación. La app instalable es la PWA del hito '
+         'H10, que la Product Owner estimará. Las dos últimas son acciones de nuestra retrospectiva.')
 
 # Cierre -------------------------------------------------------------
 s = nueva(OSCURO)

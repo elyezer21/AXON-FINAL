@@ -54,6 +54,17 @@ for fila in registro.iter_rows(min_row=5, values_only=True):
     p['horas'] += horas_fila
     p['importe'] += horas_fila * TARIFA[quien]
     por_integrante[quien] += horas_fila
+# Otros costos (gastos varios desde el Sprint 6): los del sprint van en su fila de la factura, y los anteriores
+# también restan del presupuesto.
+otros = 0.0
+for fila in libro['Otros costos'].iter_rows(min_row=5, values_only=True):
+    sprint, _, importe_otros = fila[:3]
+    if not sprint or not importe_otros:
+        continue
+    if orden.index(sprint) < orden.index(cfg['registro']):
+        anterior += importe_otros
+    elif sprint == cfg['registro']:
+        otros += importe_otros
 horas = sum(p['horas'] for p in partidas.values())
 importe = sum(p['importe'] for p in partidas.values())
 saldo_antes = PRESUPUESTO - anterior
@@ -135,8 +146,8 @@ for num, p in partidas.items():
     subtotal.addprevious(tr)
 fs = filas(detalle)
 fijar_fila(fs[-3], ['Subtotal (%s horas, a la tarifa de cada rol)' % h(horas), n(importe)])
-fijar_fila(fs[-2], [None, n(0)])
-fijar_fila(fs[-1], [None, n(importe)])
+fijar_fila(fs[-2], ['Gastos varios' if otros else None, n(otros)])
+fijar_fila(fs[-1], [None, n(importe + otros)])
 
 fs = filas(por_persona)
 molde_persona, total = fs[1], fs[-1]
@@ -151,7 +162,7 @@ fijar_fila(total, [None, None, h(horas), n(importe)])
 
 presupuesto = parrafo('Presupuesto:')
 poner(presupuesto, 'Presupuesto: teníamos %s y con esta factura quedan %s.'
-      % (n(saldo_antes), n(saldo_antes - importe)))
+      % (n(saldo_antes), n(saldo_antes - importe - otros)))
 obs = parrafo('Observación:')
 poner(obs, cfg['observacion'])
 if cfg.get('nota'):
@@ -163,5 +174,5 @@ if cfg.get('nota'):
 
 d.core_properties.title = 'AXON · Factura N.º %s' % cfg['numero']
 d.save(OUT)
-print('listo:', os.path.basename(OUT), '|', cfg['registro'], h(horas), 'horas,', n(importe),
-      '| saldo:', n(saldo_antes - importe))
+print('listo:', os.path.basename(OUT), '|', cfg['registro'], h(horas), 'horas,', n(importe), '+ gastos', n(otros),
+      '| saldo:', n(saldo_antes - importe - otros))

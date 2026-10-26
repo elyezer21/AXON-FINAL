@@ -160,8 +160,10 @@ público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `
   plan del Sprint 5 (15 diapositivas). Desde el Sprint 3, toda presentación lleva: portada, sprint anterior, Daily
   (qué hicimos, qué haremos, qué problemas tuvimos), historias del sprint, el contenido, siguiente sprint y factura.
 - **Sprint 6** (preparado el 26 de octubre, con fecha del 30): `documento/AXON_Sprint_6_v1.docx`,
-  `presentacion/AXON_Sprint_6_Review.pptx` (12 diapositivas, 6 minutos, con quién habla), la factura 007 (74.5 h,
-  ₦7,785; saldo ₦933,790) y `factura/AXON_Costos_Sprints_0-6.xlsx`. El Excel se amplió a diez sprints
+  `presentacion/AXON_Sprint_6_Review.pptx` (12 diapositivas, 6 minutos, sin códigos en pantalla: van explicados en las notas), la factura 007 (74.5 h,
+  ₦7,785, más ₦118 de gastos varios: ₦7,903; saldo ₦933,672) y `factura/AXON_Costos_Sprints_0-6.xlsx`. Desde el Sprint 6
+  cada factura cobra también gastos varios (electricidad, internet, suscripciones, transporte, desgaste de equipos), en la
+  hoja Otros costos con su desglose en la nota y en la factura como una sola fila. El Excel se amplió a diez sprints
   (`ampliar_costos.py`); `anotar_horas.py` y `generar_factura.py` sirven para los dos formatos. Las capturas
   (`capturar_sprint6.py`) usan una paciente sintética propia, Elena Vergara, para no mostrar los registros de prueba de
   Ana; cada corrida necesita una cédula nueva. Los textos de la Review y la Retro son la propuesta: el equipo los
