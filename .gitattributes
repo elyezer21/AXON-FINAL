@@ -18,6 +18,9 @@ githooks/* text eol=lf
 /.github                  export-ignore
 /.github/**               export-ignore
 /.gitlab-ci.yml          export-ignore
+# Los scripts de la etapa de seguridad del pipeline: sin .gitlab-ci.yml no tienen sentido en el público.
+/ci                     export-ignore
+/ci/**                  export-ignore
 /githooks                  export-ignore
 /githooks/**               export-ignore
 /scripts                  export-ignore
