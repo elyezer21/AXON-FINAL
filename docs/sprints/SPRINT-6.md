@@ -47,6 +47,7 @@ La escribe `/cerrar-hito` o `/abrir-pr`; también a mano. Desde el Sprint 5, con
 | Fecha | Quién | PB / Hito | Qué se hizo | Rama o PR | Verificación |
 |---|---|---|---|---|---|
 | 2026-10-26 | Equipo (sesión conjunta) | Planning | Confirma el compromiso de 15 puntos (PB-16, PB-08, PB-17), deja PB-18 para el Sprint 7 y cierra P-07, P-18 a P-21 (DEC-37 a DEC-41) | `varios-planning-sprint-6` | no aplica |
+| 2026-10-26 | Equipo (sesión conjunta) | PB-08 / H8 | Corregir y eliminar registros con confirmación, adjuntar el papel a un registro sin documento (DEC-40) y fecha futura rechazada (DEC-39); Selenium de CP-07 | `pb-08-corregir-eliminar` | 269 pruebas y CP-07 (3) en verde contra Postgres; guardián APTO |
 
 ---
 
