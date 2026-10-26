@@ -1,0 +1,59 @@
+{
+  "sprint": "Sprint 6",
+  "corto": "S6",
+  "entregable": "Corregir y eliminar registros, ficha de emergencia configurable y OWASP ZAP en el pipeline (H8, H9 y H10)",
+  "resultado": "En revisión",
+  "nota": "Nota: las horas del Sprint 6 salen del registro de sesiones de SPRINT-6.md (sesión conjunta del 26 de octubre). Faltan la Review, la Retro y los documentos del cierre, que se suman después del 30 de octubre.",
+  "actividades": [
+    {
+      "categoria": "Gestión",
+      "actividad": "Planning del Sprint 6 y decisiones DEC-37 a DEC-41 (cierran P-07 y P-18 a P-21)",
+      "horas": {"Tiphany Díaz": 1, "María Ferrer": 1.5, "Justine Hernández": 1, "Andrés Mendoza": 1, "Hernán Solano": 1}
+    },
+    {
+      "categoria": "Documentación",
+      "actividad": "Correcciones del documento y la presentación del Sprint 5",
+      "horas": {"Tiphany Díaz": 1, "María Ferrer": 0.5, "Hernán Solano": 0.5}
+    },
+    {
+      "categoria": "DevOps",
+      "actividad": "Etapa de análisis dinámico con OWASP ZAP en GitLab (PB-16)",
+      "horas": {"Tiphany Díaz": 0.5, "María Ferrer": 0.5, "Justine Hernández": 1, "Andrés Mendoza": 5, "Hernán Solano": 1.5}
+    },
+    {
+      "categoria": "Seguridad",
+      "actividad": "Cabeceras de seguridad que pidió ZAP: CSP, Permissions-Policy, COOP y CORP (DEC-43)",
+      "horas": {"Justine Hernández": 0.5, "Andrés Mendoza": 2, "Hernán Solano": 0.5}
+    },
+    {
+      "categoria": "Desarrollo",
+      "actividad": "Corregir y eliminar registros, y adjuntar el papel a un registro sin documento (PB-08)",
+      "horas": {"Tiphany Díaz": 0.5, "María Ferrer": 1, "Justine Hernández": 5, "Andrés Mendoza": 1, "Hernán Solano": 1.5}
+    },
+    {
+      "categoria": "Calidad",
+      "actividad": "Pruebas de H8: servicio, web y Selenium de CP-07; verificación de criterios",
+      "horas": {"María Ferrer": 0.5, "Justine Hernández": 1.5, "Andrés Mendoza": 0.5, "Hernán Solano": 2.5}
+    },
+    {
+      "categoria": "Desarrollo",
+      "actividad": "Ficha de emergencia configurable (PB-17)",
+      "horas": {"Tiphany Díaz": 0.5, "María Ferrer": 1, "Justine Hernández": 4, "Andrés Mendoza": 1, "Hernán Solano": 1}
+    },
+    {
+      "categoria": "Calidad",
+      "actividad": "Pruebas de H9: CP-13 de servicio, web y Selenium; suite completa con la CSP",
+      "horas": {"Justine Hernández": 1, "Andrés Mendoza": 0.5, "Hernán Solano": 2}
+    },
+    {
+      "categoria": "Seguridad",
+      "actividad": "Revisión de acceso de H8 y H9",
+      "horas": {"Justine Hernández": 0.5, "Andrés Mendoza": 1.5, "Hernán Solano": 0.5}
+    },
+    {
+      "categoria": "DevOps",
+      "actividad": "Ramas en cadena y pull requests #27 a #31",
+      "horas": {"Tiphany Díaz": 0.5, "Justine Hernández": 0.5, "Andrés Mendoza": 0.5, "Hernán Solano": 1}
+    }
+  ]
+}
