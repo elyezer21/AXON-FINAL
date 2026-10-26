@@ -36,7 +36,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 
 | ID | Ítem | Relación | Pts | Orden de recorte | Hito | CP | Estado |
 |---|---|---|---|---|---|---|---|
-| PB-17 | Ficha de emergencia configurable | HU-06 | 5 | se recorta segundo | H9 | CP-13 | pendiente |
+| PB-17 | Ficha de emergencia configurable | HU-06 | 5 | se recorta segundo | H9 | CP-13 | pendiente (Sprint 6) |
 | PB-18 | Apertura de ficha de emergencia con motivo y notificación | HU-12 | 8 | se recorta primero | H9 | CP-14 | pendiente |
 | PB-19 | Solicitud de ampliación de alcance desde la vista profesional | RF-15 | 3 | se recorta tercero | H4 | CP-10 | hecho |
 
@@ -44,7 +44,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 
 - La columna **Sprint** dice en qué sprint se hizo cada PB, o a cuál está planificado (borrador de DEC-23,
   actualizado al cierre del Sprint 4). El Sprint 2 había comprometido además PB-05, PB-07, PB-09, PB-10, PB-14,
-  PB-15 y PB-16, que no se hicieron entonces (`docs/sprints/SPRINT-2.md`). PB-19 (deseable) se hizo en el Sprint 4. El Sprint 5 hizo PB-12, PB-14 y PB-15 (H5 y H6, PR #25) y corrigió dos defectos de PB-09 (PR #24). El Sprint 6 propone PB-08, PB-16 y PB-17, y PB-18 si se deciden P-01 y P-02.
+  PB-15 y PB-16, que no se hicieron entonces (`docs/sprints/SPRINT-2.md`). PB-19 (deseable) se hizo en el Sprint 4. El Sprint 5 hizo PB-12, PB-14 y PB-15 (H5 y H6, PR #25) y corrigió dos defectos de PB-09 (PR #24). El Sprint 6 compromete PB-08, PB-16 y PB-17 (15 puntos, Planning del 26 de octubre); PB-18 pasa al Sprint 7 porque P-01 y P-02 siguen sin decidir.
 - PB-14 está `hecho`, en `main` por el PR #25: el repositorio existe desde el 2026-09-24 y el pipeline (H6) corre en `gitlab.com/grupo-axon/axon` con el espejo de DEC-36; el de `main` después del merge quedó en verde con 258 pruebas.
 - PB-15 (H6) automatiza en Selenium CP-01, 03, 04, 05, 06, 08, 09, 10, 11, 12 y 17 (`src/test/java/pa/axon/e2e/`); CP-02, 15, 16 y 18 siguen en las pruebas de servicios. Entraron a `main` con el PR #25 (2026-10-21), y con eso los PB que esperaban su Selenium pasaron a `hecho`.
 - Estimaciones preliminares; se recalibran con Planning Poker en el Sprint 2 (acción 2 de la retro).

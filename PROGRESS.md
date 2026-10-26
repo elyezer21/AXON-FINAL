@@ -8,7 +8,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 6 (`docs/sprints/SPRINT-6.md`); propuesta de 15 puntos: PB-08, PB-16 y PB-17, y PB-18 si se deciden P-01 y P-02. **Hito actual:** H10 (ZAP en el pipeline) y H8. El Sprint 5 cerró el 23 de octubre con 18 de 18 puntos (`docs/sprints/SPRINT-5.md`).
+**Sprint actual:** 6 (`docs/sprints/SPRINT-6.md`); 15 puntos comprometidos en la Planning del 26 de octubre: PB-16, PB-08 y PB-17. PB-18 pasa al Sprint 7 (P-01 y P-02 sin decidir). **Hito actual:** H10 (ZAP en el pipeline) y H8. El Sprint 5 cerró el 23 de octubre con 18 de 18 puntos (`docs/sprints/SPRINT-5.md`).
 
 | Hito | Estado | Commit |
 |---|---|---|

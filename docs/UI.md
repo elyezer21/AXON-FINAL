@@ -414,3 +414,24 @@ Selenium selecciona por `data-testid`. Convención, en kebab-case:
 | Navegación | `nav-cartilla`, `nav-compartir`, `nav-permisos` |
 
 Nunca selectores por clase de estilo, por texto visible ni por posición.
+
+---
+
+## 6. Textos que v4 no traía (DEC-37)
+
+Los redactó la app en H1 a H7 y la Planning del Sprint 6 los dejó definitivos. Se usan tal cual, como el resto de
+este archivo. H8 y H9 agregan aquí los suyos.
+
+| Pantalla | Situación | Texto |
+|---|---|---|
+| 01 Login | Cédula o clave que no coinciden | `La cédula o la clave no coinciden. Revisa los dos datos.` |
+| 01b Registro | Datos que faltan | `Falta tu cédula.` · `Falta tu nombre.` · `Falta tu clave.` · `Falta repetir tu clave.` |
+| 01b Registro | Cédula y clave | `La cédula no tiene el formato 8-912-2043.` · `La clave debe tener al menos 8 caracteres.` · `La clave no puede ser tu cédula.` · `Las dos claves no coinciden.` |
+| 07 Agregar | Documento | `El documento tiene que ser una foto (JPG, PNG o WebP) o un PDF.` · `El documento pesa más de 10 MB.` · `Adjunta un solo documento: la foto o el otro archivo.` |
+| 07 Agregar y corregir | Fecha futura (DEC-39) | `La fecha no puede ser posterior a hoy.` |
+| 11 Permisos | Lista vacía | `Todavía no has compartido tu cartilla.` |
+| 13 Actividad | Lista vacía | `Todavía no hay nada en tu actividad.` |
+| 14 Login profesional | Idoneidad o clave que no coinciden | `La idoneidad o la clave no coinciden. Revisa los dos datos.` |
+| 15 y 16 Canje | Código vacío, ya canjeado y tope | `Falta el código` · `Ese código ya lo canjeó otro profesional` · `Demasiados intentos` (DEC-34) |
+| 17 Consulta | Sin registros en el alcance | `La paciente no tiene registros en lo que autorizó.` |
+| 403 | Sin acceso | `No tienes acceso a esta página` |
