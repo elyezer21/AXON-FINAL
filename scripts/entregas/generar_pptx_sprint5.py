@@ -158,19 +158,21 @@ notas(s, 'Tiempo total: 6 minutos. Presentamos el Sprint 5 como consultores: qu�
 s = nueva()
 titulo(s, 'Daily Scrum')
 for i, (cab, items) in enumerate([
-        ('Qué hicimos', ['La Actividad de la paciente: quién entró, qué vio y qué se le negó (H5).',
-                         'Selenium para todos los casos de la fase 1 y el recorrido completo (H6).',
-                         'Pipeline en GitLab: 258 pruebas en cada cambio. 18 de 18 puntos.']),
-        ('Qué haremos', ['OWASP ZAP dentro del pipeline (PB-16).',
-                         'Corregir y eliminar registros sin borrar la bitácora (PB-08).',
-                         'La ficha de emergencia de la paciente (PB-17).']),
+        ('Qué hicimos', ['La Actividad de la paciente: quién entró, qué vio y qué se le negó.',
+                         'Pruebas en el navegador (Selenium) para todos los casos de la fase 1.',
+                         'Un pipeline en GitLab que corre las 258 pruebas en cada cambio. 18 de 18 puntos.']),
+        ('Qué haremos', ['Análisis de seguridad con OWASP ZAP dentro del pipeline.',
+                         'Corregir y eliminar registros sin borrar la bitácora.',
+                         'La ficha de emergencia que configura la paciente.']),
         ('Qué problemas tuvimos', ['Poner a andar GitLab: primer push, cuenta verificada y protección de la rama.',
-                                   'Un defecto visual de H3 que llegó hasta este sprint (botón en PC).',
-                                   'Textos y topes que siguen esperando al Product Owner.'])]):
+                                   'El botón Compartir se veía mal en PC: en el sprint anterior solo lo revisamos en '
+                                   'teléfono.',
+                                   'Seguimos sin decidir textos provisionales y límites, como el tamaño máximo de un '
+                                   'documento.'])]):
     x = 0.6 + i * 4.1
-    tarjeta(s, x, 1.6, 3.85, 3.6)
+    tarjeta(s, x, 1.6, 3.85, 4.1)
     texto(s, x + 0.35, 1.85, 3.2, 0.6, cab, size=20, font=SERIF, color=PETROLEO)
-    texto(s, x + 0.35, 2.6, 3.2, 2.5, items, size=15, espacio=12)
+    texto(s, x + 0.35, 2.6, 3.2, 3.0, items, size=15, espacio=12)
 notas(s, 'Tiphany (Scrum Master), 40 segundos. Hicimos la Actividad, Selenium y el pipeline. Haremos seguridad con ZAP, '
          'corregir registros y la ficha de emergencia. Lo que más nos costó fue dejar GitLab corriendo solo.')
 
@@ -178,35 +180,41 @@ notas(s, 'Tiphany (Scrum Master), 40 segundos. Hicimos la Actividad, Selenium y 
 s = nueva()
 titulo(s, 'Historias del MVP: qué corregimos, su riesgo y su métrica')
 texto(s, 0.6, 1.2, 12.1, 0.4, [[('Pregunta del cliente: ', {'bold': True}),
-                                ('¿quién alimenta un diario personal? La paciente.', {'italic': True})]],
+                                ('¿quién alimenta un diario personal? Su dueño. En AXON, la dueña de la cartilla es la '
+                                 'paciente.', {'italic': True})]],
       size=15, color=PETROLEO)
-cuadro(s, 0.6, 1.7, [2.75, 4.35, 2.8, 2.2], [
+cuadro(s, 0.6, 1.65, [2.75, 4.35, 2.8, 2.2], [
     ['Historia', 'Qué corregimos después de la Review', 'Riesgo', 'Métrica hoy'],
     ['HU-01 · Solo yo abro mi cartilla', 'El ingreso válido e inválido se prueba en el navegador', 'Adivinar claves',
-     'CP-01 y CP-02 en verde'],
-    ['HU-13 · Crear mi cuenta', 'Cada dato que falta se nombra, y se prueba en el navegador', 'Cuentas en masa (P-15)',
-     'CP-17 y CP-18 en verde'],
+     'Pasan CP-01 y CP-02'],
+    ['HU-13 · Crear mi cuenta', 'Cada dato que falta se nombra, y se prueba en el navegador', 'Cuentas en masa',
+     'Pasan CP-17 y CP-18'],
+    ['HU-03 · Guardar un registro', 'Guardar con foto o PDF se prueba en el navegador', 'Archivos que no son documentos',
+     'Pasa CP-04'],
     ['HU-04 y HU-11 · Cartilla y procedencia', 'Lo que dijo la paciente se distingue de lo que tiene papel',
-     'Adivinar la dirección de un documento', 'CP-05, CP-06 y CP-15'],
+     'Adivinar la dirección de un documento', 'Pasan CP-05, CP-06 y CP-15'],
     ['HU-02 · El médico entra con su cuenta', 'Tener cuenta no abre nada, ni con un permiso que no canjeó',
-     'Idoneidad sin verificar (P-04)', 'CP-03; 0 rutas de búsqueda'],
+     'Idoneidad sin verificar', 'Pasa CP-03; 0 rutas de búsqueda'],
     ['HU-07 · Autorizar por categoría y tiempo', 'Nueva validación: sin propósito se nombra el dato (antes, error 500)',
-     'Adivinar el código', 'CP-08 y CP-16 en verde'],
+     'Adivinar el código', 'Pasan CP-08 y CP-16'],
     ['HU-08 · Canjear y consultar', 'Lo no autorizado no viaja en el HTML: se prueba sobre el HTML crudo',
-     'Que el dato viaje oculto', 'CP-09 y CP-10 en verde'],
+     'Que el dato viaje oculto', 'Pasan CP-09 y CP-10'],
     ['HU-09 · Revocar', 'El corte en vivo (CR-15) ahora se mide: sin recargar', 'Que siga viendo tras revocar',
      'CP-11: menos de 6 s'],
     ['HU-10 · Ver quién entró', 'Historia completada: Actividad con una marca por tipo, sin editar ni borrar',
      'Que se altere el historial', 'CP-12; 5 de 5 eventos'],
-], size=12, alto=0.6)
+], size=11, alto=0.5)
+texto(s, 0.6, 6.85, 12.1, 0.35, 'CP: caso de prueba de los criterios de aceptación. Todos corren solos en cada cambio, '
+      'en el pipeline.', size=11, color=GRIS)
 notas(s, 'María, 45 segundos. Cada historia del MVP quedó con su corrección, el riesgo que cubre y la prueba que la mide '
-         'en cada cambio. Todas responden a la pregunta: la cartilla la alimenta y la controla la paciente.')
+         'en cada cambio. Todas responden a la pregunta: la cartilla la alimenta su dueña, la paciente, y ella decide '
+         'quién la ve.')
 
 # El MVP -------------------------------------------------------------
 s = nueva()
 titulo(s, 'El MVP responde a la pregunta del cliente')
 texto(s, 0.6, 1.45, 12.1, 1.2,
-      'El MVP es la cartilla que la paciente alimenta y controla: guarda sus papeles con su procedencia, comparte por '
+      'El MVP es la cartilla que alimenta y controla su dueña, la paciente: guarda sus papeles con su procedencia, comparte por '
       'categoría y por tiempo, corta el acceso cuando quiere y ve quién entró.', size=20, font=SERIF, color=PETROLEO)
 for i, (cab, hus, por_que) in enumerate([
         ('Alimentar', 'HU-13, HU-01, HU-03, HU-04, HU-11', 'Ella crea su cuenta y guarda cada papel, marcado con su procedencia.'),
@@ -220,7 +228,8 @@ for i, (cab, hus, por_que) in enumerate([
 texto(s, 0.6, 5.75, 12.1, 1.0, [
     [('Medible y demostrable: ', {'bold': True}), ('15 de 18 casos de prueba automatizados y el recorrido completo de '
                                                     'la paciente y la doctora en una sola prueba.', {})],
-    [('Fuera del MVP: ', {'bold': True}), ('integrar instituciones, app nativa y lectura automática de documentos.', {})]],
+    [('Fuera del MVP: ', {'bold': True}), ('conectarse con hospitales o laboratorios (los papeles los sube ella) y una '
+                                           'app nativa (es una web que se adapta al teléfono).', {})]],
     size=14, espacio=6)
 notas(s, 'María, 30 segundos. El MVP no intenta ser un expediente: es lo mínimo para que la paciente alimente, '
          'comparta y controle su cartilla. Para el Sprint 6 es funcional y ya está medido por las pruebas.')
@@ -240,12 +249,14 @@ cuadro(s, 0.6, 3.15, [1.6, 5.3, 5.2], [
     ['Decisión', 'Qué', 'Cómo responde a la pregunta'],
     ['Se agregó', 'Actividad de la paciente; corte en vivo al revocar (CR-15); pruebas Selenium y pipeline',
      'Ella ve quién usó lo que alimentó, y nadie sigue viendo lo que cortó'],
-    ['Se eliminó', 'Credencial firmada, entrar con huella y depender de Google Fonts',
+    ['Se eliminó', 'Entrar con huella y cambiar de sesión, que venían en el diseño',
      'No hacen falta para alimentar ni controlar la cartilla'],
-    ['Se postergó', 'Ficha de emergencia (H9), corregir y eliminar (H8), ampliar con el mismo código (P-21)',
-     'Primero lo que ella usa todos los días; emergencia espera dos decisiones (P-01, P-02)'],
+    ['Se postergó', 'Corregir y eliminar registros, y la ficha de emergencia (Sprint 6); ampliar un permiso con el '
+                    'mismo código',
+     'Primero lo que ella usa todos los días; abrir la ficha en una emergencia espera decidir cómo el médico '
+     'identifica a la paciente y cómo se le avisa'],
     ['Se priorizó', 'Control de acceso y trazabilidad: todo se valida en el servidor y queda anotado',
-     'Si ella alimenta la cartilla, solo ella decide quién la ve'],
+     'Es su cartilla: solo ella decide quién la ve'],
 ], size=12, alto=0.68)
 notas(s, 'María, 40 segundos. Del Sprint 3 al 5 el MVP pasó de guardar a controlar: agregamos lo que le da control y '
          'trazabilidad, quitamos lo que no aporta a la pregunta y dejamos emergencia para cuando decidamos cómo se identifica.')
@@ -255,12 +266,14 @@ s = nueva()
 titulo(s, 'Triple restricción, como consultora')
 cuadro(s, 0.6, 1.45, [1.55, 4.0, 3.5, 3.05], [
     ['', 'Situación', 'Decisión', 'Riesgo'],
-    ['Alcance', 'MVP: HU-01, 02, 03, 04, 07, 08, 09, 10, 11 y 13, hechas. Postergadas: HU-05, HU-06 y HU-12',
-     'Primero lo que responde a la pregunta; emergencia espera P-01 y P-02', 'Emergencia es lo más sensible en lo legal'],
-    ['Tiempo', 'Velocidad 21, 26, 24 y 18 (promedio 22); 104.5 horas; 5.1 horas por punto',
+    ['Alcance', 'Las 10 historias del MVP, hechas. Quedan corregir y eliminar, y la ficha de emergencia',
+     'Primero lo que responde a la pregunta; abrir la ficha en emergencia espera dos decisiones',
+     'Emergencia es lo más sensible en lo legal'],
+    ['Tiempo', 'Velocidad 21, 26, 24 y 18 (promedio 22). Este sprint: 104.5 horas, 5.8 por punto',
      'Comprometer 18 puntos: Selenium y el pipeline eran nuevos', 'El Review sumó 5 puntos (CR-14) y un criterio (CR-15)'],
     ['Recursos', 'PO, SM y tres developers; Java, Spring Boot, PostgreSQL, Selenium y GitLab CI',
-     'Sin Docker ni servidor: deploy-test corre dentro del pipeline', 'Runners de GitLab.com y registro de idoneidad (P-04)'],
+     'Sin Docker ni servidor: la app se levanta y se prueba dentro del pipeline',
+     'Depender de los runners gratuitos de GitLab; no hay registro de idoneidad para verificar médicos'],
     ['Calidad', '258 pruebas en cada cambio; 15 de 18 casos automatizados',
      'Revisión de acceso antes de cada merge; ZAP en el Sprint 6', 'Falta el análisis dinámico'],
 ], size=13, alto=1.15)
@@ -274,20 +287,21 @@ cuadro(s, 0.6, 1.4, [2.05, 2.85, 2.25, 2.55, 2.4], [
     ['Indicador', 'Cómo se mide · herramienta', 'Sprint 4', 'Sprint 5', 'Lectura'],
     ['LOC / ELOC', 'Líneas nuevas y efectivas · git y script', '+2,068 producto, +1,371 prueba', '+370 producto, +1,368 prueba',
      'Sprint de calidad'],
-    ['Defectos', 'Revisión de acceso y verificador', '6 hallados, 6 corregidos', '6 hallados, 6 corregidos',
-     'Ninguno alto abierto'],
-    ['Edad de defectos', 'Días hasta cerrarlo · registro', 'Corregidos en 0 a 4 días', 'Corregidos el mismo día',
-     'Se cierran más rápido'],
+    ['Defectos', 'Revisión de acceso, verificador y uso', '6 hallados, 6 corregidos',
+     '2 hallados, 2 corregidos: botón en PC y error 500', 'Ninguno alto abierto'],
+    ['Edad de defectos', 'Días hasta cerrarlo · registro', 'Corregidos en 0 a 4 días',
+     'Los 2 venían del Sprint 4; cerrados en este', 'Ahora se revisa en PC y teléfono'],
     ['Adecuación funcional', 'Casos automatizados · JUnit y Selenium', '4 de 18', '15 de 18', 'Faltan 3, de la fase 2'],
     ['Seguridad', 'Altos abiertos, datos ajenos en el HTML · revisión y CP-09', '0 altos; revisado a mano',
      '0 altos; probado en cada cambio', 'ZAP en el Sprint 6'],
     ['Usabilidad', 'Pantallas revisadas · Chrome y teléfono', 'Solo a 375 px', 'Teléfono real y PC',
      'Se corrigió el botón en PC'],
     ['Confiabilidad', 'Pruebas en verde · GitLab CI', '216, en local', '258, en cada push', 'Sin regresiones'],
-    ['Mantenibilidad', 'Líneas por clase · script de conteo', '45 clases, 45 líneas', '47 clases, 45 líneas',
+    ['Mantenibilidad', 'Líneas por clase · script de conteo', '45 líneas por clase (45 clases)',
+     '45 líneas por clase (47 clases)',
      'Crece sin engordar'],
     ['Rendimiento', 'Corte al revocar · CP-11', 'Menos de 6 s, a mano', 'Menos de 6 s, en cada cambio',
-     'Pipeline de 5 min 15 s'],
+     'Cabe en un pipeline de 5 min'],
 ], size=12, alto=0.55)
 notas(s, 'Hernán (QA), 50 segundos. Los mismos indicadores del Sprint 4, medidos otra vez. Lo que mejoró es que ahora se '
          'miden solos en cada cambio: los casos automatizados pasaron de 4 a 15 y las pruebas corren en el pipeline.')
@@ -300,7 +314,7 @@ cuadro(s, 0.6, 1.45, [2.7, 4.2, 5.2], [
     ['Costo por hora', '₦10 para todos', 'Consultoría por rol: PO ₦120, SM ₦110, developer ₦100'],
     ['Horas facturadas', '339.5 (sprints 0 a 3)', '552.5 (sprints 0 a 5)'],
     ['Costo facturado', '₦3,395', '₦58,425 (media de ₦105.7 por hora)'],
-    ['Costo del MVP', '≈ ₦9,000 (900 h a ₦10)', '≈ ₦91,400 proyectado, de ₦95,000 de la fase 1'],
+    ['Costo de la fase 1 (sprints 0 a 8)', '≈ ₦9,000 (900 h a ₦10)', '≈ ₦91,400 proyectado, de ₦95,000'],
     ['Reparto del presupuesto', '₦1,000,000 sin repartir', 'Fase 1 ₦95,000 · fase 2 ₦425,000 · fase 3 ₦380,000 · '
                                                           'reserva ₦100,000'],
     ['Consumido', '0.3 %', '5.8 % del total; 61.5 % de la fase 1'],
@@ -326,7 +340,7 @@ cuadro(s, 0.6, 1.45, [4.6, 0.9, 1.4], [
 ], size=12, alto=0.52, derecha=(1, 2))
 for i, (num, etq, sub) in enumerate([
         ('₦536.5', 'por punto de historia', '₦47,750 de los sprints 2 a 5 entre 89 puntos'),
-        ('₦69,400', 'el MVP a la Review #2', 'lo facturado más el Sprint 6 estimado; la fase 1 completa ≈ ₦91,400'),
+        ('₦69,400', 'el MVP a la Review #2', 'lo facturado más el Sprint 6 estimado; la fase 1 entera, ≈ ₦91,400'),
         ('≈ ₦11,000', 'Sprint 6, estimado', 'unas 105 horas a la tarifa media; se factura al cerrarlo')]):
     y = 1.45 + i * 1.32
     tarjeta(s, 7.8, y, 4.95, 1.18)
@@ -335,7 +349,7 @@ for i, (num, etq, sub) in enumerate([
     texto(s, 8.1, y + 0.72, 4.5, 0.45, sub, size=12, color=GRIS)
 texto(s, 0.6, 5.75, 12.1, 1.2, [
     [('Ajustes por los cambios del Review: ', {'bold': True}),
-     ('cobrar a tarifa de consultoría llevó el costo del MVP de ≈ ₦9,000 a ≈ ₦91,400. Selenium y el pipeline (13 puntos) '
+     ('cobrar a tarifa de consultoría llevó el costo de la fase 1 de ≈ ₦9,000 a ≈ ₦91,400. Selenium y el pipeline (13 puntos) '
       'suman ≈ ₦7,000: el 12 % de lo ejecutado. El registro de cuenta (CR-14) sumó 5 puntos, ≈ ₦2,700.', {})]],
     size=14)
 notas(s, 'Justine, 40 segundos. El costo por historia sale de lo que costó cada punto. El Sprint 6 es una estimación, '
