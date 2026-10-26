@@ -21,15 +21,10 @@ equipo desde el 20 de octubre (PR #22): María es la PO y Justine lleva la inter
 |---|---|---|---|
 | P-01…P-04 | Las cuatro de `docs/ESPEC.md` §9: identificación en emergencia, entrega de la notificación, recuperación de cuenta, verificación de idoneidad | H9 (P-01, P-02) | Equipo + docente |
 | P-05 | Clave del Dr. Solís: ESPEC §8 no la da. El prototipo usaba `axon1234` | H1 | PO |
-| P-07 | Textos que `docs/UI.md` no define y el prototipo tuvo que redactar: error de login («La cédula o la clave no coinciden. Revisa los dos datos.»), formato de cédula e idoneidad, código vacío o incompleto, código ya canjeado por otro profesional, sesión expirada, pantallas 403/404, cartilla vacía. En H7: documento que no es foto ni PDF, que pesa más de 10 MB o que llega doble, volver a adjuntarlo tras un error, largo de los campos, y la etiqueta del adjunto (v4 dice «Foto tomada · papel completo» y «PDF adjunto · 1 página», que la app no puede comprobar; H7 usa «Foto tomada», «Imagen adjunta · nombre» y «PDF adjunto · nombre»). En H3: la lista de permisos vacía y los errores de compartir (DEC-29). En H4: código vacío, ya canjeado por otro, tope de intentos, sesión perdida en la consulta, «Pedir que agregue …» y su aviso, la consulta sin registros, y la edad de la cabecera, que no está en el modelo (DEC-34). En H5: la frase de cada entrada de Actividad, la etiqueta de la solicitud y la lista vacía (`Todavía no hay nada en tu actividad.`, DEC-35) | H1–H5, H7 | María (PO) + Justine |
 | P-08 | Etiqueta «con documento»: la captura 02 usa fondo papel oscuro con borde sólido; UI.md §1 dice fondo `--tinta`. ¿Cuál gana? H2 aplicó, provisional, los colores de v4 (DEC-09) con borde sólido, y el autodeclarado punteado (ESPEC §7) | H2 | Justine |
 | P-12 | Proteger `main` en `axon-team`: GitHub Free no protege ramas de repos privados. Opción: GitHub Pro gratis con el Student Developer Pack de la cuenta dueña | Trabajo en paralelo | Hernán |
 | P-15 | Reglas del registro de paciente (HU-13): largo mínimo y reglas de la clave (propuesta: 8 caracteres, distinta de la cédula) y si se limita la cantidad de registros por origen. H1b aplicó las propuestas como provisionales (DEC-17). El formato de la cédula ya está decidido (DEC-24) | H1b | Justine + Andrés |
 | P-17 | Paginación del PDF en el detalle: UI.md (03 y 04) pide `pdf · página 1 de 1` y `página siguiente →`. H2 muestra el PDF en el visor nativo del navegador, que pagina solo, con la etiqueta `PDF` (DEC-22). ¿Basta, o se hace el contador propio? | H2 (lo visual) | Justine |
-| P-18 | Tope de tamaño del documento: ESPEC no lo fija. H7 aplicó 10 MB, provisional (DEC-26); Spring acepta hasta 13 MB para poder nombrar el error, y por encima Tomcat corta la conexión. ¿Alcanzan 10 MB para fotos de teléfono y PDF? | H7 | Justine + Andrés |
-| P-19 | «Fotografiar el papel» en el detalle de un registro sin documento (UI.md 06) adjunta a un registro ya guardado y cambia su procedencia. ¿Es de H7 o de H8 (corregir)? H7 lo deja deshabilitado, como estaba (DEC-22). Propuesta: H8 | H8 | María (PO) + Justine |
-| P-20 | Rango de la fecha del registro: ESPEC no lo fija. Por el guardián, H7 acepta del 1900-01-01 al 2100-12-31 (fuera de eso la base guarda absurdos o falla) y lo de afuera cuenta como fecha faltante (DEC-26). ¿Se aceptan fechas futuras? | H7 | María (PO) + Justine |
-| P-21 | Ampliar un permiso con el mismo código: UI.md 18 dice «marca la categoría y el permiso se amplía con el mismo código», pero ni ESPEC ni UI.md definen dónde ni cómo lo hace la paciente. H4 solo deja la solicitud (DEC-33). ¿Se amplía desde Permisos, desde Compartir, o se pide un código nuevo? | Fase 2 | María (PO) + Justine |
 
 ---
 
@@ -315,3 +310,28 @@ equipo desde el 20 de octubre (PR #22): María es la PO y Justine lleva la inter
   Usar imágenes en los runners no choca con «nada de Docker»: esa exclusión es del ambiente de desarrollo; en el repo no hay Dockerfile y nadie instala Docker. La base del CI es un Postgres desechable sin clave.
 - **Descartado:** subir a GitLab a mano (se olvida y el pipeline queda atrás); un runner propio en una máquina del equipo (depende de que esté encendida).
 - **Consecuencia:** Hernán crea el proyecto, el token y valida la cuenta de GitLab; `deploy-test` levanta la app dentro del job y comprueba `/salud`, porque no hay servidor de pruebas (DEC-18). La etapa `security` (ZAP) llega con H10.
+
+### DEC-37 · 2026-10-26 · Los textos que redactó la app quedan definitivos (resuelve P-07)
+- **Contexto:** UI.md no trae los errores de login, cédula e idoneidad, códigos (vacío, ya canjeado, tope), 403/404, listas vacías, errores del documento, ni las frases de Actividad. Los redactamos en H1 a H7 y están cubiertos por las pruebas.
+- **Decisión:** la Planning del Sprint 6 los aprueba tal como están en la app y se listan en UI.md §6. Los textos nuevos de H8 y H9 siguen el mismo tono (nombran el dato, sin tecnicismos) y se agregan a la misma sección.
+- **Descartado:** revisarlos uno por uno antes de H8 (frenaría el sprint por textos que ya funcionan).
+
+### DEC-38 · 2026-10-26 · El tope de 10 MB por documento queda definitivo (resuelve P-18)
+- **Contexto:** H7 aplicó 10 MB como provisional (DEC-26) y alcanzó para las fotos y PDF que probamos en teléfono.
+- **Decisión:** 10 MB por documento, al crear y al adjuntar desde el detalle (H8). Spring sigue aceptando hasta 13 MB para poder nombrar el error.
+- **Descartado:** subirlo (más memoria por petición sin un caso que lo pida).
+
+### DEC-39 · 2026-10-26 · La fecha del registro no puede ser futura (resuelve P-20)
+- **Contexto:** H7 aceptaba del 1900-01-01 al 2100-12-31 (DEC-26). Un registro de la cartilla es algo que ya pasó: una vacuna puesta, un examen hecho.
+- **Decisión:** se acepta del 1900-01-01 hasta hoy, al crear y al corregir. Una fecha futura tiene su propio mensaje: «La fecha no puede ser posterior a hoy.» Antes de 1900 sigue contando como fecha faltante.
+- **Descartado:** aceptar fechas futuras para citas o próximas dosis (la cartilla no es una agenda).
+
+### DEC-40 · 2026-10-26 · «Fotografiar el papel» entra en H8 (resuelve P-19)
+- **Contexto:** UI.md 06 pone el botón en el detalle de un registro sin documento, y H7 lo dejó deshabilitado (DEC-22).
+- **Decisión:** H8 lo habilita como parte de corregir: adjunta un documento con las mismas reglas de H7 (tipo por contenido, 10 MB), y la procedencia pasa sola a `CON_DOCUMENTO` porque es derivada (ESPEC §1). Se anota `REGISTRO_CORREGIDO` en la bitácora.
+- **Descartado:** dejarlo para fase 2 (la pantalla 06 quedaría con un botón muerto en la Review).
+
+### DEC-41 · 2026-10-26 · Para ampliar un permiso se crea un código nuevo (resuelve P-21)
+- **Contexto:** UI.md 18 dice que el permiso «se amplía con el mismo código», pero nada define dónde ni cómo. H4 solo deja la solicitud (DEC-33).
+- **Decisión:** en esta versión, la paciente ve la solicitud en Actividad y, si quiere, crea un código nuevo desde Compartir con las categorías que falten. Ampliar el mismo código queda en fase 2.
+- **Descartado:** editar el alcance de un permiso vigente (cambia lo que el profesional ya ve sin un canje nuevo).
