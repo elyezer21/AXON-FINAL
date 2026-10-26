@@ -6,14 +6,14 @@
 #   test         pruebas unitarias y de servicios (mvn test): CP-02, 15, 16, 18 y el resto
 #   deploy-test  arma el jar, lo levanta con un Postgres desechable y comprueba /salud y el login
 #   e2e          vuelve a levantar ese jar y corre la suite Selenium (mvn verify -Pe2e)
-#
-# La etapa security (OWASP ZAP baseline) llega con H10 (PB-16).
+#   security     OWASP ZAP baseline contra el jar levantado; falla si hay hallazgos de riesgo alto (H10, PB-16)
 
 stages:
   - build
   - test
   - deploy-test
   - e2e
+  - security
 
 default:
   image: maven:3.9-eclipse-temurin-21
@@ -103,3 +103,37 @@ e2e:
       - app.log
     reports:
       junit: target/failsafe-reports/TEST-*.xml
+
+# Análisis dinámico con OWASP ZAP baseline (H10, PB-16). Levanta el jar de deploy-test, deja que ZAP lo
+# recorra sin atacar y guarda el reporte. Falla solo si hay hallazgos de riesgo alto; los medios y bajos
+# quedan en el reporte para revisarlos. La imagen de ZAP trae Java 17 y la app pide 21, así que baja un
+# JRE 21 de Adoptium. Postgres se ve en localhost, igual que en los otros jobs.
+zap-baseline:
+  stage: security
+  image:
+    name: ghcr.io/zaproxy/zaproxy:stable
+    entrypoint: [""]
+  services:
+    - name: postgres:17
+      alias: postgres
+  needs:
+    - deploy-test
+  # Aquí no corre Maven: sin el cache del repositorio local.
+  cache: []
+  script:
+    - python3 ci/zap/jre21.py /tmp/jre
+    - /tmp/jre/bin/java -jar target/axon-*.jar --server.port=8080 > app.log 2>&1 &
+    - python3 ci/zap/esperar.py http://localhost:8080/salud 120
+    - mkdir -p /zap/wrk
+    - cp ci/zap/reglas.conf /zap/wrk/
+    # -I: los avisos no rompen el job; el que decide es riesgo-alto.py.
+    - zap-baseline.py -t http://localhost:8080/ -c reglas.conf -r zap-reporte.html -J zap-reporte.json -I || true
+    - cp /zap/wrk/zap-reporte.html /zap/wrk/zap-reporte.json .
+    - python3 ci/zap/riesgo-alto.py zap-reporte.json
+  artifacts:
+    when: always
+    expire_in: 4 weeks
+    paths:
+      - zap-reporte.html
+      - zap-reporte.json
+      - app.log
