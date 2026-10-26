@@ -142,14 +142,14 @@ winget install Bitwarden.Bitwarden
   - en GitHub (`axon-team`), *Settings → Secrets and variables → Actions*: el secreto `GITLAB_TOKEN` con
     ese token y la variable `GITLAB_PROYECTO` con la ruta del proyecto (`grupo-axon/axon`);
   - desde ahí, `.github/workflows/espejo-gitlab.yml` empuja cada rama a GitLab, y allí corre
-    `.gitlab-ci.yml` con las etapas `build`, `test`, `deploy-test` y `e2e` (`security` llega con H10);
+    `.gitlab-ci.yml` con las etapas `build`, `test`, `deploy-test`, `e2e` y `security` (OWASP ZAP baseline, DEC-43);
   - GitLab.com pide validar la cuenta (teléfono o tarjeta) para usar sus runners compartidos. La
     alternativa es registrar un runner propio.
 - **OWASP ZAP:**
   - **Manual (desde H4):** ZAP de escritorio como proxy, recorriendo los cinco puntos de la
     sección 3.5.2 del docx (rutas sin sesión, cartilla ajena por id, código vencido o revocado,
     documento por dirección predecible, categoría fuera de alcance).
-  - **Pipeline (H10):** `zap-baseline.py` contra el ambiente levantado, con el reporte HTML como
+  - **Pipeline (H10, DEC-43):** job `zap-baseline` de la etapa `security`, con `zap-baseline.py` contra el jar levantado y el reporte HTML y JSON como
     artefacto.
 - **Secretos:** los del pipeline van en *CI/CD Variables* de GitLab (enmascarados) y en *Secrets* de
   GitHub. Entre el equipo, Bitwarden (`winget install Bitwarden.Bitwarden`).

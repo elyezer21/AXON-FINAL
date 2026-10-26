@@ -47,6 +47,7 @@ La escribe `/cerrar-hito` o `/abrir-pr`; también a mano. Desde el Sprint 5, con
 | Fecha | Quién | PB / Hito | Qué se hizo | Rama o PR | Verificación |
 |---|---|---|---|---|---|
 | 2026-10-26 | Equipo (sesión conjunta) | Planning | Confirma el compromiso de 15 puntos (PB-16, PB-08, PB-17), deja PB-18 para el Sprint 7 y cierra P-07, P-18 a P-21 (DEC-37 a DEC-41) | `varios-planning-sprint-6` | no aplica |
+| 2026-10-26 | Equipo (sesión conjunta) | PB-16 / H10 | Etapa `security` con OWASP ZAP baseline en GitLab y cabeceras CSP, Permissions-Policy, COOP y CORP (DEC-43) | `pb-16-zap` | pipeline #2991639392 en verde: 0 altos; 230 pruebas |
 
 ---
 
