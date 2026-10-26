@@ -11,7 +11,9 @@ import urllib.request
 URL = "https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jre/hotspot/normal/eclipse"
 
 destino = sys.argv[1]
-with urllib.request.urlopen(URL, timeout=120) as respuesta:
+# Sin un User-Agent propio, la API de Adoptium responde 403 al de urllib.
+pedido = urllib.request.Request(URL, headers={"User-Agent": "axon-ci/1.0"})
+with urllib.request.urlopen(pedido, timeout=120) as respuesta:
     datos = respuesta.read()
 with tarfile.open(fileobj=io.BytesIO(datos), mode="r:gz") as tar:
     miembros = []
