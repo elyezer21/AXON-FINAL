@@ -49,6 +49,7 @@ La escribe `/cerrar-hito` o `/abrir-pr`; también a mano. Desde el Sprint 5, con
 | 2026-10-26 | Equipo (sesión conjunta) | Planning | Confirma el compromiso de 15 puntos (PB-16, PB-08, PB-17), deja PB-18 para el Sprint 7 y cierra P-07, P-18 a P-21 (DEC-37 a DEC-41) | `varios-planning-sprint-6` | no aplica |
 | 2026-10-26 | Equipo (sesión conjunta) | PB-16 / H10 | Etapa `security` con OWASP ZAP baseline en GitLab y cabeceras CSP, Permissions-Policy, COOP y CORP (DEC-43) | `pb-16-zap` | pipeline #2991639392 en verde: 0 altos; 230 pruebas |
 | 2026-10-26 | Equipo (sesión conjunta) | PB-08 / H8 | Corregir y eliminar registros con confirmación, adjuntar el papel a un registro sin documento (DEC-40) y fecha futura rechazada (DEC-39); Selenium de CP-07 | `pb-08-corregir-eliminar` | 248 pruebas y CP-07 (3) en verde contra Postgres; guardián APTO |
+| 2026-10-26 | Equipo (sesión conjunta) | PB-17 / H9 | Ficha de emergencia configurable línea por línea con su resumen; ficha vacía sin datos (CP-13, DEC-42, P-22) | `pb-17-ficha-emergencia` | 260 pruebas y Selenium completo (33) en verde con la CSP |
 
 ---
 

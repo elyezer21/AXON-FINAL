@@ -439,3 +439,5 @@ este archivo. H8 y H9 agregan aquí los suyos.
 | Corregir (H8) | Encabezado y botón | Etiqueta `Corregir`, el título del registro y `Corrige de qué se trata, la fecha o dónde te lo dieron.` · botón `Guardar la corrección`, o `Guardar con documento` si se adjunta |
 | Corregir (H8, DEC-40) | Registro sin documento | `Fotografiar el papel` · `Lo escribiste tú, sin adjuntar el papel. Si lo adjuntas ahora, el médico lo verá con documento.` |
 | 13 Actividad (H8) | Registro eliminado | `Eliminaste «título», de Categoría` |
+| 12 Emergencia (H9, DEC-42) | Ficha vacía | `Tu ficha está vacía: en urgencias no se verá ningún dato tuyo.` |
+| 12 Emergencia (H9) | Al guardar y sin registros | `Guardamos tu ficha.` · botón `Guardar la ficha` · sin registros: `Todavía no tienes registros. Agrega uno a tu cartilla y luego elige si va en la ficha.` |

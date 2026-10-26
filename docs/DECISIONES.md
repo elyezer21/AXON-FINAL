@@ -25,6 +25,7 @@ equipo desde el 20 de octubre (PR #22): María es la PO y Justine lleva la inter
 | P-12 | Proteger `main` en `axon-team`: GitHub Free no protege ramas de repos privados. Opción: GitHub Pro gratis con el Student Developer Pack de la cuenta dueña | Trabajo en paralelo | Hernán |
 | P-15 | Reglas del registro de paciente (HU-13): largo mínimo y reglas de la clave (propuesta: 8 caracteres, distinta de la cédula) y si se limita la cantidad de registros por origen. H1b aplicó las propuestas como provisionales (DEC-17). El formato de la cédula ya está decidido (DEC-24) | H1b | Justine + Andrés |
 | P-17 | Paginación del PDF en el detalle: UI.md (03 y 04) pide `pdf · página 1 de 1` y `página siguiente →`. H2 muestra el PDF en el visor nativo del navegador, que pagina solo, con la etiqueta `PDF` (DEC-22). ¿Basta, o se hace el contador propio? | H2 (lo visual) | Justine |
+| P-22 | Grupo sanguíneo y contacto de emergencia en la ficha: la pantalla 12 los muestra, pero ESPEC §2 no tiene dónde guardarlos (la ficha son registros, DEC-42). ¿Se agregan al modelo del paciente, se cargan como registros de «Otros», o quedan fuera? | H9 (HU-06, lo visual) | María (PO) + Justine |
 
 ---
 
@@ -335,6 +336,12 @@ equipo desde el 20 de octubre (PR #22): María es la PO y Justine lleva la inter
 - **Contexto:** UI.md 18 dice que el permiso «se amplía con el mismo código», pero nada define dónde ni cómo. H4 solo deja la solicitud (DEC-33).
 - **Decisión:** en esta versión, la paciente ve la solicitud en Actividad y, si quiere, crea un código nuevo desde Compartir con las categorías que falten. Ampliar el mismo código queda en fase 2.
 - **Descartado:** editar el alcance de un permiso vigente (cambia lo que el profesional ya ve sin un canje nuevo).
+
+### DEC-42 · 2026-10-26 · Cada línea de la ficha de emergencia es un registro de la cartilla
+- **Contexto:** ESPEC §2 arma la ficha con `emergencia_item` (paciente y registro). La pantalla 12 de v4 muestra cinco líneas con etiqueta propia (alergias graves, medicamentos críticos, condición relevante, grupo sanguíneo, contacto de emergencia); las dos últimas no son registros y el modelo no tiene dónde guardarlas.
+- **Decisión:** como dice ESPEC, la paciente marca registros de su cartilla, uno por línea: la etiqueta en monoespaciada es su categoría y el dato en serif es su título. El resumen junta los títulos marcados con comas, con la frase de UI.md 12; sin nada marcado dice `Tu ficha está vacía: en urgencias no se verá ningún dato tuyo.` Guardar deja exactamente lo marcado y descarta ids que no son de la paciente.
+  `fichaParaUrgencias` devuelve solo categoría, título y fecha de lo marcado, sin documentos ni ids; vacía, no lee ningún registro (CP-13). La abre HU-12 (PB-18, Sprint 7).
+- **Descartado:** inventar columnas para grupo sanguíneo y contacto (no están en ESPEC; quedan en P-22); etiquetas propias por línea (no hay dónde guardarlas).
 
 ### DEC-43 · 2026-10-26 · La etapa de ZAP falla solo por riesgo alto, y la app suma las cabeceras que pidió
 - **Contexto:** H10 pide ZAP baseline en el pipeline con el reporte como artefacto. La imagen de ZAP trae Java 17 y corre sin root; la app pide Java 21 y su base. El primer baseline dio 0 altos, 2 medios (sin CSP; «sin token CSRF» en un `<form method="dialog">` que no envía nada) y 4 bajos de cabeceras.

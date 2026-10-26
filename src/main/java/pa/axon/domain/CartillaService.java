@@ -5,11 +5,14 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -23,7 +26,8 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
  * detalle de cada registro y sus documentos. El filtro por paciente ocurre en la consulta, antes de
  * construir el modelo de la vista. Lo ajeno y lo inexistente devuelven lo mismo, vacío, para que
  * nadie pueda confirmar que un registro o un documento existe (RS-02, RS-13). También guarda los
- * registros nuevos de la paciente (HU-03), y los corrige o los elimina (HU-05).
+ * registros nuevos de la paciente (HU-03), los corrige o los elimina (HU-05), y arma su ficha de emergencia
+ * con los que ella marca (HU-06).
  */
 @Service
 public class CartillaService {
@@ -34,14 +38,16 @@ public class CartillaService {
     private final DocumentRepository documents;
     private final DocumentStorage storage;
     private final AuditRepository audit;
+    private final EmergencyItemRepository emergencia;
     private final Clock clock;
 
     public CartillaService(RecordRepository records, DocumentRepository documents, DocumentStorage storage,
-                           AuditRepository audit, Clock clock) {
+                           AuditRepository audit, EmergencyItemRepository emergencia, Clock clock) {
         this.records = records;
         this.documents = documents;
         this.storage = storage;
         this.audit = audit;
+        this.emergencia = emergencia;
         this.clock = clock;
     }
 
@@ -254,6 +260,80 @@ public class CartillaService {
             }
         });
         return true;
+    }
+
+    /** Una línea de la ficha: la etiqueta es la categoría, el dato es el título (UI.md 12, DEC-42). */
+    public record LineaFicha(Long registroId, String etiqueta, String dato, boolean marcada) {
+    }
+
+    /** La ficha como la configura la paciente: todos sus registros, cuáles marcó, y esos unidos para el resumen. */
+    public record FichaConfig(List<LineaFicha> lineas, String marcadas) {
+        public boolean vacia() {
+            return lineas.stream().noneMatch(LineaFicha::marcada);
+        }
+    }
+
+    /** Lo único que verá urgencias: etiqueta, dato y fecha de lo marcado; ni ids, ni documentos, ni el resto. */
+    public record LineaUrgencias(String etiqueta, String dato, String fecha) {
+    }
+
+    @Transactional(readOnly = true)
+    public FichaConfig ficha(Long patientId) {
+        Set<Long> marcados = emergencia.findByPatientId(patientId).stream()
+                .map(EmergencyItem::getRecordId).collect(Collectors.toSet());
+        List<LineaFicha> lineas = records.findByPatientIdOrderByDocumentDateDescIdDesc(patientId).stream()
+                .sorted(Comparator.comparing(Record::getCategory))
+                .map(r -> new LineaFicha(r.getId(), r.getCategory().getLabel().toLowerCase(Locale.ROOT), r.getTitle(),
+                        marcados.contains(r.getId())))
+                .toList();
+        return new FichaConfig(lineas, unir(lineas.stream().filter(LineaFicha::marcada).map(LineaFicha::dato).toList()));
+    }
+
+    /**
+     * HU-06: la ficha queda con exactamente lo marcado. Solo cuentan los registros de esta paciente: un
+     * id ajeno o inexistente se descarta sin decir nada (RS-02). Se borra lo desmarcado y se agrega lo
+     * nuevo, sin tocar lo que sigue igual.
+     */
+    @Transactional
+    public void guardarFicha(Long patientId, Collection<Long> recordIds) {
+        Set<Long> propios = recordIds.isEmpty() ? Set.of()
+                : records.findByPatientIdAndIdIn(patientId, recordIds).stream().map(Record::getId).collect(Collectors.toSet());
+        List<EmergencyItem> actuales = emergencia.findByPatientId(patientId);
+        Set<Long> yaEstan = new HashSet<>();
+        for (EmergencyItem item : actuales) {
+            if (propios.contains(item.getRecordId())) {
+                yaEstan.add(item.getRecordId());
+            } else {
+                emergencia.delete(item);
+            }
+        }
+        propios.stream().filter(id -> !yaEstan.contains(id)).sorted()
+                .forEach(id -> emergencia.save(new EmergencyItem(patientId, id)));
+    }
+
+    /**
+     * Lo que se mostrará en urgencias (HU-12 la abrirá en el Sprint 7). Una ficha sin nada marcado
+     * devuelve una lista vacía sin leer un solo registro (CP-13, RS-08).
+     */
+    @Transactional(readOnly = true)
+    public List<LineaUrgencias> fichaParaUrgencias(Long patientId) {
+        List<Long> ids = emergencia.findByPatientId(patientId).stream().map(EmergencyItem::getRecordId).toList();
+        if (ids.isEmpty()) {
+            return List.of();
+        }
+        return records.findByPatientIdAndIdIn(patientId, ids).stream()
+                .sorted(Comparator.comparing(Record::getCategory))
+                .map(r -> {
+                    String fecha = r.getDocumentDate().format(MES_ANIO);
+                    return new LineaUrgencias(r.getCategory().getLabel().toLowerCase(Locale.ROOT), r.getTitle(),
+                            Character.toUpperCase(fecha.charAt(0)) + fecha.substring(1));
+                })
+                .toList();
+    }
+
+    /** Lo que va en negrita en el resumen de UI.md 12, separado por comas como en v4. Vacío si no hay nada. */
+    static String unir(List<String> marcados) {
+        return String.join(", ", marcados);
     }
 
     /**

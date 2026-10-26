@@ -32,7 +32,7 @@ import pa.axon.security.AxonUser;
 /**
  * Pantallas del paciente. La cartilla, su detalle, agregar, corregir y eliminar un registro leen y escriben datos;
  * compartir y permisos están en {@link PermissionController}, y actividad en {@link ActivityController}.
- * Emergencia es el marco de navegación y se conecta en H9 (ver PLAN.md).
+ * Emergencia configura la ficha (HU-06); abrirla desde urgencias es de HU-12.
  */
 @Controller
 public class PatientController {
@@ -244,20 +244,26 @@ public class PatientController {
         return "paciente/agregar";
     }
 
+    /** HU-06, UI.md 12: la paciente elige, línea por línea, qué registros verá urgencias. */
     @GetMapping("/emergencia")
-    public String emergencia(Model model) {
-        return pendiente(model, "emergencia", "Emergencia", "Ficha de emergencia",
-                "Si llegas a una urgencia y no puedes hablar, esto es lo único que un médico podrá ver, "
-                        + "sin código de por medio. Lo eliges tú, línea por línea.", "H9");
+    public String emergencia(@AuthenticationPrincipal AxonUser user,
+                             @RequestParam(name = "guardada", required = false) String guardada, Model model) {
+        model.addAttribute("activo", "emergencia");
+        model.addAttribute("ficha", cartilla.ficha(user.getId()));
+        model.addAttribute("guardada", guardada != null);
+        return "paciente/emergencia";
     }
 
-    private static String pendiente(Model model, String activo, String etiqueta, String titulo,
-                                    String subtitulo, String hito) {
-        model.addAttribute("activo", activo);
-        model.addAttribute("etiqueta", etiqueta);
-        model.addAttribute("titulo", titulo);
-        model.addAttribute("subtitulo", subtitulo);
-        model.addAttribute("hito", hito);
-        return "paciente/pendiente";
+    /**
+     * La ficha queda con exactamente lo marcado; sin nada marcado, vacía (HU-06, criterio 4). Los ids
+     * que no son números o no son de la paciente no llegan a la ficha: el servicio solo acepta los suyos.
+     */
+    @PostMapping("/emergencia")
+    public String guardarFicha(@AuthenticationPrincipal AxonUser user,
+                               @RequestParam(name = "registro", required = false) List<String> registros) {
+        List<Long> ids = registros == null ? List.of() : registros.stream()
+                .filter(s -> s.matches("\\d{1,18}")).map(Long::valueOf).distinct().toList();
+        cartilla.guardarFicha(user.getId(), ids);
+        return "redirect:/emergencia?guardada";
     }
 }

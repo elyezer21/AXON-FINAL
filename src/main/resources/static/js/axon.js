@@ -278,3 +278,26 @@ document.addEventListener('click', function (event) {
 
   var reloj = setInterval(preguntar, 5000);
 })();
+
+// Ficha de emergencia (HU-06, UI.md 12). Mientras la paciente marca, el resumen dice qué verá urgencias,
+// con las mismas palabras que arma el servidor (CartillaService.unir); sin nada marcado, que no se verá nada.
+// La ficha solo cambia al guardar.
+(function () {
+  var form = document.querySelector('[data-ficha]');
+  if (!form) return;
+  var casillas = Array.prototype.slice.call(form.querySelectorAll('input[name=registro]'));
+  var con = form.querySelector('[data-resumen-con]');
+  var vacio = form.querySelector('[data-resumen-vacio]');
+  var lista = form.querySelector('[data-resumen-lista]');
+
+  function actualizar() {
+    var marcados = casillas.filter(function (c) { return c.checked; })
+      .map(function (c) { return c.getAttribute('data-dato'); });
+    lista.textContent = marcados.join(', ');
+    con.hidden = marcados.length === 0;
+    vacio.hidden = marcados.length > 0;
+  }
+
+  casillas.forEach(function (c) { c.addEventListener('change', actualizar); });
+  actualizar();
+})();
