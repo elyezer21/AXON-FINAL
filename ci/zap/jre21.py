@@ -23,5 +23,6 @@ with tarfile.open(fileobj=io.BytesIO(datos), mode="r:gz") as tar:
             continue
         miembro.name = partes[1]
         miembros.append(miembro)
-    tar.extractall(destino, members=miembros, filter="tar")
+    # Los nombres vienen de Adoptium por HTTPS; la imagen trae un Python 3.11 sin el parámetro filter.
+    tar.extractall(destino, members=miembros)
 print("JRE 21 en", destino)

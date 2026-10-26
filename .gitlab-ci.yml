@@ -107,7 +107,7 @@ e2e:
 # Análisis dinámico con OWASP ZAP baseline (H10, PB-16). Levanta el jar de deploy-test, deja que ZAP lo
 # recorra sin atacar y guarda el reporte. Falla solo si hay hallazgos de riesgo alto; los medios y bajos
 # quedan en el reporte para revisarlos. La imagen de ZAP trae Java 17 y la app pide 21, así que baja un
-# JRE 21 de Adoptium. Postgres se ve en localhost, igual que en los otros jobs.
+# JRE 21 de Adoptium. Sin socat (el job no corre como root), la app busca la base por el alias del servicio.
 zap-baseline:
   stage: security
   image:
@@ -118,6 +118,8 @@ zap-baseline:
       alias: postgres
   needs:
     - deploy-test
+  variables:
+    AXON_DB_URL: "jdbc:postgresql://postgres:5432/axon"
   # Aquí no corre Maven: sin el cache del repositorio local.
   cache: []
   script:
