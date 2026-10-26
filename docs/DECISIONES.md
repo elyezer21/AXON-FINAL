@@ -335,3 +335,9 @@ equipo desde el 20 de octubre (PR #22): María es la PO y Justine lleva la inter
 - **Contexto:** UI.md 18 dice que el permiso «se amplía con el mismo código», pero nada define dónde ni cómo. H4 solo deja la solicitud (DEC-33).
 - **Decisión:** en esta versión, la paciente ve la solicitud en Actividad y, si quiere, crea un código nuevo desde Compartir con las categorías que falten. Ampliar el mismo código queda en fase 2.
 - **Descartado:** editar el alcance de un permiso vigente (cambia lo que el profesional ya ve sin un canje nuevo).
+
+### DEC-43 · 2026-10-26 · La etapa de ZAP falla solo por riesgo alto, y la app suma las cabeceras que pidió
+- **Contexto:** H10 pide ZAP baseline en el pipeline con el reporte como artefacto. La imagen de ZAP trae Java 17 y corre sin root; la app pide Java 21 y su base. El primer baseline dio 0 altos, 2 medios (sin CSP; «sin token CSRF» en un `<form method="dialog">` que no envía nada) y 4 bajos de cabeceras.
+- **Decisión:** el job `zap-baseline` (etapa `security`) baja un JRE 21, levanta el jar de `deploy-test` con la base del servicio, corre `zap-baseline.py` y guarda el reporte HTML y JSON cuatro semanas. Falla solo si hay riesgo alto (`ci/zap/riesgo-alto.py`); medios y bajos quedan en el reporte. Corre como root para poder escribir el reporte.
+  Las dos cadenas de seguridad mandan CSP (`script-src 'self'`; `blob:` para el visor y la vista previa; estilos en línea por v4), Permissions-Policy (sin cámara: el input con capture abre la del sistema) y COOP y CORP `same-origin`.
+- **Descartado:** fallar por avisos medios (el del diálogo es un falso positivo y frenaría todo el pipeline); un escaneo activo (`zap-full-scan`), que ataca la app y tarda mucho más: queda para cuando haya un ambiente de pruebas propio.

@@ -12,6 +12,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -234,6 +235,18 @@ class AccessControlTest {
         mvc.perform(get("/cartilla").with(user(ana)))
                 .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.model()
                         .attribute("usuario", org.hamcrest.Matchers.not(org.hamcrest.Matchers.instanceOf(AxonUser.class))));
+    }
+
+    @Test
+    void lasDosCadenasMandanLasCabecerasQuePidioZap() throws Exception {
+        // PB-16 (DEC-43): CSP sin scripts de terceros ni en línea, Permissions-Policy y aislamiento de origen.
+        for (String ruta : List.of("/", "/pro", "/registro")) {
+            mvc.perform(get(ruta))
+                    .andExpect(header().string("Content-Security-Policy", SecurityConfig.CSP))
+                    .andExpect(header().string("Permissions-Policy", SecurityConfig.PERMISSIONS))
+                    .andExpect(header().string("Cross-Origin-Opener-Policy", "same-origin"))
+                    .andExpect(header().string("Cross-Origin-Resource-Policy", "same-origin"));
+        }
     }
 
     @Test

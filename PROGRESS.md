@@ -24,7 +24,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H7 Agregar un registro | hecho, en `main` (PR #13); Selenium de CP-04 y CP-05 en `main` (PR #25); tope y textos provisionales (P-18, P-07) | ver `git log` |
 | H8 Corregir y eliminar | hecho, en revisión (rama `pb-08-corregir-eliminar`); Selenium de CP-07 | ver `git log` |
 | H9 Emergencia | pendiente | |
-| H10 Seguridad y PWA | pendiente | |
+| H10 Seguridad y PWA | ZAP en el pipeline hecho, en revisión (rama `pb-16-zap`, PB-16); falta la PWA | ver `git log` |
 
 ---
 
@@ -102,13 +102,19 @@ El 2026-10-20 (Sprint 5) quedó H6 (PB-14 y PB-15), en `main` por el PR #25:
   propósito. Cierre del Sprint 5 (2026-10-21): horas en `horas_sprint5.json` (104.5 h), factura 006 (₦10,920; saldo
   ₦941,575), documento y presentación en `docs/entregas/sprint-5/`.
 
+El 2026-10-26 (Sprint 6) quedó la parte de ZAP de H10 (PB-16), en la rama `pb-16-zap`:
+- Etapa `security` en `.gitlab-ci.yml`: el job `zap-baseline` levanta el jar de `deploy-test` y corre el baseline de OWASP ZAP;
+  guarda `zap-reporte.html` y `.json` y falla solo si hay riesgo alto (`ci/zap/`, DEC-43).
+- Primer baseline en verde (pipeline #2991639392): 0 altos, 2 medios, 4 bajos y 3 informativos. La app ahora manda CSP,
+  Permissions-Policy, COOP y CORP en las dos cadenas; el medio que queda es un falso positivo (`<form method="dialog">`).
+
 El 2026-10-26 (Sprint 6) quedó H8 (PB-08), en la rama `pb-08-corregir-eliminar` (sale de `pb-16-zap`):
 - `GET|POST /cartilla/{id}/editar` corrige categoría, fecha y origen con las reglas y mensajes de agregar; el título no.
   Un registro sin documento adjunta ahí el papel (DEC-40) y su procedencia cambia sola; uno con documento no lo reemplaza.
 - `Eliminar` del detalle pide confirmación (`?eliminar`) y solo el `POST /cartilla/{id}/eliminar` borra: el registro, su
   documento por cascada y el archivo después del commit. Se anota `REGISTRO_ELIMINADO`; nada anterior se toca.
 - Fecha futura rechazada al crear y al corregir con su mensaje (DEC-39). Textos nuevos en UI.md §6 (DEC-37).
-- 269 pruebas en verde; Selenium de CP-07 (3 pruebas, incluida la consulta del profesional que pierde el registro) contra
+- 248 pruebas en verde; Selenium de CP-07 (3 pruebas, incluida la consulta del profesional que pierde el registro) contra
   Postgres; guardián APTO; revisado a 375 px.
 
 Entregables en `docs/entregas/sprint-N/`, una subcarpeta por tipo (ver `docs/entregas/README.md`; fuera del repo

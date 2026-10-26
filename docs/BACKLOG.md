@@ -29,7 +29,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | PB-13 | Datos sintéticos de prueba de todas las categorías | RF-16 | 3 | Andrés | H1 | revisión del conjunto | 3 | hecho |
 | PB-14 | Repositorio y pipeline de compilación y pruebas | RNF-10 | 5 | Andrés | H6 | — | 5 | hecho |
 | PB-15 | Suite de pruebas de extremo a extremo con Selenium | Técnico | 8 | Hernán | H6 | CP-01…CP-12 | 5 | hecho |
-| PB-16 | Etapa de análisis dinámico con OWASP ZAP | Técnico | 5 | Andrés | H10 | ZAP baseline | 6 | pendiente |
+| PB-16 | Etapa de análisis dinámico con OWASP ZAP | Técnico | 5 | Andrés | H10 | ZAP baseline | 6 | en revisión |
 | PB-20 | Registro de cuenta del paciente (CR-14) | HU-13, RF-17 | 5 (provisional) | equipo (sesión conjunta) | H1b | CP-17, CP-18 | 3 | hecho |
 
 ## Deseable · 16 puntos
