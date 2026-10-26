@@ -39,3 +39,5 @@ y en la factura de la presentación del Sprint 4. Las tarifas siguen iguales (PO
 que los montos no cambiaron.
 
 La factura 006 (Sprint 5) es la primera con las horas tomadas del registro de sesiones del sprint (`horas_sprint5.json`), y el Excel `AXON_Costos_Sprints_0-5.xlsx` ya ocupa los seis sprints que tiene la hoja Resumen. La presentación del Sprint 5 sigue su consigna: MVP refinado, triple restricción como consultora, indicadores comparados con el Sprint 4 y presupuesto refinado.
+
+La factura 007 (Sprint 6) es la primera sobre el Excel ampliado a diez sprints: `ampliar_costos.py` abrió las filas de los sprints 6 a 9 en Parámetros y rehízo la hoja Resumen con las mismas fórmulas, y `anotar_horas.py` y `generar_factura.py` ubican los sprints por sus encabezados, así que siguen sirviendo para los Excel anteriores. Las capturas del Sprint 6 usan una paciente sintética propia, Elena Vergara, con su propia nota de alergia marcada «SINTÉTICO».

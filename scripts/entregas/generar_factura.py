@@ -31,7 +31,13 @@ libro = openpyxl.load_workbook(os.path.join(os.path.dirname(CONFIG), cfg['costos
 param = libro['Parámetros']
 TARIFA = {fila[0]: fila[4] for fila in param.iter_rows(min_row=11, max_row=16, values_only=True) if fila[0]}
 PRESUPUESTO = param['B7'].value
-orden = [fila[0] for fila in param.iter_rows(min_row=19, max_row=24, values_only=True) if fila[0]]
+# Los sprints, de la fila 19 hasta «Categoría de costo» (6 filas en el Excel original, 10 desde el Sprint 6).
+orden = []
+for fila in param.iter_rows(min_row=19, max_row=60, values_only=True):
+    if fila[0] == 'Categoría de costo':
+        break
+    if fila[0]:
+        orden.append(fila[0])
 registro = libro['Registro de horas']
 partidas = OrderedDict()
 por_integrante = OrderedDict((nombre, 0.0) for nombre, _ in cfg['integrantes'])

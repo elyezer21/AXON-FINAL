@@ -50,6 +50,7 @@ La escribe `/cerrar-hito` o `/abrir-pr`; también a mano. Desde el Sprint 5, con
 | 2026-10-26 | Equipo (sesión conjunta) | PB-16 / H10 | Etapa `security` con OWASP ZAP baseline en GitLab y cabeceras CSP, Permissions-Policy, COOP y CORP (DEC-43) | `pb-16-zap` | pipeline #2991639392 en verde: 0 altos; 230 pruebas |
 | 2026-10-26 | Equipo (sesión conjunta) | PB-08 / H8 | Corregir y eliminar registros con confirmación, adjuntar el papel a un registro sin documento (DEC-40) y fecha futura rechazada (DEC-39); Selenium de CP-07 | `pb-08-corregir-eliminar` | 248 pruebas y CP-07 (3) en verde contra Postgres; guardián APTO |
 | 2026-10-26 | Equipo (sesión conjunta) | PB-17 / H9 | Ficha de emergencia configurable línea por línea con su resumen; ficha vacía sin datos (CP-13, DEC-42, P-22) | `pb-17-ficha-emergencia` | 260 pruebas y Selenium completo (33) en verde con la CSP |
+| 2026-10-26 | Equipo (sesión conjunta) | Cierre | Entregables del Sprint 6: documento, presentación de la Review (12 diapositivas), factura 007 y Excel de costos ampliado a diez sprints; capturas con una paciente sintética propia | `varios-cierre-sprint-6` | pipeline #2991692202 en verde: 293 pruebas y ZAP sin altos |
 
 ---
 
@@ -71,7 +72,7 @@ entren a `main` con la revisión de otra persona del equipo. Orden de merge: #28
 | PB completados / comprometidos | 3 de 3, en revisión (PR #29, #30 y #31) |
 | Puntos completados (velocidad) | 15 de 15 al fusionar los PR (promedio de los sprints 2 a 6: 20.8) |
 | Casos de prueba automatizados que pasan | 260 unitarias y de servicios, y 33 de Selenium contra Postgres (antes 258 en total); CP nuevos automatizados: CP-07 y CP-13 |
-| Hallazgos de riesgo alto abiertos en OWASP ZAP | 0 (primer baseline en el pipeline, #2991639392); quedan 2 medios: la CSP, ya corregida, y un falso positivo |
+| Hallazgos de riesgo alto abiertos en OWASP ZAP | 0 en todos los pipelines que corrieron ZAP; el último (#2991692202): 2 medios (un falso positivo y `style-src unsafe-inline`), 1 bajo |
 | Cambios de requisitos registrados (CR) | 0 |
 | Decisiones tomadas (DEC) | 7: DEC-37 a DEC-43 (cinco cierran P-07 y P-18 a P-21); se abre P-22 |
 
