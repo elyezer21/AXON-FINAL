@@ -435,3 +435,7 @@ este archivo. H8 y H9 agregan aquí los suyos.
 | 15 y 16 Canje | Código vacío, ya canjeado y tope | `Falta el código` · `Ese código ya lo canjeó otro profesional` · `Demasiados intentos` (DEC-34) |
 | 17 Consulta | Sin registros en el alcance | `La paciente no tiene registros en lo que autorizó.` |
 | 403 | Sin acceso | `No tienes acceso a esta página` |
+| 03 y 04 Detalle (H8) | Confirmar la eliminación | `¿Eliminar este registro?` · `Sale de tu cartilla y de los permisos que tienes vigentes. Lo que ya quedó en tu actividad no se borra.` · con documento, además: `El documento también se borra.` · botones `Sí, eliminar` y `Cancelar` |
+| Corregir (H8) | Encabezado y botón | Etiqueta `Corregir`, el título del registro y `Corrige de qué se trata, la fecha o dónde te lo dieron.` · botón `Guardar la corrección`, o `Guardar con documento` si se adjunta |
+| Corregir (H8, DEC-40) | Registro sin documento | `Fotografiar el papel` · `Lo escribiste tú, sin adjuntar el papel. Si lo adjuntas ahora, el médico lo verá con documento.` |
+| 13 Actividad (H8) | Registro eliminado | `Eliminaste «título», de Categoría` |

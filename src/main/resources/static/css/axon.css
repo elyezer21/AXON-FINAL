@@ -421,6 +421,8 @@ a.record:hover { background: var(--surface-soft); color: var(--ink); }
 .detail-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .btn-sm { min-height: 46px; padding: 0 16px 0 12px; border-radius: 12px; font-size: 14.5px; }
 .btn-sm .icon { font-size: 20px; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: var(--danger-hover); color: #fff; }
 .btn-danger-ghost { border-color: oklch(0.9 0.04 25); color: var(--danger-ink); }
 .btn-danger-ghost:hover { background: oklch(0.975 0.015 25); color: var(--danger-ink); }
 

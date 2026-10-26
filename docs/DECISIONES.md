@@ -328,7 +328,7 @@ equipo desde el 20 de octubre (PR #22): María es la PO y Justine lleva la inter
 
 ### DEC-40 · 2026-10-26 · «Fotografiar el papel» entra en H8 (resuelve P-19)
 - **Contexto:** UI.md 06 pone el botón en el detalle de un registro sin documento, y H7 lo dejó deshabilitado (DEC-22).
-- **Decisión:** H8 lo habilita como parte de corregir: adjunta un documento con las mismas reglas de H7 (tipo por contenido, 10 MB), y la procedencia pasa sola a `CON_DOCUMENTO` porque es derivada (ESPEC §1). Se anota `REGISTRO_CORREGIDO` en la bitácora.
+- **Decisión:** H8 lo habilita como parte de corregir: adjunta un documento con las mismas reglas de H7 (tipo por contenido, 10 MB), y la procedencia pasa sola a `CON_DOCUMENTO` porque es derivada (ESPEC §2). Corregir no va a la bitácora: ESPEC solo define `REGISTRO_ELIMINADO` para los registros. El documento que ya tenía un registro no se reemplaza.
 - **Descartado:** dejarlo para fase 2 (la pantalla 06 quedaría con un botón muerto en la Review).
 
 ### DEC-41 · 2026-10-26 · Para ampliar un permiso se crea un código nuevo (resuelve P-21)

@@ -72,13 +72,15 @@ document.addEventListener('click', function (event) {
 // la cámara del sistema sin pedir HTTPS; nada de getUserMedia. «Otro archivo» no lleva capture, así
 // el teléfono ofrece la galería, sus archivos o un PDF (DEC-27). Queda adjunto uno solo, y el botón
 // dice si el registro se guardará con documento o sin él. Tipo y tope de 10 MB los vuelve a revisar
-// el servidor por el contenido: aquí solo se avisa antes de mandar el archivo.
+// el servidor por el contenido: aquí solo se avisa antes de mandar el archivo. Corregir (H8, DEC-40)
+// usa el mismo formulario: trae sus textos del botón y, si el registro ya tiene documento, no hay captura.
 (function () {
   var form = document.querySelector('[data-agregar]');
   if (!form) return;
   var MAX_BYTES = 10 * 1024 * 1024;
   var TIPOS = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
   var foto = form.querySelector('#foto');
+  if (!foto) return;
   var otro = form.querySelector('#archivo');
   var sinDocumento = form.querySelector('[data-sin-documento]');
   var conDocumento = form.querySelector('[data-con-documento]');
@@ -88,6 +90,8 @@ document.addEventListener('click', function (event) {
   var avisoPeso = form.querySelector('[data-aviso-peso]');
   var avisoTipo = form.querySelector('[data-aviso-tipo]');
   var guardar = form.querySelector('[data-guardar]');
+  var textoSin = form.getAttribute('data-texto-sin') || 'Guardar sin documento';
+  var textoCon = form.getAttribute('data-texto-con') || 'Guardar con documento';
   var url = null;
 
   function mostrarHoja() {
@@ -103,7 +107,7 @@ document.addEventListener('click', function (event) {
     vista.removeAttribute('src');
     sinDocumento.hidden = !!archivo;
     conDocumento.hidden = !archivo;
-    guardar.textContent = archivo ? 'Guardar con documento' : 'Guardar sin documento';
+    guardar.textContent = archivo ? textoCon : textoSin;
     if (!archivo) return;
     var imagen = archivo.type.indexOf('image/') === 0;
     texto.textContent = input === foto ? 'Foto tomada'

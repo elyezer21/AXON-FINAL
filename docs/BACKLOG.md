@@ -21,7 +21,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | PB-05 | Carga de registro con documento, imagen o PDF | HU-03 | 8 | María | H7 | CP-04, CP-05 | 3 | hecho |
 | PB-06 | Visor de documento con estados de carga, error y ausencia | HU-11, RNF-08 | 5 | María | H2 | CP-05, CP-15 | 3 | hecho |
 | PB-07 | Vista de la cartilla agrupada por categoría | HU-04 | 5 | María | H2 | CP-06 | 3 | hecho |
-| PB-08 | Corrección y eliminación de registros | HU-05 | 5 | Justine | H8 | CP-07 | 6 | pendiente |
+| PB-08 | Corrección y eliminación de registros | HU-05 | 5 | Justine | H8 | CP-07 | 6 | en revisión |
 | PB-09 | Creación de permiso granular y temporal | HU-07 | 8 | Justine | H3 | CP-08, CP-16 | 4 | hecho |
 | PB-10 | Canje y vista profesional autorizada | HU-08, HU-11 | 8 | Hernán | H4 | CP-09, CP-10 | 4 | hecho |
 | PB-11 | Estados de permiso y revocación | HU-09 | 5 | Hernán | H3 | CP-11 | 4 | hecho |

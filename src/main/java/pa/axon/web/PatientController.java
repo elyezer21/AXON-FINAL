@@ -2,6 +2,7 @@ package pa.axon.web;
 
 import jakarta.validation.Valid;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -21,13 +22,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 import pa.axon.domain.CartillaService;
+import pa.axon.domain.CartillaService.Correccion;
+import pa.axon.domain.CartillaService.DetalleVista;
 import pa.axon.domain.CartillaService.NuevoRegistro;
 import pa.axon.domain.Category;
 import pa.axon.domain.DocumentUpload;
 import pa.axon.security.AxonUser;
 
 /**
- * Pantallas del paciente. La cartilla, su detalle y agregar un registro leen y escriben datos;
+ * Pantallas del paciente. La cartilla, su detalle, agregar, corregir y eliminar un registro leen y escriben datos;
  * compartir y permisos están en {@link PermissionController}, y actividad en {@link ActivityController}.
  * Emergencia es el marco de navegación y se conecta en H9 (ver PLAN.md).
  */
@@ -42,6 +45,9 @@ public class PatientController {
             "titulo", "Qué dice el papel: el medicamento, la vacuna o el examen.",
             "categoria", "De qué se trata, entre las cinco categorías.",
             "fecha", "La fecha que aparece en el papel.");
+
+    /** Código del error de fecha futura (DEC-39): no es un dato que falta, va con los demás problemas. */
+    private static final String FUTURA = "Futura";
 
     private final CartillaService cartilla;
 
@@ -62,11 +68,77 @@ public class PatientController {
      * Un id que no es número no entra aquí y también termina en 404.
      */
     @GetMapping("/cartilla/{id:\\d{1,18}}")
-    public String detalle(@AuthenticationPrincipal AxonUser user, @PathVariable Long id, Model model) {
+    public String detalle(@AuthenticationPrincipal AxonUser user, @PathVariable Long id,
+                          @RequestParam(name = "eliminar", required = false) String eliminar, Model model) {
         model.addAttribute("activo", "cartilla");
         model.addAttribute("registro", cartilla.detalle(user.getId(), id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND)));
+        // HU-05, criterio 2: «Eliminar» primero pide confirmación en el mismo detalle; borra solo el POST.
+        model.addAttribute("confirmarEliminar", eliminar != null);
         return "paciente/detalle";
+    }
+
+    @GetMapping("/cartilla/{id:\\d{1,18}}/editar")
+    public String editar(@AuthenticationPrincipal AxonUser user, @PathVariable Long id, Model model) {
+        CorreccionForm form = new CorreccionForm();
+        Correccion actual = cartilla.correccion(user.getId(), id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        form.setCategoria(actual.categoria());
+        form.setFecha(actual.fecha());
+        form.setInstitucion(actual.institucion());
+        return formularioCorregir(user, id, model, form, List.of(), Map.of());
+    }
+
+    /**
+     * HU-05, criterio 1: corrige categoría, fecha y origen con las mismas reglas que agregar. Si el
+     * registro no tenía documento, aquí se adjunta (DEC-40). Un registro ajeno da 404 igual que uno que
+     * no existe (criterio 3), y se revisa antes de mirar el formulario.
+     */
+    @PostMapping("/cartilla/{id:\\d{1,18}}/editar")
+    public String corregir(@AuthenticationPrincipal AxonUser user, @PathVariable Long id,
+                           @Valid @ModelAttribute("form") CorreccionForm form, BindingResult result,
+                           @RequestParam(name = "foto", required = false) MultipartFile foto,
+                           @RequestParam(name = "archivo", required = false) MultipartFile archivo,
+                           Model model) throws IOException {
+        DetalleVista registro = cartilla.detalle(user.getId(), id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        List<String> problemas = new ArrayList<>();
+        DocumentUpload documento = registro.conDocumento() ? null : documento(foto, archivo, problemas);
+        revisarFecha(result, form.fechaEnRango(), form.getFecha());
+        Map<String, String> faltan = faltan(result, problemas);
+        if (!problemas.isEmpty() || !faltan.isEmpty()) {
+            if (documento != null) {
+                problemas.add(0, "Vuelve a adjuntar el documento: no se guarda hasta que el registro esté completo.");
+            }
+            return formularioCorregir(user, id, model, form, problemas, faltan);
+        }
+        if (!cartilla.corregir(user.getId(), id,
+                new Correccion(form.getCategoria(), form.getFecha(), form.getInstitucion()), documento)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        return "redirect:/cartilla/" + id;
+    }
+
+    /** HU-05, criterio 2. Ajeno o inexistente: 404, y no se borra nada ni se anota nada. */
+    @PostMapping("/cartilla/{id:\\d{1,18}}/eliminar")
+    public String eliminar(@AuthenticationPrincipal AxonUser user, @PathVariable Long id) {
+        if (!cartilla.eliminar(user.getId(), id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        return "redirect:/cartilla";
+    }
+
+    private String formularioCorregir(AxonUser user, Long id, Model model, CorreccionForm form,
+                                      List<String> problemas, Map<String, String> faltan) {
+        model.addAttribute("activo", "cartilla");
+        model.addAttribute("registro", cartilla.detalle(user.getId(), id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND)));
+        model.addAttribute("form", form);
+        model.addAttribute("categorias", Category.values());
+        model.addAttribute("problemas", problemas);
+        model.addAttribute("faltan", faltan);
+        model.addAttribute("hoy", cartilla.hoy());
+        return "paciente/editar";
     }
 
     @GetMapping("/cartilla/nuevo")
@@ -87,22 +159,8 @@ public class PatientController {
                           Model model) throws IOException {
         List<String> problemas = new ArrayList<>();
         DocumentUpload documento = documento(foto, archivo, problemas);
-        // Una fecha fuera del rango provisional (P-20) cuenta como una fecha que no se entiende (DEC-26).
-        if (!result.hasFieldErrors("fecha") && !form.fechaEnRango()) {
-            result.rejectValue("fecha", "Rango", FALTA.get("fecha"));
-        }
-        Map<String, String> faltan = new LinkedHashMap<>();
-        for (String campo : CAMPOS) {
-            FieldError error = result.getFieldError(campo);
-            if (error == null) {
-                continue;
-            }
-            if (FALTA.containsKey(campo) && !"Size".equals(error.getCode())) {
-                faltan.put(campo, FALTA.get(campo));
-            } else {
-                problemas.add(error.getDefaultMessage());
-            }
-        }
+        revisarFecha(result, form.fechaEnRango(), form.getFecha());
+        Map<String, String> faltan = faltan(result, problemas);
         if (!problemas.isEmpty() || !faltan.isEmpty()) {
             if (documento != null) {
                 problemas.add(0, "Vuelve a adjuntar el documento: no se guarda hasta que el registro esté completo.");
@@ -114,6 +172,39 @@ public class PatientController {
                 new NuevoRegistro(form.getCategoria(), form.getTitulo(), form.getFecha(), form.getInstitucion()),
                 documento);
         return "redirect:/cartilla";
+    }
+
+    /** Antes de 1900 cuenta como una fecha que no se entiende (DEC-26); después de hoy, tiene su mensaje (DEC-39). */
+    private void revisarFecha(BindingResult result, boolean enRango, LocalDate fecha) {
+        if (result.hasFieldErrors("fecha")) {
+            return;
+        }
+        if (!enRango) {
+            result.rejectValue("fecha", "Rango", FALTA.get("fecha"));
+        } else if (cartilla.esFutura(fecha)) {
+            result.rejectValue("fecha", FUTURA, "La fecha no puede ser posterior a hoy.");
+        }
+    }
+
+    /**
+     * Lo que falta va en la lista de UI.md 07b, en el orden de los campos; lo demás (un texto muy largo,
+     * una fecha futura) se suma a los problemas con su propio mensaje. En corregir no hay título, y su
+     * campo simplemente no aparece.
+     */
+    private static Map<String, String> faltan(BindingResult result, List<String> problemas) {
+        Map<String, String> faltan = new LinkedHashMap<>();
+        for (String campo : CAMPOS) {
+            FieldError error = result.getFieldError(campo);
+            if (error == null) {
+                continue;
+            }
+            if (FALTA.containsKey(campo) && !"Size".equals(error.getCode()) && !FUTURA.equals(error.getCode())) {
+                faltan.put(campo, FALTA.get(campo));
+            } else {
+                problemas.add(error.getDefaultMessage());
+            }
+        }
+        return faltan;
     }
 
     /**
@@ -143,12 +234,13 @@ public class PatientController {
         return documento.orElse(null);
     }
 
-    private static String formulario(Model model, RecordForm form, List<String> problemas, Map<String, String> faltan) {
+    private String formulario(Model model, RecordForm form, List<String> problemas, Map<String, String> faltan) {
         model.addAttribute("activo", "cartilla");
         model.addAttribute("form", form);
         model.addAttribute("categorias", Category.values());
         model.addAttribute("problemas", problemas);
         model.addAttribute("faltan", faltan);
+        model.addAttribute("hoy", cartilla.hoy());
         return "paciente/agregar";
     }
 

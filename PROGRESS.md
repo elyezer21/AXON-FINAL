@@ -22,7 +22,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H5 Bitácora | hecho, en `main` (PR #25), con su Selenium (CP-12) | ver `git log` |
 | H6 Pruebas y pipeline | hecho, en `main` (PR #25); pipeline de GitLab en verde en `main` (258 pruebas) | ver `git log` |
 | H7 Agregar un registro | hecho, en `main` (PR #13); Selenium de CP-04 y CP-05 en `main` (PR #25); tope y textos provisionales (P-18, P-07) | ver `git log` |
-| H8 Corregir y eliminar | pendiente | |
+| H8 Corregir y eliminar | hecho, en revisión (rama `pb-08-corregir-eliminar`); Selenium de CP-07 | ver `git log` |
 | H9 Emergencia | pendiente | |
 | H10 Seguridad y PWA | ZAP en el pipeline hecho, en revisión (rama `pb-16-zap`, PB-16); falta la PWA | ver `git log` |
 
@@ -108,6 +108,15 @@ El 2026-10-26 (Sprint 6) quedó la parte de ZAP de H10 (PB-16), en la rama `pb-1
 - Primer baseline en verde (pipeline #2991639392): 0 altos, 2 medios, 4 bajos y 3 informativos. La app ahora manda CSP,
   Permissions-Policy, COOP y CORP en las dos cadenas; el medio que queda es un falso positivo (`<form method="dialog">`).
 
+El 2026-10-26 (Sprint 6) quedó H8 (PB-08), en la rama `pb-08-corregir-eliminar` (sale de `pb-16-zap`):
+- `GET|POST /cartilla/{id}/editar` corrige categoría, fecha y origen con las reglas y mensajes de agregar; el título no.
+  Un registro sin documento adjunta ahí el papel (DEC-40) y su procedencia cambia sola; uno con documento no lo reemplaza.
+- `Eliminar` del detalle pide confirmación (`?eliminar`) y solo el `POST /cartilla/{id}/eliminar` borra: el registro, su
+  documento por cascada y el archivo después del commit. Se anota `REGISTRO_ELIMINADO`; nada anterior se toca.
+- Fecha futura rechazada al crear y al corregir con su mensaje (DEC-39). Textos nuevos en UI.md §6 (DEC-37).
+- 248 pruebas en verde; Selenium de CP-07 (3 pruebas, incluida la consulta del profesional que pierde el registro) contra
+  Postgres; guardián APTO; revisado a 375 px.
+
 Entregables en `docs/entregas/sprint-N/`, una subcarpeta por tipo (ver `docs/entregas/README.md`; fuera del repo
 público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `openpyxl`) y las capturas de cada sprint:
 - **Facturas**, una por sprint en `sprint-N/factura/` (001 a 006). Las horas salen del Registro de horas de
@@ -173,8 +182,10 @@ Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampl
 - Del guardián (H1b): limitar los registros por origen antes de cerrar P-15 (patrón de
   `LoginAttemptService`). El resultado del registro revela si una cédula tiene cuenta (DEC-17).
 - Guía de la demo en vivo (DEC-18): hotspot, firewall, IP y qué dispositivo hace cada rol. Tarea `varios-`.
+- H8: la suite e2e local falló una vez en el canje de CP-09 y CP-10 (la página no avanzó en 10 s con la máquina cargada); repetidas,
+  pasan. Ojo con la acción 4 de la retro.
 - H6: en GitLab, `main` quedó sin protección para que el espejo la copie (la protección real está en GitHub). Los
-  runners de GitLab.com son Kubernetes: los servicios están en localhost y el puente socat sobra, pero no estorba.
+  runners de GitLab.com usan Docker (docker+machine): los servicios se ven por su alias, de ahí el puente socat.
   La suite e2e escribe en la base dev en cada corrida (permisos, registros «Prueba e2e …» y cuentas 9-…), y cada
   corrida le suma un canje fallido al Dr. Solís (tope DEC-32).
 - H5: el disparador `bitacora_sin_cambios` no tiene prueba contra Postgres (RS-07 en la base solo por la migración). Las
@@ -182,6 +193,6 @@ Abiertas: P-05, P-15, P-18 (tope de 10 MB), P-20 (rango de la fecha), P-21 (ampl
 - PB-13: que `tamano_bytes` se corrige al reponer no se comprobó contra Postgres (nada lo lee aún). Confirmar que
   la cédula `8-912-2043` de ESPEC §8, impresa en `semilla/` y pública, no es de una persona real.
 - H7: una subida de más de 13 MB que se salta el aviso del navegador corta la conexión
-  en lugar de mostrar el mensaje (P-18). «Fotografiar el papel» del detalle sigue deshabilitado (P-19).
+  en lugar de mostrar el mensaje (DEC-38).
 - H2: las consultas por dueña (`findByIdAndPatientId`, `findOwned`) no tienen prueba contra Postgres; hoy
-  las cubren MockMvc y la prueba a mano. Fotografiar, Corregir y Eliminar están deshabilitados hasta H7 y H8.
+  las cubren MockMvc y la prueba a mano. Tampoco `RecordRepository.delete` (H8): la cubre el Selenium de CP-07.

@@ -30,4 +30,7 @@ public interface RecordRepository extends Repository<Record, Long> {
     Optional<Record> findByIdAndPatientId(Long id, Long patientId);
 
     Record save(Record record);
+
+    /** HU-05. El documento cae con el registro (ON DELETE CASCADE); la bitácora no lo referencia y no se toca. */
+    void delete(Record record);
 }
