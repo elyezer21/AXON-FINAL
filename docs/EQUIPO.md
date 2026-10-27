@@ -182,7 +182,7 @@ un único método `registrar(...)`.
    Recorrido de aceptación de la fase 1 = video de la Review
       │
       ▼
-   Fase 2: H7 agregar (María, hecho) · H8 corregir (Justine) · H9 emergencia (deseable) · H10 ZAP y PWA (Andrés)
+   Fase 2: H7 agregar (María, hecho) · H8 corregir (Justine) · H9 emergencia (deseable) · H10 ZAP (Andrés)
 ```
 
 ### Lo que debe existir antes de trabajar en paralelo
@@ -223,7 +223,7 @@ cierre del Sprint 2 (acuerdo del equipo en la retro).
 | **4** | El producto demostrado: compartir, canjear, consulta limitada, denegación y revocación en vivo | PB-09, 11, 10, 19 (PB-19 se recorta primero) · ZAP manual · P-16 decidida antes | 24 |
 | **5** | Fase 1 cerrada con evidencia: actividad, Selenium y pipeline | PB-12, PB-15 (suite completa), PB-14 (pipeline completo) · recorrido de aceptación completo. PB-14 y PB-15 suman sus puntos aquí, cuando se completan | 18 |
 | **6** | Fase 2: corregir, eliminar y ficha de emergencia | PB-08, PB-17, PB-16 | 15 |
-| **7–8** | Emergencia completa, PWA y holgura | PB-18 y lo que haya quedado | — |
+| **7–8** | Emergencia completa y holgura (la PWA quedó fuera, DEC-44) | PB-18 y lo que haya quedado | — |
 
 **Diferencias con lo que prometió la retro del Sprint 1** (3.8.3). La Planning debe decidirlas y
 dejarlas registradas:

@@ -205,6 +205,16 @@ def imagen_ancha(nombre, ancho_emu, leyenda):
     return [p, par(leyenda, despues=160, jc='center', sz=18, color='555555')]
 
 
+# ---------------------------------------------------------------- Portada: erratas del docx del Sprint 1
+
+for p in body.iterchildren(qn('w:p')):
+    ts = list(p.iter(qn('w:t')))
+    if texto(p).startswith('Justinie '):
+        ts[0].text, ts[1].text = 'Justin', 'e '
+    elif texto(p) == 'María Felix Mosquera':
+        ts[1].text = 'Félix'
+
+
 # ---------------------------------------------------------------- 1. Información del equipo
 
 fijar_fila(filas(T[0])[3], [None, 'Sprint 6'])
@@ -278,8 +288,7 @@ fijar_texto(parrafo('El backlog suma 107 puntos'),
 fijar_texto(parrafo('Las estimaciones son preliminares'),
             'La columna de estado refleja el cierre del Sprint 6; entre paréntesis, el sprint en que se hizo o al que está '
             'planificado. Todos los ítems de núcleo están en la rama principal con su verificación y sus casos de prueba en '
-            'verde. Para el Sprint 7 queda PB-18 y una propuesta nueva de la Product Owner: que AXON se pueda instalar en el '
-            'teléfono como aplicación web (H10), que todavía no tiene ítem ni estimación.')
+            'verde. Para el Sprint 7 queda PB-18, el único ítem del backlog sin hacer.')
 
 # 2.11 Trazabilidad
 traz = T[12]
@@ -343,7 +352,7 @@ s6 += [titulo3, H2('3.1 Objetivo del sprint'),
                                 'eliminar lo que cargó sin borrar el historial de quién lo vio, que pueda preparar su ficha '
                                 'de emergencia, y que la seguridad de cada cambio quede medida por OWASP ZAP en el pipeline.', False)]),
        P('Con este sprint el núcleo del backlog queda completo. Lo que falta del proyecto es la apertura de la ficha por un '
-         'médico, que depende de decisiones fuera del equipo, y dejar la aplicación instalable en el teléfono.')]
+         'médico, que depende de decisiones fuera del equipo.')]
 
 s6 += [H2('3.2 Planificación y compromiso'),
        P('La planificación del 26 de octubre empezó por lo que venía arrastrándose: cinco preguntas abiertas desde el '
@@ -413,8 +422,9 @@ s6 += [H2('3.3.2 Definición de Hecho'),
              [600, 8760]),
        vacio(),
        H2('3.3.3 Decisiones del sprint'),
-       P('Siete decisiones nuevas. Las cinco primeras cierran preguntas que llevaban hasta tres sprints abiertas; las dos '
-         'últimas salieron del trabajo del sprint. Queda una pregunta nueva para la Product Owner (P-22).'),
+       P('Ocho decisiones nuevas. Las cinco primeras cierran preguntas que llevaban hasta tres sprints abiertas; las dos '
+         'siguientes salieron del trabajo del sprint, y la última ajusta el alcance. Queda una pregunta nueva para la '
+         'Product Owner (P-22).'),
        tabla(['ID', 'Decisión', 'Por qué'],
              [['DEC-37', 'Los textos que la aplicación redactó en H1 a H7 quedan como definitivos', 'Funcionan y están probados; revisarlos uno por uno frenaba el sprint (cierra P-07)'],
               ['DEC-38', 'El tope de 10 MB por documento queda definitivo', 'Alcanzó para las fotos y PDF de teléfono probados (cierra P-18)'],
@@ -422,7 +432,8 @@ s6 += [H2('3.3.2 Definición de Hecho'),
               ['DEC-40', '«Fotografiar el papel» adjunta el documento al corregir', 'Sin esto la pantalla del registro sin documento tenía un botón muerto (cierra P-19)'],
               ['DEC-41', 'Para ampliar un permiso se genera un código nuevo', 'Cambiar el alcance de un código vigente cambiaría lo que el médico ve sin un canje nuevo (cierra P-21)'],
               ['DEC-42', 'Cada línea de la ficha de emergencia es un registro de la cartilla', 'Así lo define el modelo; grupo sanguíneo y contacto del diseño no tienen dónde guardarse (abre P-22)'],
-              ['DEC-43', 'La etapa de ZAP falla solo por riesgo alto, y la aplicación suma las cabeceras que pidió', 'Los avisos medios incluyen un falso positivo; fallar por ellos detendría todo el pipeline']],
+              ['DEC-43', 'La etapa de ZAP falla solo por riesgo alto, y la aplicación suma las cabeceras que pidió', 'Los avisos medios incluyen un falso positivo; fallar por ellos detendría todo el pipeline'],
+              ['DEC-44', 'La aplicación instalable en el teléfono (PWA) queda fuera del alcance', 'No es un requisito, el MVP es web adaptable y sin HTTPS no se podría demostrar']],
              [1000, 4180, 4180]),
        vacio()]
 
@@ -449,7 +460,7 @@ s6 += [H2('3.4 El MVP de la segunda revisión'),
        tabla(['Decisión', 'Qué', 'Por qué'],
              [['En el MVP', 'Cuenta, cartilla con su procedencia, agregar, corregir y eliminar, compartir por categoría y tiempo, canje, revocación, Actividad y ficha de emergencia configurable', 'Cubre lo que la paciente hace con su cartilla y lo que un médico autorizado puede ver'],
               ['Se agregó en el Sprint 6', 'HU-05 y HU-06, el análisis de seguridad en el pipeline y las cabeceras', 'Eran los dos huecos que la primera revisión dejó a la vista, y la evidencia de seguridad que faltaba'],
-              ['Se postergó', 'La apertura de la ficha por un médico (HU-12) y la instalación en el teléfono', 'La primera depende de P-01 y P-02; la segunda no cambia lo que la aplicación hace'],
+              ['Se postergó', 'La apertura de la ficha por un médico (HU-12)', 'Depende de P-01 y P-02, que son decisiones de la docente'],
               ['Se descartó', 'Ampliar un permiso con el mismo código', 'Generar uno nuevo es más claro para la paciente y no cambia lo que el médico ya ve (DEC-41)']],
              [1900, 4060, 3400]),
        vacio()]
@@ -459,7 +470,6 @@ s6 += [H2('3.5 Triple restricción'),
        tabla(['Restricción', 'Situación al cierre del Sprint 6'],
              [['Alcance', ['Núcleo completo: los 17 ítems de núcleo están hechos (96 puntos).',
                            'Deseables: 8 de 16 puntos hechos (PB-17 y PB-19); queda PB-18.',
-                           'Pendiente fuera del backlog: la aplicación instalable en el teléfono (H10), sin estimar.',
                            'Riesgo de alcance: si P-01 y P-02 no se deciden, la ficha se entrega configurable pero sin quien la abra.']],
               ['Tiempo', ['Velocidad: 21, 26, 24, 18 y 15 puntos en los sprints 2 a 6 (promedio 20.8).',
                           'Horas del Sprint 6: 74.5, frente a unas 105 estimadas; el estimado contaba con PB-18.',
@@ -477,8 +487,8 @@ s6 += [H2('3.5 Triple restricción'),
          'entonces.'),
        tabla(['Indicador', 'Cómo se mide', 'Sprint 5', 'Sprint 6', 'Lectura'],
              [['LOC / ELOC', 'Líneas agregadas y líneas efectivas de Java', '+370 producto, +1,368 pruebas', '+728 producto, +755 pruebas; 2,404 efectivas de producto', 'Sprint de funcionalidad: una línea de prueba por cada línea nueva'],
-              ['Número de defectos', 'Hallazgos de revisión, verificador, ZAP y uso', '6 hallados y corregidos', '9 hallados: 6 corregidos el mismo día, 3 abiertos (1 medio, 2 bajos)', 'ZAP aportó seis de los nueve'],
-              ['Edad de defectos', 'Días entre detección y cierre', 'Corregidos el mismo día', 'Corregidos el mismo día; los 5 bajos del Sprint 5 siguen abiertos (16 a 23 días)', 'Hay que darles un sprint'],
+              ['Número de defectos', 'Hallazgos de revisión, verificador, ZAP y uso', '2 hallados y 2 corregidos; 5 abiertos de severidad baja', '9 hallados: 5 corregidos el mismo día, 1 falso positivo de ZAP descartado y 3 abiertos (el medio de los estilos en línea, el bajo de COEP y una prueba intermitente)', 'ZAP aportó seis de los nueve'],
+              ['Edad de defectos', 'Días entre detección y cierre', 'Los 2 venían del Sprint 4 y se cerraron en el 5; abiertos de 9 a 16 días', 'Corregidos el mismo día; los 5 bajos del Sprint 5 siguen abiertos (16 a 23 días)', 'Hay que darles un sprint'],
               ['Adecuación funcional', 'Ítems con criterios y casos automatizados', '3 de 3; 15 de 18 casos', '3 de 3; 17 de 18 casos', 'Solo falta el caso de la fase que no entró'],
               ['Seguridad', 'Riesgo alto en ZAP, rutas que listan pacientes, datos ajenos en el HTML', 'Sin análisis dinámico', '0 altos; 0 rutas; 0 categorías ajenas', 'Medido en cada cambio'],
               ['Usabilidad', 'Pantallas nuevas revisadas en teléfono y en PC', 'Actividad en teléfono real', '3 de 3 a 375 y 1440 px', 'La acción de la retro se cumplió'],
@@ -518,7 +528,7 @@ s6 += [H2('3.6 Presupuesto'),
        P([('Desvío del sprint: ', True),
           ('estimamos unos ₦11,000 contando con PB-18. Sin ella el sprint quedó en 15 puntos y costó ₦7,903, un 28 % menos. '
            'El ahorro baja la proyección de la fase 1 de ₦91,400 a unos ₦84,500, 11 % por debajo de lo presupuestado, y '
-           'deja margen para PB-18 y la aplicación instalable en el Sprint 7.', False)]),
+           'deja margen para PB-18 en el Sprint 7.', False)]),
        P([('Costo de lo construido en el sprint: ', True),
           ('a ₦534 por punto, corregir y eliminar, la ficha de emergencia y la etapa de ZAP costaron unos ₦2,670 cada una. '
            'La gestión y la documentación (planificación, revisión, retrospectiva, documento y factura) fueron el 32 % de '
@@ -653,7 +663,7 @@ s6 += [H2('3.10 Métricas del sprint'),
               ['Pruebas automáticas en verde', 'Red de seguridad del código', '293'],
               ['Pipelines en verde', 'Integración continua funcionando', '7 de 10'],
               ['Hallazgos de riesgo alto abiertos en OWASP ZAP', 'Estado de la evidencia de seguridad', '0'],
-              ['Decisiones registradas', 'Gestión trazable de lo que no estaba definido', '7 (43 en total)']],
+              ['Decisiones registradas', 'Gestión trazable de lo que no estaba definido', '8 (44 en total)']],
              [4041, 3829, 1490]),
        vacio(),
        tabla(['Sprint', 'Comprometido', 'Completado', 'Nota'],
@@ -667,14 +677,14 @@ s6 += [H2('3.10 Métricas del sprint'),
        vacio(),
        P('Desde el Sprint 3 el equipo completa todo lo que compromete. La velocidad baja porque comprometemos menos cuando '
          'el trabajo es nuevo para nosotros (Selenium en el Sprint 5, ZAP en el 6), no porque se quede trabajo sin hacer. '
-         'Para el Sprint 7 quedan 8 puntos del backlog y la aplicación instalable, por estimar.')]
+         'Para el Sprint 7 quedan los 8 puntos de PB-18.')]
 
 s6 += [H2('3.11 Retrospectiva'),
        P('Hicimos la retrospectiva el 30 de octubre de 2026, después de la revisión.'),
        H2('3.11.1 Seguimiento de las acciones anteriores'),
        tabla(['#', 'Acción del Sprint 5', 'Estado al cierre del Sprint 6'],
              [['1', 'Revisar cada pantalla nueva en PC y en teléfono antes de cerrar el hito', 'Hecha: las tres pantallas nuevas se revisaron a 375 y 1440 px'],
-              ['2', 'Anotar en cada pull request quién lo revisó', 'Hecha en los seis del sprint'],
+              ['2', 'Anotar en cada pull request quién lo revisó', 'En parte: los seis se revisaron en persona, pero el pull request no dice quién'],
               ['3', 'Cerrar P-07 y P-18 a P-21 antes de empezar H8', 'Hecha en la planificación (DEC-37 a DEC-41)'],
               ['4', 'Darle a la suite de Selenium una base propia o limpiar sus datos', 'En parte: las pruebas nuevas limpian lo que crean; las anteriores no'],
               ['5', 'Guardar la evidencia de la revisión y la retrospectiva el mismo día', 'Hecha']],
@@ -690,19 +700,20 @@ s6 += [H2('3.11 Retrospectiva'),
          'runner usa contenedores y no ve la base donde creíamos. La lección: probar primero el entorno más chico posible '
          'y después la herramienta.'),
        P('La ficha del diseño mostraba datos que el modelo no tiene, grupo sanguíneo y contacto de emergencia. Lo notamos '
-         'al construirla, no al planificarla. Y una vez, en una corrida local con la máquina cargada, dos pruebas de '
-         'Selenium fallaron por tiempo; repetidas, pasaron, pero una prueba intermitente es un aviso.'),
+         'al construirla, no al planificarla. Y una vez, en una corrida local con la máquina cargada, una prueba de '
+         'Selenium del canje falló por tiempo; repetida, pasó, pero una prueba intermitente es un aviso.'),
        H2('3.11.4 Qué haremos en el Sprint 7'),
        tabla(['#', 'Acción', 'Responsable'],
              [['1', 'Llevar P-01 y P-02 a la docente antes de la planificación, para que PB-18 pueda entrar', 'María'],
               ['2', 'Decidir P-22: si la ficha suma grupo sanguíneo y contacto, y cómo', 'María y Justine'],
               ['3', 'Quitar los estilos en línea y la excepción de la CSP que ZAP marca como riesgo medio', 'Andrés'],
               ['4', 'Darle a la suite de Selenium una base propia, y mirar las esperas de las pruebas de canje', 'Hernán'],
-              ['5', 'Cerrar o descartar los defectos bajos que vienen del Sprint 5', 'Tiphany']],
+              ['5', 'Cerrar o descartar los defectos bajos que vienen del Sprint 5', 'Tiphany'],
+              ['6', 'Anotar en cada pull request quién lo revisó, al aprobarlo', 'Hernán']],
              [600, 6560, 2200]),
        vacio(),
-       P('Compromiso propuesto para el Sprint 7: la apertura de emergencia (PB-18, 8 puntos) si se deciden P-01 y P-02, y '
-         'la aplicación instalable en el teléfono, que la Product Owner estimará en la planificación.')]
+       P('Compromiso propuesto para el Sprint 7: la apertura de emergencia (PB-18, 8 puntos) si se deciden P-01 y P-02, '
+         'junto con las acciones de esta retrospectiva.')]
 
 riesgos = copy.deepcopy(T[30])
 fijar_fila(filas(riesgos)[4], [None, None, 'Cuentas de prueba sembradas; verificación contra un registro oficial declarada como fase posterior'])

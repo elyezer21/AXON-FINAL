@@ -161,9 +161,8 @@ mvn verify -Pe2e                         # suite Selenium (requiere app corriend
 mvn flyway:migrate                       # migraciones
 ```
 
-AXON es una web adaptable, no una app. Para verla en tamaño de teléfono: modo dispositivo de Chrome
-(F12, `Ctrl+Shift+M`) o un celular en el mismo WiFi. El emulador de Android es opcional y solo para
-probar la PWA en H10: Chrome dentro del emulador en `http://10.0.2.2:8080`.
+AXON es una web adaptable, no una app: no hay PWA ni nada que instalar (DEC-44). Para verla en
+tamaño de teléfono: modo dispositivo de Chrome (F12, `Ctrl+Shift+M`) o un celular en el mismo WiFi.
 
 ---
 

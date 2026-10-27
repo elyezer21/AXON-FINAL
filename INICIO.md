@@ -337,10 +337,4 @@ diario y para las pruebas.
 `http://<ip-de-tu-maquina>:8080`. La IP se ve con `ipconfig` en Windows o `ifconfig` en macOS y
 Linux. Hay que permitir el puerto 8080 en el firewall.
 
-**Emulador de Android, opcional.** Solo sirve para probar la PWA en H10, si no hay un celular a mano.
-Se instala Android Studio, se arranca un emulador desde Device Manager y, en su Chrome, se entra a
-`http://10.0.2.2:8080`. Esa es la dirección con la que el emulador ve el localhost de tu máquina.
-
-**PWA, en H10.** Se agrega un manifest para poder "agregar a la pantalla de inicio" y abrirla sin
-barra del navegador. Por dentro sigue siendo la misma web, y por eso Selenium y OWASP ZAP siguen
-sirviendo.
+No hay PWA ni nada que instalar en el teléfono: quedó fuera del alcance (DEC-44).

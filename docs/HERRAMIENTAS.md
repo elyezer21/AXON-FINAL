@@ -31,7 +31,6 @@ con Spring Boot, PostgreSQL, JUnit y Maven.
 | gitleaks | Detectar secretos antes de publicar | Andrés y Hernán | Ya |
 | Bitwarden | Compartir claves entre el equipo | Todos | Cuando haya la primera clave |
 | Modo dispositivo de Chrome (F12, `Ctrl+Shift+M`) | Probar la web en tamaño de teléfono (RNF-04) | Todos | H1 en adelante |
-| Android Studio (emulador) | **Opcional.** Un Chrome de celular dentro de la PC, solo para probar la PWA en H10 | Andrés | H10 |
 | GitHub CLI (`gh`) | Abrir PR desde la terminal | Opcional | — |
 
 ---
@@ -153,10 +152,6 @@ winget install Bitwarden.Bitwarden
     artefacto.
 - **Secretos:** los del pipeline van en *CI/CD Variables* de GitLab (enmascarados) y en *Secrets* de
   GitHub. Entre el equipo, Bitwarden (`winget install Bitwarden.Bitwarden`).
-- **PWA en H10 (opcional):** para comprobar que la web se puede agregar a la pantalla de inicio, un
-  celular real en el mismo WiFi o, si no hay, el emulador de Android Studio
-  (`winget install Google.AndroidStudio`, varios GB) con Chrome en `http://10.0.2.2:8080`.
-  Sigue siendo la misma web, no una app nativa.
 - **Revisión de acceso:** el agente `guardian-acceso` revisa todo PR que toque permisos, canje,
   documentos o bitácora, sea de quien sea.
 

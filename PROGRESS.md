@@ -8,7 +8,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 6 (`docs/sprints/SPRINT-6.md`); 15 puntos comprometidos en la Planning del 26 de octubre: PB-16, PB-08 y PB-17, los tres hechos y en revisión (PR en cadena: 16, 08, 17). PB-18 pasa al Sprint 7 (P-01 y P-02 sin decidir). **Hito actual:** H9 (abrir la ficha, PB-18) y la PWA de H10. El Sprint 5 cerró el 23 de octubre con 18 de 18 puntos (`docs/sprints/SPRINT-5.md`).
+**Sprint actual:** 6 (`docs/sprints/SPRINT-6.md`); 15 puntos comprometidos en la Planning del 26 de octubre: PB-16, PB-08 y PB-17, los tres hechos y en revisión (PR en cadena: 16, 08, 17). PB-18 pasa al Sprint 7 (P-01 y P-02 sin decidir). **Hito actual:** H9 (abrir la ficha, PB-18). La PWA de H10 quedó fuera del alcance (DEC-44). El Sprint 5 cerró el 23 de octubre con 18 de 18 puntos (`docs/sprints/SPRINT-5.md`).
 
 | Hito | Estado | Commit |
 |---|---|---|
@@ -24,7 +24,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H7 Agregar un registro | hecho, en `main` (PR #13); Selenium de CP-04 y CP-05 en `main` (PR #25); tope y textos provisionales (P-18, P-07) | ver `git log` |
 | H8 Corregir y eliminar | hecho, en revisión (rama `pb-08-corregir-eliminar`); Selenium de CP-07 | ver `git log` |
 | H9 Emergencia | ficha configurable hecha, en revisión (rama `pb-17-ficha-emergencia`, PB-17); falta abrirla (PB-18, P-01, P-02) | ver `git log` |
-| H10 Seguridad y PWA | ZAP en el pipeline hecho, en revisión (rama `pb-16-zap`, PB-16); falta la PWA | ver `git log` |
+| H10 Seguridad | ZAP en el pipeline hecho, en `main` (PR #29, PB-16); la PWA quedó fuera del alcance (DEC-44) | ver `git log` |
 
 ---
 
@@ -170,7 +170,7 @@ público). Se regeneran con `scripts/entregas/` (`python-docx`, `python-pptx`, `
   confirma el 30, y el documento da por fusionados los PR #28 a #32.
 
 **Lo próximo:** fusionar en orden los PR #28 a #32 (y el #27), con quién revisó cada uno; la Review y la Retro del 30;
-y la Planning del Sprint 7: PB-18 si se deciden P-01 y P-02, y la PWA de H10, que necesita PB y estimación.
+y la Planning del Sprint 7: PB-18 si se deciden P-01 y P-02, y las acciones de la retro del Sprint 6.
 Abiertas: P-01 y P-02 (docente), P-22 (grupo sanguíneo y contacto en la ficha), P-05, P-08, P-12, P-15 y P-17.
 
 ---
