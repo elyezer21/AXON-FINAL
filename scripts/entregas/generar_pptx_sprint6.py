@@ -176,8 +176,8 @@ for i, (cab, items) in enumerate([
                          'Arma su ficha de emergencia eligiendo qué se verá.',
                          'Cada cambio pasa por un análisis de seguridad automático. Todo lo comprometido, hecho.']),
         ('Qué haremos', ['Que un médico pueda abrir la ficha en una urgencia, y que la paciente reciba un aviso.',
-                         'Que AXON se pueda instalar en el teléfono.',
-                         'Cerrar el único aviso de seguridad que quedó abierto.']),
+                         'Decidir si la ficha suma grupo sanguíneo y contacto.',
+                         'Cerrar el aviso medio de seguridad que quedó abierto.']),
         ('Qué problemas tuvimos', ['Poner a andar el análisis de seguridad en el servidor de pruebas costó cuatro intentos.',
                                    'El diseño de la ficha mostraba datos que la aplicación todavía no guarda.',
                                    'Una prueba automática falló una vez por lentitud del equipo.'])]):
@@ -292,7 +292,7 @@ cuadro(s, 0.6, 1.4, [2.9, 2.3, 2.8, 4.1], [
     ['Pruebas automáticas en cada cambio', '258', '293', 'Las funciones nuevas se prueban como las usaría la paciente'],
     ['Pruebas de aceptación automatizadas', '15 de 18', '17 de 18', 'Solo falta la de la función que no entró'],
     ['Riesgos altos de seguridad', 'Sin medir', '0', 'Ahora se mide en cada cambio'],
-    ['Defectos', '6 hallados, 6 corregidos', '9 hallados, 6 corregidos', 'El análisis de seguridad encontró seis'],
+    ['Defectos', '2 hallados, 2 corregidos', '9 hallados, 5 corregidos', 'El análisis de seguridad encontró seis; uno era falsa alarma'],
     ['Integraciones exitosas', '10 de 12', '7 de 10', 'Las 3 fallidas fueron al configurar, no del producto'],
     ['Pantallas revisadas en teléfono y PC', '1', '3 de 3', 'Ninguna pantalla nueva sin revisar en los dos'],
     ['Tiempo de cada verificación', '5 min 15 s', '5 min 19 s', 'La seguridad se revisa en paralelo'],
@@ -300,8 +300,9 @@ cuadro(s, 0.6, 1.4, [2.9, 2.3, 2.8, 4.1], [
 notas(s, 'Hernán (QA), 40 segundos. Sumamos 35 pruebas y dos pruebas de aceptación. La verificación automática de cada '
          'cambio (el pipeline) tiene un paso más y tarda solo 4 segundos más, porque la seguridad corre al mismo tiempo '
          'que las pruebas en el navegador (Selenium). Las pruebas de aceptación son los 18 casos de prueba (CP) del '
-         'proyecto. Los tres defectos abiertos: el aviso medio de seguridad, el ajuste opcional y una prueba que falló una '
-         'vez por tiempo.')
+         'proyecto. De los nueve defectos, cinco se corrigieron el mismo día y uno era una falsa alarma del análisis de '
+         'seguridad. Quedan tres abiertos: el aviso medio de seguridad, el ajuste opcional y una prueba que falló una vez '
+         'por tiempo. Del Sprint 5 siguen abiertos cinco defectos bajos.')
 
 # Triple restricción ----------------------------------------------------
 s = nueva()
@@ -380,8 +381,8 @@ titulo(s, 'Lo que viene en el Sprint 7')
 for i, (cab, t) in enumerate([
         ('Abrir la ficha en una urgencia', 'Un médico la abre con un motivo, y la paciente recibe un aviso de que '
                                            'alguien la vio.'),
-        ('AXON en el teléfono', 'Que se pueda instalar desde el navegador y abrir desde la pantalla de inicio, como '
-                                'cualquier app.'),
+        ('Completar la ficha', 'Decidir si suma grupo sanguíneo y contacto de emergencia, que el diseño muestra y la '
+                               'aplicación todavía no guarda.'),
         ('Seguridad sin pendientes', 'Cerrar el aviso medio que quedó, para que el análisis de cada cambio quede '
                                      'limpio.'),
         ('Pruebas más estables', 'Darle a las pruebas automáticas su propia base de datos, separada de la de '
@@ -393,8 +394,8 @@ for i, (cab, t) in enumerate([
     texto(s, x + 0.35, y + 0.9, 5.3, 1.1, t, size=15)
 notas(s, 'Tiphany, 25 segundos. Esto es lo que planificaremos el 2 de noviembre. Abrir la ficha en una urgencia es el '
          'ítem PB-18 (8 puntos); para empezarlo necesitamos que la profesora defina cómo se identifica a la paciente y '
-         'cómo se le avisa (P-01 y P-02), y lo llevamos antes de la planificación. La app instalable es la PWA del hito '
-         'H10, que la Product Owner estimará. Las dos últimas son acciones de nuestra retrospectiva.')
+         'cómo se le avisa (P-01 y P-02), y lo llevamos antes de la planificación. Las otras tres son acciones de nuestra '
+         'retrospectiva: completar la ficha es la pregunta P-22, que decide la Product Owner.')
 
 # Cierre -------------------------------------------------------------
 s = nueva(OSCURO)

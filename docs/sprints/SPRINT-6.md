@@ -31,7 +31,7 @@ Salen de la Retrospectiva del Sprint 5 (`SPRINT-5.md`).
 | # | Acción | Responsable | Estado |
 |---|---|---|---|
 | 1 | Revisar cada pantalla nueva en PC y en teléfono antes de cerrar el hito | Hernán (QA) | hecho: corregir, confirmar eliminación y la ficha se revisaron a 375 px y en PC |
-| 2 | Anotar en cada PR quién lo revisó | Hernán | en curso: los PR #27 a #31 esperan su revisión; se anota al fusionar |
+| 2 | Anotar en cada PR quién lo revisó | Hernán | en parte: los PR #27 a #32 se revisaron en persona y se fusionaron, pero no dicen quién revisó; sigue en el Sprint 7 |
 | 3 | Cerrar P-07, P-18, P-19, P-20 y P-21 antes de empezar H8 | María (PO) y Tiphany (SM) | hecho en la Planning (DEC-37 a DEC-41) |
 | 4 | Darle a la suite de Selenium una base propia o limpiar sus datos al terminar | Hernán (QA) | en parte: CP-07 trabaja con registros que crea y borra, y CP-13 deja la ficha vacía; las demás pruebas siguen dejando datos |
 | 5 | Guardar la evidencia de la Review y la Retro el mismo día | Tiphany (SM) | pendiente: la Review es el 30 de octubre |
@@ -74,7 +74,7 @@ entren a `main` con la revisión de otra persona del equipo. Orden de merge: #28
 | Casos de prueba automatizados que pasan | 260 unitarias y de servicios, y 33 de Selenium contra Postgres (antes 258 en total); CP nuevos automatizados: CP-07 y CP-13 |
 | Hallazgos de riesgo alto abiertos en OWASP ZAP | 0 en todos los pipelines que corrieron ZAP; el último (#2991692202): 2 medios (un falso positivo y `style-src unsafe-inline`), 1 bajo |
 | Cambios de requisitos registrados (CR) | 0 |
-| Decisiones tomadas (DEC) | 7: DEC-37 a DEC-43 (cinco cierran P-07 y P-18 a P-21); se abre P-22 |
+| Decisiones tomadas (DEC) | 8: DEC-37 a DEC-44 (cinco cierran P-07 y P-18 a P-21; DEC-44 deja la PWA fuera); se abre P-22 |
 
 ## Review
 
@@ -88,7 +88,8 @@ Propuesta para el 30 de octubre, con lo que se hizo en el sprint.
 4. El pipeline con la etapa de seguridad: el reporte de ZAP con 0 hallazgos altos.
 
 **Para la PO:** decidir P-22 (grupo sanguíneo y contacto en la ficha) y, con la docente, P-01 y P-02, que bloquean
-PB-18. **Cambios al backlog:** PB-18 pasa al Sprint 7; la PWA de H10 no tiene PB y se propone como uno nuevo.
+PB-18. **Cambios al backlog:** PB-18 pasa al Sprint 7. La PWA de H10 queda fuera del alcance (DEC-44): no es
+requisito y el MVP es web adaptable.
 
 ## Retrospectiva
 
@@ -110,8 +111,9 @@ Propuesta para el 30 de octubre; el equipo la confirma o la ajusta.
 
 | # | Acción | Responsable |
 |---|---|---|
-| 1 | Fusionar los PR #28 a #31 en orden y anotar en cada uno quién lo revisó | Hernán (QA) |
-| 2 | Llevar P-01 y P-02 a la docente antes de la Planning, para que PB-18 pueda entrar | María (PO) |
-| 3 | Darle a la suite de Selenium una base propia (sigue de la acción 4) | Hernán (QA) |
-| 4 | Revisar el reporte de ZAP de cada PR antes de aprobarlo | Andrés |
-| 5 | Guardar la evidencia de la Review y la Retro el mismo día | Tiphany (SM) |
+| 1 | Llevar P-01 y P-02 a la docente antes de la Planning, para que PB-18 pueda entrar | María (PO) |
+| 2 | Decidir P-22: si la ficha suma grupo sanguíneo y contacto, y cómo | María (PO) y Justine |
+| 3 | Quitar los estilos en línea y la excepción `style-src 'unsafe-inline'` de la CSP que ZAP marca como medio | Andrés |
+| 4 | Darle a la suite de Selenium una base propia (sigue de la acción 4), y revisar las esperas de las pruebas de canje | Hernán (QA) |
+| 5 | Cerrar o descartar los defectos bajos que vienen del Sprint 5 | Tiphany (SM) |
+| 6 | Anotar en cada PR quién lo revisó, al aprobarlo (sigue de la acción 2) | Hernán (QA) |

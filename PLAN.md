@@ -250,9 +250,8 @@ el profesional al paciente sin código.
 
 **Verificación:** una ficha sin ítems marcados devuelve una vista vacía, no los datos del paciente.
 
-## H10 · Seguridad y PWA
+## H10 · Seguridad
 
 OWASP ZAP en modo baseline dentro del pipeline, con el reporte como artefacto. Los casos de fase 2
 quedan cubiertos en su hito: CP-04 en H7, CP-07 en H8, CP-13 y CP-14 en H9.
-`manifest.webmanifest`, íconos y service worker mínimo. Comprobación en el emulador de Android
-contra `http://10.0.2.2:8080`.
+La PWA que tenía este hito quedó fuera del alcance (DEC-44): AXON es web adaptable.
