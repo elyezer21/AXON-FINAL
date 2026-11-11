@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/pro-marco :: marco('Acceso de emergencia', ~{::main})}">
+<body>
+<main class="pro-main">
+    <div class="redeem">
+        <div class="redeem-card" data-testid="ficha-emergencia-profesional">
+            <span class="key"><span class="icon" aria-hidden="true">emergency</span></span>
+            <div class="redeem-head">
+                <p>◆ Acceso de emergencia</p>
+                <h1 th:text="${ficha.paciente()}">Paciente</h1>
+                <p th:text="${ficha.motivo()}">Paciente inconsciente</p>
+            </div>
+            <div class="notice" role="status" data-testid="emergencia-auditada">
+                Este acceso quedó registrado con tu idoneidad. La paciente podrá verlo en Actividad.
+                Esta información no es una cartilla completa y puede estar incompleta.
+            </div>
+
+            <section th:if="${ficha.grupoSanguineo() != null}" data-testid="urgencias-grupo-sanguineo">
+                <h2>Grupo sanguíneo y factor Rh</h2>
+                <p th:text="${ficha.grupoSanguineo()}">O+</p>
+                <p>Dato autodeclarado: no utilizar para transfusión sin verificación clínica.</p>
+            </section>
+            <section th:if="${ficha.contactoNombre() != null}" data-testid="urgencias-contacto">
+                <h2>Contacto de emergencia</h2>
+                <p th:text="${ficha.contactoNombre()}">Nombre</p>
+                <p th:if="${ficha.contactoRelacion() != null}"
+                   th:text="${ficha.contactoRelacion()}">Relación</p>
+                <p th:text="${ficha.contactoTelefono()}">Teléfono</p>
+            </section>
+            <section th:unless="${ficha.registros().isEmpty()}" data-testid="urgencias-registros">
+                <h2>Registros elegidos por la paciente</h2>
+                <ul>
+                    <li th:each="linea : ${ficha.registros()}">
+                        <span class="ficha-etiqueta" th:text="${linea.etiqueta()}">Categoría</span>
+                        <strong th:text="${linea.dato()}">Registro</strong>
+                        <span th:text="${linea.fecha()}">Fecha</span>
+                    </li>
+                </ul>
+            </section>
+            <a class="btn btn-pro btn-lg btn-block" th:href="@{/pro/canjear}"
+               data-testid="cerrar-ficha-emergencia">Cerrar la ficha</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>
