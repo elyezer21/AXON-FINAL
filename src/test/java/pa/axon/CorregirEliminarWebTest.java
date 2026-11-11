@@ -39,6 +39,7 @@ import pa.axon.config.SecurityConfig;
 import pa.axon.domain.ActivityService;
 import pa.axon.domain.CartillaService;
 import pa.axon.domain.EmergencyDetailsService;
+import pa.axon.domain.EmergencyAccessService;
 import pa.axon.domain.CartillaService.Correccion;
 import pa.axon.domain.CartillaService.DetalleVista;
 import pa.axon.domain.Category;
@@ -90,6 +91,9 @@ class CorregirEliminarWebTest {
 
     @MockitoBean
     EmergencyDetailsService datosEmergencia;
+
+    @MockitoBean
+    EmergencyAccessService accesoEmergencia;
 
     AxonUser ana = AxonUser.patient(1L, "8-912-2043", "Ana Cedeño", "x");
 
