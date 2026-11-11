@@ -131,7 +131,7 @@ class ConsultaWebTest {
                 .andExpect(status().isForbidden());
         mvc.perform(post("/pro/emergencia").with(user(rivera)).with(csrf())
                         .param("cedula", "8-912-2043").param("motivo", "Paciente inconsciente"))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isMethodNotAllowed());
     }
 
     @Test
