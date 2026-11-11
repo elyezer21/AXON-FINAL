@@ -37,8 +37,17 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | ID | Ítem | Relación | Pts | Orden de recorte | Hito | CP | Estado |
 |---|---|---|---|---|---|---|---|
 | PB-17 | Ficha de emergencia configurable | HU-06 | 5 | se recorta segundo | H9 | CP-13 | en revisión (Sprint 6) |
-| PB-18 | Apertura de ficha de emergencia con motivo y notificación | HU-12 | 8 | se recorta primero | H9 | CP-14 | pendiente (Sprint 7, si se deciden P-01 y P-02) |
+| PB-18 | Apertura de ficha de emergencia con motivo y notificación | HU-12 | 8 | se recorta primero | H9 | CP-14 | pendiente (Sprint 7; P-01 y P-02 resueltas en DEC-45/46) |
 | PB-19 | Solicitud de ampliación de alcance desde la vista profesional | RF-15 | 3 | se recorta tercero | H4 | CP-10 | hecho |
+
+
+## Ampliación aprobada para evaluar en Sprint 7
+
+| ID | Ítem | Relación | Pts | Responsable | Hito | CP | Sprint | Estado |
+|---|---|---|---|---|---|---|---|---|
+| PB-21 | Campos opcionales de emergencia: grupo sanguíneo/Rh, contacto, relación y teléfono; sin duplicar registros de cartilla | HU-06, CR-16, DEC-47 | Por estimar | Por asignar | H9 (ampliación) | Por definir | 7 (propuesto) | pendiente |
+
+**Control de alcance:** PB-21 no forma parte de los 8 puntos de PB-18. La PO aprobó el requisito; el nuevo equipo aún debe estimarlo y confirmar su compromiso. No asignar responsables todavía.
 
 ## Notas
 
