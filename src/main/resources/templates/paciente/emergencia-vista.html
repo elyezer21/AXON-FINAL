@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/paciente-marco :: marco('Vista previa de emergencia', 'emergencia', ~{::main})}">
+<body>
+<main class="app-main">
+    <div class="page">
+        <div class="page-head">
+            <div class="stack">
+                <span class="eyebrow">Emergencia · Vista previa</span>
+                <h1 class="title-serif">Así se verá tu ficha de emergencia</h1>
+                <p class="lede">Solo aparece la información que elegiste compartir. Esta es tu vista previa,
+                    no una consulta de un profesional.</p>
+                <p th:text="${nombrePaciente}" data-testid="vista-emergencia-paciente">Paciente</p>
+            </div>
+        </div>
+
+        <div class="notice" role="status" th:if="${guardada}" data-testid="vista-emergencia-guardada">
+            Guardamos tus cambios. Así queda tu ficha.
+        </div>
+
+        <div class="card" data-testid="vista-emergencia-contenido">
+            <div th:if="${vacia}" data-testid="vista-emergencia-vacia">
+                <h2 class="title-serif">Tu ficha está vacía</h2>
+                <p>No has autorizado información para urgencias. Puedes configurarla cuando quieras.</p>
+            </div>
+
+            <section th:if="${grupoVisible != null}" data-testid="vista-emergencia-grupo">
+                <h2 class="title-serif">Grupo sanguíneo y factor Rh</h2>
+                <p th:text="${grupoVisible}">A+</p>
+                <p>Autodeclarado. Requiere verificación clínica antes de una transfusión.</p>
+            </section>
+
+            <section th:if="${contactoVisible != null}" data-testid="vista-emergencia-contacto">
+                <h2 class="title-serif">Contacto de emergencia</h2>
+                <p><strong th:text="${contactoVisible.nombre()}">Contacto</strong></p>
+                <p th:if="${contactoVisible.relacion() != null}" th:text="${contactoVisible.relacion()}">Relación</p>
+                <p th:text="${contactoVisible.telefono()}">Teléfono</p>
+            </section>
+
+            <section th:unless="${registros.isEmpty()}" data-testid="vista-emergencia-registros">
+                <h2 class="title-serif">Información médica seleccionada</h2>
+                <ul>
+                    <li th:each="linea : ${registros}">
+                        <span class="ficha-etiqueta" th:text="${linea.etiqueta()}">Categoría</span>
+                        <strong th:text="${linea.dato()}">Registro</strong>
+                        <span th:text="${linea.fecha()}">Fecha</span>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+        <p class="lede">Esta información puede estar incompleta y no sustituye un expediente médico.</p>
+        <div class="share-form">
+            <a class="btn btn-primary" th:href="@{/emergencia}" data-testid="vista-emergencia-editar-registros">
+                Editar registros compartidos
+            </a>
+            <a class="btn btn-secondary" th:href="@{/emergencia/datos}" data-testid="vista-emergencia-editar-datos">
+                Editar información adicional
+            </a>
+        </div>
+    </div>
+</main>
+</body>
+</html>
