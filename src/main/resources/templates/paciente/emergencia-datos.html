@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/paciente-marco :: marco('Datos de emergencia', 'emergencia', ~{::main})}">
+<body>
+<main class="app-main">
+    <div class="page">
+        <div class="page-head">
+            <div class="stack">
+                <span class="eyebrow">Emergencia · Información adicional</span>
+                <h1 class="title-serif">Datos de emergencia</h1>
+                <p class="lede">Esta información complementa los registros médicos que seleccionaste en la cartilla.
+                    Todos los campos son opcionales y tú decides qué se comparte con urgencias.</p>
+                <a th:href="@{/emergencia}">← Volver a la ficha de emergencia</a>
+            </div>
+        </div>
+        <div class="notice" role="status" th:if="${guardados}" data-testid="datos-emergencia-guardados">
+            Guardamos tus datos adicionales de emergencia.
+        </div>
+        <div class="notice" role="alert" th:if="${!errores.isEmpty()}" data-testid="errores-datos-emergencia">
+            <ul><li th:each="error : ${errores}" th:text="${error}">Dato inválido</li></ul>
+        </div>
+        <form class="card" method="post" th:action="@{/emergencia/datos}" data-testid="formulario-datos-emergencia"
+              style="display:flex;flex-direction:column;gap:22px;padding:24px;max-width:760px">
+            <section class="field">
+                <label for="grupo">Grupo sanguíneo y factor Rh (autodeclarado)</label>
+                <select class="input" id="grupo" name="grupo" data-testid="grupo-sanguineo">
+                    <option value="">No lo sé / Prefiero no indicarlo</option>
+                    <option th:each="g : ${grupos}" th:value="${g}" th:text="${g}"
+                            th:selected="${g == datos.grupo()}">A+</option>
+                </select>
+                <label><input type="checkbox" name="mostrarGrupo" value="true" th:checked="${datos.mostrarGrupo()}">
+                    Mostrar el grupo sanguíneo a urgencias</label>
+                <p>Este dato es declarado por la paciente; no debe utilizarse para decisiones de transfusión sin verificación clínica.</p>
+            </section>
+            <section class="field">
+                <label for="contactoNombre">Nombre del contacto de emergencia</label>
+                <input class="input" id="contactoNombre" name="nombre" maxlength="120" th:value="${datos.nombre()}"
+                       data-testid="contacto-emergencia-nombre" autocomplete="off">
+                <label for="contactoRelacion">Relación con el paciente</label>
+                <select class="input" id="contactoRelacion" name="relacion" data-testid="contacto-emergencia-relacion">
+                    <option value="">Seleccionar (opcional)</option>
+                    <option th:each="rel : ${relaciones}" th:value="${rel}" th:text="${rel}"
+                            th:selected="${rel == datos.relacion()}">Familiar</option>
+                </select>
+                <label for="contactoTelefono">Teléfono del contacto</label>
+                <input class="input" id="contactoTelefono" name="telefono" type="tel" maxlength="30"
+                       th:value="${datos.telefono()}" data-testid="contacto-emergencia-telefono" autocomplete="off">
+                <label><input type="checkbox" name="mostrarContacto" value="true" th:checked="${datos.mostrarContacto()}">
+                    Mostrar nombre, relación y teléfono a urgencias</label>
+            </section>
+            <button class="btn btn-primary btn-lg" type="submit" data-testid="guardar-datos-emergencia">
+                Guardar datos adicionales
+            </button>
+        </form>
+    </div>
+</main>
+</body>
+</html>
