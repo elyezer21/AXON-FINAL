@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/pro-marco :: marco('Ficha de emergencia', ~{::main})}">
+<body>
+<main class="pro-main">
+    <div class="redeem">
+        <div class="redeem-card" data-testid="formulario-emergencia-inicial">
+            <span class="key"><span class="icon" aria-hidden="true">emergency</span></span>
+            <div class="redeem-head">
+                <h1>¿Abrir la ficha de emergencia?</h1>
+                <p>Solo para pacientes que no pueden autorizar. La consulta requiere identificación exacta,
+                   motivo declarado y registro del acceso con tu idoneidad; el paciente será notificado.</p>
+            </div>
+            <div class="field">
+                <label for="emergencia-cedula">Cédula exacta del paciente</label>
+                <input class="input mono" id="emergencia-cedula" type="text" name="cedula" maxlength="20"
+                       placeholder="8-912-2043" autocomplete="off" data-testid="emergencia-cedula" disabled>
+            </div>
+            <div class="field">
+                <label for="emergencia-motivo">Motivo de la emergencia</label>
+                <select class="input" id="emergencia-motivo" name="motivo" data-testid="emergencia-motivo" disabled>
+                    <option value="">Selecciona el motivo</option>
+                    <option>Paciente inconsciente</option>
+                    <option>Paciente no puede comunicarse</option>
+                    <option>Emergencia con riesgo vital</option>
+                    <option>Otro</option>
+                </select>
+            </div>
+            <div class="notice" role="status" data-testid="emergencia-pendiente">
+                La consulta de emergencia todavía no está habilitada: estamos completando
+                las validaciones de seguridad y la notificación en Actividad.
+            </div>
+            <button class="btn btn-pro btn-lg btn-block" type="button" disabled
+                    data-testid="emergencia-abrir-pendiente">Abrir ficha</button>
+            <a class="btn btn-ghost" th:href="@{/pro/canjear}" data-testid="emergencia-cancelar">Cancelar</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>
