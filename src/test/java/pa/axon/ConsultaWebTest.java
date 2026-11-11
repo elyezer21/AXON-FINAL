@@ -118,6 +118,23 @@ class ConsultaWebTest {
     }
 
     @Test
+    void formularioUrgenciasExigeRolProfesionalYSigueCerradoHastaValidacion() throws Exception {
+        mvc.perform(get("/pro/emergencia").with(user(rivera)))
+                .andExpect(status().isOk())
+                .andExpect(content().string(allOf(
+                        containsString("Cédula exacta del paciente"),
+                        containsString("Motivo de la emergencia"),
+                        containsString("data-testid=\"emergencia-abrir-pendiente\""),
+                        containsString("disabled"),
+                        containsString("todavía no está habilitada"))));
+        mvc.perform(get("/pro/emergencia").with(user(ana)))
+                .andExpect(status().isForbidden());
+        mvc.perform(post("/pro/emergencia").with(user(rivera)).with(csrf())
+                        .param("cedula", "8-912-2043").param("motivo", "Paciente inconsciente"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void canjearLlevaALaConsultaDelPermiso() throws Exception {
         when(consultas.canjear(eq(1L), eq("MED-4471"), eq("aft un4"), any())).thenReturn(new Canje(Resultado.CANJEADO, 7L));
         mvc.perform(post("/pro/canjear").with(user(rivera)).with(csrf()).param("codigo", "aft un4"))
