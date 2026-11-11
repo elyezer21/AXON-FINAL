@@ -45,7 +45,7 @@ public class EmergencyDetailsController {
             return mostrar(model, datos, errores, false);
         }
         servicio.guardar(user.getId(), datos);
-        return "redirect:/emergencia/datos?guardados";
+        return "redirect:/emergencia/vista?guardada";
     }
 
     private String mostrar(Model model, Datos datos, List<String> errores, boolean guardados) {
