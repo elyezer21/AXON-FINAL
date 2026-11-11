@@ -51,6 +51,15 @@ public class ProfessionalController {
         return "pro/canjear";
     }
 
+    /**
+     * PB-18, primer hito: formulario de urgencias. La apertura queda deshabilitada hasta
+     * completar validación, controles contra enumeración y auditoría del acceso.
+     */
+    @GetMapping("/pro/emergencia")
+    public String emergencia() {
+        return "pro/emergencia";
+    }
+
     @PostMapping("/pro/canjear")
     public String canjear(@AuthenticationPrincipal AxonUser user, @RequestParam(name = "codigo", required = false) String codigo,
                           HttpServletRequest request, Model model) {
