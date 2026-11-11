@@ -122,20 +122,54 @@ class ConsultaWebTest {
     }
 
     @Test
-    void formularioUrgenciasExigeRolProfesionalYSigueCerradoHastaValidacion() throws Exception {
+    void formularioUrgenciasExigeRolProfesionalYConfirmacion() throws Exception {
         mvc.perform(get("/pro/emergencia").with(user(rivera)))
                 .andExpect(status().isOk())
                 .andExpect(content().string(allOf(
                         containsString("Cédula exacta del paciente"),
                         containsString("Motivo de la emergencia"),
-                        containsString("data-testid=\"emergencia-abrir-pendiente\""),
-                        containsString("disabled"),
-                        containsString("todavía no está habilitada"))));
+                        containsString("data-testid=\"emergencia-abrir\""),
+                        containsString("data-testid=\"emergencia-confirmar\""))));
         mvc.perform(get("/pro/emergencia").with(user(ana)))
                 .andExpect(status().isForbidden());
-        mvc.perform(post("/pro/emergencia").with(user(rivera)).with(csrf())
+        mvc.perform(post("/pro/emergencia").with(user(rivera))
                         .param("cedula", "8-912-2043").param("motivo", "Paciente inconsciente"))
-                .andExpect(status().isMethodNotAllowed());
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void urgenciasRechazadasNoExponenDatosDeLaPaciente() throws Exception {
+        when(accesoEmergencia.abrir(eq(1L), eq("8-912-2043"),
+                eq("Paciente inconsciente"), eq(""), any()))
+                .thenReturn(new EmergencyAccessService.Respuesta(null,
+                        "No fue posible abrir una ficha con los datos proporcionados."));
+        mvc.perform(post("/pro/emergencia").with(user(rivera)).with(csrf())
+                        .param("cedula", "8-912-2043").param("motivo", "Paciente inconsciente")
+                        .param("otro", "").param("confirmado", "true"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(allOf(
+                        containsString("No fue posible abrir una ficha"),
+                        not(containsString("ficha-emergencia-profesional")))));
+    }
+
+    @Test
+    void urgenciasAceptadasMuestranSoloLaFichaAutorizada() throws Exception {
+        when(accesoEmergencia.abrir(eq(1L), eq("8-912-2043"),
+                eq("Paciente inconsciente"), eq(""), any()))
+                .thenReturn(new EmergencyAccessService.Respuesta(
+                        new EmergencyAccessService.Ficha("Ana Cedeño", "Paciente inconsciente",
+                                List.of(new CartillaService.LineaUrgencias(
+                                        "medicamentos y alergias", "Penicilina, alergia", "Marzo 2024")),
+                                null, "Contacto Autorizado", "Familiar", "6000-0000"), null));
+        mvc.perform(post("/pro/emergencia").with(user(rivera)).with(csrf())
+                        .param("cedula", "8-912-2043").param("motivo", "Paciente inconsciente")
+                        .param("otro", "").param("confirmado", "true"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(allOf(
+                        containsString("ficha-emergencia-profesional"),
+                        containsString("Penicilina, alergia"),
+                        containsString("Contacto Autorizado"),
+                        not(containsString("data-testid=\"urgencias-grupo-sanguineo\"")))));
     }
 
     @Test
