@@ -23,6 +23,6 @@ ZAP agregó una observación de nivel bajo en sus *insights* indicando un error 
 ## Criterios pendientes de cierre
 
 - Ejecutar `mvn clean test` y `mvn verify -Pe2e` sobre el PR en entorno aislado, comparar pantallas móviles y formularios, verificar el cierre del diálogo profesional.
-- Verificar navegador con consola de violaciones CSP: el JS de permisos modifica `bar.style.width`; debe comprobarse y corregirse si la CSP más estricta lo bloquea.
+- El JavaScript de permisos ya no utiliza `bar.style.width`: las barras se sustituyeron por elementos `<progress>` y se actualiza su propiedad `value`. Verificar comportamiento en navegador y comparar el diseño con el original.
 - Obtener un nuevo `zap-reporte.json` del commit posterior a este PR y comparar por identificador de alerta, riesgo y confianza.
 - No dar por resueltos los dos hallazgos medios ni el bajo hasta verificación de la versión modificada. El job `zap-baseline` está configurado para fallar solo ante alertas altas.
