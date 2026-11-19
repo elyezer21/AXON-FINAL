@@ -157,7 +157,7 @@ Varios son parte del cumplimiento de un requisito y su redacción está decidida
 ```
 mvn spring-boot:run                      # levanta en :8080
 mvn test                                 # unitarias y de servicios
-mvn verify -Pe2e                         # suite Selenium (requiere app corriendo)
+python3 scripts/selenium-local.py         # suite Selenium con app, base y almacén temporales
 mvn flyway:migrate                       # migraciones
 ```
 

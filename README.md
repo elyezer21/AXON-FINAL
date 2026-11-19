@@ -47,7 +47,23 @@ cp .env.example .env        # y completa los valores
 mvn spring-boot:run         # http://localhost:8080
 ```
 
-Pruebas: `mvn test` (servicios) y `mvn verify -Pe2e` (Selenium, con la app corriendo).
+### Pruebas locales
+
+Ejecuta `mvn test` para las pruebas unitarias y web. Para la regresión con Selenium, instala
+Python 3 y Chrome o Chromium, y ejecuta desde la raíz del repo:
+
+```bash
+python3 scripts/selenium-local.py
+```
+
+En Windows usa `py -3 scripts/selenium-local.py`. Si los ejecutables de PostgreSQL
+17 están fuera del PATH, indica su carpeta con `--pg-bin`. Usa `--visible` para ver el navegador.
+El lanzador usa puertos locales asignados para la ejecución, una base nueva con datos sintéticos y
+un almacén temporal. Elimina los datos de prueba al terminar. Los informes y los logs se conservan
+en `target/`.
+
+Para un entorno de pruebas ya levantado, como el de CI, indica su dirección con
+`mvn verify -Pe2e -Daxon.e2e.url=http://localhost:8080`.
 
 ## Cómo se trabaja
 

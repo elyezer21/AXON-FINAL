@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.AfterTestExecutionCallback;
@@ -38,7 +39,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 @ExtendWith(E2EBase.CapturaAlFallar.class)
 abstract class E2EBase {
 
-    static final String URL = System.getProperty("axon.e2e.url", "http://localhost:8080").replaceAll("/$", "");
+    static final String URL = System.getProperty("axon.e2e.url", "").strip().replaceAll("/$", "");
     static final boolean HEADLESS = Boolean.parseBoolean(System.getProperty("axon.e2e.headless", "true"));
 
     /** Datos sintéticos de ESPEC §8; la clave es la del sembrado de application-dev.yml. */
@@ -51,6 +52,11 @@ abstract class E2EBase {
     static final String CODIGO = "[A-HJ-NP-Z2-46-79]{3}-[A-HJ-NP-Z2-46-79]{3}";
 
     private final List<WebDriver> navegadores = new ArrayList<>();
+
+    @BeforeAll
+    static void exigirUrlDePruebas() {
+        assertTrue(!URL.isEmpty(), "Indica -Daxon.e2e.url para un entorno de pruebas o usa scripts/selenium-local.py.");
+    }
 
     WebDriver navegador() {
         ChromeOptions opciones = new ChromeOptions();
