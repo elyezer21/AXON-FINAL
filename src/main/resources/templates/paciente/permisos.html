@@ -43,7 +43,7 @@
                 <span class="permit-who" th:text="${p.quien}" data-testid="quien-canjeo">Sin canjear</span>
                 <span class="permit-scope" th:text="${p.alcanceFrase()}" data-testid="alcance-permiso">Alcance: medicamentos y alergias.</span>
                 <div class="bar bar-thin" th:if="${p.activo()}">
-                    <div class="bar-fill" data-barra th:style="'width:' + ${p.porcentaje()}"></div>
+                    <progress class="bar-fill" data-barra max="100" value="100" aria-label="Porcentaje de tiempo restante"></progress>
                 </div>
                 <span class="permit-meta" th:text="${p.meta()}">Consulta general · generado ahora mismo</span>
                 <form th:if="${p.activo()}" th:action="@{/permisos/{id}/revocar(id=${p.id})}" method="post">

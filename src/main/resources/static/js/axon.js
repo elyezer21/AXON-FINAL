@@ -7,6 +7,14 @@ document.addEventListener('click', function (event) {
   if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
 });
 
+// El botón del aviso informativo cierra el diálogo sin enviar una petición ni usar form method=dialog.
+document.addEventListener('click', function (event) {
+  var close = event.target.closest('[data-cerrar-dialogo]');
+  if (!close) return;
+  var dialog = close.closest('dialog');
+  if (dialog && typeof dialog.close === 'function') dialog.close();
+});
+
 // Visor del documento de un registro (HU-04, HU-11). Pide el archivo a /documento/{id}, que valida
 // la sesión y la titularidad, y lo muestra desde memoria: el archivo no queda con dirección propia.
 // Tres estados en data-estado: cargando, listo y error. Si falla, los datos del registro siguen ahí.
@@ -226,7 +234,8 @@ document.addEventListener('click', function (event) {
       var texto = c.querySelector('[data-restante-texto]');
       if (texto) texto.textContent = formato(quedan);
       var barra = (c.closest('.permit, .code-card') || c).querySelector('[data-barra]');
-      if (barra) barra.style.width = (Math.min(1, quedan / total) * 100).toFixed(2) + '%';
+      // <progress> evita modificar style en línea, incompatible con CSP sin unsafe-inline.
+      if (barra) barra.value = Math.min(100, Math.max(0, (quedan / total) * 100));
       // La consulta del profesional no se recarga: de su corte se encarga la pregunta de estado (DEC-30).
       if (quedan === 0 && !c.hasAttribute('data-sin-recarga')) vencioAlguno = true;
     });
@@ -237,6 +246,7 @@ document.addEventListener('click', function (event) {
   }
 
   var reloj = setInterval(tic, 1000);
+  tic();
 })();
 
 // Consulta del profesional (HU-08, CR-15, DEC-30). Cada 5 s pregunta al servidor si el permiso sigue

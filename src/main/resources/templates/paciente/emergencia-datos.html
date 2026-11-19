@@ -19,8 +19,8 @@
         <div class="notice" role="alert" th:if="${!errores.isEmpty()}" data-testid="errores-datos-emergencia">
             <ul><li th:each="error : ${errores}" th:text="${error}">Dato inválido</li></ul>
         </div>
-        <form class="card" method="post" th:action="@{/emergencia/datos}" data-testid="formulario-datos-emergencia"
-              style="display:flex;flex-direction:column;gap:22px;padding:24px;max-width:760px">
+        <form class="card axon-emergency-details-form" method="post" th:action="@{/emergencia/datos}" data-testid="formulario-datos-emergencia"
+             >
             <section class="field">
                 <label for="grupo">Grupo sanguíneo y factor Rh (autodeclarado)</label>
                 <select class="input" id="grupo" name="grupo" data-testid="grupo-sanguineo">

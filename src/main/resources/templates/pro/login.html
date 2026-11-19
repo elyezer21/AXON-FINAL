@@ -4,9 +4,9 @@
 <body>
 <div class="login pro">
     <section class="login-hero">
-        <div class="brand" style="gap:10px">
-            <img th:src="@{/img/axon-mark.png}" alt="" style="width:40px;height:40px">
-            <span class="brand-name" style="font-size:20px;color:oklch(0.98 0.005 210)">AXON</span>
+        <div class="brand axon-pro-login-brand">
+            <img th:src="@{/img/axon-mark.png}" alt="" class="axon-pro-login-mark">
+            <span class="brand-name axon-pro-login-name">AXON</span>
             <span class="pill-pro">Profesional</span>
         </div>
         <div class="login-pitch">
@@ -40,7 +40,7 @@
             </div>
             <button type="submit" class="btn btn-pro btn-lg btn-block" data-testid="boton-entrar">Entrar</button>
             <th:block th:replace="~{fragments/registro :: boton}"></th:block>
-            <a class="btn btn-ghost" style="align-self:center;border:0;min-height:44px;font-size:14px;color:oklch(0.45 0.03 215)"
+            <a class="btn btn-ghost axon-pro-login-back"
                th:href="@{/}" data-testid="enlace-paciente">Soy paciente, no médico</a>
         </form>
         <th:block th:replace="~{fragments/registro :: dialogo('profesional')}"></th:block>

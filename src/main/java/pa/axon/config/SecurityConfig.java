@@ -56,10 +56,10 @@ public class SecurityConfig {
 
     /**
      * Lo que ZAP pidió en su primer baseline (PB-16, DEC-43). Todo sale de la misma app: los documentos y
-     * la vista previa de la foto se muestran desde blob:, y v4 usa algunos estilos en línea. La cámara no
+     * la vista previa de la foto se muestran desde blob:. Los estilos están en hojas CSS locales. La cámara no
      * se limita: el input con capture abre la del sistema.
      */
-    public static final String CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+    public static final String CSP = "default-src 'self'; script-src 'self'; style-src 'self'; "
             + "img-src 'self' blob: data:; frame-src blob:; object-src 'none'; base-uri 'self'; "
             + "form-action 'self'; frame-ancestors 'none'";
 
