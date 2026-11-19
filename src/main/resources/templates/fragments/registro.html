@@ -4,8 +4,8 @@
   DEC-12: el profesional no se registra. El botón solo abre el aviso; no hay ruta de alta.
   La paciente sí (DEC-16): su login enlaza a /registro y no usa este fragmento.
   Textos provisionales (P-07). tipo: 'paciente' o 'profesional'.
-  El aviso NO puede ir dentro del <form> del login: HTML no admite formularios anidados y el
-  navegador descarta el <form method="dialog">. Por eso son dos fragmentos.
+  El aviso NO puede ir dentro del <form> del login: HTML no admite formularios anidados.
+  Su botón cierra el diálogo sin formulario, evitando el falso positivo CSRF de ZAP.
 -->
 <th:block th:fragment="boton">
     <button type="button" class="btn btn-ghost btn-block" data-abrir-dialogo="dialogo-registro"
@@ -23,9 +23,8 @@
             cargadas por el equipo, así que no hay nada que crear.</p>
         <p th:if="${tipo == 'profesional'}">La verificación de la idoneidad contra un registro oficial
             tampoco está incluida.</p>
-        <form method="dialog">
-            <button class="btn btn-primary btn-block" data-testid="boton-entendido">Entendido</button>
-        </form>
+        <button type="button" class="btn btn-primary btn-block" data-cerrar-dialogo
+                data-testid="boton-entendido">Entendido</button>
     </dialog>
     <script th:src="@{/js/axon.js}" defer></script>
 </th:block>
