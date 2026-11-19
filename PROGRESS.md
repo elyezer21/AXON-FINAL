@@ -8,7 +8,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Sprint actual:** 6 (`docs/sprints/SPRINT-6.md`); 15 puntos comprometidos en la Planning del 26 de octubre: PB-16, PB-08 y PB-17, los tres hechos y en revisión (PR en cadena: 16, 08, 17). PB-18 pasa al Sprint 7 (P-01 y P-02 sin decidir). **Hito actual:** H9 (abrir la ficha, PB-18). La PWA de H10 quedó fuera del alcance (DEC-44). El Sprint 5 cerró el 23 de octubre con 18 de 18 puntos (`docs/sprints/SPRINT-5.md`).
+**Último sprint con trabajo integrado** · [Sprint 8](docs/sprints/SPRINT-8.md). H9 incorporó a `main` la apertura profesional y los datos opcionales de emergencia. H10 verificó los ajustes de CSP y del diálogo profesional con ZAP. El equipo tiene por confirmar la revisión cruzada, las ceremonias y las horas del sprint.
 
 | Hito | Estado | Commit |
 |---|---|---|
@@ -23,12 +23,17 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H6 Pruebas y pipeline | hecho, en `main` (PR #25); pipeline de GitLab en verde en `main` (258 pruebas) | ver `git log` |
 | H7 Agregar un registro | hecho, en `main` (PR #13); Selenium de CP-04 y CP-05 en `main` (PR #25); tope y textos provisionales (P-18, P-07) | ver `git log` |
 | H8 Corregir y eliminar | hecho, en revisión (rama `pb-08-corregir-eliminar`); Selenium de CP-07 | ver `git log` |
-| H9 Emergencia | ficha configurable hecha, en revisión (rama `pb-17-ficha-emergencia`, PB-17); falta abrirla (PB-18, P-01, P-02) | ver `git log` |
-| H10 Seguridad | ZAP en el pipeline hecho, en `main` (PR #29, PB-16); la PWA quedó fuera del alcance (DEC-44) | ver `git log` |
+| H9 Emergencia | PB-17 hecho en Sprint 6; PB-18 y PB-21 integrados en Sprint 8, pruebas aprobadas, revisión cruzada por confirmar | PR #2 y #3 en `mariaafferrerv/AXON` |
+| H10 Seguridad | ZAP en el pipeline y ajustes de CSP en `main`; 0 alertas altas, 0 medias y 1 baja (COEP) | `c8c75523` |
 
 ---
 
 ## Dónde quedó todo
+
+El 19 de noviembre de 2026 se integraron a `main` los cambios de emergencia, el disparo manual del
+espejo a GitLab y el refuerzo de CSP. La regresión pasó 279 pruebas unitarias y web y 35 Selenium,
+incluido CP-14. La revisión de seguridad, sus evidencias y los datos por confirmar para el cierre
+están en el [registro del Sprint 8](docs/sprints/SPRINT-8.md).
 
 H0 y H1 (2026-09-28, Sprint 2) están en `main` por el PR #5: Spring Boot 3.5, migraciones V1 y V2, dos cadenas de
 seguridad, logins y marco de navegación con el diseño v4 (DEC-09), sembrado `dev` provisional (DEC-15).
