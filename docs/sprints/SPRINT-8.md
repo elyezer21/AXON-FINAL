@@ -54,6 +54,12 @@ El seguimiento del Sprint 7 priorizó integrar la ficha de emergencia y verifica
 - **Qué nos costó.** La CSP estricta requirió mover los estilos a CSS y ajustar las barras de tiempo. El visor y el diálogo se verificaron después del cambio.
 - **Acuerdos y responsables.** _______
 
+## Validación técnica adicional de Codex incorporada
+
+- **PR #7 integrado en `main`:** incorporó `scripts/selenium-local.py`, una base PostgreSQL 17 y almacén de documentos temporales aislados para Selenium, con eliminación al terminar. La URL de E2E debe indicarse explícitamente para impedir pruebas accidentales contra la base de demostración.
+- **Windows CI validado:** [GitHub Actions #44565091887](https://github.com/mariaafferrerv/AXON/actions/runs/44565091887) pasó **279 pruebas unitarias y web y 35 Selenium**, con cero fallos y errores y `BUILD SUCCESS`. Se corrigió una incompatibilidad entre ChromeDriver 156 y Chrome 158 del runner; esto demuestra ejecución Windows automatizada, no una ejecución manual en el equipo de la PO.
+- **Linux y revisión visual:** las comprobaciones previas en Linux, Chromium y Firefox, a 375 y 1280 píxeles, se registran en `SPRINT-8-SEGURIDAD-ZAP.md`. La advertencia COEP queda abierta hasta comprobar compatibilidad en Safari/iOS bajo HTTPS.
+
 ## Defectos y limitaciones conocidas
 
 | Identificador | Descripción | Evaluación / tratamiento |
