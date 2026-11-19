@@ -54,6 +54,13 @@ El seguimiento del Sprint 7 priorizó integrar la ficha de emergencia y verifica
 - **Qué nos costó.** La CSP estricta requirió mover los estilos a CSS y ajustar las barras de tiempo. El visor y el diálogo se verificaron después del cambio.
 - **Acuerdos y responsables.** _______
 
+## Defectos y limitaciones conocidas
+
+| Identificador | Descripción | Evaluación / tratamiento |
+|---|---|---|
+| DEF-S8-01 | Firefox presenta un marco PDF vacío cuando el visor PDF integrado está deshabilitado, aunque AXON informa que el recurso está listo. | Reproducido con y sin COEP. Limitación de configuración del navegador; documentar alternativa de abrir/descargar archivo en una mejora de usabilidad sin ampliar ahora las historias médicas. |
+| RIESGO-S8-COEP | Falta la cabecera COEP (`90004`, riesgo bajo de ZAP). | Verificadas configuraciones `require-corp` y `credentialless` en Chromium y Firefox. No activar globalmente antes de probar Safari/iOS, HTTPS y dispositivo físico. Mantener seguimiento documentado, sin afirmar corrección. |
+
 ## Evidencias y entrega
 
 - El informe [Sprint 8 · Seguridad y ZAP](SPRINT-8-SEGURIDAD-ZAP.md) registra las alertas antes y después de la corrección. El escaneo baseline cubrió las páginas públicas del entorno de pruebas.
