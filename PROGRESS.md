@@ -8,7 +8,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Último sprint con trabajo integrado** · [Sprint 8](docs/sprints/SPRINT-8.md). H9 incorporó a `main` la apertura profesional y los datos opcionales de emergencia. H10 verificó los ajustes de CSP y del diálogo profesional con ZAP. El equipo tiene por confirmar la revisión cruzada, las ceremonias y las horas del sprint.
+**Último sprint con trabajo integrado** · [Sprint 8](docs/sprints/SPRINT-8.md). H9 incorporó a `main` la apertura profesional y los datos opcionales de emergencia. H10 verificó los ajustes de CSP y del diálogo profesional con ZAP. La regresión aislada de Selenium también se integró con PR #7 y pasó en Windows CI. El equipo tiene por confirmar la revisión cruzada, las ceremonias y las horas del sprint.
 
 | Hito | Estado | Commit |
 |---|---|---|
@@ -22,7 +22,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H5 Bitácora | hecho, en `main` (PR #25), con su Selenium (CP-12) | ver `git log` |
 | H6 Pruebas y pipeline | hecho, en `main` (PR #25); pipeline de GitLab en verde en `main` (258 pruebas) | ver `git log` |
 | H7 Agregar un registro | hecho, en `main` (PR #13); Selenium de CP-04 y CP-05 en `main` (PR #25); tope y textos provisionales (P-18, P-07) | ver `git log` |
-| H8 Corregir y eliminar | hecho, en revisión (rama `pb-08-corregir-eliminar`); Selenium de CP-07 | ver `git log` |
+| H8 Corregir y eliminar | hecho, en `main` desde Sprint 6; Selenium CP-07 disponible | ver `git log` |
 | H9 Emergencia | PB-17 hecho en Sprint 6; PB-18 y PB-21 integrados en Sprint 8, pruebas aprobadas, revisión cruzada por confirmar | PR #2 y #3 en `mariaafferrerv/AXON` |
 | H10 Seguridad | ZAP en el pipeline y ajustes de CSP en `main`; 0 alertas altas, 0 medias y 1 baja (COEP) | `c8c75523` |
 
