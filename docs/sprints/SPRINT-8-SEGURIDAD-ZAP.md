@@ -26,3 +26,21 @@ ZAP agregó una observación de nivel bajo en sus *insights* indicando un error 
 - El JavaScript de permisos ya no utiliza `bar.style.width`: las barras se sustituyeron por elementos `<progress>` y se actualiza su propiedad `value`. Verificar comportamiento en navegador y comparar el diseño con el original.
 - Obtener un nuevo `zap-reporte.json` del commit posterior a este PR y comparar por identificador de alerta, riesgo y confianza.
 - No dar por resueltos los dos hallazgos medios ni el bajo hasta verificación de la versión modificada. El job `zap-baseline` está configurado para fallar solo ante alertas altas.
+
+
+## Validación automatizada posterior a las correcciones (19-11-2026)
+
+La rama `sprint8-csp-sin-estilos-inline` se validó en GitHub Actions con PostgreSQL 17 aislado en un contenedor de CI. La regresión (ejecución [#44548171979](https://github.com/mariaafferrerv/AXON/actions/runs/44548171979)) confirmó **279 pruebas unitarias y web** y **35 Selenium E2E**: **314 pruebas, 0 fallos, 0 errores**, con `BUILD SUCCESS`. El incremento frente a las 277 anteriores corresponde a dos casos de seguridad nuevos.
+
+Una nueva ejecución OWASP ZAP baseline sobre el código corregido (ejecución [#44548171837](https://github.com/mariaafferrerv/AXON/actions/runs/44548171837)) produjo:
+
+| Riesgo | Antes (GitLab) | Después (GitHub Actions) |
+|---|---:|---:|
+| Alto | 0 | **0** |
+| Medio | 2 | **0** |
+| Bajo | 1 | **1** |
+| Informativo | 3 | **3** |
+
+En el log del nuevo job, los identificadores **10055** (CSP) y **10202** (CSRF diálogo) figuran como **PASS**. El único aviso de riesgo bajo restante es **90004** (cabecera COEP), pendiente de probar su compatibilidad con el visor. Se conservó el nuevo reporte JSON/HTML como artefacto del job `axon-sprint8-zap`.
+
+**Alcance de esta evidencia:** escaneo ZAP de tipo baseline sobre páginas públicas en el runner local, no prueba de penetración completa ni auditoría autenticada de datos clínicos. No acredita inexistencia absoluta de vulnerabilidades. Queda pendiente validación visual humana de las barras `<progress>` y vistas en distintos navegadores/tamaños.
