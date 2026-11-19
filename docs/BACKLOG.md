@@ -49,7 +49,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 
 **Control de alcance.** Los 8 puntos corresponden a PB-18. La PO aprobó la ampliación PB-21. Su estimación formal y su responsable siguen por definir.
 
-**Estado del Sprint 8 al 19 de noviembre de 2026.** Los PR #1, #2 y #3 se integraron a `main`. La regresión de Sprint 8 pasó 279 pruebas unitarias y web y 35 Selenium. Para cerrar PB-18 y PB-21 según la Definición de Hecho, queda por confirmar la revisión cruzada. Véase el [registro del Sprint 8](sprints/SPRINT-8.md).
+**Estado del Sprint 8 al 19 de noviembre de 2026.** Los PR #1, #2 y #3 se integraron a `main`; PR #5 integró seguridad y PR #7 el ejecutor aislado de Selenium. La regresión de Sprint 8 pasó 279 pruebas unitarias y web y 35 Selenium, también en Windows CI. Para cerrar PB-18 y PB-21 según la Definición de Hecho, queda por confirmar la revisión cruzada. Véase el [registro del Sprint 8](sprints/SPRINT-8.md).
 
 ## Notas
 
