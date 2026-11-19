@@ -35,6 +35,7 @@ import pa.axon.domain.ActivityService.Entrada;
 import pa.axon.domain.ActivityService.Marca;
 import pa.axon.domain.CartillaService;
 import pa.axon.domain.EmergencyDetailsService;
+import pa.axon.domain.EmergencyAccessService;
 import pa.axon.domain.ConsultaService;
 import pa.axon.domain.PatientRegistrationService;
 import pa.axon.domain.PatientRepository;
@@ -81,6 +82,9 @@ class ActividadWebTest {
 
     @MockitoBean
     EmergencyDetailsService datosEmergencia;
+
+    @MockitoBean
+    EmergencyAccessService accesoEmergencia;
 
     AxonUser ana = AxonUser.patient(1L, "8-912-2043", "Ana Cedeño", "x");
     AxonUser rivera = AxonUser.professional(1L, "MED-4471", "Dra. Rivera", "Clínica del Este", "x");

@@ -26,6 +26,7 @@ import pa.axon.config.SecurityConfig;
 import pa.axon.domain.ActivityService;
 import pa.axon.domain.CartillaService;
 import pa.axon.domain.EmergencyDetailsService;
+import pa.axon.domain.EmergencyAccessService;
 import pa.axon.domain.CartillaService.ArchivoVista;
 import pa.axon.domain.CartillaService.CartillaVista;
 import pa.axon.domain.CartillaService.DetalleVista;
@@ -77,6 +78,9 @@ class CartillaWebTest {
 
     @MockitoBean
     EmergencyDetailsService datosEmergencia;
+
+    @MockitoBean
+    EmergencyAccessService accesoEmergencia;
 
     AxonUser ana = AxonUser.patient(1L, "8-912-2043", "Ana Cedeño", "x");
     AxonUser rivera = AxonUser.professional(1L, "MED-4471", "Dra. Rivera", "Clínica del Este", "x");

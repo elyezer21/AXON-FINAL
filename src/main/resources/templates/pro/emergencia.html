@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/pro-marco :: marco('Ficha de emergencia', ~{::main})}">
+<body>
+<main class="pro-main">
+    <div class="redeem">
+        <form class="redeem-card" th:action="@{/pro/emergencia}" method="post"
+              data-testid="formulario-emergencia-inicial" autocomplete="off">
+            <span class="key"><span class="icon" aria-hidden="true">emergency</span></span>
+            <div class="redeem-head">
+                <h1>¿Abrir la ficha de emergencia?</h1>
+                <p>Solo para pacientes que no pueden autorizar. Queda registrado con tu nombre e idoneidad,
+                    y la paciente verá el aviso en Actividad.</p>
+            </div>
+            <div class="field">
+                <label for="emergencia-cedula">Cédula exacta del paciente</label>
+                <input class="input mono" id="emergencia-cedula" type="text" name="cedula" maxlength="20"
+                       placeholder="8-912-2043" autocomplete="off" required data-testid="emergencia-cedula">
+            </div>
+            <div class="field">
+                <label for="emergencia-motivo">Motivo de la emergencia</label>
+                <select class="input" id="emergencia-motivo" name="motivo" required data-testid="emergencia-motivo">
+                    <option value="">Selecciona el motivo</option>
+                    <option value="Paciente inconsciente">Paciente inconsciente</option>
+                    <option value="Paciente no puede comunicarse">Paciente no puede comunicarse</option>
+                    <option value="Emergencia con riesgo vital">Emergencia con riesgo vital</option>
+                    <option value="Otro">Otro</option>
+                </select>
+                <label for="emergencia-otro">Si elegiste «Otro», explica el motivo</label>
+                <textarea class="input" id="emergencia-otro" name="otro" maxlength="160" rows="3"
+                          data-testid="emergencia-otro"></textarea>
+            </div>
+            <div class="field">
+                <label><input type="checkbox" name="confirmado" value="true" required
+                              data-testid="emergencia-confirmar">
+                    Confirmo que se trata de una urgencia, no de una consulta ordinaria.</label>
+            </div>
+            <div class="alert" th:if="${error}" role="alert" data-testid="emergencia-error">
+                <div><span class="alert-title" th:text="${error}">No se pudo consultar la ficha.</span></div>
+            </div>
+            <button class="btn btn-pro btn-lg btn-block" type="submit"
+                    data-testid="emergencia-abrir">Abrir ficha</button>
+            <a class="btn btn-ghost" th:href="@{/pro/canjear}" data-testid="emergencia-cancelar">Cancelar</a>
+        </form>
+    </div>
+</main>
+</body>
+</html>
