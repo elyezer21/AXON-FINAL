@@ -29,7 +29,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | PB-13 | Datos sintéticos de prueba de todas las categorías | RF-16 | 3 | Andrés | H1 | revisión del conjunto | 3 | hecho |
 | PB-14 | Repositorio y pipeline de compilación y pruebas | RNF-10 | 5 | Andrés | H6 | — | 5 | hecho |
 | PB-15 | Suite de pruebas de extremo a extremo con Selenium | Técnico | 8 | Hernán | H6 | CP-01…CP-12 | 5 | hecho |
-| PB-16 | Etapa de análisis dinámico con OWASP ZAP | Técnico | 5 | Andrés | H10 | ZAP baseline | 6 | hecho (pipeline previo); nuevo escaneo Sprint 8 pendiente |
+| PB-16 | Etapa de análisis dinámico con OWASP ZAP | Técnico | 5 | Andrés | H10 | ZAP baseline | 6 | hecho; Sprint 8 verificó 0 alertas altas, 0 medias y 1 baja (COEP) |
 | PB-20 | Registro de cuenta del paciente (CR-14) | HU-13, RF-17 | 5 (provisional) | equipo (sesión conjunta) | H1b | CP-17, CP-18 | 3 | hecho |
 
 ## Deseable · 16 puntos
@@ -37,7 +37,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | ID | Ítem | Relación | Pts | Orden de recorte | Hito | CP | Estado |
 |---|---|---|---|---|---|---|---|
 | PB-17 | Ficha de emergencia configurable | HU-06 | 5 | se recorta segundo | H9 | CP-13 | hecho (Sprint 6, en `main`) |
-| PB-18 | Apertura de ficha de emergencia con motivo y notificación | HU-12 | 8 | se recorta primero | H9 | CP-14 | en revisión (PR #3, Sprint 7; no fusionado) |
+| PB-18 | Apertura de ficha de emergencia con motivo y notificación | HU-12 | 8 | se recorta primero | H9 | CP-14 | integrado en `main` en Sprint 8 (PR #3); CP-14 aprobado; revisión cruzada por confirmar |
 | PB-19 | Solicitud de ampliación de alcance desde la vista profesional | RF-15 | 3 | se recorta tercero | H4 | CP-10 | hecho |
 
 
@@ -45,11 +45,11 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 
 | ID | Ítem | Relación | Pts | Responsable | Hito | CP | Sprint | Estado |
 |---|---|---|---|---|---|---|---|---|
-| PB-21 | Campos opcionales de emergencia: grupo sanguíneo/Rh, contacto, relación y teléfono; sin duplicar registros de cartilla | HU-06, CR-16, DEC-47 | Por estimar | Por asignar | H9 (ampliación) | Por definir | 7 (ampliación desarrollada) | en revisión (PR #2; no fusionado) |
+| PB-21 | Campos opcionales de emergencia: grupo sanguíneo/Rh, contacto, relación y teléfono; sin duplicar registros de cartilla | HU-06, CR-16, DEC-47 | Por estimar | Por asignar | H9 (ampliación) | Por definir | 7 (desarrollo), 8 (integración) | integrado en `main` (PR #2); pruebas de servicio aprobadas; CP formal y revisión cruzada por confirmar |
 
-**Control de alcance:** PB-21 no forma parte de los 8 puntos de PB-18. La PO aprobó el requisito y el código fue desarrollado, pero no hay estimación formal documentada. No atribuir puntos ni responsables retroactivamente. Los PR #2 y #3 no pasan a `hecho` hasta integrar y verificar en `main`.
+**Control de alcance.** Los 8 puntos corresponden a PB-18. La PO aprobó la ampliación PB-21. Su estimación formal y su responsable siguen por definir.
 
-**Estado para Sprint 8 (19-11-2026):** PR #1 documenta decisiones; PR #2 contiene PB-21; PR #3 contiene PB-18 y depende de la rama de PB-21. Todos están abiertos en borrador y sin revisión por otra persona. Pendientes: revisar, fusionar ordenadamente, ejecutar regresión y actualizar el estado de cierre con evidencias. La ejecución local satisfactoria no equivale a un pipeline integrado ni a un nuevo reporte ZAP.
+**Estado del Sprint 8 al 19 de noviembre de 2026.** Los PR #1, #2 y #3 se integraron a `main`; PR #5 integró seguridad y PR #7 el ejecutor aislado de Selenium. La regresión de Sprint 8 pasó 279 pruebas unitarias y web y 35 Selenium, también en Windows CI. Para cerrar PB-18 y PB-21 según la Definición de Hecho, queda por confirmar la revisión cruzada. Véase el [registro del Sprint 8](sprints/SPRINT-8.md).
 
 ## Notas
 
