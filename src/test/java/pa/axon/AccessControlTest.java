@@ -191,12 +191,29 @@ class AccessControlTest {
 
     @Test
     void elAvisoDeRegistroNoVaDentroDelFormularioDeLogin() throws Exception {
-        // HTML no admite formularios anidados: dentro del login, el navegador descartaría el
-        // <form method="dialog"> y "Entendido" enviaría el login.
+        // El aviso va fuera del formulario de login y se cierra sin formulario HTTP.
         String html = mvc.perform(get("/pro")).andReturn().getResponse().getContentAsString();
         int cierreDelLogin = html.indexOf("</form>");
         org.junit.jupiter.api.Assertions.assertTrue(cierreDelLogin > 0 && cierreDelLogin < html.indexOf("<dialog"),
                 "el <dialog> debe ir después de cerrar el formulario de login del profesional");
+    }
+
+    @Test
+    void laCspBloqueaEstilosEnLinea() throws Exception {
+        for (String ruta : List.of("/", "/pro", "/registro")) {
+            mvc.perform(get(ruta))
+                    .andExpect(status().isOk())
+                    .andExpect(header().string("Content-Security-Policy", containsString("style-src 'self';")))
+                    .andExpect(header().string("Content-Security-Policy", not(containsString("unsafe-inline"))));
+        }
+    }
+
+    @Test
+    void elDialogoInformativoNoContieneFormularioSinCsrf() throws Exception {
+        mvc.perform(get("/pro"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("method=\"dialog\""))))
+                .andExpect(content().string(containsString("data-cerrar-dialogo")));
     }
 
     @Test
