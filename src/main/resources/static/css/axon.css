@@ -761,3 +761,14 @@ a.record:hover { background: var(--surface-soft); color: var(--ink); }
 .ficha-resumen-texto { margin: 0; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
 .ficha-resumen-texto[hidden] { display: none; }
 .ficha-resumen-nota { font-family: var(--font-mono); font-size: 12.5px; color: oklch(0.5 0.025 215); }
+
+/* Sprint 8: estilos antes embebidos en plantillas, ahora sujetos a CSP style-src 'self'. */
+.axon-skeleton-w90 { width: 90%; }
+.axon-skeleton-w75 { width: 75%; }
+.axon-skeleton-w82 { width: 82%; }
+.axon-emergency-card { padding: 22px; }
+.axon-emergency-details-form { display: flex; flex-direction: column; gap: 22px; padding: 24px; max-width: 760px; }
+.axon-pro-login-brand { gap: 10px; }
+.axon-pro-login-mark { width: 40px; height: 40px; }
+.axon-pro-login-name { font-size: 20px; color: oklch(0.98 0.005 210); }
+.axon-pro-login-back { align-self: center; border: 0; min-height: 44px; font-size: 14px; color: oklch(0.45 0.03 215); }
