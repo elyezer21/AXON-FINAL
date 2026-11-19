@@ -197,7 +197,7 @@ Los casos de fase 1 de `docs/CRITERIOS.md`: CP-01, 02, 03, 05, 06, 08, 09, 10, 1
 **Verificación**
 
 ```
-mvn verify -Pe2e
+python3 scripts/selenium-local.py
 ```
 
 Los catorce casos y el recorrido pasan, y el pipeline termina en verde.

@@ -86,14 +86,13 @@
 
     <profiles>
         <!--
-          mvn verify -Pe2e: corre las pruebas de siempre y, con failsafe, las de pa.axon.e2e (*E2E.java)
-          contra una app que ya está corriendo. -Daxon.e2e.url=http://localhost:8091 si el 8080 está ocupado;
+          mvn verify -Pe2e -Daxon.e2e.url=<url-de-pruebas>: corre las pruebas de siempre y las E2E
+          contra una app de pruebas ya levantada. Para aislar Selenium en local, ver scripts/selenium-local.py.
           -Daxon.e2e.headless=false para ver el navegador.
         -->
         <profile>
             <id>e2e</id>
             <properties>
-                <axon.e2e.url>http://localhost:8080</axon.e2e.url>
                 <axon.e2e.headless>true</axon.e2e.headless>
             </properties>
             <build>
@@ -114,7 +113,6 @@
                                 <include>**/e2e/*E2E.java</include>
                             </includes>
                             <systemPropertyVariables>
-                                <axon.e2e.url>${axon.e2e.url}</axon.e2e.url>
                                 <axon.e2e.headless>${axon.e2e.headless}</axon.e2e.headless>
                             </systemPropertyVariables>
                         </configuration>
