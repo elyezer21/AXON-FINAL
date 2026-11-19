@@ -33,7 +33,7 @@
                           th:text="${permiso.restante()}">1 h 59 min</span>
                 </div>
                 <div class="bar" th:if="${permiso.activo()}">
-                    <div class="bar-fill" data-barra th:style="'width:' + ${permiso.porcentaje()}"></div>
+                    <progress class="bar-fill" data-barra max="100" value="100" aria-label="Porcentaje de tiempo restante"></progress>
                 </div>
             </div>
         </div>
