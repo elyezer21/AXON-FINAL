@@ -1,6 +1,7 @@
 """Ejecuta la regresión de AXON con PostgreSQL y documentos temporales."""
 
 import argparse
+import csv
 import os
 from pathlib import Path
 import re
@@ -60,6 +61,14 @@ def stop_app(process):
 
 
 def run_suite(maven, java, initdb, pg_ctl, visible, temp):
+    if os.name == "nt":
+        # initdb y pg_ctl reducen sus privilegios de administrador en Windows.
+        identity = subprocess.check_output(["whoami", "/user", "/fo", "csv", "/nh"],
+                                           text=True, errors="replace")
+        _, sid = next(csv.reader(identity.splitlines()))
+        subprocess.run(["icacls", str(temp), "/grant", f"*{sid}:(OI)(CI)F"],
+                       check=True, stdout=subprocess.DEVNULL)
+
     data = temp / "postgres"
     pg_log = temp / "postgres.log"
     password_file = temp / "postgres-password"
