@@ -234,7 +234,8 @@ document.addEventListener('click', function (event) {
       var texto = c.querySelector('[data-restante-texto]');
       if (texto) texto.textContent = formato(quedan);
       var barra = (c.closest('.permit, .code-card') || c).querySelector('[data-barra]');
-      if (barra) barra.style.width = (Math.min(1, quedan / total) * 100).toFixed(2) + '%';
+      // <progress> evita modificar style en línea, incompatible con CSP sin unsafe-inline.
+      if (barra) barra.value = Math.min(100, Math.max(0, (quedan / total) * 100));
       // La consulta del profesional no se recarga: de su corte se encarga la pregunta de estado (DEC-30).
       if (quedan === 0 && !c.hasAttribute('data-sin-recarga')) vencioAlguno = true;
     });
@@ -245,6 +246,7 @@ document.addEventListener('click', function (event) {
   }
 
   var reloj = setInterval(tic, 1000);
+  tic();
 })();
 
 // Consulta del profesional (HU-08, CR-15, DEC-30). Cada 5 s pregunta al servidor si el permiso sigue
