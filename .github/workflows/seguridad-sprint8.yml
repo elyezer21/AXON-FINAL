@@ -1,0 +1,72 @@
+name: Sprint 8 - ZAP validacion
+on:
+  push:
+    branches:
+      - sprint8-csp-sin-estilos-inline
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zap:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: axon
+          POSTGRES_DB: axon
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U axon -d axon"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      AXON_DB_URL: jdbc:postgresql://localhost:5432/axon
+      AXON_DB_USER: axon
+      AXON_DB_PASSWORD: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Compilar la aplicación
+        run: mvn -B --no-transfer-progress package -DskipTests
+      - name: Iniciar AXON
+        shell: bash
+        run: |
+          java -jar target/axon-*.jar --server.port=8080 > app.log 2>&1 &
+          for i in {1..60}; do
+            if curl --fail --silent http://127.0.0.1:8080/salud; then exit 0; fi
+            sleep 2
+          done
+          tail -100 app.log
+          exit 1
+      - name: Ejecutar OWASP ZAP baseline
+        shell: bash
+        run: |
+          cp ci/zap/reglas.conf reglas.conf
+          docker run --rm --network host --user 0:0 \
+            -v "$PWD:/zap/wrk" \
+            ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t http://127.0.0.1:8080/ -c reglas.conf \
+              -J zap-reporte.json -r zap-reporte.html -I || true
+          test -s zap-reporte.json
+          python3 ci/zap/riesgo-alto.py zap-reporte.json
+      - name: Conservar reporte y registro
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axon-sprint8-zap
+          path: |
+            zap-reporte.json
+            zap-reporte.html
+            app.log
+          if-no-files-found: ignore
+          retention-days: 14
