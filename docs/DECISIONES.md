@@ -19,13 +19,13 @@ equipo desde el 20 de octubre (PR #22): María es la PO y Justine lleva la inter
 
 | ID | Pregunta | Bloquea | Quién decide |
 |---|---|---|---|
-| P-01…P-04 | Las cuatro de `docs/ESPEC.md` §9: identificación en emergencia, entrega de la notificación, recuperación de cuenta, verificación de idoneidad | H9 (P-01, P-02) | Equipo + docente |
+| P-03 | Recuperación de cuenta del paciente (`docs/ESPEC.md` §9.3) | Fase posterior | Equipo + docente |
+| P-04 | Verificación de idoneidad profesional contra registro oficial (`docs/ESPEC.md` §9.4) | Fase posterior | Equipo + docente |
 | P-05 | Clave del Dr. Solís: ESPEC §8 no la da. El prototipo usaba `axon1234` | H1 | PO |
 | P-08 | Etiqueta «con documento»: la captura 02 usa fondo papel oscuro con borde sólido; UI.md §1 dice fondo `--tinta`. ¿Cuál gana? H2 aplicó, provisional, los colores de v4 (DEC-09) con borde sólido, y el autodeclarado punteado (ESPEC §7) | H2 | Justine |
 | P-12 | Proteger `main` en `axon-team`: GitHub Free no protege ramas de repos privados. Opción: GitHub Pro gratis con el Student Developer Pack de la cuenta dueña | Trabajo en paralelo | Hernán |
 | P-15 | Reglas del registro de paciente (HU-13): largo mínimo y reglas de la clave (propuesta: 8 caracteres, distinta de la cédula) y si se limita la cantidad de registros por origen. H1b aplicó las propuestas como provisionales (DEC-17). El formato de la cédula ya está decidido (DEC-24) | H1b | Justine + Andrés |
 | P-17 | Paginación del PDF en el detalle: UI.md (03 y 04) pide `pdf · página 1 de 1` y `página siguiente →`. H2 muestra el PDF en el visor nativo del navegador, que pagina solo, con la etiqueta `PDF` (DEC-22). ¿Basta, o se hace el contador propio? | H2 (lo visual) | Justine |
-| P-22 | Grupo sanguíneo y contacto de emergencia en la ficha: la pantalla 12 los muestra, pero ESPEC §2 no tiene dónde guardarlos (la ficha son registros, DEC-42). ¿Se agregan al modelo del paciente, se cargan como registros de «Otros», o quedan fuera? | H9 (HU-06, lo visual) | María (PO) + Justine |
 
 ---
 
@@ -353,3 +353,21 @@ equipo desde el 20 de octubre (PR #22): María es la PO y Justine lleva la inter
 - **Contexto:** H10 traía `manifest.webmanifest`, íconos y service worker desde `PLAN.md`, pero la PWA no tiene RF, HU, PB ni puntos, y el docx deja la app móvil fuera: el MVP es web adaptable (RNF-04). Los entregables del Sprint 6 la presentaron como «instalar AXON en el teléfono», que se lee como una app aparte.
 - **Decisión:** Hernán decidió dejarla fuera. H10 queda solo con OWASP ZAP (PB-16, hecho). Se quitó de los entregables del Sprint 6, de `SPRINT-6.md`, `SPRINT-7.md`, `PLAN.md` y `PROGRESS.md`.
 - **Descartado:** agregarla como PB nuevo por CR: no se puede demostrar, porque instalarla exige HTTPS o localhost y la demo corre por IP local (DEC-18) y el emulador por `10.0.2.2`, que no cuenta como localhost; además, un service worker podría dejar páginas autenticadas en caché (S-04).
+
+### DEC-45 · 2026-11-10 · Identificar por cédula exacta en urgencias (resuelve P-01)
+- **Contexto:** PB-18 requiere identificar a la paciente sin habilitar búsquedas ni enumeración de cuentas.
+- **Decisión:** propuesta de la PO aprobada por la docente: solo un profesional autenticado introduce cédula exacta; el sistema exige motivo, confirmación y controles contra enumeración (límites de intentos, respuestas neutras y trazabilidad de solicitudes). La cédula por sí sola no autoriza el acceso.
+- **Descartado:** buscador por nombre, listados de pacientes y acceso sin motivo.
+- **Consecuencia:** implementar y probar denegaciones, limitación de intentos y alcance exclusivo de ficha de emergencia en PB-18.
+
+### DEC-46 · 2026-11-10 · Aviso interno en Actividad (resuelve P-02)
+- **Contexto:** HU-12 exige notificar a la paciente al consultar su ficha de emergencia.
+- **Decisión:** propuesta de la PO aprobada por la docente: registrar una notificación interna visible en Actividad, con identidad del profesional, momento y motivo; conservar el evento para consulta posterior. No se afirma entrega en tiempo real fuera de la app.
+- **Descartado:** correo electrónico y SMS en el alcance actual.
+- **Consecuencia:** la apertura autorizada debe registrar el evento antes de declarar completado el acceso y verificar la visualización en Actividad.
+
+### DEC-47 · 2026-11-10 · Datos opcionales específicos de emergencia (resuelve P-22)
+- **Contexto:** DEC-42 vincula registros médicos existentes a la ficha, pero el diseño contempla grupo sanguíneo y contacto sin almacenamiento específico.
+- **Decisión:** la PO aprueba agregar grupo sanguíneo con Rh, nombre del contacto, relación y teléfono, todos opcionales. Alergias, medicamentos y diagnósticos siguen referenciados desde la cartilla sin copiarse; el paciente controla qué datos adicionales se exponen. Grupo sanguíneo declarado no equivale a dato clínicamente verificado.
+- **Descartado:** duplicar información médica en campos paralelos y convertir estos datos en obligatorios.
+- **Consecuencia:** ampliar requisitos mediante CR-16 y estimar PB-21 por separado antes de comprometer desarrollo; mantener PB-18 como prioridad.
