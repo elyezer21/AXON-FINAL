@@ -1,0 +1,46 @@
+name: Sprint 8 - validación de plataformas
+
+on:
+  push:
+    branches: [varios-sprint8-validacion-local]
+    paths:
+      - '.github/workflows/sprint8-validacion-plataformas.yml'
+      - 'scripts/selenium-local.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selenium-windows:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ejecutar el lanzador aislado
+        shell: pwsh
+        env:
+          MAVEN_ARGS: --batch-mode --no-transfer-progress
+        run: |
+          $env:Path = "$env:CHROMEWEBDRIVER;$env:Path"
+          python scripts/selenium-local.py --pg-bin "$env:PGBIN"
+      - name: Conservar resultados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-windows
+          path: |
+            target/surefire-reports/
+            target/failsafe-reports/
+            target/selenium-local-*.log
+          if-no-files-found: ignore
+          retention-days: 7
+
