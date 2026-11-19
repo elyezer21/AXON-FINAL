@@ -1,0 +1,69 @@
+name: Sprint 8 - regresion CSP
+on:
+  push:
+    branches:
+      - sprint8-csp-sin-estilos-inline
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regresion:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: axon
+          POSTGRES_DB: axon
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U axon -d axon"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      AXON_DB_URL: jdbc:postgresql://localhost:5432/axon
+      AXON_DB_USER: axon
+      AXON_DB_PASSWORD: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Comprobar Java y Maven
+        run: |
+          java -version
+          mvn -version
+      - name: Ejecutar pruebas unitarias y web
+        run: mvn -B --no-transfer-progress clean test
+      - name: Empaquetar AXON
+        run: mvn -B --no-transfer-progress package -DskipTests
+      - name: Levantar AXON para Selenium
+        shell: bash
+        run: |
+          java -jar target/axon-*.jar --server.port=8080 > app.log 2>&1 &
+          for i in {1..60}; do
+            if curl --fail --silent http://localhost:8080/salud; then exit 0; fi
+            sleep 2
+          done
+          tail -100 app.log
+          exit 1
+      - name: Ejecutar Selenium
+        run: mvn -B --no-transfer-progress verify -Pe2e -Daxon.e2e.url=http://localhost:8080 -Dtest=NoHay -Dsurefire.failIfNoSpecifiedTests=false
+      - name: Conservar evidencias
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axon-sprint8-regresion
+          path: |
+            target/surefire-reports/
+            target/failsafe-reports/
+            app.log
+          if-no-files-found: ignore
+          retention-days: 7
