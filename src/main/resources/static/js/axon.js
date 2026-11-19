@@ -7,6 +7,14 @@ document.addEventListener('click', function (event) {
   if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
 });
 
+// El botón del aviso informativo cierra el diálogo sin enviar una petición ni usar form method=dialog.
+document.addEventListener('click', function (event) {
+  var close = event.target.closest('[data-cerrar-dialogo]');
+  if (!close) return;
+  var dialog = close.closest('dialog');
+  if (dialog && typeof dialog.close === 'function') dialog.close();
+});
+
 // Visor del documento de un registro (HU-04, HU-11). Pide el archivo a /documento/{id}, que valida
 // la sesión y la titularidad, y lo muestra desde memoria: el archivo no queda con dirección propia.
 // Tres estados en data-estado: cargando, listo y error. Si falla, los datos del registro siguen ahí.
