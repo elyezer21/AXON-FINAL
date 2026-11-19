@@ -21,7 +21,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | PB-05 | Carga de registro con documento, imagen o PDF | HU-03 | 8 | María | H7 | CP-04, CP-05 | 3 | hecho |
 | PB-06 | Visor de documento con estados de carga, error y ausencia | HU-11, RNF-08 | 5 | María | H2 | CP-05, CP-15 | 3 | hecho |
 | PB-07 | Vista de la cartilla agrupada por categoría | HU-04 | 5 | María | H2 | CP-06 | 3 | hecho |
-| PB-08 | Corrección y eliminación de registros | HU-05 | 5 | Justine | H8 | CP-07 | 6 | en revisión |
+| PB-08 | Corrección y eliminación de registros | HU-05 | 5 | Justine | H8 | CP-07 | 6 | hecho (en `main`; revisar evidencia de CP-07) |
 | PB-09 | Creación de permiso granular y temporal | HU-07 | 8 | Justine | H3 | CP-08, CP-16 | 4 | hecho |
 | PB-10 | Canje y vista profesional autorizada | HU-08, HU-11 | 8 | Hernán | H4 | CP-09, CP-10 | 4 | hecho |
 | PB-11 | Estados de permiso y revocación | HU-09 | 5 | Hernán | H3 | CP-11 | 4 | hecho |
@@ -29,15 +29,15 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | PB-13 | Datos sintéticos de prueba de todas las categorías | RF-16 | 3 | Andrés | H1 | revisión del conjunto | 3 | hecho |
 | PB-14 | Repositorio y pipeline de compilación y pruebas | RNF-10 | 5 | Andrés | H6 | — | 5 | hecho |
 | PB-15 | Suite de pruebas de extremo a extremo con Selenium | Técnico | 8 | Hernán | H6 | CP-01…CP-12 | 5 | hecho |
-| PB-16 | Etapa de análisis dinámico con OWASP ZAP | Técnico | 5 | Andrés | H10 | ZAP baseline | 6 | en revisión |
+| PB-16 | Etapa de análisis dinámico con OWASP ZAP | Técnico | 5 | Andrés | H10 | ZAP baseline | 6 | hecho (pipeline previo); nuevo escaneo Sprint 8 pendiente |
 | PB-20 | Registro de cuenta del paciente (CR-14) | HU-13, RF-17 | 5 (provisional) | equipo (sesión conjunta) | H1b | CP-17, CP-18 | 3 | hecho |
 
 ## Deseable · 16 puntos
 
 | ID | Ítem | Relación | Pts | Orden de recorte | Hito | CP | Estado |
 |---|---|---|---|---|---|---|---|
-| PB-17 | Ficha de emergencia configurable | HU-06 | 5 | se recorta segundo | H9 | CP-13 | en revisión (Sprint 6) |
-| PB-18 | Apertura de ficha de emergencia con motivo y notificación | HU-12 | 8 | se recorta primero | H9 | CP-14 | pendiente (Sprint 7; P-01 y P-02 resueltas en DEC-45/46) |
+| PB-17 | Ficha de emergencia configurable | HU-06 | 5 | se recorta segundo | H9 | CP-13 | hecho (Sprint 6, en `main`) |
+| PB-18 | Apertura de ficha de emergencia con motivo y notificación | HU-12 | 8 | se recorta primero | H9 | CP-14 | en revisión (PR #3, Sprint 7; no fusionado) |
 | PB-19 | Solicitud de ampliación de alcance desde la vista profesional | RF-15 | 3 | se recorta tercero | H4 | CP-10 | hecho |
 
 
@@ -45,9 +45,11 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 
 | ID | Ítem | Relación | Pts | Responsable | Hito | CP | Sprint | Estado |
 |---|---|---|---|---|---|---|---|---|
-| PB-21 | Campos opcionales de emergencia: grupo sanguíneo/Rh, contacto, relación y teléfono; sin duplicar registros de cartilla | HU-06, CR-16, DEC-47 | Por estimar | Por asignar | H9 (ampliación) | Por definir | 7 (propuesto) | pendiente |
+| PB-21 | Campos opcionales de emergencia: grupo sanguíneo/Rh, contacto, relación y teléfono; sin duplicar registros de cartilla | HU-06, CR-16, DEC-47 | Por estimar | Por asignar | H9 (ampliación) | Por definir | 7 (ampliación desarrollada) | en revisión (PR #2; no fusionado) |
 
-**Control de alcance:** PB-21 no forma parte de los 8 puntos de PB-18. La PO aprobó el requisito; el nuevo equipo aún debe estimarlo y confirmar su compromiso. No asignar responsables todavía.
+**Control de alcance:** PB-21 no forma parte de los 8 puntos de PB-18. La PO aprobó el requisito y el código fue desarrollado, pero no hay estimación formal documentada. No atribuir puntos ni responsables retroactivamente. Los PR #2 y #3 no pasan a `hecho` hasta integrar y verificar en `main`.
+
+**Estado para Sprint 8 (19-11-2026):** PR #1 documenta decisiones; PR #2 contiene PB-21; PR #3 contiene PB-18 y depende de la rama de PB-21. Todos están abiertos en borrador y sin revisión por otra persona. Pendientes: revisar, fusionar ordenadamente, ejecutar regresión y actualizar el estado de cierre con evidencias. La ejecución local satisfactoria no equivale a un pipeline integrado ni a un nuevo reporte ZAP.
 
 ## Notas
 
