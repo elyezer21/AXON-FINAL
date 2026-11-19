@@ -38,6 +38,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import pa.axon.config.SecurityConfig;
 import pa.axon.domain.ActivityService;
 import pa.axon.domain.CartillaService;
+import pa.axon.domain.EmergencyDetailsService;
 import pa.axon.domain.ConsultaService;
 import pa.axon.domain.Patient;
 import pa.axon.domain.PatientRegistrationService;
@@ -86,6 +87,9 @@ class RegistrationTest {
 
     @MockitoBean
     ActivityService actividad;
+
+    @MockitoBean
+    EmergencyDetailsService datosEmergencia;
 
     AxonUser ana = AxonUser.patient(1L, "8-912-2043", "Ana Cedeño", "x");
     AxonUser rivera = AxonUser.professional(1L, "MED-4471", "Dra. Rivera", "Clínica del Este", "x");

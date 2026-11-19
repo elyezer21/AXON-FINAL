@@ -26,6 +26,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import pa.axon.config.SecurityConfig;
 import pa.axon.domain.ActivityService;
 import pa.axon.domain.CartillaService;
+import pa.axon.domain.EmergencyDetailsService;
 import pa.axon.domain.CartillaService.FichaConfig;
 import pa.axon.domain.CartillaService.LineaFicha;
 import pa.axon.domain.ConsultaService;
@@ -70,6 +71,9 @@ class FichaEmergenciaWebTest {
 
     @MockitoBean
     ActivityService actividad;
+
+    @MockitoBean
+    EmergencyDetailsService datosEmergencia;
 
     AxonUser ana = AxonUser.patient(1L, "8-912-2043", "Ana Cedeño", "x");
     AxonUser rivera = AxonUser.professional(1L, "MED-4471", "Dra. Rivera", "Clínica del Este", "x");
@@ -132,5 +136,49 @@ class FichaEmergenciaWebTest {
         mvc.perform(post("/emergencia").param("registro", "3").with(user(rivera)).with(csrf()))
                 .andExpect(status().isForbidden());
         verify(cartilla, never()).guardarFicha(anyLong(), anyCollection());
+    }
+
+    @Test
+    void vistaPreviaIncluyeSoloLosDatosAutorizados() throws Exception {
+        when(cartilla.fichaParaUrgencias(1L)).thenReturn(List.of(
+                new CartillaService.LineaUrgencias("medicamentos y alergias", "Penicilina, alergia", "Marzo 2024")));
+        when(datosEmergencia.datos(1L)).thenReturn(new EmergencyDetailsService.Datos(
+                "O+", "Contacto visible", "Familiar", "6000-0000", true, true));
+
+        mvc.perform(get("/emergencia/vista").with(user(ana)))
+                .andExpect(status().isOk())
+                .andExpect(content().string(allOf(
+                        containsString("vista-emergencia-contenido"),
+                        containsString("Penicilina, alergia"),
+                        containsString("Contacto visible"),
+                        containsString("6000-0000"),
+                        containsString("O+"),
+                        containsString("vista-emergencia-editar-registros"),
+                        containsString("vista-emergencia-editar-datos"))));
+        verify(cartilla).fichaParaUrgencias(1L);
+        verify(datosEmergencia).datos(1L);
+    }
+
+    @Test
+    void vistaPreviaNuncaMuestraCamposNoAutorizados() throws Exception {
+        when(cartilla.fichaParaUrgencias(1L)).thenReturn(List.of());
+        when(datosEmergencia.datos(1L)).thenReturn(new EmergencyDetailsService.Datos(
+                "AB-", "Contacto altamente privado", "Familiar", "6999-9999", false, false));
+
+        mvc.perform(get("/emergencia/vista").with(user(ana)))
+                .andExpect(status().isOk())
+                .andExpect(content().string(allOf(
+                        containsString("vista-emergencia-vacia"),
+                        not(containsString("Contacto altamente privado")),
+                        not(containsString("6999-9999")),
+                        not(containsString("AB-")))));
+    }
+
+    @Test
+    void vistaPreviaEsSoloParaLaPacienteAutenticada() throws Exception {
+        mvc.perform(get("/emergencia/vista").with(user(rivera)))
+                .andExpect(status().isForbidden());
+        verify(cartilla, never()).fichaParaUrgencias(anyLong());
+        verify(datosEmergencia, never()).datos(anyLong());
     }
 }

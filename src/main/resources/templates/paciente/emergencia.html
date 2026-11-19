@@ -21,8 +21,20 @@
             <span>Guardamos tu ficha.</span>
         </div>
 
+        <p><a class="btn btn-secondary" th:href="@{/emergencia/vista}" data-testid="abrir-vista-emergencia">
+            Ver mi ficha de emergencia
+        </a></p>
+
         <form class="share-form" th:action="@{/emergencia}" method="post" data-ficha>
             <div class="share-main">
+                <section class="card" style="padding:22px">
+                    <h2 class="title-serif">Información adicional de emergencia</h2>
+                    <p>Grupo sanguíneo y contacto de emergencia se configuran por separado.
+                       No duplican los registros médicos de tu cartilla.</p>
+                    <a class="btn btn-secondary" th:href="@{/emergencia/datos}" data-testid="abrir-datos-emergencia">
+                        Configurar datos adicionales
+                    </a>
+                </section>
                 <p class="empty-line" th:if="${ficha.lineas().isEmpty()}" data-testid="ficha-sin-registros">
                     Todavía no tienes registros. Agrega uno a tu cartilla y luego elige si va en la ficha.
                 </p>
