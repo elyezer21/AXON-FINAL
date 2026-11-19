@@ -30,7 +30,11 @@ jobs:
         env:
           MAVEN_ARGS: --batch-mode --no-transfer-progress
         run: |
-          $env:Path = "$env:CHROMEWEBDRIVER;$env:Path"
+          # El runner trae un ChromeDriver 156 en PATH mientras Chrome es 158.
+          # Retiramos ese driver obsoleto para que Selenium Manager elija el compatible.
+          $env:Path = (($env:Path -split ';') | Where-Object {
+            $_ -and ($_ -notmatch '(?i)SeleniumWebDrivers[\\/]ChromeDriver')
+          }) -join ';'
           python scripts/selenium-local.py --pg-bin "$env:PGBIN"
       - name: Conservar resultados
         if: always()
