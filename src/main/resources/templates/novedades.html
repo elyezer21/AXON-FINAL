@@ -33,6 +33,9 @@
     <section class="card novedades-bloque" data-testid="historial-sprints">
         <h2>Qué cambió en cada sprint</h2>
         <ol class="novedades-lista">
+            <li data-testid="novedad-sprint-10"><span class="chip chip-doc">Sprint 10</span>
+                <div><strong>Cierre del proyecto.</strong> Guía de uso dentro de la app, revisión cruzada de lo
+                    heredado, análisis de seguridad final y versión 1.0 lista para abrir con doble clic.</div></li>
             <li data-testid="novedad-sprint-9"><span class="chip chip-doc">Sprint 9</span>
                 <div><strong>Nuevo Product Owner (Amir Acevedo) y continuidad.</strong> Esta página de novedades,
                     medición de rendimiento de las pantallas principales, estimación de los datos opcionales de
@@ -61,6 +64,9 @@
                     paciente y profesional, y base de datos PostgreSQL.</div></li>
         </ol>
     </section>
+
+    <p class="novedades-nota"><a th:href="@{/ayuda}" data-testid="enlace-a-ayuda">Guía de uso para pacientes y
+        profesionales</a></p>
 
     <p class="novedades-nota">Todos los datos de AXON en esta versión son sintéticos. No es un expediente clínico ni
         sustituye uno.</p>

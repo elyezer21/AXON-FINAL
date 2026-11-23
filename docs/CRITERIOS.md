@@ -170,6 +170,29 @@ Las historias marcadas **FASE 1** son las que tienen que quedar funcionando en e
 8. No existe registro de profesionales: el botón del login profesional sigue avisando que queda
    fuera del alcance (DEC-12).
 
+## HU-14 · Conocer AXON y sus cambios · Sprint 9 (CR-17)
+
+> Como cliente o persona interesada, quiero ver qué es AXON, cómo protege los datos y qué cambió en cada
+> sprint, sin crear una cuenta, para decidir si confío en la solución.
+
+1. `/novedades` es pública: se ve sin sesión, y con sesión de paciente se ve igual.
+2. Explica la regla de acceso mínimo, el vencimiento y la revocación, la bitácora y el acceso de urgencias.
+3. Lista lo que cambió en cada sprint, del más reciente al más antiguo.
+4. No muestra ningún dato de pacientes ni de profesionales.
+5. Conserva la CSP estricta: ningún estilo ni script en línea.
+6. El ingreso del paciente la enlaza.
+
+## HU-15 · Aprender a usar AXON · Sprint 10 (CR-17)
+
+> Como paciente o profesional, quiero una guía de uso dentro de la app, para saber qué hacer en cada
+> pantalla sin depender de alguien del equipo.
+
+1. `/ayuda` es pública y explica el uso del paciente (cuenta, cartilla, compartir, permisos, actividad,
+   emergencia) y del profesional (entrar, canjear, urgencias).
+2. Responde las preguntas frecuentes, incluida por qué el profesional no puede registrarse (DEC-12).
+3. No muestra datos de pacientes y conserva la CSP estricta.
+4. El ingreso y la página de novedades la enlazan.
+
 ---
 
 # Casos de prueba
@@ -202,7 +225,8 @@ parte de crearlo sin documento llega con H7.
 | CP-16 | El generador nunca produce I, O, 0, 1, 5 ni 8 en diez mil códigos | HU-07 | Servicios | 1 · H3 |
 | CP-17 | Registro de la paciente: cuenta creada, va al login con aviso, entra con la clave y su cartilla está vacía; datos inválidos se nombran | HU-13 | Selenium | 1 · H1b |
 | CP-18 | El registro guarda la clave con BCrypt, rechaza cédula repetida sin confirmarla y un profesional no puede usarlo | HU-13 | Servicios | 1 · H1b |
-| CP-19 | La página `/novedades` es pública, muestra reglas de acceso e historial por sprint (incluido el Sprint 9), conserva la CSP estricta sin estilos en línea, no expone datos de pacientes y el ingreso la enlaza | PB-22, DEC-48 | Servicios | 9 · H11 |
+| CP-19 | La página `/novedades` es pública, muestra reglas de acceso e historial por sprint (incluido el Sprint 9), conserva la CSP estricta sin estilos en línea, no expone datos de pacientes y el ingreso la enlaza | HU-14 | Servicios | 9 · H11 |
+| CP-20 | La guía `/ayuda` es pública, explica el uso del paciente y del profesional con preguntas frecuentes, conserva la CSP estricta, no expone datos y se enlaza desde el ingreso y las novedades | HU-15 | Servicios | 10 · H12 |
 
 **CP-09 tiene una condición que no se ve en pantalla:** hay que comprobar que las categorías no
 autorizadas tampoco viajan en el HTML servido. Se verifica sobre la respuesta cruda, no sobre lo que

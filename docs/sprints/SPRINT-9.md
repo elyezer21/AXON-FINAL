@@ -80,8 +80,8 @@ Es una medición local de un solo usuario, no una prueba de carga: sirve como l�
 |---|---|
 | PB completados / comprometidos | 2 hechos + 1 en revisión / 3 |
 | Puntos completados (velocidad) | 5 de 10 (PB-21 queda en revisión cruzada) |
-| Pruebas automatizadas | 283 JUnit/MockMvc (279 + 4 de CP-19) + 35 Selenium del Sprint 8 |
-| Hallazgos altos abiertos en OWASP ZAP | 0 (último baseline: Sprint 8) |
+| Pruebas automatizadas | 283 JUnit/MockMvc (279 + 4 de CP-19); 35/35 Selenium re-ejecutadas el 23 nov sobre `main` |
+| Hallazgos altos abiertos en OWASP ZAP | 0 (baseline del 23 nov: 0 altas, 0 medias, 1 baja) |
 | Cambios de requisitos (CR) | 0 |
 | Decisiones (DEC) | DEC-48, DEC-49 |
 

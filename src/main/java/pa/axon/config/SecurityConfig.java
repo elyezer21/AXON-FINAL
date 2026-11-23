@@ -109,7 +109,7 @@ public class SecurityConfig {
         http
                 .authenticationProvider(provider)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/login", "/salud", "/novedades", "/error", "/css/**", "/js/**", "/img/**", "/fonts/**").permitAll()
+                        .requestMatchers("/", "/login", "/salud", "/novedades", "/ayuda", "/error", "/css/**", "/js/**", "/img/**", "/fonts/**").permitAll()
                         // Público, salvo para un profesional con sesión: no crea cuentas de paciente (HU-13).
                         .requestMatchers("/registro").not().hasRole(AxonUser.PROFESIONAL)
                         .requestMatchers("/cartilla/**", "/compartir/**", "/permisos/**",

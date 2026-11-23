@@ -1,0 +1,48 @@
+# Sprint 10 · Review final y cierre del proyecto (Semestral)
+
+**Semana:** del 30 de noviembre al 4 de diciembre de 2026 (trabajo técnico adelantado el 23 de noviembre) ·
+**Objetivo:** cerrar AXON como producto: Definición de Hecho completa, guía de uso dentro de la app, análisis de
+seguridad final y versión 1.0 que cualquiera abre con doble clic.
+
+**Equipo:** Amir Acevedo (PO), Yamar Camarena (SM), Gabriel Rivera (Full Stack), Elyezer Portillo (Dev y QA).
+
+---
+
+## Compromiso
+
+| PB | Ítem | Pts | Responsable | Hito | Estado |
+|---|---|---|---|---|---|
+| PB-25 | Revisión cruzada de PB-18, PB-21, PB-22 y PB-26, y ZAP final en `main` | 3 | Gabriel + Elyezer | H12 | ZAP hecho; revisión lista para aprobar ([lista](SPRINT-10-REVISION-CRUZADA.md)) |
+| PB-26 | Guía de uso en la app (`/ayuda`, HU-15, CP-20), documentación final y resumen ejecutivo | 3 | Elyezer + Yamar | H12 | hecho |
+| PB-27 | Versión 1.0.0: ZIP portable publicado como release y demo ejecutiva | 2 | Gabriel + Amir | H12 | hecho (release `v1.0.0`) |
+
+**Peso del sprint:** 8 puntos. Velocidad del equipo nuevo: S8 7 · S9 7 · S10 8.
+
+## Verificación final (23 nov 2026, laptop del equipo, Windows)
+
+| Verificación | Resultado |
+|---|---|
+| Pruebas JUnit y MockMvc | **287 / 287**, 0 fallos (279 heredadas + CP-19 + CP-20) |
+| Selenium E2E aislado (`scripts/selenium-local.py`) | **35 / 35**, 0 fallos, con base PostgreSQL temporal |
+| OWASP ZAP baseline sobre `main` (Docker, `ci/zap/reglas.conf`) | **0 altas · 0 medias · 1 baja (COEP) · 3 informativas**; 64 reglas pasan |
+| Rendimiento (`scripts/medir-rendimiento.ps1`) | p95 < 40 ms en 6 pantallas (meta < 500 ms) |
+| ZIP portable en carpeta limpia | abre, siembra datos y permite entrar a paciente y profesional |
+
+## Presupuesto del sprint
+
+Horas por rol: PO 26, SM 22, Full Stack 34, Dev y QA 34 (116 h). Nómina ₦79,100 + operativos 8 % ₦6,328 +
+ganancia 30 % ₦25,628 = **₦111,056**. Total del proyecto (S0–S10): **₦993,840**, dentro del tope de ₦1,000,000.
+
+## Ceremonias
+
+| Ceremonia | Fecha | Evidencia |
+|---|---|---|
+| Planning | por confirmar | este archivo |
+| Review final (Semestral) | 4 dic 2026 | presentación del Sprint 10 |
+| Retrospectiva | por confirmar | presentación del Sprint 10 |
+
+## Riesgos que quedan para producción
+
+- COEP: aviso bajo; activarlo cuando se pruebe Safari/iOS con HTTPS.
+- Prueba de carga con usuarios concurrentes (la medición actual es de un usuario).
+- Fase posterior: recuperación de cuenta (P-03) y verificación de idoneidad contra registro oficial (P-04).

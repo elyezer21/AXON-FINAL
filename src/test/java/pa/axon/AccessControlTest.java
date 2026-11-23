@@ -113,7 +113,7 @@ class AccessControlTest {
 
     @Test
     void saludResponde200ConLaVersion() throws Exception {
-        mvc.perform(get("/salud")).andExpect(status().isOk()).andExpect(content().string("AXON 0.1.0"));
+        mvc.perform(get("/salud")).andExpect(status().isOk()).andExpect(content().string("AXON 1.0.0"));
     }
 
     @Test

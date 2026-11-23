@@ -61,13 +61,13 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 
 **Peso del Sprint 9:** 7 puntos (PB-22 3, PB-23 2, PB-24 2). PB-21 ya se contó en el Sprint 8.
 
-### Sprint 10 · cierre (planificado)
+### Sprint 10 · cierre
 
 | ID | Ítem | Relación | Pts | Responsable | Hito | CP | Sprint | Estado |
 |---|---|---|---|---|---|---|---|---|
-| PB-25 | Revisión cruzada de PB-18, PB-21 y PB-22 y ZAP final en `main` | Definición de Hecho | 3 | Gabriel + Elyezer | H12 | ZAP baseline | 10 | pendiente |
-| PB-26 | Manual de usuario, documentación final y resumen ejecutivo | Entregables del Semestral | 3 | Elyezer + Yamar | H12 | revisión del PO | 10 | pendiente |
-| PB-27 | Release final v1.0 (ZIP portable) y demo ejecutiva | PB-24 | 2 | Gabriel + Amir | H12 | prueba en clon limpio | 10 | pendiente |
+| PB-25 | Revisión cruzada de PB-18, PB-21 y PB-22 y ZAP final en `main` | Definición de Hecho | 3 | Gabriel + Elyezer | H12 | ZAP baseline | 10 | ZAP hecho (0 altas, 0 medias); revisión lista para aprobar |
+| PB-26 | Guía de uso en la app (`/ayuda`), documentación final y resumen ejecutivo | HU-15, RF-19 | 3 | Elyezer + Yamar | H12 | CP-20 | 10 | hecho |
+| PB-27 | Release final v1.0 (ZIP portable) y demo ejecutiva | PB-24 | 2 | Gabriel + Amir | H12 | prueba en clon limpio | 10 | hecho (release v1.0.0) |
 
 **Peso del Sprint 10:** 8 puntos.
 

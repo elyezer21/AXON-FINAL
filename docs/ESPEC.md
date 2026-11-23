@@ -65,6 +65,8 @@ bitacora        id · paciente_id · tipo_evento · profesional_id (nulo)
 ```
 GET  /                          login del paciente
 GET  /registro                  crear cuenta de paciente (público; HU-13)
+GET  /novedades                 qué es AXON y qué cambió en cada sprint (público; HU-14)
+GET  /ayuda                     guía de uso para paciente y profesional (público; HU-15)
 POST /registro
 POST /login
 POST /logout
@@ -143,6 +145,8 @@ El canje no distingue mayúsculas ni exige el guion.
 | RF-15 | Permitir al profesional solicitar la ampliación del alcance |
 | RF-16 | Usar únicamente datos sintéticos |
 | RF-17 | Permitir a la paciente crear su cuenta con cédula, nombre y clave, sin abrir sesión al crearla (HU-13, CR-14) |
+| RF-18 | Mostrar sin sesión qué es AXON, cómo protege los datos y qué cambió en cada sprint (HU-14, CR-17) |
+| RF-19 | Ofrecer sin sesión una guía de uso para paciente y profesional (HU-15, CR-17) |
 
 ---
 

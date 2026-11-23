@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Guía de uso')}"></head>
+<body>
+<!-- PB-26 (Sprint 10): manual de usuario dentro de la app. Público, sin datos de pacientes. -->
+<main class="page page-narrow novedades" data-testid="pantalla-ayuda">
+    <header class="page-head">
+        <div class="stack">
+            <span class="eyebrow">Guía de uso · versión <span th:text="${version}">1.0</span></span>
+            <h1>Cómo usar AXON</h1>
+            <p>Todo lo que necesitas para guardar tu historia médica y compartirla con control, como paciente o
+                como profesional de salud.</p>
+        </div>
+        <a class="btn btn-ghost" th:href="@{/}" data-testid="volver-inicio">
+            <span class="icon" aria-hidden="true">arrow_back</span>Volver a entrar
+        </a>
+    </header>
+
+    <section class="card novedades-bloque" data-testid="ayuda-paciente">
+        <h2>Si eres paciente</h2>
+        <ol class="novedades-pasos">
+            <li><strong>Crea tu cuenta.</strong> En el ingreso, “Registrarme”: tu cédula, tu nombre y una clave de al
+                menos 8 caracteres. Después entras con tu cédula y tu clave.</li>
+            <li><strong>Cartilla.</strong> Tus registros agrupados por categoría (recetas, resultados, vacunas…).
+                Con “Agregar” subes una foto o un PDF de hasta 10 MB. Puedes corregir o eliminar un registro.</li>
+            <li><strong>Compartir.</strong> Eliges qué categorías ve el profesional, por cuánto tiempo y para qué.
+                AXON genera un código: dáselo a tu médico. Solo verá lo que elegiste.</li>
+            <li><strong>Permisos.</strong> Ves cada código activo y cuánto le queda. “Revocar” corta el acceso al
+                instante, aunque el profesional lo tenga abierto.</li>
+            <li><strong>Actividad.</strong> Quién abrió qué y cuándo. Ese registro no se puede borrar ni editar.</li>
+            <li><strong>Emergencia.</strong> Eliges qué registros forman tu ficha de urgencias y, si quieres, tu
+                grupo sanguíneo y un contacto. Con la vista previa ves exactamente lo que vería urgencias.</li>
+        </ol>
+    </section>
+
+    <section class="card novedades-bloque" data-testid="ayuda-profesional">
+        <h2>Si eres profesional de salud</h2>
+        <ol class="novedades-pasos">
+            <li><strong>Entra</strong> en “Entrar como profesional” con tu idoneidad y tu clave. Las cuentas
+                profesionales las carga el equipo: tener cuenta no da acceso a ninguna cartilla.</li>
+            <li><strong>Canjea</strong> el código que te dio el paciente. Ves solo las categorías autorizadas y
+                mientras el permiso esté vigente. Si necesitas otra categoría, solicita la ampliación.</li>
+            <li><strong>Urgencias.</strong> Solo si el paciente no puede compartir: escribe su cédula exacta, el
+                motivo y confirma. Ves solo su ficha de emergencia, y el paciente recibe el aviso en Actividad.</li>
+        </ol>
+    </section>
+
+    <section class="card novedades-bloque" data-testid="ayuda-preguntas">
+        <h2>Preguntas frecuentes</h2>
+        <ul class="novedades-reglas">
+            <li><span class="icon" aria-hidden="true">help</span><div><strong>¿Por qué un médico no puede
+                registrarse?</strong> Sin verificar la idoneidad contra un registro oficial, cualquiera podría
+                hacerse pasar por médico. Por eso las cuentas profesionales las carga el equipo.</div></li>
+            <li><span class="icon" aria-hidden="true">help</span><div><strong>¿Qué pasa si pierdo el
+                código?</strong> Revócalo en Permisos y genera otro en Compartir.</div></li>
+            <li><span class="icon" aria-hidden="true">help</span><div><strong>¿Puedo ampliar un permiso?</strong>
+                Se crea un código nuevo con las categorías que quieras compartir.</div></li>
+            <li><span class="icon" aria-hidden="true">help</span><div><strong>¿Mis datos son reales?</strong> En esta
+                versión todos los datos son sintéticos. AXON no es un expediente clínico ni sustituye uno.</div></li>
+        </ul>
+    </section>
+
+    <p class="novedades-nota"><a th:href="@{/novedades}" data-testid="enlace-a-novedades">Ver qué cambió en cada
+        sprint</a></p>
+</main>
+</body>
+</html>

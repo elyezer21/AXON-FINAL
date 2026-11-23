@@ -24,4 +24,11 @@ public class NovedadesController {
         model.addAttribute("version", version);
         return "novedades";
     }
+
+    /** PB-26 (Sprint 10): guía de uso para paciente y profesional, también pública y sin datos. */
+    @GetMapping("/ayuda")
+    public String ayuda(Model model) {
+        model.addAttribute("version", version);
+        return "ayuda";
+    }
 }

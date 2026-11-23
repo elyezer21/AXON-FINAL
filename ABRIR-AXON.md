@@ -1,6 +1,6 @@
 # Cómo abrir AXON en tu computadora
 
-Versión del Sprint 9 (incluye la página `/novedades`, PB-22). Todos los datos son **sintéticos**.
+Versión 1.0.0 (cierre del Sprint 10): incluye `/novedades` y la guía de uso `/ayuda`. Todos los datos son **sintéticos**.
 
 ## Opción 0 · ZIP portable: descomprimir y doble clic (la más sencilla)
 
