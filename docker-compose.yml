@@ -1,0 +1,35 @@
+# PB-24 (Sprint 9): AXON + PostgreSQL 17 con un comando:  docker compose up --build
+# Abre http://localhost:8080. Solo para pruebas con datos sinteticos: las claves de abajo no protegen nada real.
+# La app comparte la red del contenedor de la base (network_mode) para verla como "localhost": el sembrado
+# de datos de prueba solo corre contra una base local (DevDataSeeder), y esa regla de seguridad se mantiene.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: axon
+      POSTGRES_USER: axon
+      POSTGRES_PASSWORD: axon-docker-local
+    volumes:
+      - axon-db:/var/lib/postgresql/data
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U axon -d axon"]
+      interval: 3s
+      retries: 20
+  app:
+    build: .
+    network_mode: "service:db"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      AXON_DB_URL: jdbc:postgresql://localhost:5432/axon
+      AXON_DB_USER: axon
+      AXON_DB_PASSWORD: axon-docker-local
+      AXON_ALMACEN_DIR: /data/almacen
+    volumes:
+      - axon-almacen:/data/almacen
+volumes:
+  axon-db:
+  axon-almacen:
