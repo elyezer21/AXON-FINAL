@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Acerca de AXON')}"></head>
+<body>
+<!-- PB-22 (Sprint 9, DEC-48): página pública con qué es AXON y qué cambió en cada sprint. Sin datos de pacientes. -->
+<main class="page page-narrow novedades" data-testid="pantalla-novedades">
+    <header class="page-head">
+        <div class="stack">
+            <span class="eyebrow">Acerca de AXON · versión <span th:text="${version}">1.0</span></span>
+            <h1>Tu historia médica, <em>en tus manos.</em></h1>
+            <p>AXON es una cartilla médica digital controlada por el paciente. Guardas tus recetas, resultados y
+                vacunas, y decides quién los ve, qué categorías y por cuánto tiempo.</p>
+        </div>
+        <a class="btn btn-ghost" th:href="@{/}" data-testid="volver-inicio">
+            <span class="icon" aria-hidden="true">arrow_back</span>Volver a entrar
+        </a>
+    </header>
+
+    <section class="card novedades-bloque" data-testid="reglas-acceso">
+        <h2>Cómo protege tus datos</h2>
+        <ul class="novedades-reglas">
+            <li><span class="icon" aria-hidden="true">lock</span>Un profesional solo ve algo si coinciden cuatro cosas:
+                está autenticado, tiene un permiso tuyo vigente, la categoría está autorizada y el permiso no venció.</li>
+            <li><span class="icon" aria-hidden="true">timer</span>Cada permiso vence solo, y puedes revocarlo cuando
+                quieras: el acceso se corta al instante.</li>
+            <li><span class="icon" aria-hidden="true">history</span>Cada acceso queda en tu Actividad, y ese registro
+                no se puede borrar.</li>
+            <li><span class="icon" aria-hidden="true">emergency</span>En urgencias, el profesional abre solo tu ficha de
+                emergencia, con tu cédula exacta, un motivo y una confirmación. Te llega el aviso en Actividad.</li>
+        </ul>
+    </section>
+
+    <section class="card novedades-bloque" data-testid="historial-sprints">
+        <h2>Qué cambió en cada sprint</h2>
+        <ol class="novedades-lista">
+            <li data-testid="novedad-sprint-9"><span class="chip chip-doc">Sprint 9</span>
+                <div><strong>Nuevo Product Owner (Amir Acevedo) y continuidad.</strong> Esta página de novedades,
+                    medición de rendimiento de las pantallas principales, estimación de los datos opcionales de
+                    emergencia y registro de horas por sprint.</div></li>
+            <li><span class="chip chip-doc">Sprint 8</span>
+                <div><strong>Integración y seguridad.</strong> La apertura de urgencias y los datos de emergencia
+                    llegaron a la versión principal. Seguridad de contenido (CSP) sin estilos en línea, 314 pruebas
+                    aprobadas y análisis ZAP sin alertas altas ni medias.</div></li>
+            <li><span class="chip chip-doc">Sprint 7</span>
+                <div><strong>Nuevo equipo.</strong> Datos opcionales de emergencia (grupo sanguíneo y Rh, contacto,
+                    relación y teléfono) con vista previa, y solicitud de acceso de urgencias con límite de intentos.</div></li>
+            <li><span class="chip chip-doc">Sprint 6</span>
+                <div><strong>Corregir, eliminar y emergencia.</strong> Corrección y eliminación de registros, ficha de
+                    emergencia configurable y análisis de seguridad automático con OWASP ZAP.</div></li>
+            <li><span class="chip chip-doc">Sprint 5</span>
+                <div><strong>Bitácora y calidad.</strong> Actividad con cada acceso, pipeline de compilación y pruebas,
+                    y pruebas de extremo a extremo con Selenium.</div></li>
+            <li><span class="chip chip-doc">Sprint 4</span>
+                <div><strong>Compartir con control.</strong> Permisos por categoría y con vencimiento, código para el
+                    profesional, revocación inmediata y solicitud de ampliación.</div></li>
+            <li><span class="chip chip-doc">Sprint 3</span>
+                <div><strong>La cartilla.</strong> Registro de cuenta, carga de registros con foto o PDF, cartilla por
+                    categoría y visor de documentos.</div></li>
+            <li><span class="chip chip-doc">Sprints 0–2</span>
+                <div><strong>Base.</strong> Caso, requisitos y diseño; aplicación Spring Boot con ingreso separado para
+                    paciente y profesional, y base de datos PostgreSQL.</div></li>
+        </ol>
+    </section>
+
+    <p class="novedades-nota">Todos los datos de AXON en esta versión son sintéticos. No es un expediente clínico ni
+        sustituye uno.</p>
+</main>
+</body>
+</html>

@@ -780,3 +780,16 @@ a.record:hover { background: var(--surface-soft); color: var(--ink); }
 .bar progress.bar-fill::-moz-progress-bar { background: var(--primary); border-radius: inherit; }
 .permit .bar progress.bar-fill::-webkit-progress-value, .bar progress.bar-ok::-webkit-progress-value { background: var(--ok); }
 .permit .bar progress.bar-fill::-moz-progress-bar, .bar progress.bar-ok::-moz-progress-bar { background: var(--ok); }
+
+/* PB-22 (Sprint 9): página pública Acerca de AXON y novedades. */
+.novedades-bloque { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.novedades-bloque h2 { font-size: 20px; }
+.novedades-reglas, .novedades-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.novedades-reglas li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.45; }
+.novedades-reglas .icon { color: var(--primary); }
+.novedades-lista li { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: start; line-height: 1.45; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.novedades-lista li:last-child { border-bottom: 0; padding-bottom: 0; }
+.novedades-lista .chip { justify-self: start; }
+.novedades-nota { color: var(--muted); font-size: 14px; }
+.login-novedades { align-self: center; font-size: 14px; }
+@media (max-width: 560px) { .novedades-lista li { grid-template-columns: 1fr; gap: 6px; } }
