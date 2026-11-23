@@ -793,3 +793,6 @@ a.record:hover { background: var(--surface-soft); color: var(--ink); }
 .novedades-nota { color: var(--muted); font-size: 14px; }
 .login-novedades { align-self: center; font-size: 14px; }
 @media (max-width: 560px) { .novedades-lista li { grid-template-columns: 1fr; gap: 6px; } }
+/* PB-26 (Sprint 10): guía de uso. */
+.novedades-pasos { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; line-height: 1.5; }
+.novedades-reglas li > div { flex: 1; }

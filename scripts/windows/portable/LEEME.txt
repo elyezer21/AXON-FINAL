@@ -1,4 +1,4 @@
-AXON - Cartilla medica digital (version del Sprint 9)
+AXON - Cartilla medica digital (version 1.0.0, cierre del Sprint 10)
 =====================================================
 
 COMO ABRIRLA (Windows 10 u 11, no hay que instalar nada)
@@ -9,6 +9,9 @@ COMO ABRIRLA (Windows 10 u 11, no hay que instalar nada)
 3. Espera unos 15 segundos: el navegador se abre solo en http://localhost:8080
    Si Windows muestra "Windows protegio su PC", pulsa "Mas informacion" > "Ejecutar de todas formas".
    Si el firewall pregunta por Java o PostgreSQL, puedes pulsar "Cancelar": solo se usa en tu computadora.
+
+GUIA DE USO
+  Dentro de la app: enlace "Guia de uso" en el ingreso, o http://localhost:8080/ayuda
 
 CUENTAS DE PRUEBA (todas con la clave  axon1234)
 
