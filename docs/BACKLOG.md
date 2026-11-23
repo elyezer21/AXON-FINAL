@@ -55,9 +55,21 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 
 | ID | Ítem | Relación | Pts | Responsable | Hito | CP | Sprint | Estado |
 |---|---|---|---|---|---|---|---|---|
-| PB-22 | Página pública "Acerca de AXON y novedades" (`/novedades`) con reglas de acceso e historial por sprint | RNF-04, DEC-48 | 3 | Gabriel | H11 | CP-19 | 9 | hecho en `main` (rama `pb-22-sprint9-cierre`) |
+| PB-22 | Página pública "Acerca de AXON y novedades" (`/novedades`) con reglas de acceso e historial por sprint | HU-14 (como cliente quiero ver qué es AXON y qué cambió, sin crear cuenta), DEC-48 | 3 | Gabriel | H11 | CP-19 | 9 | hecho en `main` (rama `pb-22-sprint9-cierre`) |
 | PB-23 | Medición de rendimiento de pantallas principales (p95 < 500 ms) | RNF de rendimiento, DEC-49 | 2 | Elyezer | H11 | `scripts/medir-rendimiento.ps1` | 9 | hecho: p95 < 40 ms (`docs/sprints/SPRINT-9.md`) |
 | PB-24 | Abrir AXON sin instalación manual: `ABRIR-AXON.bat` (Windows, herramientas portables) y `docker compose` | RNF-10, DEC-48 | 2 | Elyezer | H11 | prueba en clon limpio y en Docker | 9 | hecho en `main` |
+
+**Peso del Sprint 9:** 7 puntos (PB-22 3, PB-23 2, PB-24 2). PB-21 ya se contó en el Sprint 8.
+
+### Sprint 10 · cierre (planificado)
+
+| ID | Ítem | Relación | Pts | Responsable | Hito | CP | Sprint | Estado |
+|---|---|---|---|---|---|---|---|---|
+| PB-25 | Revisión cruzada de PB-18, PB-21 y PB-22 y ZAP final en `main` | Definición de Hecho | 3 | Gabriel + Elyezer | H12 | ZAP baseline | 10 | pendiente |
+| PB-26 | Manual de usuario, documentación final y resumen ejecutivo | Entregables del Semestral | 3 | Elyezer + Yamar | H12 | revisión del PO | 10 | pendiente |
+| PB-27 | Release final v1.0 (ZIP portable) y demo ejecutiva | PB-24 | 2 | Gabriel + Amir | H12 | prueba en clon limpio | 10 | pendiente |
+
+**Peso del Sprint 10:** 8 puntos.
 
 **Estado del Sprint 9 al 23 de noviembre de 2026.** PB-21 estimado en 5 puntos (DEC-49). PB-22, PB-23 y PB-24 están en
 `main` con 283 pruebas JUnit/MockMvc en verde. Véase el [registro del Sprint 9](sprints/SPRINT-9.md).

@@ -1,13 +1,13 @@
 {
   "sprint": "Sprint 9",
   "corto": "S9",
-  "entregable": "Transición al nuevo Product Owner (Amir Acevedo): estimación de PB-21, página de novedades (PB-22), medición de rendimiento (PB-23) y registro de horas",
+  "entregable": "Transición al nuevo Product Owner (Amir Acevedo): estimación de PB-21, página de novedades (PB-22), medición de rendimiento (PB-23) y arranque sin instalación (PB-24). Peso: 7 puntos.",
   "resultado": "Entregado",
-  "nota": "Plan de 26 h por persona; tarifas PO ₦750, SM ₦700 y Dev ₦650. Valor del sprint: nómina ₦71,500 + 8 % ₦5,720 + 30 % ₦23,166 = ₦100,386.",
+  "nota": "104 h repartidas según el trabajo de cada rol (PO 20, SM 18, Full Stack 34, Dev/QA 32); tarifas PO ₦750, SM ₦700 y Dev ₦650. Valor del sprint: nómina ₦70,500 + 8 % ₦5,640 + 30 % ₦22,842 = ₦98,982.",
   "actividades": [
-    {"categoria": "Gestión", "actividad": "Alineación con el nuevo PO, refinamiento y estimación de PB-21", "horas": {"Amir Acevedo": 10, "Yamar Camarena": 8, "Gabriel Rivera": 3, "Elyezer Portillo": 3}},
-    {"categoria": "Desarrollo", "actividad": "PB-22 página /novedades, enlace en el ingreso y estilos", "horas": {"Amir Acevedo": 4, "Gabriel Rivera": 15, "Elyezer Portillo": 4}},
-    {"categoria": "Calidad", "actividad": "CP-19, regresión, PB-23 rendimiento y revisión cruzada de PB-18/PB-21", "horas": {"Amir Acevedo": 4, "Gabriel Rivera": 5, "Elyezer Portillo": 15}},
-    {"categoria": "Documentación", "actividad": "SPRINT-9, BACKLOG, DECISIONES, presentación y factura", "horas": {"Amir Acevedo": 8, "Yamar Camarena": 18, "Gabriel Rivera": 3, "Elyezer Portillo": 4}}
+    {"categoria": "Gestión", "actividad": "Alineación con el nuevo PO, refinamiento y estimación de PB-21", "horas": {"Amir Acevedo": 9, "Yamar Camarena": 8, "Gabriel Rivera": 3, "Elyezer Portillo": 3}},
+    {"categoria": "Desarrollo", "actividad": "PB-22 página /novedades y PB-24 arranque sin instalación", "horas": {"Amir Acevedo": 3, "Gabriel Rivera": 22, "Elyezer Portillo": 8}},
+    {"categoria": "Calidad", "actividad": "CP-19, regresión 283, PB-23 rendimiento y revisión cruzada", "horas": {"Amir Acevedo": 3, "Gabriel Rivera": 6, "Elyezer Portillo": 17}},
+    {"categoria": "Documentación", "actividad": "SPRINT-9, BACKLOG, DECISIONES, presentación y factura", "horas": {"Amir Acevedo": 5, "Yamar Camarena": 10, "Gabriel Rivera": 3, "Elyezer Portillo": 4}}
   ]
 }
