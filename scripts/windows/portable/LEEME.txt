@@ -1,0 +1,34 @@
+AXON - Cartilla medica digital (version del Sprint 9)
+=====================================================
+
+COMO ABRIRLA (Windows 10 u 11, no hay que instalar nada)
+
+1. Descomprime este ZIP en una carpeta normal, por ejemplo en Documentos o el Escritorio.
+   (No la abras desde dentro del ZIP: primero "Extraer todo".)
+2. Doble clic en  "INICIAR AXON.bat".
+3. Espera unos 15 segundos: el navegador se abre solo en http://localhost:8080
+   Si Windows muestra "Windows protegio su PC", pulsa "Mas informacion" > "Ejecutar de todas formas".
+   Si el firewall pregunta por Java o PostgreSQL, puedes pulsar "Cancelar": solo se usa en tu computadora.
+
+CUENTAS DE PRUEBA (todas con la clave  axon1234)
+
+  Paciente Ana Cedeno ......... cedula 8-912-2043        en http://localhost:8080
+  Dra. Rivera (profesional) ... idoneidad MED-4471      en http://localhost:8080/pro
+  Dr. Solis (profesional) ..... idoneidad MED-2210      en http://localhost:8080/pro
+
+  El profesional NO puede registrarse: es a proposito (seguridad). Usa las cuentas de arriba.
+
+PARA CERRARLA
+  Cierra la ventana negra (o Ctrl+C dentro de ella).
+
+PARA EMPEZAR CON DATOS LIMPIOS
+  Cierra AXON y borra la carpeta "datos". La proxima vez se crea de nuevo.
+
+QUE TRAE ESTA CARPETA
+  app\axon.jar ............ la aplicacion AXON
+  sistema\java ............ Java 21 (Eclipse Temurin)
+  sistema\postgresql ...... PostgreSQL 17
+  datos\ .................. se crea la primera vez: base de datos y documentos de prueba
+
+Todos los datos son sinteticos. No es un expediente clinico real.
+Codigo fuente: repositorio privado AXON-FINAL en GitHub (pedir acceso al equipo).

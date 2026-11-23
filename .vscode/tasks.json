@@ -1,0 +1,21 @@
+{
+  // PB-24: en VS Code, Terminal > Ejecutar tarea de compilación (Ctrl+Shift+B) abre AXON en http://localhost:8080.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Abrir AXON",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\scripts\\windows\\abrir-axon.ps1"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Abrir AXON para la red Wi-Fi",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\scripts\\windows\\abrir-axon.ps1", "-Red"],
+      "problemMatcher": []
+    }
+  ]
+}

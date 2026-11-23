@@ -2,7 +2,22 @@
 
 Versión del Sprint 9 (incluye la página `/novedades`, PB-22). Todos los datos son **sintéticos**.
 
-## Opción A · Windows, sin instalar nada a mano (recomendada)
+## Opción 0 · ZIP portable: descomprimir y doble clic (la más sencilla)
+
+1. En GitHub, entra a **Releases** (columna derecha del repo) y descarga **`AXON-Portable.zip`** (unos 140 MB).
+2. Clic derecho → **Extraer todo** (por ejemplo, en Documentos).
+3. Doble clic en **`INICIAR AXON.bat`**. El navegador se abre solo en http://localhost:8080.
+
+Trae todo adentro (Java 21, PostgreSQL 17 y la app). No instala nada ni pide administrador.
+Si Windows dice "Windows protegió su PC": **Más información → Ejecutar de todas formas**.
+
+## Opción VS Code · abrir la carpeta y "ejecutar"
+
+1. Abre la carpeta del repo en VS Code (**Archivo → Abrir carpeta**).
+2. Presiona **Ctrl + Shift + B** (o **Terminal → Ejecutar tarea de compilación**) y elige **Abrir AXON**.
+3. La primera vez descarga las herramientas (5 a 10 min); después abre en segundos.
+
+## Opción A · Windows, desde el código, sin instalar nada a mano
 
 1. Descarga el repo: botón verde **Code → Download ZIP** en GitHub y descomprímelo, o
    `git clone <url del repo>`.
