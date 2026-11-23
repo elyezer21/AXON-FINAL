@@ -13,6 +13,9 @@ Universidad Tecnológica de Panamá, II semestre 2026. Grupo 1SF142.
 
 ---
 
+> **¿Solo quieres abrir la página?** Lee [`ABRIR-AXON.md`](ABRIR-AXON.md): en Windows es doble clic en
+> `ABRIR-AXON.bat`; con Docker, `docker compose up --build`. Abre en http://localhost:8080.
+
 ## Por dónde empezar
 
 | Si vas a… | Lee |

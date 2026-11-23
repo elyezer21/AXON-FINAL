@@ -57,6 +57,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 |---|---|---|---|---|---|---|---|---|
 | PB-22 | Página pública "Acerca de AXON y novedades" (`/novedades`) con reglas de acceso e historial por sprint | RNF-04, DEC-48 | 3 | Gabriel | H11 | CP-19 | 9 | hecho en rama `pb-22-sprint9-cierre`; PR por abrir |
 | PB-23 | Medición de rendimiento de pantallas principales (p95 < 500 ms) | RNF de rendimiento, DEC-49 | 2 | Elyezer | H11 | `scripts/medir-rendimiento.ps1` | 9 | hecho: p95 < 40 ms (`docs/sprints/SPRINT-9.md`) |
+| PB-24 | Abrir AXON sin instalación manual: `ABRIR-AXON.bat` (Windows, herramientas portables) y `docker compose` | RNF-10, DEC-48 | 2 | Elyezer | H11 | prueba en clon limpio y en Docker | 9 | hecho en `main` |
 
 **Estado del Sprint 9 al 23 de noviembre de 2026.** PB-21 estimado en 5 puntos (DEC-49). PB-22 y PB-23 están en
 la rama `pb-22-sprint9-cierre` con 283 pruebas JUnit/MockMvc en verde. Véase el [registro del Sprint 9](sprints/SPRINT-9.md).
