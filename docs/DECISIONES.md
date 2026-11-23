@@ -371,3 +371,13 @@ equipo desde el 20 de octubre (PR #22): María es la PO y Justine lleva la inter
 - **Decisión:** la PO aprueba agregar grupo sanguíneo con Rh, nombre del contacto, relación y teléfono, todos opcionales. Alergias, medicamentos y diagnósticos siguen referenciados desde la cartilla sin copiarse; el paciente controla qué datos adicionales se exponen. Grupo sanguíneo declarado no equivale a dato clínicamente verificado.
 - **Descartado:** duplicar información médica en campos paralelos y convertir estos datos en obligatorios.
 - **Consecuencia:** ampliar requisitos mediante CR-16 y estimar PB-21 por separado antes de comprometer desarrollo; mantener PB-18 como prioridad.
+
+### DEC-48 · 2026-11-23 · Nuevo Product Owner: continuidad de la línea actual (Sprint 9)
+- **Contexto:** el curso reasigna el rol de PO en el Sprint 9. Amir Acevedo reemplaza a María Ferrer con el mismo equipo (Yamar Camarena SM, Gabriel Rivera y Elyezer Portillo Dev).
+- **Decisión:** el nuevo PO no pide funciones nuevas; prioriza cerrar PB-18 y PB-21, medir el rendimiento y explicar el producto dentro de la app (PB-22, página pública `/novedades`) antes del cierre del Sprint 10.
+- **Descartado:** abrir funcionalidades de fase posterior (recuperación de cuenta P-03, verificación de idoneidad P-04) a dos sprints del cierre.
+- **Consecuencia:** PB-22 y PB-23 entran al backlog; los PR siguen la regla de rama por PB y revisión cruzada.
+
+### DEC-49 · 2026-11-23 · Estimación de PB-21 y meta de rendimiento (resuelve la acción de la retro del Sprint 8)
+- **Decisión:** PB-21 se estima en 5 puntos (formulario, validación, migración V3, vista previa y pruebas ya integrados). La meta de rendimiento es p95 < 500 ms por pantalla principal medido en local con `scripts/medir-rendimiento.ps1`; el Sprint 9 midió p95 < 40 ms.
+- **Descartado:** prueba de carga con usuarios concurrentes (no hay ambiente de pruebas propio; queda como recomendación para producción).

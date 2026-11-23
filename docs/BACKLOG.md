@@ -45,11 +45,21 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 
 | ID | Ítem | Relación | Pts | Responsable | Hito | CP | Sprint | Estado |
 |---|---|---|---|---|---|---|---|---|
-| PB-21 | Campos opcionales de emergencia: grupo sanguíneo/Rh, contacto, relación y teléfono; sin duplicar registros de cartilla | HU-06, CR-16, DEC-47 | Por estimar | Por asignar | H9 (ampliación) | Por definir | 7 (desarrollo), 8 (integración) | integrado en `main` (PR #2); pruebas de servicio aprobadas; CP formal y revisión cruzada por confirmar |
+| PB-21 | Campos opcionales de emergencia: grupo sanguíneo/Rh, contacto, relación y teléfono; sin duplicar registros de cartilla | HU-06, CR-16, DEC-47 | 5 (DEC-49) | Gabriel + Elyezer | H9 (ampliación) | Por definir | 7 (desarrollo), 8 (integración) | integrado en `main` (PR #2); pruebas de servicio aprobadas; CP formal y revisión cruzada por confirmar |
 
-**Control de alcance.** Los 8 puntos corresponden a PB-18. La PO aprobó la ampliación PB-21. Su estimación formal y su responsable siguen por definir.
+**Control de alcance.** Los 8 puntos corresponden a PB-18. La PO aprobó la ampliación PB-21. En el Sprint 9 se estimó en 5 puntos con responsables Gabriel y Elyezer (DEC-49).
 
 **Estado del Sprint 8 al 19 de noviembre de 2026.** Los PR #1, #2 y #3 se integraron a `main`; PR #5 integró seguridad y PR #7 el ejecutor aislado de Selenium. La regresión de Sprint 8 pasó 279 pruebas unitarias y web y 35 Selenium, también en Windows CI. Para cerrar PB-18 y PB-21 según la Definición de Hecho, queda por confirmar la revisión cruzada. Véase el [registro del Sprint 8](sprints/SPRINT-8.md).
+
+### Sprint 9 · nuevo Product Owner (Amir Acevedo, DEC-48)
+
+| ID | Ítem | Relación | Pts | Responsable | Hito | CP | Sprint | Estado |
+|---|---|---|---|---|---|---|---|---|
+| PB-22 | Página pública "Acerca de AXON y novedades" (`/novedades`) con reglas de acceso e historial por sprint | RNF-04, DEC-48 | 3 | Gabriel | H11 | CP-19 | 9 | hecho en rama `pb-22-sprint9-cierre`; PR por abrir |
+| PB-23 | Medición de rendimiento de pantallas principales (p95 < 500 ms) | RNF de rendimiento, DEC-49 | 2 | Elyezer | H11 | `scripts/medir-rendimiento.ps1` | 9 | hecho: p95 < 40 ms (`docs/sprints/SPRINT-9.md`) |
+
+**Estado del Sprint 9 al 23 de noviembre de 2026.** PB-21 estimado en 5 puntos (DEC-49). PB-22 y PB-23 están en
+la rama `pb-22-sprint9-cierre` con 283 pruebas JUnit/MockMvc en verde. Véase el [registro del Sprint 9](sprints/SPRINT-9.md).
 
 ## Notas
 

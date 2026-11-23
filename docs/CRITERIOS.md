@@ -202,6 +202,7 @@ parte de crearlo sin documento llega con H7.
 | CP-16 | El generador nunca produce I, O, 0, 1, 5 ni 8 en diez mil códigos | HU-07 | Servicios | 1 · H3 |
 | CP-17 | Registro de la paciente: cuenta creada, va al login con aviso, entra con la clave y su cartilla está vacía; datos inválidos se nombran | HU-13 | Selenium | 1 · H1b |
 | CP-18 | El registro guarda la clave con BCrypt, rechaza cédula repetida sin confirmarla y un profesional no puede usarlo | HU-13 | Servicios | 1 · H1b |
+| CP-19 | La página `/novedades` es pública, muestra reglas de acceso e historial por sprint (incluido el Sprint 9), conserva la CSP estricta sin estilos en línea, no expone datos de pacientes y el ingreso la enlaza | PB-22, DEC-48 | Servicios | 9 · H11 |
 
 **CP-09 tiene una condición que no se ve en pantalla:** hay que comprobar que las categorías no
 autorizadas tampoco viajan en el HTML servido. Se verifica sobre la respuesta cruda, no sobre lo que

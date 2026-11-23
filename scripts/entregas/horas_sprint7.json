@@ -1,0 +1,13 @@
+{
+  "sprint": "Sprint 7",
+  "corto": "S7",
+  "entregable": "Transferencia al nuevo equipo: análisis del repositorio, datos opcionales de emergencia (PB-21) y apertura de urgencias (PB-18) en ramas",
+  "resultado": "Entregado",
+  "nota": "Horas planificadas por persona (24 h) aprobadas en el presupuesto del curso; tarifas PO ₦750, SM ₦700 y Dev ₦650.",
+  "actividades": [
+    {"categoria": "Gestión", "actividad": "Transferencia, planning y decisiones DEC-45 a DEC-47", "horas": {"María Ferrer": 10, "Yamar Camarena": 10, "Gabriel Rivera": 2, "Elyezer Portillo": 2}},
+    {"categoria": "Desarrollo", "actividad": "PB-21 y PB-18 en ramas, migraciones V3 y V4", "horas": {"María Ferrer": 8, "Gabriel Rivera": 16, "Elyezer Portillo": 10}},
+    {"categoria": "Calidad", "actividad": "Pruebas de servicio y web, ejecución local 312/312", "horas": {"María Ferrer": 2, "Gabriel Rivera": 4, "Elyezer Portillo": 10}},
+    {"categoria": "Documentación", "actividad": "Presentación y guía de transferencia", "horas": {"María Ferrer": 4, "Yamar Camarena": 14, "Gabriel Rivera": 2, "Elyezer Portillo": 2}}
+  ]
+}

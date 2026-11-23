@@ -25,6 +25,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H8 Corregir y eliminar | hecho, en `main` desde Sprint 6; Selenium CP-07 disponible | ver `git log` |
 | H9 Emergencia | PB-17 hecho en Sprint 6; PB-18 y PB-21 integrados en Sprint 8, pruebas aprobadas, revisión cruzada por confirmar | PR #2 y #3 en `mariaafferrerv/AXON` |
 | H10 Seguridad | ZAP en el pipeline y ajustes de CSP en `main`; 0 alertas altas, 0 medias y 1 baja (COEP) | `c8c75523` |
+| H11 Transición (Sprint 9) | PB-22 página `/novedades` y PB-23 medición de rendimiento en rama `pb-22-sprint9-cierre`; 283 pruebas JUnit en verde; p95 < 40 ms | rama `pb-22-sprint9-cierre` |
 
 ---
 

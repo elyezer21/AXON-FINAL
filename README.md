@@ -80,4 +80,16 @@ equipo. Merge con "Create a merge commit". Detalle en `docs/EQUIPO.md`.
 | Andrés Mendoza | Developer, seguridad, control de acceso y DevOps |
 | Hernán Solano | Developer, QA (Selenium y casos de prueba) |
 
+Desde el Sprint 7 el proyecto lo continúa otro equipo de consultoría:
+
+| Integrante | Rol | Sprints |
+|---|---|---|
+| María Ferrer | Product Owner | 7 y 8 |
+| Amir Acevedo | Product Owner | 9 y 10 (DEC-48) |
+| Yamar Camarena | Scrum Master | 7 a 10 |
+| Gabriel Rivera | Developer Full Stack | 7 a 10 |
+| Elyezer Portillo | Developer y QA | 7 a 10 |
+
+Qué cambió en cada sprint se ve dentro de la app, en `/novedades` (PB-22).
+
 Docente: María Félix Mosquera · Grupo 1SF142.
