@@ -33,7 +33,22 @@ seguridad final y versión 1.0 que cualquiera abre con doble clic.
 Horas por rol: PO 26, SM 22, Full Stack 34, Dev y QA 34 (116 h). Nómina ₦79,100 + operativos 8 % ₦6,328 +
 ganancia ₦25,572 = **₦111,000** (la factura del S10 se cierra a miles a pedido de la docente; la
 ganancia absorbe el redondeo y queda cerca del 30 %). Sprint 9: **₦98,982** (ya facturado). Total del proyecto (S0–S10):
-**₦993,784**, dentro del tope de ₦1,000,000.
+**₦468,552**, dentro del tope de ₦1,000,000 (reserva ₦531,448).
+
+| Sprint | Factura (₦) | Base |
+|---|---:|---|
+| S0 | 5,815 | Factura real del equipo anterior (₦100–120/h) |
+| S1 | 4,860 | Factura real |
+| S2 | 13,045 | Factura real |
+| S3 | 12,405 | Factura real |
+| S4 | 11,380 | Factura real |
+| S5 | 10,920 | Factura real |
+| S6 | 7,903 | Factura real (₦7,785 mano de obra + ₦118 gastos) |
+| S7 | 92,664 | Nómina por rol + 8 % + 30 % |
+| S8 | 99,578 | Facturado |
+| S9 | 98,982 | Facturado |
+| S10 | 111,000 | Cerrada a miles |
+| **Total** | **468,552** | |
 
 ## Ceremonias
 
