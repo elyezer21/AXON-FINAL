@@ -31,9 +31,9 @@ seguridad final y versión 1.0 que cualquiera abre con doble clic.
 ## Presupuesto del sprint
 
 Horas por rol: PO 26, SM 22, Full Stack 34, Dev y QA 34 (116 h). Nómina ₦79,100 + operativos 8 % ₦6,328 +
-ganancia ₦25,572 = **₦111,000** (las facturas del S9 y S10 se cierran a miles a pedido de la docente; la
-ganancia absorbe el redondeo y queda cerca del 30 %). Sprint 9: **₦99,000**. Total del proyecto (S0–S10):
-**₦993,802**, dentro del tope de ₦1,000,000.
+ganancia ₦25,572 = **₦111,000** (la factura del S10 se cierra a miles a pedido de la docente; la
+ganancia absorbe el redondeo y queda cerca del 30 %). Sprint 9: **₦98,982** (ya facturado). Total del proyecto (S0–S10):
+**₦993,784**, dentro del tope de ₦1,000,000.
 
 ## Ceremonias
 

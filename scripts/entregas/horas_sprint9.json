@@ -3,7 +3,7 @@
   "corto": "S9",
   "entregable": "Transición al nuevo Product Owner (Amir Acevedo): estimación de PB-21, página de novedades (PB-22), medición de rendimiento (PB-23) y arranque sin instalación (PB-24). Peso: 7 puntos.",
   "resultado": "Entregado",
-  "nota": "104 h repartidas según el trabajo de cada rol (PO 20, SM 18, Full Stack 34, Dev/QA 32); tarifas PO ₦750, SM ₦700 y Dev ₦650. Valor del sprint: nómina ₦70,500 + 8 % ₦5,640 + ganancia ₦22,860 = ₦99,000 (factura cerrada a miles a pedido de la docente).",
+  "nota": "104 h repartidas según el trabajo de cada rol (PO 20, SM 18, Full Stack 34, Dev/QA 32); tarifas PO ₦750, SM ₦700 y Dev ₦650. Valor del sprint: nómina ₦70,500 + 8 % ₦5,640 + 30 % ₦22,842 = ₦98,982.",
   "actividades": [
     {"categoria": "Gestión", "actividad": "Alineación con el nuevo PO, refinamiento y estimación de PB-21", "horas": {"Amir Acevedo": 9, "Yamar Camarena": 8, "Gabriel Rivera": 3, "Elyezer Portillo": 3}},
     {"categoria": "Desarrollo", "actividad": "PB-22 página /novedades y PB-24 arranque sin instalación", "horas": {"Amir Acevedo": 3, "Gabriel Rivera": 22, "Elyezer Portillo": 8}},
