@@ -7,8 +7,8 @@ verificado y él lo confirma con su aprobación en el PR del Sprint 10 en GitHub
 
 | PB | Autor principal | Revisor | Estado |
 |---|---|---|---|
-| PB-18 · Apertura de urgencias (HU-12) | María Ferrer | Gabriel Rivera | verificada; aprobación de Gabriel en el PR |
-| PB-21 · Datos opcionales de emergencia (HU-06, CR-16) | María Ferrer | Elyezer Portillo | aprobada (30 nov) |
+| PB-18 · Apertura de urgencias (HU-12) | Gabriel Rivera | verificada; aprobación de Gabriel en el PR |
+| PB-21 · Datos opcionales de emergencia (HU-06, CR-16) | Elyezer Portillo | aprobada (30 nov) |
 | PB-22 · Página de novedades (HU-14) | Gabriel Rivera | Elyezer Portillo | aprobada (30 nov) |
 | PB-26 · Guía de uso (HU-15) | Elyezer Portillo | Gabriel Rivera | verificada; aprobación de Gabriel en el PR |
 | PB-28 · Recuperación de cuenta (HU-16) | Elyezer Portillo | Gabriel Rivera | verificada; aprobación de Gabriel en el PR |

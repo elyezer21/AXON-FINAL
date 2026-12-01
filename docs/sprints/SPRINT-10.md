@@ -43,11 +43,11 @@ cerrar en este sprint lo que estaba como fase posterior (DEC-50 y DEC-51).
 
 ## Presupuesto del sprint
 
-Horas planificadas por rol: PO 32, SM 30, Full Stack 46, Dev y QA 46 (154 h; `scripts/entregas/horas_sprint10.json`).
-Nómina ₦104,800 + costos operativos 10 % ₦10,480 = costo ₦115,280; + ganancia ₦34,720 (30 % sobre el costo, cerrada a
-miles) = **₦150,000**. Los costos operativos suben del 8 % al 10 % por la entrega final (ensayos, impresión, pruebas en
-varios navegadores, respaldo y release). Total del proyecto (S0–S10): **₦500,638**, dentro del tope de ₦1,000,000
-(reserva ₦499,362).
+Horas planificadas por rol: PO 34, SM 31, Full Stack 50, Dev y QA 50 (165 h; `scripts/entregas/horas_sprint10.json`).
+Nómina ₦112,200 + costos operativos 10 % ₦11,220 = costo ₦123,420; + ganancia ₦36,580 (≈ 30 % sobre el costo) =
+**₦160,000**, monto entero a pedido de la docente. Los costos operativos suben del 8 % al 10 % por la entrega final (ensayos, impresión, pruebas en
+varios navegadores, respaldo y release). Total del proyecto (S0–S10): **₦510,638**, dentro del tope de ₦1,000,000
+(reserva ₦489,362).
 
 | Sprint | Horas | Costos (₦) | Factura (₦) | Base |
 |---|---:|---:|---:|---|
@@ -61,8 +61,8 @@ varios navegadores, respaldo y release). Total del proyecto (S0–S10): **₦500
 | S7 | 96 | 66,000 | 92,664 | Registro de la docente |
 | S8 | 96 | 66,000 | 92,664 | Registro de la docente |
 | S9 | 104 | 76,140 | 98,982 | Registro de la docente |
-| S10 | 154 | 115,280 | 150,000 | Nómina + 10 % + 30 %, cerrada a miles |
-| **Total** | **1,077** | **389,748** | **500,638** | Ganancia neta ₦110,890 |
+| S10 | 165 | 123,420 | 160,000 | Nómina + 10 % + ganancia, monto entero |
+| **Total** | **1,088** | **397,888** | **510,638** | Ganancia neta ₦112,750 |
 
 ## Ceremonias
 

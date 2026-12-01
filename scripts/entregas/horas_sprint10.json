@@ -3,7 +3,7 @@
   "corto": "S10",
   "entregable": "Review final y cierre (Semestral): revisión cruzada y ZAP final (PB-25), guía de uso (PB-26), versión final (PB-27), recuperación de cuenta (PB-28), idoneidad vigente (PB-29), COEP y PDF aparte (PB-30). Peso: 15 puntos.",
   "resultado": "Entregado",
-  "nota": "154 h planificadas por rol (PO 32, SM 30, Full Stack 46, Dev/QA 46); se confirman con el registro real al cierre del 4 de diciembre. Tarifas PO ₦750, SM ₦700 y Dev ₦650. Valor del sprint: nómina ₦104,800 + costos operativos 10 % ₦10,480 + ganancia ₦34,720 (30 % sobre el costo, cerrada a miles) = ₦150,000.",
+  "nota": "165 h planificadas por rol (PO 34, SM 31, Full Stack 50, Dev/QA 50); se confirman con el registro real al cierre del 4 de diciembre. Tarifas PO ₦750, SM ₦700 y Dev ₦650. Valor del sprint: nómina ₦112,200 + costos operativos 10 % ₦11,220 = costo ₦123,420; + ganancia ₦36,580 = ₦160,000 (monto entero, a pedido de la docente).",
   "actividades": [
     {
       "categoria": "Gestión",
@@ -48,10 +48,10 @@
       "categoria": "Demo y defensa",
       "actividad": "Ensayo de la demo ejecutiva y de la defensa técnica",
       "horas": {
-        "Amir Acevedo": 8,
-        "Yamar Camarena": 6,
-        "Gabriel Rivera": 4,
-        "Elyezer Portillo": 3
+        "Amir Acevedo": 10,
+        "Yamar Camarena": 7,
+        "Gabriel Rivera": 8,
+        "Elyezer Portillo": 7
       }
     }
   ]
