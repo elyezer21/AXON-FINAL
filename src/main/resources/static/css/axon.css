@@ -796,3 +796,18 @@ a.record:hover { background: var(--surface-soft); color: var(--ink); }
 /* PB-26 (Sprint 10): guía de uso. */
 .novedades-pasos { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; line-height: 1.5; }
 .novedades-reglas li > div { flex: 1; }
+/* PB-28 (Sprint 10): código de recuperación y enlace «¿Olvidaste tu clave?». */
+.recuperacion-caja > div { display: flex; flex-direction: column; gap: 6px; }
+.recuperacion-codigo { display: inline-block; align-self: flex-start; font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.08em; padding: 6px 12px; border-radius: 8px; background: var(--surface, #fff); border: 1px dashed var(--ok); color: var(--ok-ink); user-select: all; }
+.login-olvido { align-self: center; font-size: 14px; }
+/* PB-30 (Sprint 10): abrir el PDF aparte cuando el navegador no lo muestra dentro de la página. */
+.viewer-caption .visor-abrir { margin-left: 10px; font-size: 13px; }
+/* Sprint 10: tabla de cambios del Sprint 7 al 10 en Acerca de AXON. */
+.cambios-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cambios-col { border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.cambios-col h3 { font-size: 16px; margin: 0; display: flex; gap: 8px; align-items: center; }
+.cambios-col ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; line-height: 1.4; font-size: 14px; }
+.estado-tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+.estado-tabla th, .estado-tabla td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.estado-hecho { color: var(--ok-ink); font-weight: 600; white-space: nowrap; }
+@media (max-width: 760px) { .cambios-grid { grid-template-columns: 1fr; } }

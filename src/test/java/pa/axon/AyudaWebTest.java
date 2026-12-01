@@ -40,6 +40,8 @@ class AyudaWebTest {
 
     @MockitoBean PatientRepository patients;
     @MockitoBean ProfessionalRepository professionals;
+    @MockitoBean pa.axon.domain.AccountRecoveryService recuperacionCuenta;
+    @MockitoBean pa.axon.domain.IdoneidadRepository registroIdoneidad;
     @MockitoBean CartillaService cartilla;
     @MockitoBean PermissionService permisos;
     @MockitoBean ConsultaService consultas;

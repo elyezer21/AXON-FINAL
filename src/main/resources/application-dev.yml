@@ -7,3 +7,5 @@ axon:
   seed:
     enabled: true
     clave: axon1234
+    # PB-28: código de recuperación sintético de Ana (solo dev; cambia tras usarlo).
+    recuperacion: AXON-RECU-2026

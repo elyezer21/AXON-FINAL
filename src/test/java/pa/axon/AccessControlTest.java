@@ -68,6 +68,8 @@ class AccessControlTest {
 
     @MockitoBean
     ProfessionalRepository professionals;
+    @MockitoBean pa.axon.domain.AccountRecoveryService recuperacionCuenta;
+    @MockitoBean pa.axon.domain.IdoneidadRepository registroIdoneidad;
 
     @MockitoBean
     CartillaService cartilla;
@@ -102,6 +104,15 @@ class AccessControlTest {
         when(patients.findByCedula("8-912-2043")).thenReturn(Optional.of(new Patient("8-912-2043", "Ana Cedeño", hash)));
         when(professionals.findByIdoneidad("MED-4471"))
                 .thenReturn(Optional.of(new Professional("MED-4471", "Dra. Rivera", "Clínica del Este", hash)));
+        when(registroIdoneidad.findById("MED-4471")).thenReturn(Optional.of(new pa.axon.domain.RegistroIdoneidad(
+                "MED-4471", "Dra. Rivera", "Medicina general", pa.axon.domain.RegistroIdoneidad.Estado.VIGENTE,
+                java.time.Instant.now())));
+        // PB-29: Dr. Ortega tiene cuenta y la clave correcta, pero su idoneidad está suspendida.
+        when(professionals.findByIdoneidad("MED-3105"))
+                .thenReturn(Optional.of(new Professional("MED-3105", "Dr. Ortega", "Policlínica", hash)));
+        when(registroIdoneidad.findById("MED-3105")).thenReturn(Optional.of(new pa.axon.domain.RegistroIdoneidad(
+                "MED-3105", "Dr. Ortega", "Medicina general", pa.axon.domain.RegistroIdoneidad.Estado.SUSPENDIDA,
+                java.time.Instant.now())));
 
         var dicho = new RegistroVista(1L, "Dolor lumbar recurrente", "", "mayo 2026 · Sin institución anotada", false, null);
         var conDoc = new RegistroVista(2L, "Losartán 50 mg", "", "enero 2026 · Clínica del Este", true, "PDF");
@@ -113,7 +124,41 @@ class AccessControlTest {
 
     @Test
     void saludResponde200ConLaVersion() throws Exception {
-        mvc.perform(get("/salud")).andExpect(status().isOk()).andExpect(content().string("AXON 1.0.0"));
+        mvc.perform(get("/salud")).andExpect(status().isOk()).andExpect(content().string("AXON 1.1.0"));
+    }
+
+    // CP-23 (PB-29, HU-17): con cuenta y clave correctas, una idoneidad suspendida no entra, y el aviso
+    // es el mismo genérico de siempre.
+    @Test
+    void unaIdoneidadSuspendidaNoEntraAunqueLaClaveSeaCorrecta() throws Exception {
+        mvc.perform(post("/pro/login").with(csrf()).param("idoneidad", "MED-3105").param("clave", CLAVE))
+                .andExpect(redirectedUrl("/pro?error"));
+        verify(attempts).record(eq(AccountType.PROFESIONAL), eq("MED-3105"), any(), eq("DisabledException"));
+    }
+
+    @Test
+    void unaIdoneidadQueNoEstaEnElRegistroTampocoEntra() throws Exception {
+        when(registroIdoneidad.findById("MED-4471")).thenReturn(Optional.empty());
+        mvc.perform(post("/pro/login").with(csrf()).param("idoneidad", "MED-4471").param("clave", CLAVE))
+                .andExpect(redirectedUrl("/pro?error"));
+    }
+
+    // PB-30 (DEC-52): COEP activo en las dos cadenas.
+    @Test
+    void lasRespuestasLlevanCoepRequireCorp() throws Exception {
+        for (String ruta : List.of("/", "/pro", "/novedades")) {
+            mvc.perform(get(ruta))
+                    .andExpect(header().string("Cross-Origin-Embedder-Policy", "require-corp"));
+        }
+    }
+
+    // PB-28: la recuperación es pública para quien no tiene sesión y el login la ofrece.
+    @Test
+    void elLoginOfreceRecuperarLaCuenta() throws Exception {
+        mvc.perform(get("/"))
+                .andExpect(content().string(containsString("href=\"/recuperar\" data-testid=\"enlace-recuperar\"")));
+        mvc.perform(get("/recuperar")).andExpect(status().isOk());
+        mvc.perform(get("/recuperar").with(user(rivera))).andExpect(status().isForbidden());
     }
 
     @Test

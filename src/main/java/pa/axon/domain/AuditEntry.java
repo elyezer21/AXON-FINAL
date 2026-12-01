@@ -25,7 +25,9 @@ public class AuditEntry {
 
     public enum Type {
         PERMISO_CREADO, PERMISO_CANJEADO, CONSULTA, CONSULTA_DENEGADA,
-        PERMISO_REVOCADO, EMERGENCIA, REGISTRO_ELIMINADO, SOLICITUD_AMPLIACION
+        PERMISO_REVOCADO, EMERGENCIA, REGISTRO_ELIMINADO, SOLICITUD_AMPLIACION,
+        /** PB-28 (V5): la paciente recuperó su cuenta con el código de recuperación. */
+        CLAVE_RECUPERADA
     }
 
     @Id

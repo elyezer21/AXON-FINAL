@@ -19,13 +19,7 @@ equipo desde el 20 de octubre (PR #22): María es la PO y Justine lleva la inter
 
 | ID | Pregunta | Bloquea | Quién decide |
 |---|---|---|---|
-| P-03 | Recuperación de cuenta del paciente (`docs/ESPEC.md` §9.3) | Fase posterior | Equipo + docente |
-| P-04 | Verificación de idoneidad profesional contra registro oficial (`docs/ESPEC.md` §9.4) | Fase posterior | Equipo + docente |
-| P-05 | Clave del Dr. Solís: ESPEC §8 no la da. El prototipo usaba `axon1234` | H1 | PO |
-| P-08 | Etiqueta «con documento»: la captura 02 usa fondo papel oscuro con borde sólido; UI.md §1 dice fondo `--tinta`. ¿Cuál gana? H2 aplicó, provisional, los colores de v4 (DEC-09) con borde sólido, y el autodeclarado punteado (ESPEC §7) | H2 | Justine |
-| P-12 | Proteger `main` en `axon-team`: GitHub Free no protege ramas de repos privados. Opción: GitHub Pro gratis con el Student Developer Pack de la cuenta dueña | Trabajo en paralelo | Hernán |
-| P-15 | Reglas del registro de paciente (HU-13): largo mínimo y reglas de la clave (propuesta: 8 caracteres, distinta de la cédula) y si se limita la cantidad de registros por origen. H1b aplicó las propuestas como provisionales (DEC-17). El formato de la cédula ya está decidido (DEC-24) | H1b | Justine + Andrés |
-| P-17 | Paginación del PDF en el detalle: UI.md (03 y 04) pide `pdf · página 1 de 1` y `página siguiente →`. H2 muestra el PDF en el visor nativo del navegador, que pagina solo, con la etiqueta `PDF` (DEC-22). ¿Basta, o se hace el contador propio? | H2 (lo visual) | Justine |
+| — | Ninguna. Las preguntas abiertas (P-03, P-04, P-05, P-08, P-12, P-15 y P-17) se cerraron en el Sprint 10 con DEC-50 a DEC-55. | — | — |
 
 ---
 
@@ -381,3 +375,32 @@ equipo desde el 20 de octubre (PR #22): María es la PO y Justine lleva la inter
 ### DEC-49 · 2026-11-23 · Estimación de PB-21 y meta de rendimiento (resuelve la acción de la retro del Sprint 8)
 - **Decisión:** PB-21 se estima en 5 puntos (formulario, validación, migración V3, vista previa y pruebas ya integrados). La meta de rendimiento es p95 < 500 ms por pantalla principal medido en local con `scripts/medir-rendimiento.ps1`; el Sprint 9 midió p95 < 40 ms.
 - **Descartado:** prueba de carga con usuarios concurrentes (no hay ambiente de pruebas propio; queda como recomendación para producción).
+
+### DEC-50 · 2026-11-30 · Recuperación de cuenta con código de recuperación (resuelve P-03, ESPEC §9.3)
+- **Contexto:** el PO del Sprint 10 (Amir Acevedo) pide cerrar todo lo pendiente antes de la Review final. P-03 estaba como fase posterior.
+- **Decisión:** al crear la cuenta la paciente recibe, una sola vez, un código de recuperación de 12 caracteres del alfabeto de ESPEC §4. Con su cédula y ese código fija una clave nueva en `/recuperar`; el código usado deja de servir y recibe otro. Solo se guarda el hash BCrypt (`paciente.hash_recuperacion`, migración V5). Cinco fallos en 15 minutos bloquean la cédula y el aviso nunca dice qué dato falló (RS-01, RS-14). El cambio queda en la bitácora (`CLAVE_RECUPERADA`). Desde la sesión puede generar un código nuevo (`/cuenta/recuperacion`).
+- **Descartado:** correo o SMS (no hay servicio de mensajería y los datos son sintéticos); preguntas de seguridad (fáciles de adivinar).
+- **Consecuencia:** PB-28 y CP-22. El cifrado en reposo con clave derivada no entra al MVP.
+
+### DEC-51 · 2026-11-30 · Idoneidad vigente al iniciar sesión (resuelve P-04, ESPEC §9.4)
+- **Decisión:** tabla `registro_idoneidad` (migración V5) como copia local del registro oficial, cargada por la institución. El login del profesional consulta su número: si no está VIGENTE (SUSPENDIDA, VENCIDA o ausente), la cuenta queda deshabilitada y el ingreso falla con el aviso genérico. En dev, el sembrado carga una copia sintética (MED-4471 y MED-2210 vigentes; MED-3105 suspendida, con cuenta, para probar el bloqueo).
+- **Descartado:** consulta en línea a un servicio oficial (no hay una API pública disponible para el curso); registro abierto de profesionales (DEC-12 sigue).
+- **Consecuencia:** PB-29 y CP-23.
+
+### DEC-52 · 2026-11-30 · COEP activo (cierra el aviso bajo de ZAP)
+- **Decisión:** `Cross-Origin-Embedder-Policy: require-corp` en las dos cadenas. AXON no carga nada de terceros (sin CDN) y los documentos se muestran desde `blob:` del mismo origen, así que no bloquea nada. Verificado con la regresión Selenium en Chrome y con ZAP.
+- **Descartado:** `credentialless` (no hace falta: no hay recursos de otros orígenes).
+- **Consecuencia:** PB-30 y CP-24. Safari/iOS no se probó en el laboratorio; si bloqueara algo, la reversión es quitar una línea de `SecurityConfig`.
+
+### DEC-53 · 2026-11-30 · Visor de PDF con enlace para abrirlo aparte (resuelve P-17 y la limitación de Firefox)
+- **Decisión:** se mantiene el visor nativo del navegador (pagina solo) y, debajo, «¿No lo ves? Ábrelo aparte», que abre `/documento/{id}` con la misma sesión. Así funciona también en Firefox con el visor integrado apagado.
+- **Descartado:** contador de páginas propio (pdf.js agregaría una dependencia grande y CSP más permisiva).
+
+### DEC-54 · 2026-11-30 · Cierre de P-05, P-08 y P-15
+- **P-05:** la clave de las cuentas sintéticas es la de `application-dev.yml` (`axon.seed.clave`), solo en dev y solo contra una base local (RS-11, RS-15). ESPEC §8 no la repite.
+- **P-08:** gana la captura 02 con los colores de v4 (DEC-09) y borde sólido; el autodeclarado mantiene el borde punteado (ESPEC §7).
+- **P-15:** reglas definitivas del registro: al menos 8 caracteres, máximo 72 bytes (BCrypt), distinta de la cédula. No se limita el número de registros por origen: el registro no revela si la cédula existe (RS-14).
+
+### DEC-55 · 2026-11-30 · Protección de `main` (resuelve P-12)
+- **Decisión:** en `elyezer21/AXON-FINAL` (repositorio oficial desde el Sprint 9) se trabaja por rama `pb-NN`, PR hacia `main`, pipeline en verde y revisión cruzada (Definición de Hecho). GitHub Free no ofrece reglas de protección en repositorios privados; la regla la cumple el equipo y la verifica el SM.
+- **Descartado:** pagar un plan para un repositorio académico.

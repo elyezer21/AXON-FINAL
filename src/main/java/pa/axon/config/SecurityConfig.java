@@ -14,6 +14,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.header.writers.CrossOriginOpenerPolicyHeaderWriter;
 import org.springframework.security.web.header.writers.CrossOriginResourcePolicyHeaderWriter;
 import org.springframework.security.web.header.writers.StaticHeadersWriter;
+import pa.axon.domain.IdoneidadRepository;
 import pa.axon.domain.PatientRepository;
 import pa.axon.domain.ProfessionalRepository;
 import pa.axon.security.AccountType;
@@ -47,9 +48,10 @@ public class SecurityConfig {
     }
 
     @Bean
-    AuthenticationProvider professionalAuthProvider(ProfessionalRepository professionals, PasswordEncoder encoder) {
+    AuthenticationProvider professionalAuthProvider(ProfessionalRepository professionals, IdoneidadRepository registro,
+                                                    PasswordEncoder encoder) {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
-        provider.setUserDetailsService(new ProfessionalUserDetailsService(professionals));
+        provider.setUserDetailsService(new ProfessionalUserDetailsService(professionals, registro));
         provider.setPasswordEncoder(encoder);
         return provider;
     }
@@ -65,10 +67,15 @@ public class SecurityConfig {
 
     public static final String PERMISSIONS = "geolocation=(), microphone=(), payment=(), usb=()";
 
+    public static final String COEP = "require-corp";
+
     private static void cabeceras(HttpSecurity http) throws Exception {
         http.headers(headers -> headers
                 .contentSecurityPolicy(csp -> csp.policyDirectives(CSP))
                 .addHeaderWriter(new StaticHeadersWriter("Permissions-Policy", PERMISSIONS))
+                // PB-30 (DEC-52): COEP activo. Todo lo que carga AXON es del mismo origen o blob:, así que
+                // require-corp no bloquea nada y cierra la última alerta baja de ZAP.
+                .addHeaderWriter(new StaticHeadersWriter("Cross-Origin-Embedder-Policy", COEP))
                 .crossOriginOpenerPolicy(coop -> coop.policy(
                         CrossOriginOpenerPolicyHeaderWriter.CrossOriginOpenerPolicy.SAME_ORIGIN))
                 .crossOriginResourcePolicy(corp -> corp.policy(
@@ -111,9 +118,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/login", "/salud", "/novedades", "/ayuda", "/error", "/css/**", "/js/**", "/img/**", "/fonts/**").permitAll()
                         // Público, salvo para un profesional con sesión: no crea cuentas de paciente (HU-13).
-                        .requestMatchers("/registro").not().hasRole(AxonUser.PROFESIONAL)
+                        .requestMatchers("/registro", "/recuperar").not().hasRole(AxonUser.PROFESIONAL)
                         .requestMatchers("/cartilla/**", "/compartir/**", "/permisos/**",
-                                "/emergencia/**", "/actividad/**", "/documento/**").hasRole(AxonUser.PACIENTE)
+                                "/emergencia/**", "/actividad/**", "/documento/**", "/cuenta/**").hasRole(AxonUser.PACIENTE)
                         .anyRequest().denyAll())
                 .formLogin(form -> form
                         .loginPage("/")

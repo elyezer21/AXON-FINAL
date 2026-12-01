@@ -88,11 +88,11 @@ class DevDataSeederTest {
         when(records.save(any())).thenAnswer(i -> i.getArgument(0));
 
         new DevDataSeeder(patients, professionals, records, documents, storage,
-                mock(PasswordEncoder.class), "clave", "jdbc:postgresql://localhost:5432/axon").run(null);
+                mock(PasswordEncoder.class), mock(pa.axon.domain.IdoneidadRepository.class), "clave", "AXON-RECU-2026", "jdbc:postgresql://localhost:5432/axon").run(null);
 
         ArgumentCaptor<Professional> pros = ArgumentCaptor.forClass(Professional.class);
-        verify(professionals, times(2)).save(pros.capture());
-        assertEquals(List.of("MED-4471", "MED-2210"), pros.getAllValues().stream().map(Professional::getIdoneidad).toList());
+        verify(professionals, times(3)).save(pros.capture());
+        assertEquals(List.of("MED-4471", "MED-2210", "MED-3105"), pros.getAllValues().stream().map(Professional::getIdoneidad).toList());
 
         ArgumentCaptor<Record> registros = ArgumentCaptor.forClass(Record.class);
         verify(records, times(7)).save(registros.capture());
@@ -125,11 +125,12 @@ class DevDataSeederTest {
         when(storage.read(conArchivo.getStoragePath())).thenReturn(Optional.of(new byte[10]));
 
         new DevDataSeeder(patients, mock(ProfessionalRepository.class), records, documents, storage,
-                mock(PasswordEncoder.class), "clave", "jdbc:postgresql://localhost:5432/axon").run(null);
+                mock(PasswordEncoder.class), mock(pa.axon.domain.IdoneidadRepository.class), "clave", "AXON-RECU-2026", "jdbc:postgresql://localhost:5432/axon").run(null);
 
         byte[] hemograma = DevDataSeeder.sample("hemograma.pdf");
         verify(storage).save(sinArchivo.getStoragePath(), hemograma);
         verify(storage, times(1)).save(any(), any());
-        verify(patients, never()).save(any());
+        // Sprint 10: a Ana, ya sembrada, solo se le agrega su código de recuperación sintético.
+        verify(patients, times(1)).save(any());
     }
 }

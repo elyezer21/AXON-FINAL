@@ -24,6 +24,10 @@ public class Patient {
     @Column(name = "hash_clave", nullable = false)
     private String hashClave;
 
+    /** PB-28 (DEC-50): hash BCrypt del código de recuperación vigente; null si aún no tiene. */
+    @Column(name = "hash_recuperacion")
+    private String hashRecuperacion;
+
     protected Patient() {
     }
 
@@ -47,5 +51,19 @@ public class Patient {
 
     public String getHashClave() {
         return hashClave;
+    }
+
+    public String getHashRecuperacion() {
+        return hashRecuperacion;
+    }
+
+    /** Solo la usa {@link AccountRecoveryService}: recibe hashes, nunca la clave en claro. */
+    void cambiarClave(String nuevoHashClave) {
+        this.hashClave = nuevoHashClave;
+    }
+
+    /** Público para el sembrado de dev, que da a Ana un código conocido (datos sintéticos). */
+    public void cambiarRecuperacion(String nuevoHashRecuperacion) {
+        this.hashRecuperacion = nuevoHashRecuperacion;
     }
 }

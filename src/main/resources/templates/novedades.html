@@ -34,8 +34,10 @@
         <h2>Qué cambió en cada sprint</h2>
         <ol class="novedades-lista">
             <li data-testid="novedad-sprint-10"><span class="chip chip-doc">Sprint 10</span>
-                <div><strong>Cierre del proyecto.</strong> Guía de uso dentro de la app, revisión cruzada de lo
-                    heredado, análisis de seguridad final y versión 1.0 lista para abrir con doble clic.</div></li>
+                <div><strong>Cierre del proyecto (versión 1.1).</strong> Recuperación de la cuenta con un código de
+                    recuperación, verificación de la idoneidad del profesional contra el registro oficial, aislamiento
+                    entre orígenes (COEP) activo, enlace para abrir el PDF aparte, guía de uso dentro de la app,
+                    revisión cruzada de lo heredado y versión lista para abrir con doble clic.</div></li>
             <li data-testid="novedad-sprint-9"><span class="chip chip-doc">Sprint 9</span>
                 <div><strong>Nuevo Product Owner (Amir Acevedo) y continuidad.</strong> Esta página de novedades,
                     medición de rendimiento de las pantallas principales, estimación de los datos opcionales de
@@ -63,6 +65,60 @@
                 <div><strong>Base.</strong> Caso, requisitos y diseño; aplicación Spring Boot con ingreso separado para
                     paciente y profesional, y base de datos PostgreSQL.</div></li>
         </ol>
+    </section>
+
+    <!-- Sprint 10: qué cambió desde que llegó el equipo actual (Sprint 7) hasta el cierre (Sprint 10). -->
+    <section class="card novedades-bloque" data-testid="cambios-s7-s10">
+        <h2>Del Sprint 7 al Sprint 10: qué cambiamos</h2>
+        <p>Equipo actual: Yamar Camarena (Scrum Master), Gabriel Rivera (Full Stack) y Elyezer Portillo (Desarrollo
+            y QA). Product Owner: María Ferrer (Sprints 7 y 8) y Amir Acevedo (Sprints 9 y 10).</p>
+        <div class="cambios-grid">
+            <div class="cambios-col" data-testid="cambios-agregamos">
+                <h3><span class="icon" aria-hidden="true">add_circle</span>Agregamos</h3>
+                <ul>
+                    <li>Datos opcionales de emergencia: grupo sanguíneo y contacto, con vista previa (S7).</li>
+                    <li>Apertura de urgencias con cédula exacta, motivo, confirmación y aviso (S7–S8).</li>
+                    <li>Esta página de novedades y la guía de uso (S9–S10).</li>
+                    <li>Recuperación de la cuenta con código de recuperación (S10).</li>
+                    <li>Verificación de idoneidad vigente al entrar como profesional (S10).</li>
+                    <li>Arranque con doble clic, Docker y ZIP portable (S9–S10).</li>
+                </ul>
+            </div>
+            <div class="cambios-col" data-testid="cambios-mejoramos">
+                <h3><span class="icon" aria-hidden="true">trending_up</span>Mejoramos</h3>
+                <ul>
+                    <li>Seguridad: CSP estricta sin estilos en línea, aviso CSRF y COEP activo (S8–S10).</li>
+                    <li>ZAP: de alertas medias a 0 altas, 0 medias y 0 bajas.</li>
+                    <li>Pruebas: de 279 a 307 unitarias y web, y de 35 a 38 Selenium, todas en verde.</li>
+                    <li>Rendimiento medido: p95 menor de 40 ms en las pantallas principales (S9).</li>
+                    <li>Visor de PDF con enlace para abrirlo aparte en cualquier navegador (S10).</li>
+                </ul>
+            </div>
+            <div class="cambios-col" data-testid="cambios-cambiamos">
+                <h3><span class="icon" aria-hidden="true">sync_alt</span>Cambiamos</h3>
+                <ul>
+                    <li>Integramos a la versión principal lo que estaba en ramas sueltas (PB-18 y PB-21).</li>
+                    <li>Lo que era «fase posterior» (recuperación e idoneidad) pasó a estar hecho.</li>
+                    <li>Las decisiones pendientes quedaron cerradas y documentadas (DEC-50 a DEC-55).</li>
+                    <li>Registramos las horas reales por rol en cada sprint.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="card novedades-bloque" data-testid="estado-final">
+        <h2>Estado final: todo hecho</h2>
+        <table class="estado-tabla">
+            <thead><tr><th>Ítem</th><th>Qué es</th><th>Estado</th></tr></thead>
+            <tbody>
+            <tr><td>PB-01 a PB-17, PB-19, PB-20</td><td>Base, cartilla, permisos, bitácora, pipeline, Selenium, ZAP, ficha de emergencia, registro</td><td class="estado-hecho">Hecho</td></tr>
+            <tr><td>PB-18 y PB-21</td><td>Urgencias y datos opcionales de emergencia, con revisión cruzada</td><td class="estado-hecho">Hecho</td></tr>
+            <tr><td>PB-22 a PB-27</td><td>Novedades, rendimiento, arranque fácil, revisión final, guía de uso y versión final</td><td class="estado-hecho">Hecho</td></tr>
+            <tr><td>PB-28</td><td>Recuperación de la cuenta (antes «fase posterior»)</td><td class="estado-hecho">Hecho</td></tr>
+            <tr><td>PB-29</td><td>Idoneidad profesional vigente (antes «fase posterior»)</td><td class="estado-hecho">Hecho</td></tr>
+            <tr><td>PB-30</td><td>COEP activo y PDF aparte (antes riesgos bajos)</td><td class="estado-hecho">Hecho</td></tr>
+            </tbody>
+        </table>
     </section>
 
     <p class="novedades-nota"><a th:href="@{/ayuda}" data-testid="enlace-a-ayuda">Guía de uso para pacientes y

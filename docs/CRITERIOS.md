@@ -193,6 +193,26 @@ Las historias marcadas **FASE 1** son las que tienen que quedar funcionando en e
 3. No muestra datos de pacientes y conserva la CSP estricta.
 4. El ingreso y la página de novedades la enlazan.
 
+## HU-16 · Recuperar mi cuenta · Sprint 10 (DEC-50)
+
+> Como paciente, quiero recuperar el acceso a mi cuenta si olvido mi clave, sin perder mi cartilla y sin
+> depender de alguien del equipo.
+
+1. Al crear la cuenta veo una sola vez mi código de recuperación (12 caracteres en tres grupos).
+2. En «¿Olvidaste tu clave?», con mi cédula, mi código y una clave nueva, la clave cambia y recibo otro código.
+3. El código usado deja de servir. Si la cédula o el código no coinciden, el aviso no dice cuál falló.
+4. Cinco intentos fallidos en 15 minutos bloquean esa cédula. Cada fallo queda anotado (RS-01).
+5. El cambio queda en mi Actividad. Desde mi sesión puedo generar un código nuevo.
+
+## HU-17 · Solo profesionales con idoneidad vigente · Sprint 10 (DEC-51)
+
+> Como paciente, quiero que solo entren profesionales cuya idoneidad esté vigente en el registro oficial,
+> para que nadie se haga pasar por médico.
+
+1. Al entrar como profesional, AXON verifica la idoneidad en el registro oficial.
+2. Si está suspendida, vencida o no figura, no entra, aunque la clave sea correcta.
+3. El aviso es el mismo genérico y el intento queda anotado.
+
 ---
 
 # Casos de prueba
@@ -227,6 +247,10 @@ parte de crearlo sin documento llega con H7.
 | CP-18 | El registro guarda la clave con BCrypt, rechaza cédula repetida sin confirmarla y un profesional no puede usarlo | HU-13 | Servicios | 1 · H1b |
 | CP-19 | La página `/novedades` es pública, muestra reglas de acceso e historial por sprint (incluido el Sprint 9), conserva la CSP estricta sin estilos en línea, no expone datos de pacientes y el ingreso la enlaza | HU-14 | Servicios | 9 · H11 |
 | CP-20 | La guía `/ayuda` es pública, explica el uso del paciente y del profesional con preguntas frecuentes, conserva la CSP estricta, no expone datos y se enlaza desde el ingreso y las novedades | HU-15 | Servicios | 10 · H12 |
+| CP-21 | Los datos opcionales de emergencia (grupo sanguíneo y contacto) solo llegan a urgencias si la paciente marca mostrarlos; al ocultarlos, urgencias deja de verlos | HU-06 | Selenium | 10 · H12 |
+| CP-22 | Recuperación de cuenta: código al registrarse, clave nueva con cédula y código, código nuevo, entra con la clave nueva, Actividad lo muestra, el código usado no sirve y el aviso es genérico; bloqueo tras 5 fallos | HU-16 | Selenium + Servicios | 10 · H12 |
+| CP-23 | Una idoneidad suspendida o ausente del registro no entra aunque la clave sea correcta; una vigente sí | HU-17 | Selenium + Servicios | 10 · H12 |
+| CP-24 | Todas las respuestas llevan `Cross-Origin-Embedder-Policy: require-corp` y el visor de PDF ofrece abrirlo aparte | RNF seguridad | Servicios | 10 · H12 |
 
 **CP-09 tiene una condición que no se ve en pantalla:** hay que comprobar que las categorías no
 autorizadas tampoco viajan en el HTML servido. Se verifica sobre la respuesta cruda, no sobre lo que

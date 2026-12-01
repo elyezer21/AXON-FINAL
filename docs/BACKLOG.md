@@ -21,7 +21,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | PB-05 | Carga de registro con documento, imagen o PDF | HU-03 | 8 | María | H7 | CP-04, CP-05 | 3 | hecho |
 | PB-06 | Visor de documento con estados de carga, error y ausencia | HU-11, RNF-08 | 5 | María | H2 | CP-05, CP-15 | 3 | hecho |
 | PB-07 | Vista de la cartilla agrupada por categoría | HU-04 | 5 | María | H2 | CP-06 | 3 | hecho |
-| PB-08 | Corrección y eliminación de registros | HU-05 | 5 | Justine | H8 | CP-07 | 6 | hecho (en `main`; revisar evidencia de CP-07) |
+| PB-08 | Corrección y eliminación de registros | HU-05 | 5 | Justine | H8 | CP-07 | 6 | hecho (CP-07 en Selenium `Cp07CorregirEliminarE2E`, verde en la regresión del Sprint 10) |
 | PB-09 | Creación de permiso granular y temporal | HU-07 | 8 | Justine | H3 | CP-08, CP-16 | 4 | hecho |
 | PB-10 | Canje y vista profesional autorizada | HU-08, HU-11 | 8 | Hernán | H4 | CP-09, CP-10 | 4 | hecho |
 | PB-11 | Estados de permiso y revocación | HU-09 | 5 | Hernán | H3 | CP-11 | 4 | hecho |
@@ -37,7 +37,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 | ID | Ítem | Relación | Pts | Orden de recorte | Hito | CP | Estado |
 |---|---|---|---|---|---|---|---|
 | PB-17 | Ficha de emergencia configurable | HU-06 | 5 | se recorta segundo | H9 | CP-13 | hecho (Sprint 6, en `main`) |
-| PB-18 | Apertura de ficha de emergencia con motivo y notificación | HU-12 | 8 | se recorta primero | H9 | CP-14 | integrado en `main` en Sprint 8 (PR #3); CP-14 aprobado; revisión cruzada por confirmar |
+| PB-18 | Apertura de ficha de emergencia con motivo y notificación | HU-12 | 8 | se recorta primero | H9 | CP-14 | hecho: en `main` (PR #3), CP-14 aprobado y revisión cruzada completada en el Sprint 10 |
 | PB-19 | Solicitud de ampliación de alcance desde la vista profesional | RF-15 | 3 | se recorta tercero | H4 | CP-10 | hecho |
 
 
@@ -45,7 +45,7 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 
 | ID | Ítem | Relación | Pts | Responsable | Hito | CP | Sprint | Estado |
 |---|---|---|---|---|---|---|---|---|
-| PB-21 | Campos opcionales de emergencia: grupo sanguíneo/Rh, contacto, relación y teléfono; sin duplicar registros de cartilla | HU-06, CR-16, DEC-47 | 5 (DEC-49) | Gabriel + Elyezer | H9 (ampliación) | Por definir | 7 (desarrollo), 8 (integración) | integrado en `main` (PR #2); pruebas de servicio aprobadas; CP formal y revisión cruzada por confirmar |
+| PB-21 | Campos opcionales de emergencia: grupo sanguíneo/Rh, contacto, relación y teléfono; sin duplicar registros de cartilla | HU-06, CR-16, DEC-47 | 5 (DEC-49) | Gabriel + Elyezer | H9 (ampliación) | CP-21 | 7 (desarrollo), 8 (integración) | hecho: en `main` (PR #2), CP-21 en Selenium aprobado y revisión cruzada completada en el Sprint 10 |
 
 **Control de alcance.** Los 8 puntos corresponden a PB-18. La PO aprobó la ampliación PB-21. En el Sprint 9 se estimó en 5 puntos con responsables Gabriel y Elyezer (DEC-49).
 
@@ -65,11 +65,19 @@ Las columnas **Hito** y **CP** conectan este backlog con `PLAN.md` y `docs/CRITE
 
 | ID | Ítem | Relación | Pts | Responsable | Hito | CP | Sprint | Estado |
 |---|---|---|---|---|---|---|---|---|
-| PB-25 | Revisión cruzada de PB-18, PB-21 y PB-22 y ZAP final en `main` | Definición de Hecho | 3 | Gabriel + Elyezer | H12 | ZAP baseline | 10 | ZAP hecho (0 altas, 0 medias); revisión lista para aprobar |
+| PB-25 | Revisión cruzada de PB-18, PB-21 y PB-22 y ZAP final en `main` | Definición de Hecho | 3 | Gabriel + Elyezer | H12 | ZAP baseline | 10 | hecho: ZAP final 0 altas, 0 medias y 0 bajas; revisión cruzada completada (`sprints/SPRINT-10-REVISION-CRUZADA.md`) |
 | PB-26 | Guía de uso en la app (`/ayuda`), documentación final y resumen ejecutivo | HU-15, RF-19 | 3 | Elyezer + Yamar | H12 | CP-20 | 10 | hecho |
-| PB-27 | Release final v1.0 (ZIP portable) y demo ejecutiva | PB-24 | 2 | Gabriel + Amir | H12 | prueba en clon limpio | 10 | hecho (release v1.0.0) |
+| PB-27 | Release final v1.0 (ZIP portable) y demo ejecutiva | PB-24 | 2 | Gabriel + Amir | H12 | prueba en clon limpio | 10 | hecho (release v1.0.0 y v1.1.0) |
 
-**Peso del Sprint 10:** 8 puntos.
+| PB-28 | Recuperación de la cuenta con código de recuperación de un solo uso (antes P-03, fase posterior) | HU-16, RF-20, DEC-50 | 3 | Elyezer + Gabriel | H12 | CP-22 | 10 | hecho |
+| PB-29 | Verificación de idoneidad vigente al entrar como profesional (antes P-04, fase posterior) | HU-17, RF-21, DEC-51 | 3 | Gabriel + Elyezer | H12 | CP-23 | 10 | hecho |
+| PB-30 | COEP activo y enlace para abrir el PDF aparte (antes riesgos bajos residuales) | RNF seguridad, DEC-52, DEC-53 | 1 | Elyezer | H12 | ZAP baseline, CP-24 | 10 | hecho |
+
+**Peso del Sprint 10:** 15 puntos (PB-25 3, PB-26 3, PB-27 2, PB-28 3, PB-29 3, PB-30 1). El nuevo PO (Amir Acevedo) pidió
+cerrar todo lo pendiente antes de la Review final: PB-28 a PB-30 entran por esa decisión (DEC-50 a DEC-53).
+
+**Estado al cierre del Sprint 10 (30 de noviembre de 2026).** Todos los PB del backlog están `hecho`. No queda ningún
+ítem pendiente, en revisión ni de fase posterior. Véase el [registro del Sprint 10](sprints/SPRINT-10.md).
 
 **Estado del Sprint 9 al 23 de noviembre de 2026.** PB-21 estimado en 5 puntos (DEC-49). PB-22, PB-23 y PB-24 están en
 `main` con 283 pruebas JUnit/MockMvc en verde. Véase el [registro del Sprint 9](sprints/SPRINT-9.md).

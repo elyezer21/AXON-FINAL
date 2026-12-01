@@ -40,6 +40,8 @@ class NovedadesWebTest {
 
     @MockitoBean PatientRepository patients;
     @MockitoBean ProfessionalRepository professionals;
+    @MockitoBean pa.axon.domain.AccountRecoveryService recuperacionCuenta;
+    @MockitoBean pa.axon.domain.IdoneidadRepository registroIdoneidad;
     @MockitoBean CartillaService cartilla;
     @MockitoBean PermissionService permisos;
     @MockitoBean ConsultaService consultas;
@@ -57,6 +59,20 @@ class NovedadesWebTest {
                 .andExpect(content().string(containsString("Sprint 9")))
                 .andExpect(content().string(containsString("Amir Acevedo")))
                 .andExpect(content().string(containsString("data-testid=\"reglas-acceso\"")));
+    }
+
+    // Sprint 10: la página cuenta qué cambió del Sprint 7 al 10 y que todo quedó hecho.
+    @Test
+    void cuentaLosCambiosDelSprint7Al10YElEstadoFinal() throws Exception {
+        mvc.perform(get("/novedades"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("data-testid=\"cambios-s7-s10\"")))
+                .andExpect(content().string(containsString("data-testid=\"cambios-agregamos\"")))
+                .andExpect(content().string(containsString("data-testid=\"cambios-mejoramos\"")))
+                .andExpect(content().string(containsString("data-testid=\"cambios-cambiamos\"")))
+                .andExpect(content().string(containsString("data-testid=\"estado-final\"")))
+                .andExpect(content().string(containsString("Recuperación de la cuenta")))
+                .andExpect(content().string(not(containsString("Pendiente"))));
     }
 
     @Test

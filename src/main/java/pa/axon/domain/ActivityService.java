@@ -91,6 +91,8 @@ public class ActivityService {
                     "Revocaste el permiso " + codigo + " antes de que venciera", cuando);
             case REGISTRO_ELIMINADO -> new Entrada(e.getId(), Marca.PROPIA, "Tú",
                     detalle != null ? detalle : "Eliminaste un registro", cuando);
+            case CLAVE_RECUPERADA -> new Entrada(e.getId(), Marca.PROPIA, "Tú",
+                    detalle != null ? detalle : "Recuperaste el acceso a tu cuenta", cuando);
             case PERMISO_CANJEADO -> new Entrada(e.getId(), Marca.CONSULTA, profesional(e, nombres),
                     "Canjeó " + codigo + " para ver " + alcance, cuando);
             case CONSULTA -> new Entrada(e.getId(), Marca.CONSULTA, profesional(e, nombres),

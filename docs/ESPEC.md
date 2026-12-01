@@ -67,6 +67,10 @@ GET  /                          login del paciente
 GET  /registro                  crear cuenta de paciente (público; HU-13)
 GET  /novedades                 qué es AXON y qué cambió en cada sprint (público; HU-14)
 GET  /ayuda                     guía de uso para paciente y profesional (público; HU-15)
+GET  /recuperar                 recuperar la cuenta con el código de recuperación (público; HU-16)
+POST /recuperar
+GET  /cuenta/recuperacion       generar un código de recuperación nuevo (HU-16)
+POST /cuenta/recuperacion
 POST /registro
 POST /login
 POST /logout
@@ -147,6 +151,8 @@ El canje no distingue mayúsculas ni exige el guion.
 | RF-17 | Permitir a la paciente crear su cuenta con cédula, nombre y clave, sin abrir sesión al crearla (HU-13, CR-14) |
 | RF-18 | Mostrar sin sesión qué es AXON, cómo protege los datos y qué cambió en cada sprint (HU-14, CR-17) |
 | RF-19 | Ofrecer sin sesión una guía de uso para paciente y profesional (HU-15, CR-17) |
+| RF-20 | Permitir a la paciente recuperar su cuenta con un código de recuperación de un solo uso (HU-16, DEC-50) |
+| RF-21 | Verificar al iniciar sesión que la idoneidad del profesional esté vigente en el registro oficial (HU-17, DEC-51) |
 
 ---
 
@@ -221,16 +227,14 @@ Los archivos de ejemplo son imágenes y PDF generados por el equipo, no document
 
 ---
 
-## 9. Decisiones pendientes
+## 9. Decisiones de diseño (antes pendientes; todas resueltas al cierre del Sprint 10)
 
-Estas no están resueltas. No las inventes: anótalas y sigue.
-
-1. **Cómo identifica el profesional al paciente en una emergencia.** El diseño muestra el botón y
-   el motivo, pero no el campo de búsqueda. La propuesta es pedir la cédula, lo cual abre una vía
-   de enumeración de pacientes que hay que mitigar. Requiere decisión del equipo.
-2. **Cómo se entrega la notificación de acceso de emergencia.** Por ahora se asume un aviso dentro
-   de la aplicación, visible en Actividad. Correo queda fuera del alcance.
-3. **Recuperación de cuenta del paciente.** No definida. Sin ella no se puede cifrar el contenido
-   en reposo con clave derivada del paciente.
-4. **Verificación de la idoneidad profesional** contra un registro oficial. Declarada como fase
-   posterior; en el prototipo las cuentas se cargan manualmente.
+1. **Cómo identifica el profesional al paciente en una emergencia.** Resuelta en DEC-45: cédula exacta, motivo y
+   confirmación, sin buscador, con límite de intentos para impedir la enumeración.
+2. **Cómo se entrega la notificación de acceso de emergencia.** Resuelta en DEC-46: aviso dentro de la aplicación,
+   visible en Actividad. El correo sigue fuera del alcance.
+3. **Recuperación de cuenta del paciente.** Resuelta en DEC-50: código de recuperación de un solo uso que la
+   paciente recibe al crear su cuenta (solo se guarda su hash BCrypt). El cifrado en reposo con clave derivada no
+   forma parte del MVP.
+4. **Verificación de la idoneidad profesional.** Resuelta en DEC-51: al iniciar sesión se consulta la copia local
+   del registro oficial (`registro_idoneidad`); solo entra una idoneidad VIGENTE.

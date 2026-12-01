@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/* PB-28 (DEC-50): el código de recuperación, una sola vez. Solo se guarda su hash. */-->
+<div th:fragment="caja(codigo)" class="alert alert-ok recuperacion-caja" role="status" data-testid="caja-codigo-recuperacion">
+    <span class="icon fill" aria-hidden="true">key</span>
+    <div>
+        <span class="alert-title">Tu código de recuperación</span>
+        <span class="recuperacion-codigo mono" data-testid="codigo-recuperacion" th:text="${codigo}"
+              th:attr="data-codigo=${codigo}">ABCD-EFGH-JKLM</span>
+        <span class="alert-body">Anótalo y guárdalo en un lugar seguro. Si olvidas tu clave, con tu cédula y este
+            código fijas una nueva. No lo volveremos a mostrar, y cada vez que lo uses recibirás otro.</span>
+    </div>
+</div>
+</body>
+</html>
