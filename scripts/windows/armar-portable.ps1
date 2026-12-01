@@ -19,8 +19,12 @@ if (Test-Path $P) { Remove-Item -Recurse -Force $P }
 New-Item -ItemType Directory -Force "$P\app", "$P\sistema" | Out-Null
 Copy-Item (Get-ChildItem "$Repo\target\axon-*.jar")[0].FullName "$P\app\axon.jar"
 Invoke-WebRequest "https://api.adoptium.net/v3/binary/latest/21/ga/windows/x64/jre/hotspot/normal/eclipse" -OutFile "$env:TEMP\jre21.zip"
-Expand-Archive "$env:TEMP\jre21.zip" -DestinationPath "$P\sistema" -Force; Remove-Item "$env:TEMP\jre21.zip"
-Get-ChildItem "$P\sistema" -Directory | Rename-Item -NewName java
+# Se descomprime fuera del proyecto y se copia como "java": el antivirus de Windows puede bloquear el
+# renombrado de la carpeta recién extraída.
+$tmpJre = Join-Path $env:TEMP ("axon-jre-" + [guid]::NewGuid())
+Expand-Archive "$env:TEMP\jre21.zip" -DestinationPath $tmpJre -Force; Remove-Item "$env:TEMP\jre21.zip"
+Copy-Item (Get-ChildItem $tmpJre -Directory)[0].FullName "$P\sistema\java" -Recurse
+Remove-Item -Recurse -Force $tmpJre -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$P\sistema\postgresql" | Out-Null
 foreach ($d in "bin", "lib", "share") { Copy-Item "$pg\$d" "$P\sistema\postgresql\$d" -Recurse }
 Remove-Item -Recurse -Force "$P\sistema\postgresql\share\locale" -ErrorAction SilentlyContinue

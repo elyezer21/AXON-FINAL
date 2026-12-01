@@ -25,8 +25,15 @@ if (-not (Test-Path (Join-Path $PgData "PG_VERSION"))) {
 }
 & "$Pg\pg_ctl.exe" -D $PgData status *> $null
 if ($LASTEXITCODE -ne 0) {
+    # Windows reserva rangos de puertos (Hyper-V, Docker): se usa el primero que de verdad se pueda abrir.
+    foreach ($p in @($PgPuerto, 55432, 45432, 15432, 5434)) {
+        try { $l = New-Object Net.Sockets.TcpListener([Net.IPAddress]::Loopback, $p); $l.Start(); $l.Stop(); $PgPuerto = $p; break } catch { }
+    }
     Write-Host "  Arrancando la base de datos..."
     & "$Pg\pg_ctl.exe" -D $PgData -l (Join-Path $Datos "postgres.log") -o "-p $PgPuerto -h localhost" -w start
+} else {
+    # Ya estaba corriendo: se usa el puerto con el que arrancó (cuarta línea de postmaster.pid).
+    $PgPuerto = [int]((Get-Content (Join-Path $PgData "postmaster.pid"))[3])
 }
 $pw = Get-Content $Clave
 $env:PGPASSWORD = $pw
