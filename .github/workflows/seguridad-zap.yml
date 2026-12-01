@@ -1,8 +1,8 @@
-name: Sprint 8 - ZAP validacion
+name: AXON · Seguridad (OWASP ZAP)
 on:
   push:
     branches:
-      - sprint8-csp-sin-estilos-inline
+      - main
   workflow_dispatch:
 
 permissions:

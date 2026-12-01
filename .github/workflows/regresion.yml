@@ -1,8 +1,8 @@
-name: Sprint 8 - regresion CSP
+name: AXON · Regresión completa (JUnit + Selenium)
 on:
   push:
     branches:
-      - sprint8-csp-sin-estilos-inline
+      - main
   workflow_dispatch:
 
 permissions:
