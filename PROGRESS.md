@@ -26,7 +26,7 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 | H9 Emergencia | PB-17 hecho en Sprint 6; PB-18 y PB-21 integrados en Sprint 8, pruebas aprobadas, revisión cruzada por confirmar | PR #2 y #3 en `mariaafferrerv/AXON` |
 | H10 Seguridad | ZAP en el pipeline y ajustes de CSP en `main`; 0 alertas altas, 0 medias y 1 baja (COEP) | `c8c75523` |
 | H11 Transición (Sprint 9) | PB-22 página `/novedades`, PB-23 medición de rendimiento y PB-24 arranque sin instalación; p95 < 40 ms | `main` de AXON-FINAL |
-| H12 Cierre (Sprint 10) | Guía `/ayuda` (HU-15, CP-20), versión 1.0.0, 287 JUnit + 35 Selenium en verde, ZAP 0 altas y 0 medias; revisión cruzada lista para aprobar | release `v1.0.0` en AXON-FINAL |
+| H12 Cierre (Sprint 10) | Versión 1.1.0: guía `/ayuda` (CP-20), recuperación de cuenta (PB-28, CP-22), idoneidad vigente (PB-29, CP-23), COEP y PDF aparte (PB-30, CP-24), datos de emergencia en Selenium (CP-21); 307 JUnit + 38 Selenium en verde; ZAP 0 altas, 0 medias y 0 bajas; revisión cruzada completada | hecho |
 
 ---
 

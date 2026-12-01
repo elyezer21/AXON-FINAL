@@ -32,6 +32,10 @@
                     </div>
                     <span class="viewer-caption" th:if="${registro.esPdf()}">
                         <span class="icon" aria-hidden="true">picture_as_pdf</span>PDF
+                        <!--/* PB-30 (DEC-53): si el navegador no muestra PDF dentro de la página (Firefox con el
+                             visor integrado apagado), se abre aparte con la misma sesión. */-->
+                        <a class="link-btn visor-abrir" th:href="@{/documento/{id}(id=${registro.documentoId})}"
+                           target="_blank" rel="noopener" data-testid="visor-abrir-pdf">¿No lo ves? Ábrelo aparte</a>
                     </span>
                     <span class="viewer-caption" th:unless="${registro.esPdf()}">
                         <span class="icon" aria-hidden="true">image</span>Imagen

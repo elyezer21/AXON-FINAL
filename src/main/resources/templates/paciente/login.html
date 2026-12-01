@@ -35,6 +35,10 @@
                     <span class="alert-title">Tu cuenta está lista. Entra con tu cédula y tu clave.</span>
                 </div>
             </div>
+            <!-- PB-28 (DEC-50): tras registrarse, el código de recuperación se muestra aquí una sola vez. -->
+            <th:block th:if="${codigoRecuperacion != null}">
+                <div th:replace="~{fragments/recuperacion :: caja(${codigoRecuperacion})}"></div>
+            </th:block>
 
             <!-- P-07: texto provisional del prototipo; no dice cuál de los dos datos falló. -->
             <div class="alert" th:if="${param.error}" role="alert" data-testid="alerta-credenciales">
@@ -57,6 +61,10 @@
             <button type="submit" class="btn btn-primary btn-lg btn-block" data-testid="boton-entrar">
                 Entrar<span class="icon" aria-hidden="true">arrow_forward</span>
             </button>
+            <!-- PB-28 (HU-16): recuperación con el código de recuperación, sin correo. -->
+            <a class="link-btn login-olvido" th:href="@{/recuperar}" data-testid="enlace-recuperar">
+                <span class="icon" aria-hidden="true">lock_reset</span>¿Olvidaste tu clave?
+            </a>
 
             <!-- DEC-16: la paciente sí se registra; el aviso de fuera de alcance queda solo para el profesional. -->
             <a class="btn btn-ghost btn-block" th:href="@{/registro}" data-testid="boton-registrarse">

@@ -72,6 +72,8 @@ class PermisosWebTest {
 
     @MockitoBean
     ProfessionalRepository professionals;
+    @MockitoBean pa.axon.domain.AccountRecoveryService recuperacionCuenta;
+    @MockitoBean pa.axon.domain.IdoneidadRepository registroIdoneidad;
 
     @MockitoBean
     CartillaService cartilla;

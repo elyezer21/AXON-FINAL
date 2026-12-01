@@ -12,6 +12,8 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import pa.axon.domain.AccountRecoveryService;
 import pa.axon.domain.Cedula;
 import pa.axon.domain.PatientRegistrationService;
 import pa.axon.domain.PatientRegistrationService.Resultado;
@@ -31,9 +33,11 @@ public class RegistrationController {
     private static final int MAX_BYTES_CLAVE = 72;
 
     private final PatientRegistrationService registro;
+    private final AccountRecoveryService recuperacion;
 
-    public RegistrationController(PatientRegistrationService registro) {
+    public RegistrationController(PatientRegistrationService registro, AccountRecoveryService recuperacion) {
         this.registro = registro;
+        this.recuperacion = recuperacion;
     }
 
     @GetMapping("/registro")
@@ -48,7 +52,7 @@ public class RegistrationController {
     @PostMapping("/registro")
     public String registrar(@AuthenticationPrincipal AxonUser user,
                             @Valid @ModelAttribute("form") RegistrationForm form, BindingResult result,
-                            Model model) {
+                            Model model, RedirectAttributes redirect) {
         if (esPaciente(user)) {
             return "redirect:/cartilla";
         }
@@ -62,6 +66,9 @@ public class RegistrationController {
             model.addAttribute("noCreada", true);
             return "paciente/registro";
         }
+        // PB-28 (DEC-50): el código de recuperación se muestra una sola vez, en el aviso del login.
+        recuperacion.emitirCodigo(form.getCedula())
+                .ifPresent(codigo -> redirect.addFlashAttribute("codigoRecuperacion", codigo));
         // Crear la cuenta no abre sesión: la paciente entra por el login (DEC-16).
         return "redirect:/?registrada";
     }

@@ -1,0 +1,58 @@
+{
+  "sprint": "Sprint 10",
+  "corto": "S10",
+  "entregable": "Review final y cierre (Semestral): revisión cruzada y ZAP final (PB-25), guía de uso (PB-26), versión final (PB-27), recuperación de cuenta (PB-28), idoneidad vigente (PB-29), COEP y PDF aparte (PB-30). Peso: 15 puntos.",
+  "resultado": "Entregado",
+  "nota": "154 h planificadas por rol (PO 32, SM 30, Full Stack 46, Dev/QA 46); se confirman con el registro real al cierre del 4 de diciembre. Tarifas PO ₦750, SM ₦700 y Dev ₦650. Valor del sprint: nómina ₦104,800 + costos operativos 10 % ₦10,480 + ganancia ₦34,720 (30 % sobre el costo, cerrada a miles) = ₦150,000.",
+  "actividades": [
+    {
+      "categoria": "Gestión",
+      "actividad": "Priorización del cierre de pendientes con el PO, planning y seguimiento",
+      "horas": {
+        "Amir Acevedo": 10,
+        "Yamar Camarena": 12,
+        "Gabriel Rivera": 3,
+        "Elyezer Portillo": 3
+      }
+    },
+    {
+      "categoria": "Desarrollo",
+      "actividad": "PB-28 recuperación de cuenta, PB-29 idoneidad vigente, PB-30 COEP y PDF aparte",
+      "horas": {
+        "Amir Acevedo": 2,
+        "Gabriel Rivera": 24,
+        "Elyezer Portillo": 18
+      }
+    },
+    {
+      "categoria": "Calidad",
+      "actividad": "CP-21 a CP-24, regresión 307 + 38 Selenium, ZAP final y revisión cruzada",
+      "horas": {
+        "Amir Acevedo": 4,
+        "Yamar Camarena": 2,
+        "Gabriel Rivera": 12,
+        "Elyezer Portillo": 16
+      }
+    },
+    {
+      "categoria": "Documentación",
+      "actividad": "SPRINT-10, DEC-50 a DEC-55, guía, novedades, resumen ejecutivo, presentación y factura",
+      "horas": {
+        "Amir Acevedo": 8,
+        "Yamar Camarena": 10,
+        "Gabriel Rivera": 3,
+        "Elyezer Portillo": 6
+      }
+    },
+    {
+      "categoria": "Demo y defensa",
+      "actividad": "Ensayo de la demo ejecutiva y de la defensa técnica",
+      "horas": {
+        "Amir Acevedo": 8,
+        "Yamar Camarena": 6,
+        "Gabriel Rivera": 4,
+        "Elyezer Portillo": 3
+      }
+    }
+  ]
+}

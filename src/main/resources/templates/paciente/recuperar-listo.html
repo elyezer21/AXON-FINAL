@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Clave cambiada')}"></head>
+<body>
+<!-- PB-28: la clave cambió y el código usado ya no sirve. Se muestra el nuevo una sola vez. -->
+<div class="login">
+    <section class="login-hero">
+        <div class="brand" role="img" aria-label="AXON · Cartilla Médica Digital">
+            <img th:src="@{/img/axon-mark.png}" alt="">
+            <div class="brand-text">
+                <span class="brand-name">AXON</span>
+                <span class="brand-sub">Cartilla Médica Digital</span>
+            </div>
+        </div>
+        <div class="login-pitch">
+            <h1>Listo: <em>tu cuenta es tuya otra vez.</em></h1>
+            <p>Tu cartilla, tus permisos y tu actividad siguen intactos.</p>
+        </div>
+    </section>
+
+    <section class="login-form-side">
+        <div class="login-form" data-testid="pantalla-recuperada">
+            <div>
+                <h2>Tu clave cambió</h2>
+                <p class="sub">El código que usaste ya no sirve. Este es el nuevo.</p>
+            </div>
+            <div th:replace="~{fragments/recuperacion :: caja(${codigoRecuperacion})}"></div>
+            <a class="btn btn-primary btn-lg btn-block" th:href="@{/}" data-testid="boton-ir-a-entrar">
+                Entrar con mi clave nueva<span class="icon" aria-hidden="true">arrow_forward</span>
+            </a>
+        </div>
+    </section>
+</div>
+</body>
+</html>

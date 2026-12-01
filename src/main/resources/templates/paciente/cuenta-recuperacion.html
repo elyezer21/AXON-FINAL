@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/paciente-marco :: marco('Código de recuperación', 'cuenta', ~{::main})}">
+<body>
+<!--/* PB-28 (DEC-50): la paciente genera un código nuevo desde su sesión; el anterior deja de servir. */-->
+<main class="app-main">
+    <div class="page page-narrow" data-testid="pantalla-cuenta-recuperacion">
+        <header class="page-head">
+            <div class="stack">
+                <span class="eyebrow">Tu cuenta</span>
+                <h1>Código de recuperación</h1>
+                <p class="lede">Si olvidas tu clave, con tu cédula y este código fijas una nueva desde
+                    «¿Olvidaste tu clave?», sin perder nada de tu cartilla.</p>
+            </div>
+        </header>
+
+        <th:block th:if="${codigoRecuperacion != null}">
+            <div th:replace="~{fragments/recuperacion :: caja(${codigoRecuperacion})}"></div>
+        </th:block>
+
+        <section class="card novedades-bloque" th:if="${codigoRecuperacion == null}">
+            <p>Por seguridad solo guardamos una huella del código, así que no podemos mostrarte el que tienes.
+                Si lo perdiste, genera uno nuevo: el anterior dejará de servir.</p>
+            <form th:action="@{/cuenta/recuperacion}" method="post">
+                <button type="submit" class="btn btn-primary" data-testid="boton-nuevo-codigo-recuperacion">
+                    <span class="icon" aria-hidden="true">key</span>Generar un código nuevo
+                </button>
+            </form>
+        </section>
+    </div>
+</main>
+</body>
+</html>

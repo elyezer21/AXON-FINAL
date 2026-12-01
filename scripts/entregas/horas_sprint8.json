@@ -3,7 +3,7 @@
   "corto": "S8",
   "entregable": "Integración de PB-18 y PB-21 a main, CSP estricta, corrección del aviso CSRF, Selenium aislado y ZAP sin alertas altas ni medias",
   "resultado": "Entregado",
-  "nota": "Horas por rol presentadas en la Review del Sprint 8 (120 h): PO 48, SM 10, Full Stack 32, Dev/QA 30. Monto facturado: ₦99,578.",
+  "nota": "Horas por rol presentadas en la Review del Sprint 8 (120 h): PO 48, SM 10, Full Stack 32, Dev/QA 30. Monto en el registro de la docente: ₦92,664 (96 h, costos ₦66,000).",
   "actividades": [
     {"categoria": "Desarrollo", "actividad": "Integración de PR #1 a #7, CSP y diálogo sin formulario", "horas": {"María Ferrer": 30, "Gabriel Rivera": 24, "Elyezer Portillo": 8}},
     {"categoria": "Calidad", "actividad": "Regresión 279 + 35, Selenium aislado en Windows CI, ZAP", "horas": {"María Ferrer": 10, "Gabriel Rivera": 4, "Elyezer Portillo": 18}},

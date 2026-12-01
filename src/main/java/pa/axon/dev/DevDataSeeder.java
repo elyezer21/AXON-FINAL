@@ -17,7 +17,11 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import java.time.Instant;
+import pa.axon.domain.AccountRecoveryService;
 import pa.axon.domain.Category;
+import pa.axon.domain.IdoneidadRepository;
+import pa.axon.domain.RegistroIdoneidad;
 import pa.axon.domain.Document;
 import pa.axon.domain.DocumentRepository;
 import pa.axon.domain.DocumentStorage;
@@ -52,12 +56,16 @@ public class DevDataSeeder implements ApplicationRunner {
     private final DocumentRepository documents;
     private final DocumentStorage storage;
     private final PasswordEncoder encoder;
+    private final IdoneidadRepository idoneidad;
     private final String clave;
+    private final String recuperacion;
     private final String datasourceUrl;
 
     public DevDataSeeder(PatientRepository patients, ProfessionalRepository professionals,
                          RecordRepository records, DocumentRepository documents, DocumentStorage storage,
-                         PasswordEncoder encoder, @Value("${axon.seed.clave}") String clave,
+                         PasswordEncoder encoder, IdoneidadRepository idoneidad,
+                         @Value("${axon.seed.clave}") String clave,
+                         @Value("${axon.seed.recuperacion:AXON-RECU-2026}") String recuperacion,
                          @Value("${spring.datasource.url}") String datasourceUrl) {
         this.patients = patients;
         this.professionals = professionals;
@@ -65,7 +73,9 @@ public class DevDataSeeder implements ApplicationRunner {
         this.documents = documents;
         this.storage = storage;
         this.encoder = encoder;
+        this.idoneidad = idoneidad;
         this.clave = clave;
+        this.recuperacion = recuperacion;
         this.datasourceUrl = datasourceUrl;
     }
 
@@ -83,6 +93,7 @@ public class DevDataSeeder implements ApplicationRunner {
         }
         if (patients.count() > 0 || professionals.count() > 0) {
             repairSamples();
+            completarSprint10();
             return;
         }
         String hash = encoder.encode(clave);
@@ -90,6 +101,7 @@ public class DevDataSeeder implements ApplicationRunner {
         Patient ana = patients.save(new Patient(ANA, "Ana Cedeño", hash));
         professionals.save(new Professional("MED-4471", "Dra. Rivera", "Clínica del Este", hash));
         professionals.save(new Professional("MED-2210", "Dr. Solís", "Laboratorio Santa Ana", hash));
+        completarSprint10();
 
         Long id = ana.getId();
         seed(id, Category.DIAGNOSTICOS, "Control prenatal, semana 24", "Embarazo sin complicaciones",
@@ -108,6 +120,31 @@ public class DevDataSeeder implements ApplicationRunner {
                 LocalDate.of(2026, 7, 22), "Clínica del Este", null, null);
 
         log.info("Datos sintéticos cargados: 1 paciente, 2 profesionales, 7 registros.");
+    }
+
+    /**
+     * Sprint 10 (PB-28, PB-29). Idempotente: también completa bases sembradas antes. Copia sintética del
+     * registro de idoneidad (dos vigentes y una suspendida con cuenta, para probar el bloqueo) y el código
+     * de recuperación conocido de Ana.
+     */
+    private void completarSprint10() {
+        sembrarIdoneidad("MED-4471", "Dra. Rivera", "Medicina general", RegistroIdoneidad.Estado.VIGENTE);
+        sembrarIdoneidad("MED-2210", "Dr. Solís", "Laboratorio clínico", RegistroIdoneidad.Estado.VIGENTE);
+        sembrarIdoneidad("MED-3105", "Dr. Ortega", "Medicina general", RegistroIdoneidad.Estado.SUSPENDIDA);
+        if (professionals.findByIdoneidad("MED-3105").isEmpty()) {
+            professionals.save(new Professional("MED-3105", "Dr. Ortega", "Policlínica Villa Esperanza",
+                    encoder.encode(clave)));
+        }
+        patients.findByCedula(ANA).filter(p -> p.getHashRecuperacion() == null).ifPresent(p -> {
+            p.cambiarRecuperacion(encoder.encode(AccountRecoveryService.normalizar(recuperacion)));
+            patients.save(p);
+        });
+    }
+
+    private void sembrarIdoneidad(String numero, String nombre, String profesion, RegistroIdoneidad.Estado estado) {
+        if (idoneidad.findById(numero).isEmpty()) {
+            idoneidad.save(new RegistroIdoneidad(numero, nombre, profesion, estado, Instant.now()));
+        }
     }
 
     private void seed(Long patientId, Category category, String title, String detail, LocalDate date,

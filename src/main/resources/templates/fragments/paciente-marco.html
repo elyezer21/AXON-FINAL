@@ -19,6 +19,11 @@
                     <span class="app-user-id" th:text="'Cédula ' + ${usuario.identifier}">Cédula 8-912-2043</span>
                 </span>
             </div>
+            <!-- PB-28: el código de recuperación de la cuenta. -->
+            <a class="exit-btn" th:href="@{/cuenta/recuperacion}" data-testid="enlace-cuenta-recuperacion"
+               th:aria-current="${activo == 'cuenta'} ? 'page'">
+                <span class="icon" aria-hidden="true">key</span>Recuperación
+            </a>
             <form th:action="@{/logout}" method="post">
                 <button type="submit" class="exit-btn" data-testid="boton-salir">
                     <span class="icon" aria-hidden="true">logout</span>Salir

@@ -21,22 +21,36 @@ public class AxonUser implements UserDetails {
     private final String institucion;
     private final String hash;
     private final String role;
+    /** PB-29: un profesional cuya idoneidad no está vigente queda deshabilitado y no entra. */
+    private final boolean enabled;
 
-    private AxonUser(Long id, String identifier, String nombre, String institucion, String hash, String role) {
+    private AxonUser(Long id, String identifier, String nombre, String institucion, String hash, String role,
+                     boolean enabled) {
         this.id = id;
         this.identifier = identifier;
         this.nombre = nombre;
         this.institucion = institucion;
         this.hash = hash;
         this.role = role;
+        this.enabled = enabled;
     }
 
     public static AxonUser patient(Long id, String cedula, String nombre, String hash) {
-        return new AxonUser(id, cedula, nombre, null, hash, PACIENTE);
+        return new AxonUser(id, cedula, nombre, null, hash, PACIENTE, true);
     }
 
     public static AxonUser professional(Long id, String idoneidad, String nombre, String institucion, String hash) {
-        return new AxonUser(id, idoneidad, nombre, institucion, hash, PROFESIONAL);
+        return professional(id, idoneidad, nombre, institucion, hash, true);
+    }
+
+    public static AxonUser professional(Long id, String idoneidad, String nombre, String institucion, String hash,
+                                        boolean idoneidadVigente) {
+        return new AxonUser(id, idoneidad, nombre, institucion, hash, PROFESIONAL, idoneidadVigente);
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return enabled;
     }
 
     public Long getId() {
