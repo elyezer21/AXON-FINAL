@@ -48,7 +48,7 @@ cerrar en este sprint lo que estaba como fase posterior (DEC-50 y DEC-51).
 | Selenium visible (`--visible`, `AXON_E2E_EVIDENCIAS=1`) | 307 JUnit + **38 / 38** Selenium, 0 fallos; 50 capturas automáticas | `target/failsafe-reports/evidencias` |
 | Cobertura JaCoCo 0.8.12 (`mvn test`) | líneas **93.6 %**, ramas 80.7 %, métodos 92.7 %, clases 100 % | `docs/evidencias/sprint10/cobertura/` |
 | Lighthouse 12, escritorio (login, novedades, recuperar) | antes 67–69 rendimiento y 82–83 SEO; después **100 · 100 · 100 · 100** en las tres | `docs/evidencias/sprint10/lighthouse-antes/` y `lighthouse-despues/` |
-| GitHub Actions (commit 656e174) | regresión 3 min 57 s y ZAP 2 min 20 s, ambos **éxito** | pestaña Actions de AXON-FINAL |
+| GitHub Actions (commit f55ccd3, se disparan en cada push a `main`) | «AXON · Regresión completa» 4 min 17 s y «AXON · Seguridad (OWASP ZAP)» 2 min 47 s, ambos **éxito** | pestaña Actions de AXON-FINAL |
 
 Cambios por Lighthouse: fuente de íconos reducida de 3 MB a 62 KB (solo los 47 íconos que usa AXON), compresión gzip,
 `meta description` y `robots.txt` que excluye las rutas privadas.
