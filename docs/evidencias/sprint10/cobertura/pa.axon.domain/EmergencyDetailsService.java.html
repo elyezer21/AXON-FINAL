@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EmergencyDetailsService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.domain</a> &gt; <span class="el_source">EmergencyDetailsService.java</span></div><h1>EmergencyDetailsService.java</h1><pre class="source lang-java linenums">package pa.axon.domain;
+
+import java.util.List;
+import java.util.Set;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/** PB-21: configuración adicional; no duplica registros de la cartilla. */
+@Service
+public class EmergencyDetailsService {
+
+<span class="fc" id="L12">    public static final List&lt;String&gt; GRUPOS = List.of(&quot;A+&quot;, &quot;A-&quot;, &quot;B+&quot;, &quot;B-&quot;, &quot;AB+&quot;, &quot;AB-&quot;, &quot;O+&quot;, &quot;O-&quot;);</span>
+<span class="fc" id="L13">    public static final List&lt;String&gt; RELACIONES = List.of(&quot;Madre&quot;, &quot;Padre&quot;, &quot;Pareja&quot;, &quot;Hermano/a&quot;,</span>
+            &quot;Hijo/a&quot;, &quot;Familiar&quot;, &quot;Amistad&quot;, &quot;Otro&quot;);
+
+<span class="fc" id="L16">    private static final Set&lt;String&gt; GRUPOS_VALIDOS = Set.copyOf(GRUPOS);</span>
+<span class="fc" id="L17">    private static final Set&lt;String&gt; RELACIONES_VALIDAS = Set.copyOf(RELACIONES);</span>
+
+    private final EmergencyDetailsRepository repository;
+
+<span class="fc" id="L21">    public EmergencyDetailsService(EmergencyDetailsRepository repository) {</span>
+<span class="fc" id="L22">        this.repository = repository;</span>
+<span class="fc" id="L23">    }</span>
+
+<span class="fc" id="L25">    public record Datos(String grupo, String nombre, String relacion, String telefono,</span>
+                        boolean mostrarGrupo, boolean mostrarContacto) {
+    }
+
+    @Transactional(readOnly = true)
+    public Datos datos(Long pacienteId) {
+<span class="fc" id="L31">        return repository.findByPatientId(pacienteId)</span>
+<span class="pc" id="L32">                .map(d -&gt; new Datos(d.getBloodGroup(), d.getContactName(), d.getContactRelationship(),</span>
+<span class="nc" id="L33">                        d.getContactPhone(), d.isShareBloodGroup(), d.isShareContact()))</span>
+<span class="fc" id="L34">                .orElseGet(() -&gt; new Datos(null, null, null, null, false, false));</span>
+    }
+
+    /** Devuelve errores por campo. Ningún cambio se guarda cuando hay un error. */
+    public List&lt;String&gt; validar(Datos datos) {
+<span class="fc" id="L39">        String grupo = limpiar(datos.grupo());</span>
+<span class="fc" id="L40">        String nombre = limpiar(datos.nombre());</span>
+<span class="fc" id="L41">        String relacion = limpiar(datos.relacion());</span>
+<span class="fc" id="L42">        String telefono = limpiar(datos.telefono());</span>
+<span class="fc" id="L43">        java.util.ArrayList&lt;String&gt; errores = new java.util.ArrayList&lt;&gt;();</span>
+<span class="pc bpc" id="L44" title="1 of 4 branches missed.">        if (grupo != null &amp;&amp; !GRUPOS_VALIDOS.contains(grupo)) {</span>
+<span class="fc" id="L45">            errores.add(&quot;Elige un grupo sanguíneo válido.&quot;);</span>
+        }
+<span class="pc bpc" id="L47" title="1 of 4 branches missed.">        if (nombre != null &amp;&amp; nombre.length() &gt; 120) {</span>
+<span class="nc" id="L48">            errores.add(&quot;El nombre del contacto no puede superar 120 caracteres.&quot;);</span>
+        }
+<span class="pc bpc" id="L50" title="1 of 4 branches missed.">        if (relacion != null &amp;&amp; !RELACIONES_VALIDAS.contains(relacion)) {</span>
+<span class="nc" id="L51">            errores.add(&quot;Elige una relación válida para el contacto.&quot;);</span>
+        }
+<span class="pc bpc" id="L53" title="2 of 6 branches missed.">        if (telefono != null &amp;&amp; (telefono.length() &gt; 30 || !telefono.matches(&quot;[+0-9() .-]{7,30}&quot;))) {</span>
+<span class="nc" id="L54">            errores.add(&quot;El teléfono debe tener entre 7 y 30 caracteres y usar solo números y símbolos telefónicos.&quot;);</span>
+        }
+<span class="pc bpc" id="L56" title="1 of 4 branches missed.">        if (datos.mostrarGrupo() &amp;&amp; grupo == null) {</span>
+<span class="nc" id="L57">            errores.add(&quot;Para compartirlo, selecciona primero el grupo sanguíneo.&quot;);</span>
+        }
+<span class="pc bpc" id="L59" title="2 of 6 branches missed.">        if (datos.mostrarContacto() &amp;&amp; (nombre == null || telefono == null)) {</span>
+<span class="nc" id="L60">            errores.add(&quot;Para compartir el contacto, completa su nombre y teléfono.&quot;);</span>
+        }
+<span class="fc" id="L62">        return List.copyOf(errores);</span>
+    }
+
+    @Transactional
+    public void guardar(Long pacienteId, Datos datos) {
+<span class="fc" id="L67">        List&lt;String&gt; errores = validar(datos);</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">        if (!errores.isEmpty()) {</span>
+<span class="fc" id="L69">            throw new IllegalArgumentException(String.join(&quot; &quot;, errores));</span>
+        }
+<span class="fc" id="L71">        EmergencyDetails entidad = repository.findByPatientId(pacienteId)</span>
+<span class="fc" id="L72">                .orElseGet(() -&gt; new EmergencyDetails(pacienteId));</span>
+<span class="fc" id="L73">        entidad.update(limpiar(datos.grupo()), limpiar(datos.nombre()), limpiar(datos.relacion()),</span>
+<span class="fc" id="L74">                limpiar(datos.telefono()), datos.mostrarGrupo(), datos.mostrarContacto());</span>
+<span class="fc" id="L75">        repository.save(entidad);</span>
+<span class="fc" id="L76">    }</span>
+
+    private static String limpiar(String valor) {
+<span class="pc bpc" id="L79" title="1 of 4 branches missed.">        if (valor == null || valor.isBlank()) return null;</span>
+<span class="fc" id="L80">        return valor.trim();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

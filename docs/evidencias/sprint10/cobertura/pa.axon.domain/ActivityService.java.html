@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ActivityService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.domain</a> &gt; <span class="el_source">ActivityService.java</span></div><h1>ActivityService.java</h1><pre class="source lang-java linenums">package pa.axon.domain;
+
+import java.time.Clock;
+import java.time.Instant;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * Actividad de la paciente (HU-10, UI.md 13, diseño v4): sus filas de bitácora, de la más reciente a la
+ * más antigua, contadas en palabras. Solo lee; la bitácora no tiene ruta que la cambie (RS-07). La
+ * paciente sale de la sesión, así que no hay forma de pedir la actividad de otra.
+ */
+@Service
+public class ActivityService {
+
+    /** La marca de cada entrada, con el icono y la etiqueta del diseño v4 (DEC-35). */
+<span class="fc" id="L24">    public enum Marca {</span>
+<span class="fc" id="L25">        PROPIA(&quot;person&quot;, &quot;Acción tuya&quot;),</span>
+<span class="fc" id="L26">        CONSULTA(&quot;visibility&quot;, &quot;Consulta autorizada&quot;),</span>
+<span class="fc" id="L27">        DENEGADA(&quot;block&quot;, &quot;Intento denegado&quot;),</span>
+<span class="fc" id="L28">        SOLICITUD(&quot;playlist_add&quot;, &quot;Solicitud de ampliación&quot;),</span>
+<span class="fc" id="L29">        EMERGENCIA(&quot;emergency&quot;, &quot;Acceso de emergencia&quot;);</span>
+
+        private final String icon;
+        private final String etiqueta;
+
+<span class="fc" id="L34">        Marca(String icon, String etiqueta) {</span>
+<span class="fc" id="L35">            this.icon = icon;</span>
+<span class="fc" id="L36">            this.etiqueta = etiqueta;</span>
+<span class="fc" id="L37">        }</span>
+
+        public String getIcon() {
+<span class="fc" id="L40">            return icon;</span>
+        }
+
+        public String getEtiqueta() {
+<span class="fc" id="L44">            return etiqueta;</span>
+        }
+
+        /** Para la clase de tono y el data-marca: «propia», «consulta», «denegada»… */
+        public String getSlug() {
+<span class="fc" id="L49">            return name().toLowerCase(Locale.ROOT);</span>
+        }
+    }
+
+    /** Una entrada tal como la pinta la vista: quién, qué, cuándo y su marca. */
+<span class="fc" id="L54">    public record Entrada(Long id, Marca marca, String quien, String que, String cuando) {</span>
+    }
+
+    private final AuditRepository audit;
+    private final PermissionRepository permissions;
+    private final ProfessionalRepository professionals;
+    private final Clock clock;
+
+    public ActivityService(AuditRepository audit, PermissionRepository permissions,
+<span class="fc" id="L63">                           ProfessionalRepository professionals, Clock clock) {</span>
+<span class="fc" id="L64">        this.audit = audit;</span>
+<span class="fc" id="L65">        this.permissions = permissions;</span>
+<span class="fc" id="L66">        this.professionals = professionals;</span>
+<span class="fc" id="L67">        this.clock = clock;</span>
+<span class="fc" id="L68">    }</span>
+
+    @Transactional(readOnly = true)
+    public List&lt;Entrada&gt; deLaPaciente(Long patientId) {
+<span class="fc" id="L72">        Instant now = clock.instant();</span>
+        // Los códigos salen de los permisos de esta misma paciente: una fila nunca nombra un permiso ajeno.
+<span class="fc" id="L74">        Map&lt;Long, String&gt; codigos = permissions.findByPatientIdOrderByCreatedAtDescIdDesc(patientId).stream()</span>
+<span class="fc" id="L75">                .collect(Collectors.toMap(Permission::getId, Permission::getCode));</span>
+<span class="fc" id="L76">        Map&lt;Long, String&gt; nombres = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L77">        return audit.findByPatientIdOrderByCreatedAtDescIdDesc(patientId).stream()</span>
+<span class="fc" id="L78">                .map(e -&gt; entrada(e, codigos, nombres, now))</span>
+<span class="fc" id="L79">                .toList();</span>
+    }
+
+    private Entrada entrada(AuditEntry e, Map&lt;Long, String&gt; codigos, Map&lt;Long, String&gt; nombres, Instant now) {
+<span class="fc" id="L83">        String codigo = Optional.ofNullable(e.getPermissionId()).map(codigos::get).orElse(&quot;&quot;);</span>
+<span class="fc" id="L84">        String alcance = alcance(e);</span>
+<span class="fc" id="L85">        String detalle = e.getDetail();</span>
+<span class="fc" id="L86">        String cuando = PermissionService.cuando(e.getCreatedAt(), now, clock.getZone());</span>
+<span class="pc bpc" id="L87" title="2 of 9 branches missed.">        return switch (e.getType()) {</span>
+<span class="fc" id="L88">            case PERMISO_CREADO -&gt; new Entrada(e.getId(), Marca.PROPIA, &quot;Tú&quot;,</span>
+                    &quot;Generaste el código &quot; + codigo + &quot; para &quot; + alcance, cuando);
+<span class="fc" id="L90">            case PERMISO_REVOCADO -&gt; new Entrada(e.getId(), Marca.PROPIA, &quot;Tú&quot;,</span>
+                    &quot;Revocaste el permiso &quot; + codigo + &quot; antes de que venciera&quot;, cuando);
+<span class="nc" id="L92">            case REGISTRO_ELIMINADO -&gt; new Entrada(e.getId(), Marca.PROPIA, &quot;Tú&quot;,</span>
+<span class="nc bnc" id="L93" title="All 2 branches missed.">                    detalle != null ? detalle : &quot;Eliminaste un registro&quot;, cuando);</span>
+<span class="nc" id="L94">            case CLAVE_RECUPERADA -&gt; new Entrada(e.getId(), Marca.PROPIA, &quot;Tú&quot;,</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">                    detalle != null ? detalle : &quot;Recuperaste el acceso a tu cuenta&quot;, cuando);</span>
+<span class="fc" id="L96">            case PERMISO_CANJEADO -&gt; new Entrada(e.getId(), Marca.CONSULTA, profesional(e, nombres),</span>
+                    &quot;Canjeó &quot; + codigo + &quot; para ver &quot; + alcance, cuando);
+<span class="fc" id="L98">            case CONSULTA -&gt; new Entrada(e.getId(), Marca.CONSULTA, profesional(e, nombres),</span>
+<span class="fc bfc" id="L99" title="All 2 branches covered.">                    (detalle != null ? detalle + &quot; de &quot; : &quot;Vio &quot;) + alcance, cuando);</span>
+<span class="fc" id="L100">            case CONSULTA_DENEGADA -&gt; new Entrada(e.getId(), Marca.DENEGADA, profesional(e, nombres),</span>
+<span class="pc bpc" id="L101" title="1 of 2 branches missed.">                    (detalle != null ? detalle : &quot;Intentó ver lo que no le compartiste&quot;) + &quot; · denegado&quot;, cuando);</span>
+<span class="fc" id="L102">            case SOLICITUD_AMPLIACION -&gt; new Entrada(e.getId(), Marca.SOLICITUD, profesional(e, nombres),</span>
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">                    (detalle != null ? detalle : &quot;Pidió ampliar el permiso&quot;) + &quot; al código &quot; + codigo, cuando);</span>
+<span class="fc" id="L104">            case EMERGENCIA -&gt; new Entrada(e.getId(), Marca.EMERGENCIA, profesional(e, nombres),</span>
+<span class="pc bpc" id="L105" title="1 of 2 branches missed.">                    &quot;Abrió tu ficha de emergencia&quot; + (detalle != null ? &quot; · &quot; + detalle : &quot;&quot;), cuando);</span>
+        };
+    }
+
+    /** «Dr. Solís · Laboratorio Santa Ana». Cada profesional se busca una sola vez por página. */
+    private String profesional(AuditEntry e, Map&lt;Long, String&gt; nombres) {
+<span class="pc bpc" id="L111" title="1 of 2 branches missed.">        if (e.getProfessionalId() == null) {</span>
+<span class="nc" id="L112">            return &quot;Un profesional&quot;;</span>
+        }
+<span class="fc" id="L114">        return nombres.computeIfAbsent(e.getProfessionalId(), id -&gt; professionals.findById(id)</span>
+<span class="fc" id="L115">                .map(pro -&gt; pro.getNombre() + &quot; · &quot; + pro.getInstitucion())</span>
+<span class="fc" id="L116">                .orElse(&quot;Un profesional&quot;));</span>
+    }
+
+    private static String alcance(AuditEntry e) {
+<span class="fc" id="L120">        String[] nombres = e.getCategories();</span>
+<span class="fc bfc" id="L121" title="All 2 branches covered.">        if (nombres == null) {</span>
+<span class="fc" id="L122">            return &quot;nada&quot;;</span>
+        }
+<span class="fc" id="L124">        return Category.join(Arrays.stream(nombres)</span>
+<span class="fc" id="L125">                .flatMap(n -&gt; Arrays.stream(Category.values()).filter(c -&gt; c.name().equals(n)))</span>
+<span class="fc" id="L126">                .toList());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

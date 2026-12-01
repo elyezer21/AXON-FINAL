@@ -1,0 +1,10 @@
+# AXON: solo las páginas públicas pueden aparecer en buscadores.
+User-agent: *
+Disallow: /cartilla
+Disallow: /compartir
+Disallow: /permisos
+Disallow: /emergencia
+Disallow: /actividad
+Disallow: /documento
+Disallow: /cuenta
+Disallow: /pro/

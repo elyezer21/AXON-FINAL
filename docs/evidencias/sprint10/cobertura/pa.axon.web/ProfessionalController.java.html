@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProfessionalController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.web</a> &gt; <span class="el_source">ProfessionalController.java</span></div><h1>ProfessionalController.java</h1><pre class="source lang-java linenums">package pa.axon.web;
+
+import jakarta.servlet.http.HttpServletRequest;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.server.ResponseStatusException;
+import pa.axon.domain.CartillaService.ArchivoVista;
+import pa.axon.domain.Category;
+import pa.axon.domain.ConsultaService;
+import pa.axon.domain.ConsultaService.Acceso;
+import pa.axon.domain.ConsultaService.Canje;
+import pa.axon.domain.ConsultaService.Pedido;
+import pa.axon.domain.ConsultaService.Resultado;
+import pa.axon.security.AxonUser;
+
+/**
+ * H4 (HU-08): el canje y la consulta autorizada. La pantalla de inicio es un campo y nada más: no
+ * existe, ni debe existir, una ruta que busque o liste pacientes (RS-14). Todo se busca por el permiso
+ * que canjeó el profesional de la sesión; uno ajeno da 404 igual que uno que no existe.
+ */
+@Controller
+public class ProfessionalController {
+
+    private static final String UUID_PATTERN = &quot;[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}&quot;;
+<span class="fc" id="L41">    private static final Set&lt;String&gt; SERVIBLES = Set.of(&quot;application/pdf&quot;, &quot;image/jpeg&quot;, &quot;image/png&quot;, &quot;image/webp&quot;);</span>
+
+    private final ConsultaService consultas;
+
+<span class="fc" id="L45">    public ProfessionalController(ConsultaService consultas) {</span>
+<span class="fc" id="L46">        this.consultas = consultas;</span>
+<span class="fc" id="L47">    }</span>
+
+    @GetMapping(&quot;/pro/canjear&quot;)
+    public String canjear() {
+<span class="fc" id="L51">        return &quot;pro/canjear&quot;;</span>
+    }
+
+    /**
+     * PB-18, primer hito: formulario de urgencias. La apertura queda deshabilitada hasta
+     * completar validación, controles contra enumeración y auditoría del acceso.
+     */
+    @GetMapping(&quot;/pro/emergencia&quot;)
+    public String emergencia() {
+<span class="fc" id="L60">        return &quot;pro/emergencia&quot;;</span>
+    }
+
+    @PostMapping(&quot;/pro/canjear&quot;)
+    public String canjear(@AuthenticationPrincipal AxonUser user, @RequestParam(name = &quot;codigo&quot;, required = false) String codigo,
+                          HttpServletRequest request, Model model) {
+<span class="fc" id="L66">        Canje canje = consultas.canjear(user.getId(), user.getIdentifier(), codigo, request.getRemoteAddr());</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        if (canje.resultado() == Resultado.CANJEADO) {</span>
+<span class="fc" id="L68">            return &quot;redirect:/pro/consulta/&quot; + canje.permisoId();</span>
+        }
+<span class="fc" id="L70">        model.addAttribute(&quot;error&quot;, canje.resultado());</span>
+        // Se devuelve lo tecleado solo si cabe en el campo; el servidor ya lo limpió para buscar.
+<span class="pc bpc" id="L72" title="2 of 4 branches missed.">        model.addAttribute(&quot;codigo&quot;, codigo != null &amp;&amp; codigo.length() &lt;= 7 ? codigo : &quot;&quot;);</span>
+<span class="fc" id="L73">        return &quot;pro/canjear&quot;;</span>
+    }
+
+    @GetMapping(&quot;/pro/consulta/{id:\\d{1,18}}&quot;)
+    public String consulta(@AuthenticationPrincipal AxonUser user, @PathVariable Long id, Model model) {
+<span class="fc" id="L78">        Acceso acceso = consultas.consulta(user.getId(), id)</span>
+<span class="fc" id="L79">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND));</span>
+<span class="fc" id="L80">        model.addAttribute(&quot;acceso&quot;, acceso);</span>
+<span class="fc" id="L81">        model.addAttribute(&quot;permisoId&quot;, id);</span>
+<span class="fc" id="L82">        return &quot;pro/consulta&quot;;</span>
+    }
+
+    /** DEC-30: solo el estado, para que la consulta abierta se vacíe sola. Nada de la cartilla. */
+    @GetMapping(&quot;/pro/consulta/{id:\\d{1,18}}/estado&quot;)
+    @ResponseBody
+    public ResponseEntity&lt;Map&lt;String, Object&gt;&gt; estado(@AuthenticationPrincipal AxonUser user, @PathVariable Long id) {
+<span class="fc" id="L89">        ConsultaService.Estado estado = consultas.estado(user.getId(), id)</span>
+<span class="fc" id="L90">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND));</span>
+<span class="fc" id="L91">        Map&lt;String, Object&gt; body = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L92">        body.put(&quot;vigente&quot;, estado.vigente());</span>
+<span class="fc" id="L93">        body.put(&quot;restanteSeg&quot;, estado.restanteSeg());</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">        if (!estado.vigente()) {</span>
+<span class="fc" id="L95">            body.put(&quot;motivo&quot;, estado.corte().getSlug());</span>
+<span class="fc" id="L96">            body.put(&quot;titulo&quot;, estado.corte().getTitulo());</span>
+<span class="fc" id="L97">            body.put(&quot;texto&quot;, estado.corte().getTexto());</span>
+        }
+<span class="fc" id="L99">        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(body);</span>
+    }
+
+    /** UI.md 18: una categoría fuera del permiso se deniega, se explica y queda anotada. */
+    @GetMapping(&quot;/pro/consulta/{id:\\d{1,18}}/{categoria:[a-z]{1,20}}&quot;)
+    public String categoria(@AuthenticationPrincipal AxonUser user, @PathVariable Long id,
+                            @PathVariable String categoria, Model model) {
+<span class="fc" id="L106">        Category c = Category.fromSlug(categoria).orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND));</span>
+<span class="fc" id="L107">        consultas.estado(user.getId(), id).orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND));</span>
+<span class="fc" id="L108">        return consultas.denegar(user.getId(), id, c)</span>
+<span class="fc" id="L109">                .map(pedido -&gt; fuera(model, id, pedido, false))</span>
+                // Dentro del alcance, o el permiso ya no sirve: la consulta lo muestra.
+<span class="fc" id="L111">                .orElse(&quot;redirect:/pro/consulta/&quot; + id);</span>
+    }
+
+    /** PB-19 (DEC-33): la solicitud de ampliación queda en la actividad de la paciente. */
+    @PostMapping(&quot;/pro/consulta/{id:\\d{1,18}}/solicitar/{categoria:[a-z]{1,20}}&quot;)
+    public String solicitar(@AuthenticationPrincipal AxonUser user, @PathVariable Long id,
+                            @PathVariable String categoria, Model model) {
+<span class="pc" id="L118">        Category c = Category.fromSlug(categoria).orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND));</span>
+<span class="pc" id="L119">        consultas.estado(user.getId(), id).orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND));</span>
+<span class="fc" id="L120">        return consultas.solicitar(user.getId(), id, c)</span>
+<span class="fc" id="L121">                .map(pedido -&gt; fuera(model, id, pedido, true))</span>
+<span class="fc" id="L122">                .orElse(&quot;redirect:/pro/consulta/&quot; + id);</span>
+    }
+
+    @GetMapping(&quot;/pro/consulta/{id:\\d{1,18}}/documento/{doc:&quot; + UUID_PATTERN + &quot;}&quot;)
+    public ResponseEntity&lt;byte[]&gt; documento(@AuthenticationPrincipal AxonUser user, @PathVariable Long id, @PathVariable UUID doc) {
+        // Las mismas cabeceras que la ruta de la paciente: inline, sin caché y en sandbox (RS-13).
+<span class="fc" id="L128">        ArchivoVista archivo = consultas.documento(user.getId(), id, doc)</span>
+<span class="fc" id="L129">                .filter(a -&gt; SERVIBLES.contains(a.tipoMime()))</span>
+<span class="fc" id="L130">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND));</span>
+<span class="fc" id="L131">        return ResponseEntity.ok()</span>
+<span class="fc" id="L132">                .contentType(MediaType.parseMediaType(archivo.tipoMime()))</span>
+<span class="fc" id="L133">                .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.inline().build().toString())</span>
+<span class="fc" id="L134">                .header(&quot;Content-Security-Policy&quot;, &quot;default-src 'none'; sandbox&quot;)</span>
+<span class="fc" id="L135">                .cacheControl(CacheControl.noStore())</span>
+<span class="fc" id="L136">                .body(archivo.contenido());</span>
+    }
+
+    private static String fuera(Model model, Long id, Pedido pedido, boolean solicitado) {
+<span class="fc" id="L140">        model.addAttribute(&quot;permisoId&quot;, id);</span>
+<span class="fc" id="L141">        model.addAttribute(&quot;pedido&quot;, pedido);</span>
+<span class="fc" id="L142">        model.addAttribute(&quot;solicitado&quot;, solicitado);</span>
+<span class="fc" id="L143">        return &quot;pro/fuera&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Cedula.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.domain</a> &gt; <span class="el_source">Cedula.java</span></div><h1>Cedula.java</h1><pre class="source lang-java linenums">package pa.axon.domain;
+
+import java.util.Locale;
+
+/**
+ * Formato de la cédula panameña (DEC-24). Acepta todas las variantes vigentes, sin validar contra
+ * el Registro Civil:
+ * &lt;ul&gt;
+ *   &lt;li&gt;provincia o comarca, 1 a 13: {@code 8-912-2043};&lt;/li&gt;
+ *   &lt;li&gt;con sufijo de registro anterior a la ley vigente o de población indígena: {@code 8AV-12-345},
+ *       {@code 1PI-12-345};&lt;/li&gt;
+ *   &lt;li&gt;extranjero residente, naturalizado o panameño nacido en el extranjero: {@code E-8-123456},
+ *       {@code N-19-1234}, {@code PE-8-1234}.&lt;/li&gt;
+ * &lt;/ul&gt;
+ * Tomo de 1 a 4 dígitos y asiento de 1 a 6. El patrón viene de github.com/merlos/cedula-panama (MIT).
+ */
+public final class Cedula {
+
+    /** Compara contra la cédula ya normalizada: mayúsculas y sin espacios alrededor. */
+    public static final String PATTERN = &quot;(?:PE|E|N|(?:[1-9]|1[0-3])(?:AV|PI)?)-\\d{1,4}-\\d{1,6}&quot;;
+
+    private Cedula() {
+    }
+
+    /** La misma cédula escrita {@code pe-8-1234} o {@code PE-8-1234} es una sola cuenta. */
+    public static String normalizar(String cedula) {
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        return cedula == null ? null : cedula.trim().toUpperCase(Locale.ROOT);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Record.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.domain</a> &gt; <span class="el_source">Record.java</span></div><h1>Record.java</h1><pre class="source lang-java linenums">package pa.axon.domain;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.time.Instant;
+import java.time.LocalDate;
+
+/** Un registro de la cartilla. La procedencia no se guarda: la deriva la existencia de un {@link Document}. */
+@Entity
+@Table(name = &quot;registro&quot;)
+public class Record {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = &quot;paciente_id&quot;, nullable = false)
+    private Long patientId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = &quot;categoria&quot;, nullable = false)
+    private Category category;
+
+    @Column(name = &quot;titulo&quot;, nullable = false)
+    private String title;
+
+    @Column(name = &quot;detalle&quot;)
+    private String detail;
+
+    @Column(name = &quot;fecha_documento&quot;, nullable = false)
+    private LocalDate documentDate;
+
+    @Column(name = &quot;institucion_origen&quot;)
+    private String originInstitution;
+
+    /** Al crear lo pone la base; al corregir, {@link #corregir}. */
+    @Column(name = &quot;actualizado_en&quot;, insertable = false)
+    private Instant updatedAt;
+
+<span class="nc" id="L46">    protected Record() {</span>
+<span class="nc" id="L47">    }</span>
+
+    public Record(Long patientId, Category category, String title, String detail,
+<span class="fc" id="L50">                  LocalDate documentDate, String originInstitution) {</span>
+<span class="fc" id="L51">        this.patientId = patientId;</span>
+<span class="fc" id="L52">        this.category = category;</span>
+<span class="fc" id="L53">        this.title = title;</span>
+<span class="fc" id="L54">        this.detail = detail;</span>
+<span class="fc" id="L55">        this.documentDate = documentDate;</span>
+<span class="fc" id="L56">        this.originInstitution = originInstitution;</span>
+<span class="fc" id="L57">    }</span>
+
+    /** HU-05: lo que se puede corregir es la categoría, la fecha y el origen. El título queda como está. */
+    public void corregir(Category category, LocalDate documentDate, String originInstitution, Instant now) {
+<span class="fc" id="L61">        this.category = category;</span>
+<span class="fc" id="L62">        this.documentDate = documentDate;</span>
+<span class="fc" id="L63">        this.originInstitution = originInstitution;</span>
+<span class="fc" id="L64">        this.updatedAt = now;</span>
+<span class="fc" id="L65">    }</span>
+
+    public Long getId() {
+<span class="fc" id="L68">        return id;</span>
+    }
+
+    public Long getPatientId() {
+<span class="fc" id="L72">        return patientId;</span>
+    }
+
+    public Category getCategory() {
+<span class="fc" id="L76">        return category;</span>
+    }
+
+    public String getTitle() {
+<span class="fc" id="L80">        return title;</span>
+    }
+
+    public String getDetail() {
+<span class="fc" id="L84">        return detail;</span>
+    }
+
+    public LocalDate getDocumentDate() {
+<span class="fc" id="L88">        return documentDate;</span>
+    }
+
+    public String getOriginInstitution() {
+<span class="fc" id="L92">        return originInstitution;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

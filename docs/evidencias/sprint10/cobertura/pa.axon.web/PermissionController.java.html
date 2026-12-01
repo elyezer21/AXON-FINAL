@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PermissionController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.web</a> &gt; <span class="el_source">PermissionController.java</span></div><h1>PermissionController.java</h1><pre class="source lang-java linenums">package pa.axon.web;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import pa.axon.domain.Category;
+import pa.axon.domain.PermissionService;
+import pa.axon.domain.PermissionService.NuevoPermiso;
+import pa.axon.domain.ShareDuration;
+import pa.axon.security.AxonUser;
+
+/**
+ * H3: compartir (UI.md 09), el código generado (10) y la lista de permisos (11) con su revocación
+ * (HU-07, HU-09). La paciente sale siempre de la sesión, nunca de la solicitud (RS-02); un permiso
+ * ajeno responde 404 igual que uno que no existe.
+ */
+@Controller
+public class PermissionController {
+
+    private final PermissionService permisos;
+
+<span class="fc" id="L35">    public PermissionController(PermissionService permisos) {</span>
+<span class="fc" id="L36">        this.permisos = permisos;</span>
+<span class="fc" id="L37">    }</span>
+
+    @GetMapping(&quot;/compartir&quot;)
+    public String compartir(@AuthenticationPrincipal AxonUser user, Model model) {
+<span class="fc" id="L41">        return formulario(user, model, EnumSet.noneOf(Category.class), ShareDuration.DEFAULT,</span>
+<span class="fc" id="L42">                PermissionService.PROPOSITOS.get(0), List.of());</span>
+    }
+
+    /**
+     * HU-07. Todo se vuelve a revisar aquí: categorías que existan, una de las tres vigencias y un
+     * propósito de la lista. Si algo falla se nombra y no se crea nada (DEC-29).
+     */
+    @PostMapping(&quot;/compartir&quot;)
+    public String crear(@AuthenticationPrincipal AxonUser user,
+                        @RequestParam(name = &quot;alcance&quot;, required = false) List&lt;String&gt; alcance,
+                        @RequestParam(name = &quot;vigencia&quot;, required = false) String vigencia,
+                        @RequestParam(name = &quot;proposito&quot;, required = false) String proposito,
+                        Model model) {
+<span class="fc" id="L55">        List&lt;String&gt; problemas = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L56">        Set&lt;Category&gt; marcadas = EnumSet.noneOf(Category.class);</span>
+<span class="fc" id="L57">        boolean desconocida = false;</span>
+<span class="fc bfc" id="L58" title="All 4 branches covered.">        for (String nombre : alcance == null ? List.&lt;String&gt;of() : alcance) {</span>
+<span class="fc" id="L59">            Optional&lt;Category&gt; c = Arrays.stream(Category.values()).filter(x -&gt; x.name().equals(nombre)).findFirst();</span>
+<span class="fc" id="L60">            c.ifPresent(marcadas::add);</span>
+<span class="fc" id="L61">            desconocida |= c.isEmpty();</span>
+<span class="fc" id="L62">        }</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">        if (desconocida) {</span>
+<span class="fc" id="L64">            problemas.add(&quot;Una de las categorías marcadas no existe. Marca entre las cinco de la lista.&quot;);</span>
+<span class="fc bfc" id="L65" title="All 2 branches covered.">        } else if (marcadas.isEmpty()) {</span>
+<span class="fc" id="L66">            problemas.add(&quot;Marca al menos una categoría.&quot;);</span>
+        }
+<span class="fc" id="L68">        Optional&lt;ShareDuration&gt; duracion = ShareDuration.ofMinutes(vigencia);</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">        if (duracion.isEmpty()) {</span>
+<span class="fc" id="L70">            problemas.add(&quot;Por cuánto tiempo: 15 min, 2 horas o 24 horas.&quot;);</span>
+        }
+        // List.of no acepta preguntar por null: sin propósito, contains lanzaría NullPointerException y daría 500.
+<span class="fc bfc" id="L73" title="All 4 branches covered.">        boolean propositoValido = proposito != null &amp;&amp; PermissionService.PROPOSITOS.contains(proposito);</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">        if (!propositoValido) {</span>
+<span class="fc" id="L75">            problemas.add(&quot;Para qué: elige una de las opciones de la lista.&quot;);</span>
+        }
+<span class="fc bfc" id="L77" title="All 2 branches covered.">        if (!problemas.isEmpty()) {</span>
+<span class="fc" id="L78">            return formulario(user, model, marcadas, duracion.orElse(ShareDuration.DEFAULT),</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">                    propositoValido ? proposito : PermissionService.PROPOSITOS.get(0), problemas);</span>
+        }
+<span class="fc" id="L81">        Long id = permisos.crear(user.getId(), new NuevoPermiso(marcadas, duracion.get(), proposito));</span>
+<span class="fc" id="L82">        return &quot;redirect:/compartir/&quot; + id;</span>
+    }
+
+    @GetMapping(&quot;/compartir/{id:\\d{1,18}}&quot;)
+    public String codigo(@AuthenticationPrincipal AxonUser user, @PathVariable Long id, Model model) {
+<span class="fc" id="L87">        model.addAttribute(&quot;activo&quot;, &quot;compartir&quot;);</span>
+<span class="fc" id="L88">        model.addAttribute(&quot;permiso&quot;, permisos.uno(user.getId(), id)</span>
+<span class="fc" id="L89">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND)));</span>
+<span class="fc" id="L90">        return &quot;paciente/codigo&quot;;</span>
+    }
+
+    @GetMapping(&quot;/permisos&quot;)
+    public String permisos(@AuthenticationPrincipal AxonUser user, Model model) {
+<span class="fc" id="L95">        model.addAttribute(&quot;activo&quot;, &quot;permisos&quot;);</span>
+<span class="fc" id="L96">        model.addAttribute(&quot;permisos&quot;, permisos.deLaPaciente(user.getId()));</span>
+<span class="fc" id="L97">        return &quot;paciente/permisos&quot;;</span>
+    }
+
+    /** HU-09. Vuelve a la lista con el aviso de que el código ya no sirve y la actividad no se borra. */
+    @PostMapping(&quot;/permisos/{id:\\d{1,18}}/revocar&quot;)
+    public String revocar(@AuthenticationPrincipal AxonUser user, @PathVariable Long id, RedirectAttributes flash) {
+<span class="fc" id="L103">        String aviso = permisos.revocar(user.getId(), id)</span>
+<span class="fc" id="L104">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND));</span>
+<span class="pc bpc" id="L105" title="1 of 2 branches missed.">        if (!aviso.isBlank()) {</span>
+<span class="fc" id="L106">            flash.addFlashAttribute(&quot;aviso&quot;, aviso);</span>
+        }
+<span class="fc" id="L108">        return &quot;redirect:/permisos&quot;;</span>
+    }
+
+    private String formulario(AxonUser user, Model model, Set&lt;Category&gt; marcadas, ShareDuration vigencia,
+                              String proposito, List&lt;String&gt; problemas) {
+<span class="fc" id="L113">        model.addAttribute(&quot;activo&quot;, &quot;compartir&quot;);</span>
+<span class="fc" id="L114">        model.addAttribute(&quot;opciones&quot;, permisos.opciones(user.getId()));</span>
+<span class="fc" id="L115">        model.addAttribute(&quot;marcadas&quot;, marcadas);</span>
+<span class="fc" id="L116">        model.addAttribute(&quot;resumen&quot;, PermissionService.resumen(marcadas));</span>
+<span class="fc" id="L117">        model.addAttribute(&quot;vigencias&quot;, ShareDuration.values());</span>
+<span class="fc" id="L118">        model.addAttribute(&quot;vigencia&quot;, vigencia);</span>
+<span class="fc" id="L119">        model.addAttribute(&quot;propositos&quot;, PermissionService.PROPOSITOS);</span>
+<span class="fc" id="L120">        model.addAttribute(&quot;proposito&quot;, proposito);</span>
+<span class="fc" id="L121">        model.addAttribute(&quot;problemas&quot;, problemas);</span>
+<span class="fc" id="L122">        return &quot;paciente/compartir&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

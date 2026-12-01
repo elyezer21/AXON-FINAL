@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PermissionService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.domain</a> &gt; <span class="el_source">PermissionService.java</span></div><h1>PermissionService.java</h1><pre class="source lang-java linenums">package pa.axon.domain;
+
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Collection;
+import java.util.EnumMap;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * Permisos de la paciente (HU-07, HU-09): los crea con el alcance y la vigencia que ella elige, los
+ * lista con su estado calculado con la hora de {@link Clock} (DEC-28) y los revoca. Crear y revocar
+ * dejan su fila en la bitácora en la misma transacción (RF-11). Todo se busca por la paciente de la
+ * sesión: lo ajeno y lo inexistente dan vacío.
+ */
+@Service
+public class PermissionService {
+
+    /** Los propósitos del diseño v4 (DEC-29). Cualquier otro texto que llegue se rechaza. */
+<span class="fc" id="L31">    public static final List&lt;String&gt; PROPOSITOS = List.of(</span>
+            &quot;Consulta general&quot;, &quot;Entrega de resultados&quot;, &quot;Segunda opinión&quot;, &quot;Control prenatal&quot;);
+
+    private static final int INTENTOS_CODIGO = 20;
+<span class="fc" id="L35">    private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern(&quot;H:mm&quot;);</span>
+<span class="fc" id="L36">    private static final String[] MESES = {&quot;ene&quot;, &quot;feb&quot;, &quot;mar&quot;, &quot;abr&quot;, &quot;may&quot;, &quot;jun&quot;, &quot;jul&quot;, &quot;ago&quot;, &quot;sep&quot;, &quot;oct&quot;, &quot;nov&quot;, &quot;dic&quot;};</span>
+
+    private final PermissionRepository permissions;
+    private final AuditRepository audit;
+    private final RecordRepository records;
+    private final ProfessionalRepository professionals;
+    private final CodigoGenerator codes;
+    private final Clock clock;
+
+    public PermissionService(PermissionRepository permissions, AuditRepository audit, RecordRepository records,
+<span class="fc" id="L46">                             ProfessionalRepository professionals, CodigoGenerator codes, Clock clock) {</span>
+<span class="fc" id="L47">        this.permissions = permissions;</span>
+<span class="fc" id="L48">        this.audit = audit;</span>
+<span class="fc" id="L49">        this.records = records;</span>
+<span class="fc" id="L50">        this.professionals = professionals;</span>
+<span class="fc" id="L51">        this.codes = codes;</span>
+<span class="fc" id="L52">        this.clock = clock;</span>
+<span class="fc" id="L53">    }</span>
+
+    /** Una casilla de la pantalla de compartir, con cuántos registros hay debajo. */
+<span class="fc" id="L56">    public record Opcion(Category categoria, String conteo) {</span>
+    }
+
+    /** Lo que la paciente eligió. El controlador ya comprobó que el propósito es uno de la lista. */
+<span class="fc" id="L60">    public record NuevoPermiso(Set&lt;Category&gt; alcance, ShareDuration vigencia, String proposito) {</span>
+    }
+
+    /** El resumen de la pantalla de compartir: lo que queda fuera se dice, no solo lo que entra. */
+<span class="fc" id="L64">    public record Resumen(String quedaFuera, String nota) {</span>
+    }
+
+<span class="fc" id="L67">    public record PermisoVista(Long id, String codigo, Permission.Status estado, String quien, List&lt;Category&gt; alcance,</span>
+                               String alcanceTexto, String quedaFuera, String proposito, String generado,
+                               long restanteSeg, long totalSeg) {
+
+        public boolean activo() {
+<span class="fc bfc" id="L72" title="All 2 branches covered.">            return estado == Permission.Status.ACTIVO;</span>
+        }
+
+        public boolean vencido() {
+<span class="fc bfc" id="L76" title="All 2 branches covered.">            return estado == Permission.Status.VENCIDO;</span>
+        }
+
+        public boolean revocado() {
+<span class="fc bfc" id="L80" title="All 2 branches covered.">            return estado == Permission.Status.REVOCADO;</span>
+        }
+
+        /** activo, vencido o revocado: para los data-testid y las clases. */
+        public String estadoSlug() {
+<span class="fc" id="L85">            return estado.name().toLowerCase(Locale.ROOT);</span>
+        }
+
+        public String estadoTexto() {
+<span class="fc" id="L89">            return &quot;Permiso &quot; + estadoSlug();</span>
+        }
+
+        /** «AFT · UN4», debajo del código grande. */
+        public String deletreado() {
+<span class="fc" id="L94">            return codigo.replace(&quot;-&quot;, &quot; · &quot;);</span>
+        }
+
+        /** Los caracteres del código uno por uno, guion incluido, para dibujar cada casilla. */
+        public List&lt;String&gt; caracteres() {
+<span class="fc" id="L99">            return codigo.chars().mapToObj(c -&gt; String.valueOf((char) c)).toList();</span>
+        }
+
+        /** «Alcance: medicamentos y alergias.» */
+        public String alcanceFrase() {
+<span class="fc" id="L104">            return &quot;Alcance: &quot; + Category.join(alcance) + &quot;.&quot;;</span>
+        }
+
+        public String meta() {
+<span class="fc" id="L108">            return proposito + &quot; · generado &quot; + generado;</span>
+        }
+
+        public String restante() {
+<span class="fc" id="L112">            return PermissionService.restante(restanteSeg);</span>
+        }
+
+        /** Lo que queda de la barra, de 100 % al crearlo a 0 % al vencer. */
+        public String porcentaje() {
+<span class="nc bnc" id="L117" title="All 2 branches missed.">            double v = totalSeg &lt;= 0 ? 0 : Math.max(0, Math.min(1, (double) restanteSeg / totalSeg));</span>
+<span class="nc" id="L118">            return String.format(Locale.ROOT, &quot;%.2f%%&quot;, v * 100);</span>
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;Opcion&gt; opciones(Long patientId) {
+<span class="fc" id="L124">        Map&lt;Category, Long&gt; counts = new EnumMap&lt;&gt;(Category.class);</span>
+<span class="fc" id="L125">        records.countByCategory(patientId).forEach(c -&gt; counts.put(c.getCategory(), c.getTotal()));</span>
+<span class="fc" id="L126">        return EnumSet.allOf(Category.class).stream()</span>
+<span class="fc" id="L127">                .map(c -&gt; new Opcion(c, conteo(counts.getOrDefault(c, 0L))))</span>
+<span class="fc" id="L128">                .toList();</span>
+    }
+
+    public static Resumen resumen(Collection&lt;Category&gt; marcadas) {
+<span class="fc" id="L132">        Set&lt;Category&gt; fuera = EnumSet.allOf(Category.class);</span>
+<span class="fc" id="L133">        fuera.removeAll(marcadas);</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">        if (fuera.isEmpty()) {</span>
+<span class="fc" id="L135">            return new Resumen(&quot;Nada. Le muestras la cartilla completa.&quot;,</span>
+                    &quot;Puedes desmarcar lo que no haga falta para esta consulta.&quot;);
+        }
+<span class="fc" id="L138">        return new Resumen(capitalizar(Category.join(fuera)), &quot;El médico no lo ve ni sabe que existe.&quot;);</span>
+    }
+
+    /**
+     * Crea el permiso con un código que no exista y deja PERMISO_CREADO en la bitácora (HU-07, criterio 7).
+     * Vence a la hora de crearlo más la vigencia; nada lo extiende.
+     */
+    @Transactional
+    public Long crear(Long patientId, NuevoPermiso nuevo) {
+<span class="pc bpc" id="L147" title="1 of 4 branches missed.">        if (nuevo.alcance() == null || nuevo.alcance().isEmpty()) {</span>
+<span class="fc" id="L148">            throw new IllegalArgumentException(&quot;Un permiso necesita al menos una categoría&quot;);</span>
+        }
+<span class="pc bpc" id="L150" title="1 of 6 branches missed.">        if (nuevo.vigencia() == null || nuevo.proposito() == null || !PROPOSITOS.contains(nuevo.proposito())) {</span>
+<span class="fc" id="L151">            throw new IllegalArgumentException(&quot;Vigencia o propósito fuera de la lista&quot;);</span>
+        }
+<span class="fc" id="L153">        Instant now = clock.instant();</span>
+<span class="fc" id="L154">        Permission permission = permissions.save(new Permission(patientId, codigoLibre(), nuevo.alcance(),</span>
+<span class="fc" id="L155">                nuevo.proposito(), now, now.plus(nuevo.vigencia().toDuration())));</span>
+<span class="fc" id="L156">        audit.save(new AuditEntry(patientId, AuditEntry.Type.PERMISO_CREADO, null, permission.getId(),</span>
+<span class="fc" id="L157">                permission.getScope(), null, now));</span>
+<span class="fc" id="L158">        return permission.getId();</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;PermisoVista&gt; deLaPaciente(Long patientId) {
+<span class="fc" id="L163">        Instant now = clock.instant();</span>
+<span class="fc" id="L164">        return permissions.findByPatientIdOrderByCreatedAtDescIdDesc(patientId).stream()</span>
+<span class="fc" id="L165">                .map(p -&gt; vista(p, now))</span>
+<span class="fc" id="L166">                .toList();</span>
+    }
+
+    /** Vacío si no existe o no es de esta paciente: el controlador responde 404 en los dos casos. */
+    @Transactional(readOnly = true)
+    public Optional&lt;PermisoVista&gt; uno(Long patientId, Long permissionId) {
+<span class="fc" id="L172">        Instant now = clock.instant();</span>
+<span class="pc" id="L173">        return permissions.findByIdAndPatientId(permissionId, patientId).map(p -&gt; vista(p, now));</span>
+    }
+
+    /**
+     * Revoca con efecto inmediato (HU-09): el código deja de servir en cuanto termina la transacción y
+     * queda PERMISO_REVOCADO en la bitácora, que no se toca. Vacío si el permiso no es de la paciente.
+     * Si ya había vencido o estaba revocado no cambia nada y el aviso es nulo.
+     */
+    @Transactional
+    public Optional&lt;String&gt; revocar(Long patientId, Long permissionId) {
+<span class="fc" id="L183">        Optional&lt;Permission&gt; found = permissions.lockOwned(permissionId, patientId);</span>
+<span class="fc bfc" id="L184" title="All 2 branches covered.">        if (found.isEmpty()) {</span>
+<span class="fc" id="L185">            return Optional.empty();</span>
+        }
+<span class="fc" id="L187">        Permission p = found.get();</span>
+<span class="fc" id="L188">        Instant now = clock.instant();</span>
+<span class="fc bfc" id="L189" title="All 2 branches covered.">        if (permissions.revoke(p.getId(), patientId, now) == 0) {</span>
+<span class="fc" id="L190">            return Optional.of(&quot;&quot;);</span>
+        }
+<span class="fc" id="L192">        audit.save(new AuditEntry(patientId, AuditEntry.Type.PERMISO_REVOCADO, p.getProfessionalId(), p.getId(),</span>
+<span class="fc" id="L193">                p.getScope(), null, now));</span>
+<span class="fc" id="L194">        String quien = quien(p);</span>
+<span class="fc bfc" id="L195" title="All 2 branches covered.">        String corte = p.getProfessionalId() == null</span>
+<span class="fc" id="L196">                ? &quot;El código &quot; + p.getCode() + &quot; ya no sirve.&quot;</span>
+<span class="fc" id="L197">                : quien + &quot; ya no puede ver nada.&quot;;</span>
+<span class="fc" id="L198">        return Optional.of(corte + &quot; Lo que vio antes sigue anotado en tu actividad: revocar no borra el historial.&quot;);</span>
+    }
+
+    private String codigoLibre() {
+<span class="pc bpc" id="L202" title="1 of 2 branches missed.">        for (int i = 0; i &lt; INTENTOS_CODIGO; i++) {</span>
+<span class="fc" id="L203">            String code = codes.next();</span>
+<span class="fc bfc" id="L204" title="All 2 branches covered.">            if (!permissions.existsByCode(code)) {</span>
+<span class="fc" id="L205">                return code;</span>
+            }
+        }
+<span class="nc" id="L208">        throw new IllegalStateException(&quot;No se encontró un código libre&quot;);</span>
+    }
+
+    private PermisoVista vista(Permission p, Instant now) {
+<span class="fc" id="L212">        Set&lt;Category&gt; fuera = EnumSet.allOf(Category.class);</span>
+<span class="fc" id="L213">        fuera.removeAll(p.getScope());</span>
+<span class="pc bpc" id="L214" title="1 of 2 branches missed.">        String quedaFuera = fuera.isEmpty() ? &quot;Cartilla completa.&quot; : &quot;Queda fuera: &quot; + Category.join(fuera) + &quot;.&quot;;</span>
+<span class="fc" id="L215">        long restante = Math.max(0, segundosHacia(now, p.getExpiresAt()));</span>
+<span class="fc" id="L216">        long total = Duration.between(p.getCreatedAt(), p.getExpiresAt()).toSeconds();</span>
+<span class="fc" id="L217">        Permission.Status estado = p.status(now);</span>
+<span class="fc" id="L218">        return new PermisoVista(p.getId(), p.getCode(), estado, quien(p), p.getScope(),</span>
+<span class="fc" id="L219">                capitalizar(Category.join(p.getScope())), quedaFuera, p.getPurpose(), generado(p.getCreatedAt(), now),</span>
+<span class="fc bfc" id="L220" title="All 2 branches covered.">                estado == Permission.Status.ACTIVO ? restante : 0, total);</span>
+    }
+
+    private String quien(Permission p) {
+<span class="fc bfc" id="L224" title="All 2 branches covered.">        if (p.getProfessionalId() == null) {</span>
+<span class="fc" id="L225">            return &quot;Sin canjear&quot;;</span>
+        }
+<span class="fc" id="L227">        return professionals.findById(p.getProfessionalId())</span>
+<span class="fc" id="L228">                .map(pro -&gt; pro.getNombre() + &quot; · &quot; + pro.getInstitucion())</span>
+<span class="fc" id="L229">                .orElse(&quot;Sin canjear&quot;);</span>
+    }
+
+    private String generado(Instant creado, Instant now) {
+<span class="fc" id="L233">        return cuando(creado, now, clock.getZone());</span>
+    }
+
+    /** «ahora mismo», «hoy 8:55», «ayer 16:10» o «12 oct, 9:30», en la hora de Panamá. También lo usa Actividad. */
+    static String cuando(Instant creado, Instant now, ZoneId zona) {
+<span class="fc bfc" id="L238" title="All 2 branches covered.">        if (Duration.between(creado, now).toSeconds() &lt; 60) {</span>
+<span class="fc" id="L239">            return &quot;ahora mismo&quot;;</span>
+        }
+<span class="fc" id="L241">        ZonedDateTime c = creado.atZone(zona);</span>
+<span class="fc" id="L242">        LocalDate hoy = now.atZone(zona).toLocalDate();</span>
+<span class="fc bfc" id="L243" title="All 2 branches covered.">        if (c.toLocalDate().equals(hoy)) {</span>
+<span class="fc" id="L244">            return &quot;hoy &quot; + c.format(HORA);</span>
+        }
+<span class="pc bpc" id="L246" title="1 of 2 branches missed.">        if (c.toLocalDate().equals(hoy.minusDays(1))) {</span>
+<span class="fc" id="L247">            return &quot;ayer &quot; + c.format(HORA);</span>
+        }
+<span class="nc" id="L249">        return c.getDayOfMonth() + &quot; &quot; + MESES[c.getMonthValue() - 1] + &quot;, &quot; + c.format(HORA);</span>
+    }
+
+    /** Redondea hacia arriba: mientras quede un instante, el contador no dice cero. */
+    private static long segundosHacia(Instant now, Instant hasta) {
+<span class="fc" id="L254">        long ms = Duration.between(now, hasta).toMillis();</span>
+<span class="fc bfc" id="L255" title="All 2 branches covered.">        return ms &lt;= 0 ? 0 : (ms + 999) / 1000;</span>
+    }
+
+    /** Como en v4: «1 h 59 min» desde una hora, «37:18» por debajo, y «vencido» en cero. */
+    static String restante(long segundos) {
+<span class="fc bfc" id="L260" title="All 2 branches covered.">        if (segundos &lt;= 0) {</span>
+<span class="fc" id="L261">            return &quot;vencido&quot;;</span>
+        }
+<span class="fc bfc" id="L263" title="All 2 branches covered.">        if (segundos &gt;= 3600) {</span>
+<span class="fc" id="L264">            return segundos / 3600 + &quot; h &quot; + String.format(Locale.ROOT, &quot;%02d&quot;, segundos % 3600 / 60) + &quot; min&quot;;</span>
+        }
+<span class="fc" id="L266">        return String.format(Locale.ROOT, &quot;%02d:%02d&quot;, segundos / 60, segundos % 60);</span>
+    }
+
+    private static String conteo(long n) {
+<span class="fc bfc" id="L270" title="All 2 branches covered.">        if (n == 0) {</span>
+<span class="fc" id="L271">            return &quot;Nada guardado&quot;;</span>
+        }
+<span class="fc bfc" id="L273" title="All 2 branches covered.">        return n == 1 ? &quot;1 registro&quot; : n + &quot; registros&quot;;</span>
+    }
+
+    private static String capitalizar(String s) {
+<span class="pc bpc" id="L277" title="1 of 2 branches missed.">        return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

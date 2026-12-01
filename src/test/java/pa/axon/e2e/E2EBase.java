@@ -180,10 +180,13 @@ abstract class E2EBase {
         @Override
         public void afterTestExecution(ExtensionContext context) {
             Optional<Object> instancia = context.getTestInstance();
-            if (context.getExecutionException().isEmpty() || instancia.isEmpty() || !(instancia.get() instanceof E2EBase base)) {
+            boolean fallo = context.getExecutionException().isPresent();
+            // Sprint 10 (QA): con AXON_E2E_EVIDENCIAS=1 también se guarda la pantalla final de cada prueba aprobada.
+            boolean evidencias = System.getenv("AXON_E2E_EVIDENCIAS") != null;
+            if ((!fallo && !evidencias) || instancia.isEmpty() || !(instancia.get() instanceof E2EBase base)) {
                 return;
             }
-            Path carpeta = Path.of("target", "failsafe-reports", "capturas");
+            Path carpeta = Path.of("target", "failsafe-reports", fallo ? "capturas" : "evidencias");
             String nombre = context.getRequiredTestClass().getSimpleName() + "-" + context.getRequiredTestMethod().getName();
             for (int i = 0; i < base.navegadores.size(); i++) {
                 try {

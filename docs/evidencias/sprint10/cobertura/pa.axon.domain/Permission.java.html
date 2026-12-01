@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Permission.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.domain</a> &gt; <span class="el_source">Permission.java</span></div><h1>Permission.java</h1><pre class="source lang-java linenums">package pa.axon.domain;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.time.Instant;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.List;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
+/**
+ * Un permiso que la paciente genera para un profesional (HU-07). En la base solo se guarda si está
+ * ACTIVO o REVOCADO: el vencimiento se calcula con la hora, sin nada que lo escriba (ESPEC §2).
+ */
+@Entity
+@Table(name = &quot;permiso&quot;)
+public class Permission {
+
+    /** Lo que ve la paciente. VENCIDO no existe en la base. */
+<span class="fc" id="L25">    public enum Status { ACTIVO, VENCIDO, REVOCADO }</span>
+
+    static final String ACTIVO = &quot;ACTIVO&quot;;
+    static final String REVOCADO = &quot;REVOCADO&quot;;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = &quot;paciente_id&quot;, nullable = false)
+    private Long patientId;
+
+    @Column(name = &quot;codigo&quot;, nullable = false, unique = true)
+    private String code;
+
+    /** Los nombres de las categorías del alcance, en el orden de {@link Category}. */
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(name = &quot;alcance&quot;, nullable = false, columnDefinition = &quot;text[]&quot;)
+    private String[] scope;
+
+    @Column(name = &quot;proposito&quot;, nullable = false)
+    private String purpose;
+
+    @Column(name = &quot;creado_en&quot;, nullable = false)
+    private Instant createdAt;
+
+    @Column(name = &quot;vence_en&quot;, nullable = false)
+    private Instant expiresAt;
+
+    @Column(name = &quot;estado&quot;, nullable = false)
+    private String state;
+
+    @Column(name = &quot;profesional_id&quot;)
+    private Long professionalId;
+
+    @Column(name = &quot;canjeado_en&quot;)
+    private Instant redeemedAt;
+
+<span class="nc" id="L63">    protected Permission() {</span>
+<span class="nc" id="L64">    }</span>
+
+    public Permission(Long patientId, String code, Collection&lt;Category&gt; scope, String purpose,
+<span class="fc" id="L67">                      Instant createdAt, Instant expiresAt) {</span>
+<span class="fc" id="L68">        this.patientId = patientId;</span>
+<span class="fc" id="L69">        this.code = code;</span>
+<span class="fc" id="L70">        this.scope = scope.stream().sorted().map(Category::name).toArray(String[]::new);</span>
+<span class="fc" id="L71">        this.purpose = purpose;</span>
+<span class="fc" id="L72">        this.createdAt = createdAt;</span>
+<span class="fc" id="L73">        this.expiresAt = expiresAt;</span>
+<span class="fc" id="L74">        this.state = ACTIVO;</span>
+<span class="fc" id="L75">    }</span>
+
+    /** Revocado gana; si no, vence en el instante exacto de {@code vence_en}. */
+    public Status status(Instant now) {
+<span class="fc bfc" id="L79" title="All 2 branches covered.">        if (REVOCADO.equals(state)) {</span>
+<span class="fc" id="L80">            return Status.REVOCADO;</span>
+        }
+<span class="fc bfc" id="L82" title="All 2 branches covered.">        return now.isBefore(expiresAt) ? Status.ACTIVO : Status.VENCIDO;</span>
+    }
+
+    /**
+     * Lo asocia al profesional que lo canjea (HU-08, criterio 2). Devuelve true la primera vez; si ya
+     * era suyo no cambia nada. Quien llama comprobó antes que está activo y que no es de otro.
+     */
+    boolean redeem(Long professionalId, Instant now) {
+<span class="fc bfc" id="L90" title="All 2 branches covered.">        if (this.professionalId != null) {</span>
+<span class="fc" id="L91">            return false;</span>
+        }
+<span class="fc" id="L93">        this.professionalId = professionalId;</span>
+<span class="fc" id="L94">        this.redeemedAt = now;</span>
+<span class="fc" id="L95">        return true;</span>
+    }
+
+    public Long getId() {
+<span class="fc" id="L99">        return id;</span>
+    }
+
+    public Long getPatientId() {
+<span class="fc" id="L103">        return patientId;</span>
+    }
+
+    public String getCode() {
+<span class="fc" id="L107">        return code;</span>
+    }
+
+    public List&lt;Category&gt; getScope() {
+<span class="fc" id="L111">        return Arrays.stream(scope).map(Category::valueOf).sorted().toList();</span>
+    }
+
+    public String getPurpose() {
+<span class="fc" id="L115">        return purpose;</span>
+    }
+
+    public Instant getCreatedAt() {
+<span class="fc" id="L119">        return createdAt;</span>
+    }
+
+    public Instant getExpiresAt() {
+<span class="fc" id="L123">        return expiresAt;</span>
+    }
+
+    public Long getProfessionalId() {
+<span class="fc" id="L127">        return professionalId;</span>
+    }
+
+    public Instant getRedeemedAt() {
+<span class="fc" id="L131">        return redeemedAt;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

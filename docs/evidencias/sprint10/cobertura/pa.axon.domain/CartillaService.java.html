@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CartillaService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.domain</a> &gt; <span class="el_source">CartillaService.java</span></div><h1>CartillaService.java</h1><pre class="source lang-java linenums">package pa.axon.domain;
+
+import java.time.Clock;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.EnumMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
+
+/**
+ * Arma la cartilla del paciente: agrupada por categoría y con la más reciente primero (RF-04), el
+ * detalle de cada registro y sus documentos. El filtro por paciente ocurre en la consulta, antes de
+ * construir el modelo de la vista. Lo ajeno y lo inexistente devuelven lo mismo, vacío, para que
+ * nadie pueda confirmar que un registro o un documento existe (RS-02, RS-13). También guarda los
+ * registros nuevos de la paciente (HU-03), los corrige o los elimina (HU-05), y arma su ficha de emergencia
+ * con los que ella marca (HU-06).
+ */
+@Service
+public class CartillaService {
+
+<span class="fc" id="L35">    private static final DateTimeFormatter MES_ANIO = DateTimeFormatter.ofPattern(&quot;MMMM yyyy&quot;, Locale.forLanguageTag(&quot;es-PA&quot;));</span>
+
+    private final RecordRepository records;
+    private final DocumentRepository documents;
+    private final DocumentStorage storage;
+    private final AuditRepository audit;
+    private final EmergencyItemRepository emergencia;
+    private final Clock clock;
+
+    public CartillaService(RecordRepository records, DocumentRepository documents, DocumentStorage storage,
+<span class="fc" id="L45">                           AuditRepository audit, EmergencyItemRepository emergencia, Clock clock) {</span>
+<span class="fc" id="L46">        this.records = records;</span>
+<span class="fc" id="L47">        this.documents = documents;</span>
+<span class="fc" id="L48">        this.storage = storage;</span>
+<span class="fc" id="L49">        this.audit = audit;</span>
+<span class="fc" id="L50">        this.emergencia = emergencia;</span>
+<span class="fc" id="L51">        this.clock = clock;</span>
+<span class="fc" id="L52">    }</span>
+
+    /** {@code documentoId} solo lo lleva la vista del profesional, que abre el documento por su propia ruta. */
+<span class="fc" id="L55">    public record RegistroVista(Long id, String titulo, String detalle, String meta,</span>
+                                boolean conDocumento, String tipoDocumento, UUID documentoId) {
+
+        public RegistroVista(Long id, String titulo, String detalle, String meta, boolean conDocumento, String tipoDocumento) {
+<span class="fc" id="L59">            this(id, titulo, detalle, meta, conDocumento, tipoDocumento, null);</span>
+<span class="fc" id="L60">        }</span>
+
+        public boolean esPdf() {
+<span class="fc" id="L63">            return &quot;PDF&quot;.equals(tipoDocumento);</span>
+        }
+    }
+
+<span class="fc" id="L67">    public record GrupoVista(Category categoria, String conteo, List&lt;RegistroVista&gt; registros) {</span>
+    }
+
+<span class="fc" id="L70">    public record CartillaVista(int total, String totalTexto, List&lt;GrupoVista&gt; grupos) {</span>
+        public boolean vacia() {
+<span class="fc bfc" id="L72" title="All 2 branches covered.">            return total == 0;</span>
+        }
+    }
+
+    /** {@code documentoId} es el UUID de ruta_almacen; nulo si el registro no tiene documento. */
+<span class="fc" id="L77">    public record DetalleVista(Long id, Category categoria, String titulo, String detalle, String fecha,</span>
+                               String institucion, UUID documentoId, String tipoDocumento) {
+        public boolean conDocumento() {
+<span class="fc bfc" id="L80" title="All 2 branches covered.">            return documentoId != null;</span>
+        }
+
+        public boolean esPdf() {
+<span class="fc" id="L84">            return &quot;PDF&quot;.equals(tipoDocumento);</span>
+        }
+
+        public String procedencia() {
+<span class="fc bfc" id="L88" title="All 2 branches covered.">            return conDocumento() ? &quot;Con documento · &quot; + tipoDocumento : &quot;Lo dijo la paciente, sin documento&quot;;</span>
+        }
+    }
+
+<span class="fc" id="L92">    public record ArchivoVista(String tipoMime, byte[] contenido) {</span>
+    }
+
+    /** Lo que la paciente escribe al agregar un registro. La institución puede venir vacía. */
+<span class="fc" id="L96">    public record NuevoRegistro(Category categoria, String titulo, LocalDate fecha, String institucion) {</span>
+    }
+
+    @Transactional(readOnly = true)
+    public CartillaVista deLaPaciente(Long patientId) {
+<span class="fc" id="L101">        return agrupar(records.findByPatientIdOrderByDocumentDateDescIdDesc(patientId), false);</span>
+    }
+
+    /**
+     * Lo que ve el profesional (HU-08): solo las categorías del alcance. El filtro va en la consulta a
+     * la base, así lo demás ni se lee ni puede llegar a la vista (RS-04, RS-05).
+     */
+    @Transactional(readOnly = true)
+    public CartillaVista autorizada(Long patientId, Collection&lt;Category&gt; alcance) {
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">        if (alcance.isEmpty()) {</span>
+<span class="nc" id="L111">            return new CartillaVista(0, count(0, &quot;registro&quot;), List.of());</span>
+        }
+<span class="fc" id="L113">        return agrupar(records.findByPatientIdAndCategoryInOrderByDocumentDateDescIdDesc(patientId, alcance), true);</span>
+    }
+
+    private CartillaVista agrupar(List&lt;Record&gt; mine, boolean conIdDeDocumento) {
+<span class="fc" id="L117">        Map&lt;Long, Document&gt; byRecord = documents.findByRecordIdIn(mine.stream().map(Record::getId).toList()).stream()</span>
+<span class="fc" id="L118">                .collect(Collectors.toMap(Document::getRecordId, Function.identity()));</span>
+
+<span class="fc" id="L120">        Map&lt;Category, List&lt;RegistroVista&gt;&gt; grouped = new EnumMap&lt;&gt;(Category.class);</span>
+<span class="fc bfc" id="L121" title="All 2 branches covered.">        for (Record r : mine) {</span>
+<span class="fc" id="L122">            Document doc = byRecord.get(r.getId());</span>
+<span class="fc" id="L123">            grouped.computeIfAbsent(r.getCategory(), k -&gt; new ArrayList&lt;&gt;()).add(new RegistroVista(</span>
+<span class="fc" id="L124">                    r.getId(), r.getTitle(), r.getDetail(),</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">                    r.getDocumentDate().format(MES_ANIO) + &quot; · &quot; + origin(r),</span>
+<span class="pc bpc" id="L126" title="1 of 4 branches missed.">                    doc != null, type(doc), conIdDeDocumento &amp;&amp; doc != null ? doc.getStoragePath() : null));</span>
+<span class="fc" id="L127">        }</span>
+<span class="fc" id="L128">        List&lt;GrupoVista&gt; groups = grouped.entrySet().stream()</span>
+<span class="fc" id="L129">                .map(e -&gt; new GrupoVista(e.getKey(), count(e.getValue().size(), &quot;registro&quot;), e.getValue()))</span>
+<span class="fc" id="L130">                .toList();</span>
+<span class="fc" id="L131">        return new CartillaVista(mine.size(), count(mine.size(), &quot;registro&quot;), groups);</span>
+    }
+
+    /** Vacío si el registro no existe o no es de esta paciente: el controlador responde 404 en los dos casos. */
+    @Transactional(readOnly = true)
+    public Optional&lt;DetalleVista&gt; detalle(Long patientId, Long recordId) {
+<span class="fc" id="L137">        return records.findByIdAndPatientId(recordId, patientId).map(r -&gt; {</span>
+<span class="fc" id="L138">            Document doc = documents.findByRecordId(r.getId()).orElse(null);</span>
+<span class="fc" id="L139">            String fecha = r.getDocumentDate().format(MES_ANIO);</span>
+<span class="fc" id="L140">            return new DetalleVista(r.getId(), r.getCategory(), r.getTitle(), r.getDetail(),</span>
+<span class="fc" id="L141">                    Character.toUpperCase(fecha.charAt(0)) + fecha.substring(1), origin(r),</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">                    doc == null ? null : doc.getStoragePath(), type(doc));</span>
+        });
+    }
+
+    /**
+     * El archivo solo sale si el documento es de un registro de esta paciente y sigue en el disco.
+     * Inexistente, ajeno o borrado del disco: vacío, y el controlador responde 404 igual.
+     * El profesional entra por {@link #documentoAutorizado}, que además exige el alcance (H4).
+     */
+    @Transactional(readOnly = true)
+    public Optional&lt;ArchivoVista&gt; documento(Long patientId, UUID documentId) {
+<span class="fc" id="L153">        return documents.findOwned(documentId, patientId)</span>
+<span class="fc" id="L154">                .flatMap(doc -&gt; storage.read(doc.getStoragePath())</span>
+<span class="fc" id="L155">                        .map(bytes -&gt; new ArchivoVista(doc.getMimeType(), bytes)));</span>
+    }
+
+    /**
+     * El documento solo sale si su registro es de la paciente del permiso y está en una categoría del
+     * alcance. La vigencia y quién canjeó los revisa antes {@link ConsultaService}.
+     */
+    @Transactional(readOnly = true)
+    public Optional&lt;ArchivoVista&gt; documentoAutorizado(Long patientId, Collection&lt;Category&gt; alcance, UUID documentId) {
+<span class="fc bfc" id="L164" title="All 2 branches covered.">        if (alcance.isEmpty()) {</span>
+<span class="fc" id="L165">            return Optional.empty();</span>
+        }
+<span class="fc" id="L167">        return documents.findInScope(documentId, patientId, alcance)</span>
+<span class="fc" id="L168">                .flatMap(doc -&gt; storage.read(doc.getStoragePath())</span>
+<span class="fc" id="L169">                        .map(bytes -&gt; new ArchivoVista(doc.getMimeType(), bytes)));</span>
+    }
+
+    /**
+     * Guarda un registro en la cartilla de la paciente de la sesión (HU-03). Con documento queda
+     * CON_DOCUMENTO porque existe su fila en documento; sin él, AUTODECLARADO (ESPEC §2). El archivo se
+     * escribe al final, con su UUID como nombre: si falla, o si la transacción se deshace, se borra y no
+     * queda un registro que diga tener un documento que no está. Si no se sabe cómo terminó el commit,
+     * el archivo se queda: a lo sumo sobra un archivo que nadie nombra y que /documento/{id} no sirve.
+     */
+    @Transactional
+    public Long agregar(Long patientId, NuevoRegistro nuevo, DocumentUpload documento) {
+<span class="fc bfc" id="L181" title="All 4 branches covered.">        String institucion = nuevo.institucion() == null || nuevo.institucion().isBlank() ? null : nuevo.institucion();</span>
+<span class="fc" id="L182">        Record record = records.save(new Record(patientId, nuevo.categoria(), nuevo.titulo(), null, nuevo.fecha(), institucion));</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">        if (documento != null) {</span>
+<span class="fc" id="L184">            guardarDocumento(record.getId(), documento);</span>
+        }
+<span class="fc" id="L186">        return record.getId();</span>
+    }
+
+    /** Hoy sale del mismo reloj que todo lo demás (DEC-28). */
+    public LocalDate hoy() {
+<span class="fc" id="L191">        return LocalDate.now(clock);</span>
+    }
+
+    /** DEC-39: la cartilla guarda lo que ya pasó. */
+    public boolean esFutura(LocalDate fecha) {
+<span class="fc bfc" id="L196" title="All 4 branches covered.">        return fecha != null &amp;&amp; fecha.isAfter(hoy());</span>
+    }
+
+    /** Lo que se puede corregir de un registro (HU-05, criterio 1). La institución puede venir vacía. */
+<span class="fc" id="L200">    public record Correccion(Category categoria, LocalDate fecha, String institucion) {</span>
+    }
+
+    /** Los valores actuales, para llenar el formulario de corregir. Ajeno o inexistente: vacío. */
+    @Transactional(readOnly = true)
+    public Optional&lt;Correccion&gt; correccion(Long patientId, Long recordId) {
+<span class="nc" id="L206">        return records.findByIdAndPatientId(recordId, patientId)</span>
+<span class="nc" id="L207">                .map(r -&gt; new Correccion(r.getCategory(), r.getDocumentDate(), r.getOriginInstitution()));</span>
+    }
+
+    /**
+     * HU-05: corrige categoría, fecha y origen de un registro de la paciente. Si el registro no tenía
+     * documento, puede llegar uno (DEC-40, «Fotografiar el papel»), y la procedencia cambia sola. Si ya
+     * tenía, el que llegue se ignora: el documento original no se reemplaza. Falso si el registro es
+     * ajeno o no existe; el controlador responde 404 en los dos casos.
+     */
+    @Transactional
+    public boolean corregir(Long patientId, Long recordId, Correccion correccion, DocumentUpload documento) {
+<span class="fc" id="L218">        Optional&lt;Record&gt; found = records.findByIdAndPatientId(recordId, patientId);</span>
+<span class="fc bfc" id="L219" title="All 2 branches covered.">        if (found.isEmpty()) {</span>
+<span class="fc" id="L220">            return false;</span>
+        }
+<span class="fc" id="L222">        Record record = found.get();</span>
+<span class="pc bpc" id="L223" title="1 of 4 branches missed.">        String institucion = correccion.institucion() == null || correccion.institucion().isBlank()</span>
+<span class="pc" id="L224">                ? null : correccion.institucion();</span>
+<span class="fc" id="L225">        record.corregir(correccion.categoria(), correccion.fecha(), institucion, clock.instant());</span>
+<span class="fc bfc" id="L226" title="All 4 branches covered.">        if (documento != null &amp;&amp; documents.findByRecordId(recordId).isEmpty()) {</span>
+<span class="fc" id="L227">            guardarDocumento(recordId, documento);</span>
+        }
+<span class="fc" id="L229">        return true;</span>
+    }
+
+    /**
+     * HU-05: elimina un registro de la paciente. Sale de la cartilla y de todo permiso vigente, porque
+     * la consulta del profesional lee la base en cada carga. Se anota REGISTRO_ELIMINADO y no se toca
+     * ningún evento anterior (RS-07, CP-07). El archivo se borra solo después del commit: si algo falla,
+     * el registro y su documento siguen como estaban. Falso si es ajeno o no existe.
+     */
+    @Transactional
+    public boolean eliminar(Long patientId, Long recordId) {
+<span class="fc" id="L240">        Optional&lt;Record&gt; found = records.findByIdAndPatientId(recordId, patientId);</span>
+<span class="fc bfc" id="L241" title="All 2 branches covered.">        if (found.isEmpty()) {</span>
+<span class="fc" id="L242">            return false;</span>
+        }
+<span class="fc" id="L244">        Record record = found.get();</span>
+<span class="fc" id="L245">        Optional&lt;UUID&gt; archivo = documents.findByRecordId(recordId).map(Document::getStoragePath);</span>
+<span class="fc" id="L246">        records.delete(record);</span>
+<span class="fc" id="L247">        audit.save(new AuditEntry(patientId, AuditEntry.Type.REGISTRO_ELIMINADO, null, null,</span>
+<span class="fc" id="L248">                List.of(record.getCategory()),</span>
+<span class="fc" id="L249">                &quot;Eliminaste «&quot; + record.getTitle() + &quot;», de &quot; + record.getCategory().getLabel(), clock.instant()));</span>
+<span class="fc" id="L250">        archivo.ifPresent(storagePath -&gt; {</span>
+<span class="fc bfc" id="L251" title="All 2 branches covered.">            if (TransactionSynchronizationManager.isSynchronizationActive()) {</span>
+<span class="fc" id="L252">                TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {</span>
+                    @Override
+                    public void afterCommit() {
+<span class="fc" id="L255">                        storage.delete(storagePath);</span>
+<span class="fc" id="L256">                    }</span>
+                });
+            } else {
+<span class="fc" id="L259">                storage.delete(storagePath);</span>
+            }
+<span class="fc" id="L261">        });</span>
+<span class="fc" id="L262">        return true;</span>
+    }
+
+    /** Una línea de la ficha: la etiqueta es la categoría, el dato es el título (UI.md 12, DEC-42). */
+<span class="fc" id="L266">    public record LineaFicha(Long registroId, String etiqueta, String dato, boolean marcada) {</span>
+    }
+
+    /** La ficha como la configura la paciente: todos sus registros, cuáles marcó, y esos unidos para el resumen. */
+<span class="fc" id="L270">    public record FichaConfig(List&lt;LineaFicha&gt; lineas, String marcadas) {</span>
+        public boolean vacia() {
+<span class="fc" id="L272">            return lineas.stream().noneMatch(LineaFicha::marcada);</span>
+        }
+    }
+
+    /** Lo único que verá urgencias: etiqueta, dato y fecha de lo marcado; ni ids, ni documentos, ni el resto. */
+<span class="fc" id="L277">    public record LineaUrgencias(String etiqueta, String dato, String fecha) {</span>
+    }
+
+    @Transactional(readOnly = true)
+    public FichaConfig ficha(Long patientId) {
+<span class="fc" id="L282">        Set&lt;Long&gt; marcados = emergencia.findByPatientId(patientId).stream()</span>
+<span class="fc" id="L283">                .map(EmergencyItem::getRecordId).collect(Collectors.toSet());</span>
+<span class="fc" id="L284">        List&lt;LineaFicha&gt; lineas = records.findByPatientIdOrderByDocumentDateDescIdDesc(patientId).stream()</span>
+<span class="fc" id="L285">                .sorted(Comparator.comparing(Record::getCategory))</span>
+<span class="fc" id="L286">                .map(r -&gt; new LineaFicha(r.getId(), r.getCategory().getLabel().toLowerCase(Locale.ROOT), r.getTitle(),</span>
+<span class="fc" id="L287">                        marcados.contains(r.getId())))</span>
+<span class="fc" id="L288">                .toList();</span>
+<span class="fc" id="L289">        return new FichaConfig(lineas, unir(lineas.stream().filter(LineaFicha::marcada).map(LineaFicha::dato).toList()));</span>
+    }
+
+    /**
+     * HU-06: la ficha queda con exactamente lo marcado. Solo cuentan los registros de esta paciente: un
+     * id ajeno o inexistente se descarta sin decir nada (RS-02). Se borra lo desmarcado y se agrega lo
+     * nuevo, sin tocar lo que sigue igual.
+     */
+    @Transactional
+    public void guardarFicha(Long patientId, Collection&lt;Long&gt; recordIds) {
+<span class="fc bfc" id="L299" title="All 2 branches covered.">        Set&lt;Long&gt; propios = recordIds.isEmpty() ? Set.of()</span>
+<span class="fc" id="L300">                : records.findByPatientIdAndIdIn(patientId, recordIds).stream().map(Record::getId).collect(Collectors.toSet());</span>
+<span class="fc" id="L301">        List&lt;EmergencyItem&gt; actuales = emergencia.findByPatientId(patientId);</span>
+<span class="fc" id="L302">        Set&lt;Long&gt; yaEstan = new HashSet&lt;&gt;();</span>
+<span class="fc bfc" id="L303" title="All 2 branches covered.">        for (EmergencyItem item : actuales) {</span>
+<span class="pc bpc" id="L304" title="1 of 2 branches missed.">            if (propios.contains(item.getRecordId())) {</span>
+<span class="nc" id="L305">                yaEstan.add(item.getRecordId());</span>
+            } else {
+<span class="fc" id="L307">                emergencia.delete(item);</span>
+            }
+<span class="fc" id="L309">        }</span>
+<span class="pc bpc" id="L310" title="1 of 2 branches missed.">        propios.stream().filter(id -&gt; !yaEstan.contains(id)).sorted()</span>
+<span class="fc" id="L311">                .forEach(id -&gt; emergencia.save(new EmergencyItem(patientId, id)));</span>
+<span class="fc" id="L312">    }</span>
+
+    /**
+     * Lo que se mostrará en urgencias (HU-12 la abrirá en el Sprint 7). Una ficha sin nada marcado
+     * devuelve una lista vacía sin leer un solo registro (CP-13, RS-08).
+     */
+    @Transactional(readOnly = true)
+    public List&lt;LineaUrgencias&gt; fichaParaUrgencias(Long patientId) {
+<span class="fc" id="L320">        List&lt;Long&gt; ids = emergencia.findByPatientId(patientId).stream().map(EmergencyItem::getRecordId).toList();</span>
+<span class="fc bfc" id="L321" title="All 2 branches covered.">        if (ids.isEmpty()) {</span>
+<span class="fc" id="L322">            return List.of();</span>
+        }
+<span class="fc" id="L324">        return records.findByPatientIdAndIdIn(patientId, ids).stream()</span>
+<span class="fc" id="L325">                .sorted(Comparator.comparing(Record::getCategory))</span>
+<span class="fc" id="L326">                .map(r -&gt; {</span>
+<span class="fc" id="L327">                    String fecha = r.getDocumentDate().format(MES_ANIO);</span>
+<span class="fc" id="L328">                    return new LineaUrgencias(r.getCategory().getLabel().toLowerCase(Locale.ROOT), r.getTitle(),</span>
+<span class="fc" id="L329">                            Character.toUpperCase(fecha.charAt(0)) + fecha.substring(1));</span>
+                })
+<span class="fc" id="L331">                .toList();</span>
+    }
+
+    /** Lo que va en negrita en el resumen de UI.md 12, separado por comas como en v4. Vacío si no hay nada. */
+    static String unir(List&lt;String&gt; marcados) {
+<span class="fc" id="L336">        return String.join(&quot;, &quot;, marcados);</span>
+    }
+
+    /**
+     * El archivo se escribe al final, con su UUID como nombre: si falla, o si la transacción se deshace,
+     * se borra y no queda un registro que diga tener un documento que no está.
+     */
+    private void guardarDocumento(Long recordId, DocumentUpload documento) {
+<span class="fc" id="L344">        UUID storagePath = UUID.randomUUID();</span>
+<span class="fc" id="L345">        documents.save(new Document(recordId, documento.originalName(), documento.mimeType(),</span>
+<span class="fc" id="L346">                storagePath, documento.content().length));</span>
+<span class="fc bfc" id="L347" title="All 2 branches covered.">        if (TransactionSynchronizationManager.isSynchronizationActive()) {</span>
+<span class="fc" id="L348">            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {</span>
+                @Override
+                public void afterCompletion(int status) {
+<span class="fc bfc" id="L351" title="All 2 branches covered.">                    if (status == STATUS_ROLLED_BACK) {</span>
+<span class="fc" id="L352">                        storage.delete(storagePath);</span>
+                    }
+<span class="fc" id="L354">                }</span>
+            });
+        }
+<span class="fc" id="L357">        storage.save(storagePath, documento.content());</span>
+<span class="fc" id="L358">    }</span>
+
+    private static String origin(Record r) {
+<span class="pc bpc" id="L361" title="1 of 4 branches missed.">        return r.getOriginInstitution() == null || r.getOriginInstitution().isBlank()</span>
+<span class="fc" id="L362">                ? &quot;Sin institución anotada&quot; : r.getOriginInstitution();</span>
+    }
+
+    /** La procedencia se deriva de que exista el documento; no se guarda (ESPEC §2). */
+    private static String type(Document doc) {
+<span class="pc bpc" id="L367" title="1 of 4 branches missed.">        return doc == null ? null : (doc.isPdf() ? &quot;PDF&quot; : &quot;imagen&quot;);</span>
+    }
+
+    private static String count(int n, String noun) {
+<span class="fc bfc" id="L371" title="All 2 branches covered.">        return n == 1 ? &quot;1 &quot; + noun : n + &quot; &quot; + noun + &quot;s&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

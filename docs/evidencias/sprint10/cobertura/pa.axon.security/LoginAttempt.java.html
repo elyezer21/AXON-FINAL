@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoginAttempt.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.security</a> &gt; <span class="el_source">LoginAttempt.java</span></div><h1>LoginAttempt.java</h1><pre class="source lang-java linenums">package pa.axon.security;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.time.Instant;
+
+/** Un intento fallido de inicio de sesión (RS-01, DEC-14). Solo se inserta. */
+@Entity
+@Table(name = &quot;intento_fallido&quot;)
+public class LoginAttempt {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = &quot;tipo_cuenta&quot;, nullable = false, updatable = false)
+    private AccountType accountType;
+
+    @Column(name = &quot;identificador&quot;, nullable = false, updatable = false)
+    private String identifier;
+
+    @Column(name = &quot;origen&quot;, updatable = false)
+    private String origin;
+
+    /** La pone la base al insertar; solo se lee, para el tope de canjes (DEC-32). */
+    @Column(name = &quot;creado_en&quot;, insertable = false, updatable = false)
+    private Instant createdAt;
+
+    @Column(name = &quot;motivo&quot;, nullable = false, updatable = false)
+    private String reason;
+
+<span class="nc" id="L39">    protected LoginAttempt() {</span>
+<span class="nc" id="L40">    }</span>
+
+<span class="fc" id="L42">    public LoginAttempt(AccountType accountType, String identifier, String origin, String reason) {</span>
+<span class="fc" id="L43">        this.accountType = accountType;</span>
+<span class="fc" id="L44">        this.identifier = identifier;</span>
+<span class="fc" id="L45">        this.origin = origin;</span>
+<span class="fc" id="L46">        this.reason = reason;</span>
+<span class="fc" id="L47">    }</span>
+
+    public Long getId() {
+<span class="nc" id="L50">        return id;</span>
+    }
+
+    public AccountType getAccountType() {
+<span class="fc" id="L54">        return accountType;</span>
+    }
+
+    public String getIdentifier() {
+<span class="fc" id="L58">        return identifier;</span>
+    }
+
+    public String getOrigin() {
+<span class="fc" id="L62">        return origin;</span>
+    }
+
+    public String getReason() {
+<span class="nc" id="L66">        return reason;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

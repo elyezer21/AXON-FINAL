@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoginAttemptService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.security</a> &gt; <span class="el_source">LoginAttemptService.java</span></div><h1>LoginAttemptService.java</h1><pre class="source lang-java linenums">package pa.axon.security;
+
+import java.time.Instant;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+
+/**
+ * RS-01: deja constancia de cada intento fallido. Un fallo al guardar no debe abrir ni trabar el
+ * login: se rechaza igual y el problema queda en el log del servidor.
+ */
+@Service
+public class LoginAttemptService {
+
+<span class="fc" id="L15">    private static final Logger log = LoggerFactory.getLogger(LoginAttemptService.class);</span>
+    private static final int MAX_IDENTIFIER = 20;
+
+    private final LoginAttemptRepository attempts;
+
+<span class="fc" id="L20">    public LoginAttemptService(LoginAttemptRepository attempts) {</span>
+<span class="fc" id="L21">        this.attempts = attempts;</span>
+<span class="fc" id="L22">    }</span>
+
+    /**
+     * Un canje fallido (H4), en la misma transacción del canje, que ya tiene el bloqueo del profesional:
+     * el siguiente canje lo cuenta en cuanto esta termina. Sin segunda conexión, y si no se puede guardar
+     * se deshace todo el canje (falla cerrado; guardián, H4).
+     */
+    public void recordRedeemFailure(AccountType type, String typedIdentifier, String origin, String reason) {
+<span class="nc" id="L30">        String identifier = clean(typedIdentifier);</span>
+<span class="nc" id="L31">        attempts.save(new LoginAttempt(type, identifier, origin, reason));</span>
+<span class="nc" id="L32">        log.warn(&quot;Canje fallido ({}): identificador={} motivo={}&quot;, type, mask(identifier), reason);</span>
+<span class="nc" id="L33">    }</span>
+
+    public void record(AccountType type, String typedIdentifier, String origin, String reason) {
+<span class="fc" id="L36">        String identifier = clean(typedIdentifier);</span>
+        try {
+<span class="fc" id="L38">            attempts.save(new LoginAttempt(type, identifier, origin, reason));</span>
+<span class="fc" id="L39">            log.warn(&quot;Intento de acceso fallido ({}): identificador={} motivo={}&quot;, type, mask(identifier), reason);</span>
+<span class="fc" id="L40">        } catch (RuntimeException e) {</span>
+<span class="fc" id="L41">            log.error(&quot;No se pudo guardar el intento fallido ({}, {}): {}&quot;, type, mask(identifier), e.toString());</span>
+<span class="fc" id="L42">        }</span>
+<span class="fc" id="L43">    }</span>
+
+    /** Los fallos recientes de una cuenta con ese prefijo de motivo (el tope de canjes, DEC-32). */
+    public long recentFailures(AccountType type, String identifier, String reasonPrefix, Instant since) {
+<span class="nc" id="L47">        return attempts.countByAccountTypeAndIdentifierAndReasonStartingWithAndCreatedAtAfter(</span>
+<span class="nc" id="L48">                type, clean(identifier), reasonPrefix, since);</span>
+    }
+
+    /** Quita caracteres de control y recorta: el identificador lo escribe quien ataca. */
+    static String clean(String raw) {
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        if (raw == null) {</span>
+<span class="fc" id="L54">            return &quot;&quot;;</span>
+        }
+<span class="fc" id="L56">        String value = raw.replaceAll(&quot;\\p{Cntrl}&quot;, &quot;&quot;).trim();</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">        return value.length() &gt; MAX_IDENTIFIER ? value.substring(0, MAX_IDENTIFIER) : value;</span>
+    }
+
+    /** En el log solo se ve el final del identificador. */
+    static String mask(String identifier) {
+<span class="pc bpc" id="L62" title="1 of 4 branches missed.">        if (identifier == null || identifier.isBlank()) {</span>
+<span class="fc" id="L63">            return &quot;(vacío)&quot;;</span>
+        }
+<span class="fc bfc" id="L65" title="All 2 branches covered.">        return identifier.length() &lt;= 3 ? &quot;***&quot; : &quot;***&quot; + identifier.substring(identifier.length() - 3);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

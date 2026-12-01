@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProfessionalUserDetailsService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.security</a> &gt; <span class="el_source">ProfessionalUserDetailsService.java</span></div><h1>ProfessionalUserDetailsService.java</h1><pre class="source lang-java linenums">package pa.axon.security;
+
+import java.util.Locale;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import pa.axon.domain.IdoneidadRepository;
+import pa.axon.domain.ProfessionalRepository;
+import pa.axon.domain.RegistroIdoneidad;
+
+/**
+ * Busca profesionales por idoneidad, sin distinguir mayúsculas. Lo crea SecurityConfig. Tener cuenta no da
+ * acceso a nada (RS-03). PB-29 (DEC-51): además, la idoneidad debe estar VIGENTE en el registro oficial; si
+ * no está o está suspendida o vencida, la cuenta queda deshabilitada y el login falla con el aviso genérico.
+ */
+public class ProfessionalUserDetailsService implements UserDetailsService {
+
+    private final ProfessionalRepository professionals;
+    private final IdoneidadRepository registro;
+
+<span class="fc" id="L21">    public ProfessionalUserDetailsService(ProfessionalRepository professionals, IdoneidadRepository registro) {</span>
+<span class="fc" id="L22">        this.professionals = professionals;</span>
+<span class="fc" id="L23">        this.registro = registro;</span>
+<span class="fc" id="L24">    }</span>
+
+    @Override
+    public UserDetails loadUserByUsername(String idoneidad) throws UsernameNotFoundException {
+<span class="fc" id="L28">        String numero = idoneidad.trim().toUpperCase(Locale.ROOT);</span>
+<span class="fc" id="L29">        return professionals.findByIdoneidad(numero)</span>
+<span class="fc" id="L30">                .map(p -&gt; AxonUser.professional(p.getId(), p.getIdoneidad(), p.getNombre(), p.getInstitucion(),</span>
+<span class="fc" id="L31">                        p.getHashClave(), vigente(p.getIdoneidad())))</span>
+<span class="fc" id="L32">                .orElseThrow(() -&gt; new UsernameNotFoundException(&quot;profesional&quot;));</span>
+    }
+
+    boolean vigente(String numero) {
+<span class="fc" id="L36">        return registro.findById(numero).map(RegistroIdoneidad::isVigente).orElse(false);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

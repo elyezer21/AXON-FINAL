@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DevDataSeeder.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.dev</a> &gt; <span class="el_source">DevDataSeeder.java</span></div><h1>DevDataSeeder.java</h1><pre class="source lang-java linenums">package pa.axon.dev;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+import java.time.Instant;
+import pa.axon.domain.AccountRecoveryService;
+import pa.axon.domain.Category;
+import pa.axon.domain.IdoneidadRepository;
+import pa.axon.domain.RegistroIdoneidad;
+import pa.axon.domain.Document;
+import pa.axon.domain.DocumentRepository;
+import pa.axon.domain.DocumentStorage;
+import pa.axon.domain.Patient;
+import pa.axon.domain.PatientRepository;
+import pa.axon.domain.Professional;
+import pa.axon.domain.ProfessionalRepository;
+import pa.axon.domain.Record;
+import pa.axon.domain.RecordRepository;
+
+/**
+ * Datos sintéticos de docs/ESPEC.md §8, solo en el perfil dev y solo contra una base local. Es la
+ * &quot;migración de datos&quot; de PB-13 (DEC-25): Flyway correría en cualquier base y no copia archivos.
+ * Todo es inventado (RS-15). Cada documento copia al almacén su archivo de ejemplo de
+ * {@code src/main/resources/semilla/}, que genera {@code scripts/GenerarSemilla.java}. Si la base ya
+ * estaba sembrada, solo repone los archivos de Ana que falten en el almacén.
+ */
+@Component
+@ConditionalOnProperty(name = &quot;axon.seed.enabled&quot;, havingValue = &quot;true&quot;)
+public class DevDataSeeder implements ApplicationRunner {
+
+<span class="fc" id="L46">    private static final Logger log = LoggerFactory.getLogger(DevDataSeeder.class);</span>
+    private static final String JPG = &quot;image/jpeg&quot;;
+    private static final String PDF = &quot;application/pdf&quot;;
+    private static final String ANA = &quot;8-912-2043&quot;;
+<span class="fc" id="L50">    private static final Set&lt;String&gt; SAMPLES = Set.of(&quot;carne-perinatal.jpg&quot;, &quot;receta-losartan.pdf&quot;,</span>
+            &quot;nota-alergia.jpg&quot;, &quot;hemograma.pdf&quot;, &quot;carne-vacunas.jpg&quot;);
+
+    private final PatientRepository patients;
+    private final ProfessionalRepository professionals;
+    private final RecordRepository records;
+    private final DocumentRepository documents;
+    private final DocumentStorage storage;
+    private final PasswordEncoder encoder;
+    private final IdoneidadRepository idoneidad;
+    private final String clave;
+    private final String recuperacion;
+    private final String datasourceUrl;
+
+    public DevDataSeeder(PatientRepository patients, ProfessionalRepository professionals,
+                         RecordRepository records, DocumentRepository documents, DocumentStorage storage,
+                         PasswordEncoder encoder, IdoneidadRepository idoneidad,
+                         @Value(&quot;${axon.seed.clave}&quot;) String clave,
+                         @Value(&quot;${axon.seed.recuperacion:AXON-RECU-2026}&quot;) String recuperacion,
+<span class="fc" id="L69">                         @Value(&quot;${spring.datasource.url}&quot;) String datasourceUrl) {</span>
+<span class="fc" id="L70">        this.patients = patients;</span>
+<span class="fc" id="L71">        this.professionals = professionals;</span>
+<span class="fc" id="L72">        this.records = records;</span>
+<span class="fc" id="L73">        this.documents = documents;</span>
+<span class="fc" id="L74">        this.storage = storage;</span>
+<span class="fc" id="L75">        this.encoder = encoder;</span>
+<span class="fc" id="L76">        this.idoneidad = idoneidad;</span>
+<span class="fc" id="L77">        this.clave = clave;</span>
+<span class="fc" id="L78">        this.recuperacion = recuperacion;</span>
+<span class="fc" id="L79">        this.datasourceUrl = datasourceUrl;</span>
+<span class="fc" id="L80">    }</span>
+
+    /** Cuentas con una clave conocida solo se siembran en una base de esta máquina (RS-11, RS-15). */
+    static boolean isLocal(String jdbcUrl) {
+<span class="fc" id="L84">        return jdbcUrl.matches(&quot;^jdbc:postgresql://(localhost|127\\.0\\.0\\.1|\\[::1])([:/].*)?$&quot;);</span>
+    }
+
+    @Override
+    @Transactional
+    public void run(ApplicationArguments args) {
+<span class="pc bpc" id="L90" title="1 of 2 branches missed.">        if (!isLocal(datasourceUrl)) {</span>
+<span class="nc" id="L91">            log.warn(&quot;Sembrado omitido: la base no es local. No se crean cuentas con clave conocida.&quot;);</span>
+<span class="nc" id="L92">            return;</span>
+        }
+<span class="pc bpc" id="L94" title="1 of 4 branches missed.">        if (patients.count() &gt; 0 || professionals.count() &gt; 0) {</span>
+<span class="fc" id="L95">            repairSamples();</span>
+<span class="fc" id="L96">            completarSprint10();</span>
+<span class="fc" id="L97">            return;</span>
+        }
+<span class="fc" id="L99">        String hash = encoder.encode(clave);</span>
+
+<span class="fc" id="L101">        Patient ana = patients.save(new Patient(ANA, &quot;Ana Cedeño&quot;, hash));</span>
+<span class="fc" id="L102">        professionals.save(new Professional(&quot;MED-4471&quot;, &quot;Dra. Rivera&quot;, &quot;Clínica del Este&quot;, hash));</span>
+<span class="fc" id="L103">        professionals.save(new Professional(&quot;MED-2210&quot;, &quot;Dr. Solís&quot;, &quot;Laboratorio Santa Ana&quot;, hash));</span>
+<span class="fc" id="L104">        completarSprint10();</span>
+
+<span class="fc" id="L106">        Long id = ana.getId();</span>
+<span class="fc" id="L107">        seed(id, Category.DIAGNOSTICOS, &quot;Control prenatal, semana 24&quot;, &quot;Embarazo sin complicaciones&quot;,</span>
+<span class="fc" id="L108">                LocalDate.of(2026, 8, 14), &quot;Policlínica Villa Esperanza&quot;, &quot;carne-perinatal.jpg&quot;, JPG);</span>
+<span class="fc" id="L109">        seed(id, Category.DIAGNOSTICOS, &quot;Dolor lumbar recurrente&quot;, &quot;Desde el embarazo, sin estudio aún&quot;,</span>
+<span class="fc" id="L110">                LocalDate.of(2026, 5, 6), null, null, null);</span>
+<span class="fc" id="L111">        seed(id, Category.MEDICAMENTOS, &quot;Losartán 50 mg&quot;, &quot;1 tableta diaria, en la mañana&quot;,</span>
+<span class="fc" id="L112">                LocalDate.of(2026, 1, 12), &quot;Clínica del Este&quot;, &quot;receta-losartan.pdf&quot;, PDF);</span>
+<span class="fc" id="L113">        seed(id, Category.MEDICAMENTOS, &quot;Penicilina, alergia&quot;, &quot;Urticaria en todo el cuerpo&quot;,</span>
+<span class="fc" id="L114">                LocalDate.of(2024, 3, 20), &quot;Centro de Salud de Chilibre&quot;, &quot;nota-alergia.jpg&quot;, JPG);</span>
+<span class="fc" id="L115">        seed(id, Category.LABORATORIOS, &quot;Hemograma completo&quot;, &quot;Todo dentro de rango&quot;,</span>
+<span class="fc" id="L116">                LocalDate.of(2025, 12, 9), &quot;Laboratorio Santa Ana&quot;, &quot;hemograma.pdf&quot;, PDF);</span>
+<span class="fc" id="L117">        seed(id, Category.VACUNAS, &quot;Influenza, dosis anual&quot;, null,</span>
+<span class="fc" id="L118">                LocalDate.of(2026, 9, 3), &quot;Policlínica Villa Esperanza&quot;, &quot;carne-vacunas.jpg&quot;, JPG);</span>
+<span class="fc" id="L119">        seed(id, Category.OTROS, &quot;Constancia de atención&quot;, null,</span>
+<span class="fc" id="L120">                LocalDate.of(2026, 7, 22), &quot;Clínica del Este&quot;, null, null);</span>
+
+<span class="fc" id="L122">        log.info(&quot;Datos sintéticos cargados: 1 paciente, 2 profesionales, 7 registros.&quot;);</span>
+<span class="fc" id="L123">    }</span>
+
+    /**
+     * Sprint 10 (PB-28, PB-29). Idempotente: también completa bases sembradas antes. Copia sintética del
+     * registro de idoneidad (dos vigentes y una suspendida con cuenta, para probar el bloqueo) y el código
+     * de recuperación conocido de Ana.
+     */
+    private void completarSprint10() {
+<span class="fc" id="L131">        sembrarIdoneidad(&quot;MED-4471&quot;, &quot;Dra. Rivera&quot;, &quot;Medicina general&quot;, RegistroIdoneidad.Estado.VIGENTE);</span>
+<span class="fc" id="L132">        sembrarIdoneidad(&quot;MED-2210&quot;, &quot;Dr. Solís&quot;, &quot;Laboratorio clínico&quot;, RegistroIdoneidad.Estado.VIGENTE);</span>
+<span class="fc" id="L133">        sembrarIdoneidad(&quot;MED-3105&quot;, &quot;Dr. Ortega&quot;, &quot;Medicina general&quot;, RegistroIdoneidad.Estado.SUSPENDIDA);</span>
+<span class="pc bpc" id="L134" title="1 of 2 branches missed.">        if (professionals.findByIdoneidad(&quot;MED-3105&quot;).isEmpty()) {</span>
+<span class="fc" id="L135">            professionals.save(new Professional(&quot;MED-3105&quot;, &quot;Dr. Ortega&quot;, &quot;Policlínica Villa Esperanza&quot;,</span>
+<span class="fc" id="L136">                    encoder.encode(clave)));</span>
+        }
+<span class="pc bpc" id="L138" title="1 of 2 branches missed.">        patients.findByCedula(ANA).filter(p -&gt; p.getHashRecuperacion() == null).ifPresent(p -&gt; {</span>
+<span class="fc" id="L139">            p.cambiarRecuperacion(encoder.encode(AccountRecoveryService.normalizar(recuperacion)));</span>
+<span class="fc" id="L140">            patients.save(p);</span>
+<span class="fc" id="L141">        });</span>
+<span class="fc" id="L142">    }</span>
+
+    private void sembrarIdoneidad(String numero, String nombre, String profesion, RegistroIdoneidad.Estado estado) {
+<span class="pc bpc" id="L145" title="1 of 2 branches missed.">        if (idoneidad.findById(numero).isEmpty()) {</span>
+<span class="fc" id="L146">            idoneidad.save(new RegistroIdoneidad(numero, nombre, profesion, estado, Instant.now()));</span>
+        }
+<span class="fc" id="L148">    }</span>
+
+    private void seed(Long patientId, Category category, String title, String detail, LocalDate date,
+                      String institution, String fileName, String mime) {
+<span class="fc" id="L152">        Record record = records.save(new Record(patientId, category, title, detail, date, institution));</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">        if (fileName == null) {</span>
+<span class="fc" id="L154">            return;</span>
+        }
+<span class="fc" id="L156">        UUID storagePath = UUID.randomUUID();</span>
+<span class="fc" id="L157">        byte[] content = sample(fileName);</span>
+<span class="pc bpc" id="L158" title="1 of 2 branches missed.">        if (content.length &gt; 0) {</span>
+<span class="fc" id="L159">            storage.save(storagePath, content);</span>
+        } else {
+<span class="nc" id="L161">            log.warn(&quot;Falta semilla/{}: el documento queda sin archivo.&quot;, fileName);</span>
+        }
+<span class="fc" id="L163">        documents.save(new Document(record.getId(), fileName, mime, storagePath, content.length));</span>
+<span class="fc" id="L164">    }</span>
+
+    /**
+     * Las bases sembradas antes de PB-13 tienen los documentos de Ana sin archivo (DEC-15). Se reponen
+     * solo los que faltan en el almacén y tienen archivo de ejemplo; lo que ya está no se toca.
+     */
+    private void repairSamples() {
+<span class="fc" id="L171">        Patient ana = patients.findByCedula(ANA).orElse(null);</span>
+<span class="pc bpc" id="L172" title="1 of 2 branches missed.">        if (ana == null) {</span>
+<span class="nc" id="L173">            return;</span>
+        }
+<span class="fc" id="L175">        List&lt;Long&gt; recordIds = records.findByPatientIdOrderByDocumentDateDescIdDesc(ana.getId()).stream()</span>
+<span class="fc" id="L176">                .map(Record::getId).toList();</span>
+<span class="fc" id="L177">        int repaired = 0;</span>
+<span class="fc bfc" id="L178" title="All 2 branches covered.">        for (Document document : documents.findByRecordIdIn(recordIds)) {</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">            if (storage.read(document.getStoragePath()).isPresent()) {</span>
+<span class="fc" id="L180">                continue;</span>
+            }
+<span class="fc" id="L182">            byte[] content = sample(document.getOriginalName());</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">            if (content.length &gt; 0) {</span>
+<span class="fc" id="L184">                storage.save(document.getStoragePath(), content);</span>
+<span class="fc" id="L185">                document.updateSizeBytes(content.length);</span>
+<span class="fc" id="L186">                repaired++;</span>
+            }
+<span class="fc" id="L188">        }</span>
+<span class="pc bpc" id="L189" title="1 of 2 branches missed.">        if (repaired &gt; 0) {</span>
+<span class="fc" id="L190">            log.info(&quot;Archivos de ejemplo repuestos en el almacén: {}.&quot;, repaired);</span>
+        }
+<span class="fc" id="L192">    }</span>
+
+    /**
+     * Solo los archivos de semilla/: el nombre puede venir de la base (nombre_original), y
+     * ClassPathResource resuelve los &quot;..&quot; en vez de rechazarlos.
+     */
+    static byte[] sample(String fileName) {
+<span class="fc bfc" id="L199" title="All 2 branches covered.">        if (!SAMPLES.contains(fileName)) {</span>
+<span class="fc" id="L200">            return new byte[0];</span>
+        }
+<span class="fc" id="L202">        ClassPathResource resource = new ClassPathResource(&quot;semilla/&quot; + fileName);</span>
+<span class="pc bpc" id="L203" title="1 of 2 branches missed.">        if (!resource.exists()) {</span>
+<span class="nc" id="L204">            return new byte[0];</span>
+        }
+<span class="fc" id="L206">        try (InputStream in = resource.getInputStream()) {</span>
+<span class="fc" id="L207">            return in.readAllBytes();</span>
+<span class="nc" id="L208">        } catch (IOException e) {</span>
+<span class="nc" id="L209">            throw new UncheckedIOException(e);</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

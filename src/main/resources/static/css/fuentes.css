@@ -119,5 +119,7 @@
   font-style: normal;
   font-weight: 300 600;
   font-display: block;
-  src: url(../fonts/materialsymbolsrounded/sykd-zNym6YjUruM-QrEh7-nyTnjDwKNJ_190FjpZIvLgyidOK7BDB_QddU.woff2) format('woff2');
+  /* Sprint 10 (QA, Lighthouse): subconjunto con solo los 47 iconos que usa AXON (antes 3 MB, ahora 61 KB).
+     Si se agrega un icono nuevo, hay que volver a generar este archivo (ver docs/sprints/SPRINT-10.md). */
+  src: url(../fonts/materialsymbolsrounded/axon-iconos.woff2) format('woff2');
 }

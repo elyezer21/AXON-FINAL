@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoginFailureHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.security</a> &gt; <span class="el_source">LoginFailureHandler.java</span></div><h1>LoginFailureHandler.java</h1><pre class="source lang-java linenums">package pa.axon.security;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.web.authentication.AuthenticationFailureHandler;
+import pa.axon.domain.Cedula;
+
+/**
+ * Registra el intento y devuelve a la misma puerta con un aviso genérico: no dice si falló la
+ * cuenta o la clave (HU-01, criterio 2). Hay uno por cadena, así se sabe qué puerta se usó.
+ */
+public class LoginFailureHandler implements AuthenticationFailureHandler {
+
+    private final AccountType type;
+    private final String identifierParam;
+    private final String redirectTo;
+    private final LoginAttemptService attempts;
+
+    public LoginFailureHandler(AccountType type, String identifierParam, String redirectTo,
+<span class="fc" id="L22">                               LoginAttemptService attempts) {</span>
+<span class="fc" id="L23">        this.type = type;</span>
+<span class="fc" id="L24">        this.identifierParam = identifierParam;</span>
+<span class="fc" id="L25">        this.redirectTo = redirectTo;</span>
+<span class="fc" id="L26">        this.attempts = attempts;</span>
+<span class="fc" id="L27">    }</span>
+
+    @Override
+    public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response,
+                                        AuthenticationException exception) throws IOException {
+<span class="fc" id="L32">        String identifier = request.getParameter(identifierParam);</span>
+        // La cédula se anota como se busca (DEC-24): «pe-8-1234» y «PE-8-1234» son el mismo intento.
+<span class="fc bfc" id="L34" title="All 2 branches covered.">        if (type == AccountType.PACIENTE) {</span>
+<span class="fc" id="L35">            identifier = Cedula.normalizar(identifier);</span>
+        }
+<span class="fc" id="L37">        attempts.record(type, identifier, request.getRemoteAddr(), exception.getClass().getSimpleName());</span>
+<span class="fc" id="L38">        response.sendRedirect(request.getContextPath() + redirectTo);</span>
+<span class="fc" id="L39">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

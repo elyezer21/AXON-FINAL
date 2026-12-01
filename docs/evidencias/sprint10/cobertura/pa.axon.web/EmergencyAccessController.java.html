@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EmergencyAccessController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.web</a> &gt; <span class="el_source">EmergencyAccessController.java</span></div><h1>EmergencyAccessController.java</h1><pre class="source lang-java linenums">package pa.axon.web;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import pa.axon.domain.EmergencyAccessService;
+import pa.axon.domain.EmergencyAccessService.Respuesta;
+import pa.axon.security.AxonUser;
+
+/** PB-18: solo POST autenticado; no existe GET adivinable por id de paciente. */
+@Controller
+public class EmergencyAccessController {
+
+    private final EmergencyAccessService emergencias;
+
+<span class="fc" id="L20">    public EmergencyAccessController(EmergencyAccessService emergencias) {</span>
+<span class="fc" id="L21">        this.emergencias = emergencias;</span>
+<span class="fc" id="L22">    }</span>
+
+    @PostMapping(&quot;/pro/emergencia&quot;)
+    public String abrir(@AuthenticationPrincipal AxonUser profesional,
+                        @RequestParam(name = &quot;cedula&quot;, required = false) String cedula,
+                        @RequestParam(name = &quot;motivo&quot;, required = false) String motivo,
+                        @RequestParam(name = &quot;otro&quot;, required = false) String otro,
+                        @RequestParam(name = &quot;confirmado&quot;, defaultValue = &quot;false&quot;) boolean confirmado,
+                        HttpServletRequest request, HttpServletResponse response, Model model) {
+        // El navegador no debe cachear la pantalla con información médica.
+<span class="fc" id="L32">        response.setHeader(&quot;Cache-Control&quot;, &quot;no-store, private&quot;);</span>
+<span class="fc" id="L33">        response.setHeader(&quot;Pragma&quot;, &quot;no-cache&quot;);</span>
+
+<span class="fc" id="L35">        Respuesta resultado = emergencias.abrir(profesional.getId(), cedula,</span>
+<span class="pc bpc" id="L36" title="1 of 2 branches missed.">                confirmado ? motivo : null, otro, request.getRemoteAddr());</span>
+<span class="fc bfc" id="L37" title="All 2 branches covered.">        if (!resultado.autorizada()) {</span>
+<span class="fc" id="L38">            model.addAttribute(&quot;error&quot;, resultado.error());</span>
+            // No devolver al HTML una cédula tecleada: ni siquiera la que no existe.
+<span class="fc" id="L40">            return &quot;pro/emergencia&quot;;</span>
+        }
+
+<span class="fc" id="L43">        model.addAttribute(&quot;ficha&quot;, resultado.ficha());</span>
+<span class="fc" id="L44">        return &quot;pro/emergencia-ficha&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

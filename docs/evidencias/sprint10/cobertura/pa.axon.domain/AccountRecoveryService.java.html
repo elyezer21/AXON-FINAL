@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AccountRecoveryService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.domain</a> &gt; <span class="el_source">AccountRecoveryService.java</span></div><h1>AccountRecoveryService.java</h1><pre class="source lang-java linenums">package pa.axon.domain;
+
+import java.security.SecureRandom;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Locale;
+import java.util.Optional;
+import java.util.random.RandomGenerator;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import pa.axon.security.AccountType;
+import pa.axon.security.LoginAttemptService;
+
+/**
+ * PB-28 · HU-16 · DEC-50 (antes P-03): recuperación de la cuenta de la paciente sin correo ni SMS.
+ * Al crear la cuenta recibe un código de recuperación de un solo uso (12 caracteres del alfabeto de
+ * ESPEC §4). Con su cédula y ese código fija una clave nueva; el código usado deja de servir y se le
+ * entrega otro. Solo se guarda el hash BCrypt. Cinco fallos en 15 minutos bloquean la cédula
+ * (RS-01), y la respuesta nunca dice si la cédula existe (RS-14).
+ */
+@Service
+public class AccountRecoveryService {
+
+    public static final int MAX_FALLOS = 5;
+<span class="fc" id="L27">    public static final Duration VENTANA = Duration.ofMinutes(15);</span>
+    static final String MOTIVO = &quot;RECUPERACION&quot;;
+
+    private final PatientRepository patients;
+    private final AuditRepository audit;
+    private final LoginAttemptService attempts;
+    private final PasswordEncoder encoder;
+    private final Clock clock;
+    private final RandomGenerator random;
+    /** Para comparar aunque la cédula no exista: el tiempo de respuesta no la delata. */
+    private final String hashSenuelo;
+
+    public AccountRecoveryService(PatientRepository patients, AuditRepository audit, LoginAttemptService attempts,
+<span class="fc" id="L40">                                  PasswordEncoder encoder, Clock clock) {</span>
+<span class="fc" id="L41">        this.patients = patients;</span>
+<span class="fc" id="L42">        this.audit = audit;</span>
+<span class="fc" id="L43">        this.attempts = attempts;</span>
+<span class="fc" id="L44">        this.encoder = encoder;</span>
+<span class="fc" id="L45">        this.clock = clock;</span>
+<span class="fc" id="L46">        this.random = new SecureRandom();</span>
+<span class="fc" id="L47">        this.hashSenuelo = encoder.encode(&quot;AXON-SENUELO-0000&quot;);</span>
+<span class="fc" id="L48">    }</span>
+
+    /** «ABCD-EFGH-JKLM»: tres grupos de cuatro, sin I, O, 0, 1, 5 ni 8. */
+    String nuevoCodigo() {
+<span class="fc" id="L52">        StringBuilder code = new StringBuilder(14);</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        for (int i = 0; i &lt; 12; i++) {</span>
+<span class="fc bfc" id="L54" title="All 4 branches covered.">            if (i == 4 || i == 8) {</span>
+<span class="fc" id="L55">                code.append('-');</span>
+            }
+<span class="fc" id="L57">            code.append(CodigoGenerator.ALFABETO.charAt(random.nextInt(CodigoGenerator.ALFABETO.length())));</span>
+        }
+<span class="fc" id="L59">        return code.toString();</span>
+    }
+
+    /** Lo que escribe la persona: sin espacios, en mayúsculas y con los guiones en su lugar. */
+    public static String normalizar(String codigo) {
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">        if (codigo == null) {</span>
+<span class="nc" id="L65">            return &quot;&quot;;</span>
+        }
+<span class="fc" id="L67">        String limpio = codigo.replaceAll(&quot;[^A-Za-z0-9]&quot;, &quot;&quot;).toUpperCase(Locale.ROOT);</span>
+<span class="pc bpc" id="L68" title="1 of 2 branches missed.">        if (limpio.length() != 12) {</span>
+<span class="nc" id="L69">            return limpio;</span>
+        }
+<span class="fc" id="L71">        return limpio.substring(0, 4) + &quot;-&quot; + limpio.substring(4, 8) + &quot;-&quot; + limpio.substring(8);</span>
+    }
+
+    /** Emite un código nuevo para esa cédula (al registrarse o desde la sesión) y lo devuelve una sola vez. */
+    @Transactional
+    public Optional&lt;String&gt; emitirCodigo(String cedula) {
+<span class="fc" id="L77">        return patients.findByCedula(cedula).map(this::emitir);</span>
+    }
+
+    private String emitir(Patient patient) {
+<span class="fc" id="L81">        String codigo = nuevoCodigo();</span>
+<span class="fc" id="L82">        patient.cambiarRecuperacion(encoder.encode(codigo));</span>
+<span class="fc" id="L83">        patients.save(patient);</span>
+<span class="fc" id="L84">        return codigo;</span>
+    }
+
+    /**
+     * Cambia la clave si la cédula y el código coinciden. Devuelve el código nuevo, o vacío si no se
+     * pudo (datos que no coinciden, cuenta sin código o cédula bloqueada): la vista dice lo mismo en
+     * los tres casos.
+     */
+    @Transactional
+    public Optional&lt;String&gt; recuperar(String cedula, String codigo, String nuevaClave, String origen) {
+<span class="fc" id="L94">        Instant ahora = clock.instant();</span>
+<span class="fc bfc" id="L95" title="All 2 branches covered.">        if (attempts.recentFailures(AccountType.PACIENTE, cedula, MOTIVO, ahora.minus(VENTANA)) &gt;= MAX_FALLOS) {</span>
+<span class="fc" id="L96">            attempts.record(AccountType.PACIENTE, cedula, origen, MOTIVO + &quot;_BLOQUEADA&quot;);</span>
+<span class="fc" id="L97">            return Optional.empty();</span>
+        }
+<span class="fc" id="L99">        Optional&lt;Patient&gt; paciente = patients.findByCedula(cedula);</span>
+<span class="fc" id="L100">        String hash = paciente.map(Patient::getHashRecuperacion).orElse(null);</span>
+<span class="pc bpc" id="L101" title="1 of 6 branches missed.">        boolean coincide = encoder.matches(normalizar(codigo), hash != null ? hash : hashSenuelo) &amp;&amp; hash != null;</span>
+<span class="fc bfc" id="L102" title="All 2 branches covered.">        if (!coincide) {</span>
+<span class="fc" id="L103">            attempts.record(AccountType.PACIENTE, cedula, origen, MOTIVO + &quot;_FALLIDA&quot;);</span>
+<span class="fc" id="L104">            return Optional.empty();</span>
+        }
+<span class="fc" id="L106">        Patient p = paciente.get();</span>
+<span class="fc" id="L107">        p.cambiarClave(encoder.encode(nuevaClave));</span>
+<span class="fc" id="L108">        String nuevo = emitir(p);</span>
+<span class="fc" id="L109">        audit.save(new AuditEntry(p.getId(), AuditEntry.Type.CLAVE_RECUPERADA, null, null, null,</span>
+                &quot;Recuperaste el acceso con tu código de recuperación y fijaste una clave nueva&quot;, ahora));
+<span class="fc" id="L111">        return Optional.of(nuevo);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

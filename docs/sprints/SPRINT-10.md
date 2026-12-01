@@ -27,7 +27,7 @@ cerrar en este sprint lo que estaba como fase posterior (DEC-50 y DEC-51).
 - **Agregamos:** datos opcionales de emergencia (S7), apertura de urgencias con aviso (S7–S8), novedades y guía de uso
   (S9–S10), recuperación de cuenta e idoneidad vigente (S10), arranque con doble clic, Docker y ZIP portable (S9–S10).
 - **Mejoramos:** CSP estricta, aviso CSRF y COEP; ZAP de 2 alertas medias (S6) a 0 altas, 0 medias y 0 bajas; pruebas de
-  279 a 307 unitarias y web y de 35 a 38 Selenium; rendimiento medido (p95 < 40 ms); PDF que se abre aparte.
+  279 a 307 unitarias y web y de 35 a 38 Selenium; rendimiento medido (p95 < 50 ms); Lighthouse 100 en las cuatro categorías; PDF que se abre aparte.
 - **Cambiamos:** integramos a `main` lo que estaba en ramas sueltas (PB-18 y PB-21); cerramos todas las decisiones
   pendientes (DEC-50 a DEC-55); registramos horas reales por rol en cada sprint.
 
@@ -38,8 +38,20 @@ cerrar en este sprint lo que estaba como fase posterior (DEC-50 y DEC-51).
 | Pruebas JUnit y MockMvc | **307 / 307**, 0 fallos |
 | Selenium E2E aislado (`scripts/selenium-local.py`) | **38 / 38**, 0 fallos, con base PostgreSQL temporal (incluye CP-21, CP-22 y CP-23) |
 | OWASP ZAP baseline (Docker, `ci/zap/reglas.conf`) | **0 altas · 0 medias · 0 bajas · 3 informativas**; 65 reglas pasan (la de aislamiento Spectre/COEP, ahora en verde) |
-| Rendimiento (`scripts/medir-rendimiento.ps1`, Sprint 9) | p95 < 40 ms en 6 pantallas (meta < 500 ms) |
+| Rendimiento (`scripts/medir-rendimiento.ps1`, re-medido con v1.1.0) | p95 de 29.8 a 45.1 ms en 6 pantallas (meta < 500 ms) |
 | App local (VS Code, `iniciar-axon.ps1`) | versión 1.1.0, migración V5 aplicada, registro de idoneidad y código de Ana sembrados |
+
+### Evidencias de QA adicionales (1 dic 2026)
+
+| Prueba | Resultado | Evidencia |
+|---|---|---|
+| Selenium visible (`--visible`, `AXON_E2E_EVIDENCIAS=1`) | 307 JUnit + **38 / 38** Selenium, 0 fallos; 50 capturas automáticas | `target/failsafe-reports/evidencias` |
+| Cobertura JaCoCo 0.8.12 (`mvn test`) | líneas **93.6 %**, ramas 80.7 %, métodos 92.7 %, clases 100 % | `docs/evidencias/sprint10/cobertura/` |
+| Lighthouse 12, escritorio (login, novedades, recuperar) | antes 67–69 rendimiento y 82–83 SEO; después **100 · 100 · 100 · 100** en las tres | `docs/evidencias/sprint10/lighthouse-antes/` y `lighthouse-despues/` |
+| GitHub Actions (commit 656e174) | regresión 3 min 57 s y ZAP 2 min 20 s, ambos **éxito** | pestaña Actions de AXON-FINAL |
+
+Cambios por Lighthouse: fuente de íconos reducida de 3 MB a 62 KB (solo los 47 íconos que usa AXON), compresión gzip,
+`meta description` y `robots.txt` que excluye las rutas privadas.
 
 ## Presupuesto del sprint
 

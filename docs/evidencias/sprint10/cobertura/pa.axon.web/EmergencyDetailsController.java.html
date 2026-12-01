@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EmergencyDetailsController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.web</a> &gt; <span class="el_source">EmergencyDetailsController.java</span></div><h1>EmergencyDetailsController.java</h1><pre class="source lang-java linenums">package pa.axon.web;
+
+import java.util.List;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import pa.axon.domain.EmergencyDetailsService;
+import pa.axon.domain.EmergencyDetailsService.Datos;
+import pa.axon.security.AxonUser;
+
+/**
+ * Configura información adicional de emergencia de la paciente autenticada.
+ * La seguridad de /emergencia/** exige rol PACIENTE.
+ */
+@Controller
+public class EmergencyDetailsController {
+    private final EmergencyDetailsService servicio;
+
+<span class="fc" id="L22">    public EmergencyDetailsController(EmergencyDetailsService servicio) {</span>
+<span class="fc" id="L23">        this.servicio = servicio;</span>
+<span class="fc" id="L24">    }</span>
+
+    @GetMapping(&quot;/emergencia/datos&quot;)
+    public String datos(@AuthenticationPrincipal AxonUser user,
+                        @RequestParam(name = &quot;guardados&quot;, required = false) String guardados,
+                        Model model) {
+<span class="nc bnc" id="L30" title="All 2 branches missed.">        return mostrar(model, servicio.datos(user.getId()), List.of(), guardados != null);</span>
+    }
+
+    @PostMapping(&quot;/emergencia/datos&quot;)
+    public String guardar(@AuthenticationPrincipal AxonUser user,
+                          @RequestParam(name = &quot;grupo&quot;, required = false) String grupo,
+                          @RequestParam(name = &quot;nombre&quot;, required = false) String nombre,
+                          @RequestParam(name = &quot;relacion&quot;, required = false) String relacion,
+                          @RequestParam(name = &quot;telefono&quot;, required = false) String telefono,
+                          @RequestParam(name = &quot;mostrarGrupo&quot;, defaultValue = &quot;false&quot;) boolean mostrarGrupo,
+                          @RequestParam(name = &quot;mostrarContacto&quot;, defaultValue = &quot;false&quot;) boolean mostrarContacto,
+                          Model model) {
+<span class="nc" id="L42">        Datos datos = new Datos(grupo, nombre, relacion, telefono, mostrarGrupo, mostrarContacto);</span>
+<span class="nc" id="L43">        List&lt;String&gt; errores = servicio.validar(datos);</span>
+<span class="nc bnc" id="L44" title="All 2 branches missed.">        if (!errores.isEmpty()) {</span>
+<span class="nc" id="L45">            return mostrar(model, datos, errores, false);</span>
+        }
+<span class="nc" id="L47">        servicio.guardar(user.getId(), datos);</span>
+<span class="nc" id="L48">        return &quot;redirect:/emergencia/vista?guardada&quot;;</span>
+    }
+
+    private String mostrar(Model model, Datos datos, List&lt;String&gt; errores, boolean guardados) {
+<span class="nc" id="L52">        model.addAttribute(&quot;activo&quot;, &quot;emergencia&quot;);</span>
+<span class="nc" id="L53">        model.addAttribute(&quot;datos&quot;, datos);</span>
+<span class="nc" id="L54">        model.addAttribute(&quot;grupos&quot;, EmergencyDetailsService.GRUPOS);</span>
+<span class="nc" id="L55">        model.addAttribute(&quot;relaciones&quot;, EmergencyDetailsService.RELACIONES);</span>
+<span class="nc" id="L56">        model.addAttribute(&quot;errores&quot;, errores);</span>
+<span class="nc" id="L57">        model.addAttribute(&quot;guardados&quot;, guardados);</span>
+<span class="nc" id="L58">        return &quot;paciente/emergencia-datos&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

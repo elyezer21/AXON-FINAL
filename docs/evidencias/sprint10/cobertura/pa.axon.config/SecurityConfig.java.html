@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SecurityConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.config</a> &gt; <span class="el_source">SecurityConfig.java</span></div><h1>SecurityConfig.java</h1><pre class="source lang-java linenums">package pa.axon.config;
+
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.header.writers.CrossOriginOpenerPolicyHeaderWriter;
+import org.springframework.security.web.header.writers.CrossOriginResourcePolicyHeaderWriter;
+import org.springframework.security.web.header.writers.StaticHeadersWriter;
+import pa.axon.domain.IdoneidadRepository;
+import pa.axon.domain.PatientRepository;
+import pa.axon.domain.ProfessionalRepository;
+import pa.axon.security.AccountType;
+import pa.axon.security.AxonUser;
+import pa.axon.security.LoginAttemptService;
+import pa.axon.security.LoginFailureHandler;
+import pa.axon.security.PatientUserDetailsService;
+import pa.axon.security.ProfessionalUserDetailsService;
+
+/**
+ * Dos cadenas separadas: /pro/** para el profesional y todo lo demás para el paciente. Cada una
+ * tiene su propio proveedor de autenticación, así una cédula nunca abre la puerta del profesional
+ * ni al revés (RS-02, RS-03). Lo que no se lista explícitamente se deniega.
+ */
+@Configuration
+@EnableWebSecurity
+<span class="fc" id="L34">public class SecurityConfig {</span>
+
+    @Bean
+    PasswordEncoder passwordEncoder() {
+<span class="fc" id="L38">        return new BCryptPasswordEncoder();</span>
+    }
+
+    // Los UserDetailsService no son beans: con dos, Spring Security avisa y no elige ninguno.
+    @Bean
+    AuthenticationProvider patientAuthProvider(PatientRepository patients, PasswordEncoder encoder) {
+<span class="fc" id="L44">        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();</span>
+<span class="fc" id="L45">        provider.setUserDetailsService(new PatientUserDetailsService(patients));</span>
+<span class="fc" id="L46">        provider.setPasswordEncoder(encoder);</span>
+<span class="fc" id="L47">        return provider;</span>
+    }
+
+    @Bean
+    AuthenticationProvider professionalAuthProvider(ProfessionalRepository professionals, IdoneidadRepository registro,
+                                                    PasswordEncoder encoder) {
+<span class="fc" id="L53">        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();</span>
+<span class="fc" id="L54">        provider.setUserDetailsService(new ProfessionalUserDetailsService(professionals, registro));</span>
+<span class="fc" id="L55">        provider.setPasswordEncoder(encoder);</span>
+<span class="fc" id="L56">        return provider;</span>
+    }
+
+    /**
+     * Lo que ZAP pidió en su primer baseline (PB-16, DEC-43). Todo sale de la misma app: los documentos y
+     * la vista previa de la foto se muestran desde blob:. Los estilos están en hojas CSS locales. La cámara no
+     * se limita: el input con capture abre la del sistema.
+     */
+    public static final String CSP = &quot;default-src 'self'; script-src 'self'; style-src 'self'; &quot;
+            + &quot;img-src 'self' blob: data:; frame-src blob:; object-src 'none'; base-uri 'self'; &quot;
+            + &quot;form-action 'self'; frame-ancestors 'none'&quot;;
+
+    public static final String PERMISSIONS = &quot;geolocation=(), microphone=(), payment=(), usb=()&quot;;
+
+    public static final String COEP = &quot;require-corp&quot;;
+
+    private static void cabeceras(HttpSecurity http) throws Exception {
+<span class="fc" id="L73">        http.headers(headers -&gt; headers</span>
+<span class="fc" id="L74">                .contentSecurityPolicy(csp -&gt; csp.policyDirectives(CSP))</span>
+<span class="fc" id="L75">                .addHeaderWriter(new StaticHeadersWriter(&quot;Permissions-Policy&quot;, PERMISSIONS))</span>
+                // PB-30 (DEC-52): COEP activo. Todo lo que carga AXON es del mismo origen o blob:, así que
+                // require-corp no bloquea nada y cierra la última alerta baja de ZAP.
+<span class="fc" id="L78">                .addHeaderWriter(new StaticHeadersWriter(&quot;Cross-Origin-Embedder-Policy&quot;, COEP))</span>
+<span class="fc" id="L79">                .crossOriginOpenerPolicy(coop -&gt; coop.policy(</span>
+                        CrossOriginOpenerPolicyHeaderWriter.CrossOriginOpenerPolicy.SAME_ORIGIN))
+<span class="fc" id="L81">                .crossOriginResourcePolicy(corp -&gt; corp.policy(</span>
+                        CrossOriginResourcePolicyHeaderWriter.CrossOriginResourcePolicy.SAME_ORIGIN)));
+<span class="fc" id="L83">    }</span>
+
+    @Bean
+    @Order(1)
+    SecurityFilterChain professionalChain(HttpSecurity http,
+            @Qualifier(&quot;professionalAuthProvider&quot;) AuthenticationProvider provider,
+            LoginAttemptService attempts) throws Exception {
+<span class="fc" id="L90">        cabeceras(http);</span>
+<span class="fc" id="L91">        http</span>
+<span class="fc" id="L92">                .securityMatcher(&quot;/pro&quot;, &quot;/pro/**&quot;)</span>
+<span class="fc" id="L93">                .authenticationProvider(provider)</span>
+<span class="fc" id="L94">                .authorizeHttpRequests(auth -&gt; auth</span>
+<span class="fc" id="L95">                        .requestMatchers(&quot;/pro&quot;, &quot;/pro/login&quot;).permitAll()</span>
+<span class="fc" id="L96">                        .anyRequest().hasRole(AxonUser.PROFESIONAL))</span>
+<span class="fc" id="L97">                .formLogin(form -&gt; form</span>
+<span class="fc" id="L98">                        .loginPage(&quot;/pro&quot;)</span>
+<span class="fc" id="L99">                        .loginProcessingUrl(&quot;/pro/login&quot;)</span>
+<span class="fc" id="L100">                        .usernameParameter(&quot;idoneidad&quot;)</span>
+<span class="fc" id="L101">                        .passwordParameter(&quot;clave&quot;)</span>
+<span class="fc" id="L102">                        .defaultSuccessUrl(&quot;/pro/canjear&quot;, true)</span>
+<span class="fc" id="L103">                        .failureHandler(new LoginFailureHandler(AccountType.PROFESIONAL, &quot;idoneidad&quot;, &quot;/pro?error&quot;, attempts)))</span>
+<span class="fc" id="L104">                .logout(logout -&gt; logout</span>
+<span class="fc" id="L105">                        .logoutUrl(&quot;/pro/logout&quot;)</span>
+<span class="fc" id="L106">                        .logoutSuccessUrl(&quot;/pro&quot;));</span>
+<span class="fc" id="L107">        return http.build();</span>
+    }
+
+    @Bean
+    @Order(2)
+    SecurityFilterChain patientChain(HttpSecurity http,
+            @Qualifier(&quot;patientAuthProvider&quot;) AuthenticationProvider provider,
+            LoginAttemptService attempts) throws Exception {
+<span class="fc" id="L115">        cabeceras(http);</span>
+<span class="fc" id="L116">        http</span>
+<span class="fc" id="L117">                .authenticationProvider(provider)</span>
+<span class="fc" id="L118">                .authorizeHttpRequests(auth -&gt; auth</span>
+<span class="fc" id="L119">                        .requestMatchers(&quot;/&quot;, &quot;/login&quot;, &quot;/salud&quot;, &quot;/novedades&quot;, &quot;/ayuda&quot;, &quot;/robots.txt&quot;, &quot;/error&quot;, &quot;/css/**&quot;, &quot;/js/**&quot;, &quot;/img/**&quot;, &quot;/fonts/**&quot;).permitAll()</span>
+                        // Público, salvo para un profesional con sesión: no crea cuentas de paciente (HU-13).
+<span class="fc" id="L121">                        .requestMatchers(&quot;/registro&quot;, &quot;/recuperar&quot;).not().hasRole(AxonUser.PROFESIONAL)</span>
+<span class="fc" id="L122">                        .requestMatchers(&quot;/cartilla/**&quot;, &quot;/compartir/**&quot;, &quot;/permisos/**&quot;,</span>
+<span class="fc" id="L123">                                &quot;/emergencia/**&quot;, &quot;/actividad/**&quot;, &quot;/documento/**&quot;, &quot;/cuenta/**&quot;).hasRole(AxonUser.PACIENTE)</span>
+<span class="fc" id="L124">                        .anyRequest().denyAll())</span>
+<span class="fc" id="L125">                .formLogin(form -&gt; form</span>
+<span class="fc" id="L126">                        .loginPage(&quot;/&quot;)</span>
+<span class="fc" id="L127">                        .loginProcessingUrl(&quot;/login&quot;)</span>
+<span class="fc" id="L128">                        .usernameParameter(&quot;cedula&quot;)</span>
+<span class="fc" id="L129">                        .passwordParameter(&quot;clave&quot;)</span>
+<span class="fc" id="L130">                        .defaultSuccessUrl(&quot;/cartilla&quot;, true)</span>
+<span class="fc" id="L131">                        .failureHandler(new LoginFailureHandler(AccountType.PACIENTE, &quot;cedula&quot;, &quot;/?error&quot;, attempts)))</span>
+<span class="fc" id="L132">                .logout(logout -&gt; logout</span>
+<span class="fc" id="L133">                        .logoutUrl(&quot;/logout&quot;)</span>
+<span class="fc" id="L134">                        .logoutSuccessUrl(&quot;/&quot;));</span>
+<span class="fc" id="L135">        return http.build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

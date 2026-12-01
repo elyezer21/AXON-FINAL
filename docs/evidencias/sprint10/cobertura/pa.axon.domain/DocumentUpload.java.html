@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DocumentUpload.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.domain</a> &gt; <span class="el_source">DocumentUpload.java</span></div><h1>DocumentUpload.java</h1><pre class="source lang-java linenums">package pa.axon.domain;
+
+import java.util.Optional;
+
+/**
+ * El archivo que la paciente adjunta al agregar un registro (HU-03). El tipo se lee de los primeros
+ * bytes, no de la extensión ni de lo que diga el navegador, y solo pasan los tipos que /documento/{id}
+ * sirve (DEC-21). El nombre original queda como dato y nunca se usa como ruta: en el disco el archivo
+ * se llama por su UUID (RS-13, DEC-25).
+ */
+<span class="fc" id="L11">public record DocumentUpload(String originalName, String mimeType, byte[] content) {</span>
+
+    public static final int MAX_BYTES = 10 * 1024 * 1024;
+
+    /** Lo que cabe en nombre_original. */
+    static final int MAX_NAME = 200;
+
+    /** Vacío si el contenido no es JPEG, PNG, WebP ni PDF. */
+    public static Optional&lt;DocumentUpload&gt; of(String submittedName, byte[] content) {
+<span class="fc" id="L20">        return mimeOf(content).map(mime -&gt; new DocumentUpload(safeName(submittedName, mime), mime, content));</span>
+    }
+
+    static Optional&lt;String&gt; mimeOf(byte[] c) {
+<span class="fc bfc" id="L24" title="All 2 branches covered.">        if (startsWith(c, 0, 0xFF, 0xD8, 0xFF)) {</span>
+<span class="fc" id="L25">            return Optional.of(&quot;image/jpeg&quot;);</span>
+        }
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (startsWith(c, 0, 0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A)) {</span>
+<span class="fc" id="L28">            return Optional.of(&quot;image/png&quot;);</span>
+        }
+<span class="pc bpc" id="L30" title="1 of 4 branches missed.">        if (startsWith(c, 0, 'R', 'I', 'F', 'F') &amp;&amp; startsWith(c, 8, 'W', 'E', 'B', 'P')) {</span>
+<span class="fc" id="L31">            return Optional.of(&quot;image/webp&quot;);</span>
+        }
+<span class="fc bfc" id="L33" title="All 2 branches covered.">        if (startsWith(c, 0, '%', 'P', 'D', 'F', '-')) {</span>
+<span class="fc" id="L34">            return Optional.of(&quot;application/pdf&quot;);</span>
+        }
+<span class="fc" id="L36">        return Optional.empty();</span>
+    }
+
+    /**
+     * Sin carpetas (hay navegadores que mandan la ruta completa), sin caracteres de control ni de
+     * formato, y recortado a lo que cabe en la columna. Si no queda nada, un nombre genérico.
+     */
+    static String safeName(String submitted, String mime) {
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        String name = submitted == null ? &quot;&quot; : submitted;</span>
+<span class="fc" id="L45">        name = name.substring(Math.max(name.lastIndexOf('/'), name.lastIndexOf('\\')) + 1);</span>
+<span class="fc" id="L46">        name = name.replaceAll(&quot;[\\p{Cntrl}\\p{Cf}]&quot;, &quot;&quot;).strip();</span>
+<span class="fc bfc" id="L47" title="All 2 branches covered.">        if (name.isEmpty()) {</span>
+<span class="fc bfc" id="L48" title="All 2 branches covered.">            return &quot;application/pdf&quot;.equals(mime) ? &quot;documento.pdf&quot; : &quot;foto&quot;;</span>
+        }
+<span class="fc bfc" id="L50" title="All 2 branches covered.">        return name.codePointCount(0, name.length()) &gt; MAX_NAME</span>
+<span class="fc" id="L51">                ? name.substring(0, name.offsetByCodePoints(0, MAX_NAME))</span>
+<span class="fc" id="L52">                : name;</span>
+    }
+
+    private static boolean startsWith(byte[] content, int offset, int... expected) {
+<span class="fc bfc" id="L56" title="All 4 branches covered.">        if (content == null || content.length &lt; offset + expected.length) {</span>
+<span class="fc" id="L57">            return false;</span>
+        }
+<span class="fc bfc" id="L59" title="All 2 branches covered.">        for (int i = 0; i &lt; expected.length; i++) {</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">            if ((content[offset + i] &amp; 0xFF) != expected[i]) {</span>
+<span class="fc" id="L61">                return false;</span>
+            }
+        }
+<span class="fc" id="L64">        return true;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

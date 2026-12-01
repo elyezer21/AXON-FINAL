@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RecoveryController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.web</a> &gt; <span class="el_source">RecoveryController.java</span></div><h1>RecoveryController.java</h1><pre class="source lang-java linenums">package pa.axon.web;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import pa.axon.domain.AccountRecoveryService;
+import pa.axon.domain.Cedula;
+import pa.axon.security.AxonUser;
+
+/**
+ * PB-28 · HU-16 · DEC-50: «¿Olvidaste tu clave?». Sin correo: la paciente usa el código de recuperación que
+ * recibió al crear su cuenta. Desde su sesión puede generar uno nuevo en /cuenta/recuperacion. El mensaje de
+ * error es el mismo si la cédula no existe, si el código no coincide o si la cédula está bloqueada (RS-14).
+ */
+@Controller
+public class RecoveryController {
+
+<span class="fc" id="L29">    private static final List&lt;String&gt; CAMPOS = List.of(&quot;cedula&quot;, &quot;codigo&quot;, &quot;clave&quot;, &quot;claveConfirmar&quot;);</span>
+    private static final int MAX_BYTES_CLAVE = 72;
+
+    private final AccountRecoveryService recuperacion;
+
+<span class="fc" id="L34">    public RecoveryController(AccountRecoveryService recuperacion) {</span>
+<span class="fc" id="L35">        this.recuperacion = recuperacion;</span>
+<span class="fc" id="L36">    }</span>
+
+    @GetMapping(&quot;/recuperar&quot;)
+    public String formulario(@AuthenticationPrincipal AxonUser user, Model model) {
+<span class="pc bpc" id="L40" title="1 of 2 branches missed.">        if (esPaciente(user)) {</span>
+<span class="nc" id="L41">            return &quot;redirect:/cartilla&quot;;</span>
+        }
+<span class="fc" id="L43">        model.addAttribute(&quot;form&quot;, new RecoveryForm());</span>
+<span class="fc" id="L44">        return &quot;paciente/recuperar&quot;;</span>
+    }
+
+    @PostMapping(&quot;/recuperar&quot;)
+    public String recuperar(@AuthenticationPrincipal AxonUser user,
+                            @Valid @ModelAttribute(&quot;form&quot;) RecoveryForm form, BindingResult result,
+                            HttpServletRequest request, Model model) {
+<span class="pc bpc" id="L51" title="1 of 2 branches missed.">        if (esPaciente(user)) {</span>
+<span class="nc" id="L52">            return &quot;redirect:/cartilla&quot;;</span>
+        }
+<span class="fc" id="L54">        validarClave(form, result);</span>
+<span class="fc" id="L55">        List&lt;String&gt; errores = errores(result);</span>
+<span class="fc bfc" id="L56" title="All 2 branches covered.">        if (!errores.isEmpty()) {</span>
+<span class="fc" id="L57">            model.addAttribute(&quot;errores&quot;, errores);</span>
+<span class="fc" id="L58">            return &quot;paciente/recuperar&quot;;</span>
+        }
+<span class="fc" id="L60">        Optional&lt;String&gt; nuevo = recuperacion.recuperar(form.getCedula(), form.getCodigo(), form.getClave(),</span>
+<span class="fc" id="L61">                request.getRemoteAddr());</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        if (nuevo.isEmpty()) {</span>
+<span class="fc" id="L63">            model.addAttribute(&quot;noCoincide&quot;, true);</span>
+<span class="fc" id="L64">            return &quot;paciente/recuperar&quot;;</span>
+        }
+<span class="fc" id="L66">        model.addAttribute(&quot;codigoRecuperacion&quot;, nuevo.get());</span>
+<span class="fc" id="L67">        return &quot;paciente/recuperar-listo&quot;;</span>
+    }
+
+    /** Desde la sesión: explica el código y permite generar uno nuevo (el anterior deja de servir). */
+    @GetMapping(&quot;/cuenta/recuperacion&quot;)
+    public String cuenta() {
+<span class="fc" id="L73">        return &quot;paciente/cuenta-recuperacion&quot;;</span>
+    }
+
+    @PostMapping(&quot;/cuenta/recuperacion&quot;)
+    public String nuevoCodigo(@AuthenticationPrincipal AxonUser user, Model model) {
+<span class="fc" id="L78">        recuperacion.emitirCodigo(user.getIdentifier())</span>
+<span class="fc" id="L79">                .ifPresent(codigo -&gt; model.addAttribute(&quot;codigoRecuperacion&quot;, codigo));</span>
+<span class="fc" id="L80">        return &quot;paciente/cuenta-recuperacion&quot;;</span>
+    }
+
+    private static boolean esPaciente(AxonUser user) {
+<span class="pc bpc" id="L84" title="3 of 4 branches missed.">        return user != null &amp;&amp; AxonUser.PACIENTE.equals(user.getRole());</span>
+    }
+
+    private static void validarClave(RecoveryForm form, BindingResult result) {
+<span class="fc" id="L88">        String clave = form.getClave();</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">        if (!result.hasFieldErrors(&quot;clave&quot;)) {</span>
+<span class="pc bpc" id="L90" title="1 of 2 branches missed.">            if (clave.getBytes(StandardCharsets.UTF_8).length &gt; MAX_BYTES_CLAVE) {</span>
+<span class="nc" id="L91">                result.rejectValue(&quot;clave&quot;, &quot;Max&quot;, &quot;La clave es demasiado larga.&quot;);</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">            } else if (Cedula.normalizar(clave).equals(form.getCedula())) {</span>
+<span class="fc" id="L93">                result.rejectValue(&quot;clave&quot;, &quot;Cedula&quot;, &quot;La clave no puede ser tu cédula.&quot;);</span>
+            }
+        }
+<span class="pc bpc" id="L96" title="1 of 4 branches missed.">        if (!result.hasFieldErrors(&quot;clave&quot;) &amp;&amp; !result.hasFieldErrors(&quot;claveConfirmar&quot;)</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">                &amp;&amp; !clave.equals(form.getClaveConfirmar())) {</span>
+<span class="fc" id="L98">            result.rejectValue(&quot;claveConfirmar&quot;, &quot;Igual&quot;, &quot;Las dos claves no coinciden.&quot;);</span>
+        }
+<span class="fc" id="L100">    }</span>
+
+    private static List&lt;String&gt; errores(BindingResult result) {
+<span class="fc" id="L103">        List&lt;String&gt; mensajes = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">        for (String campo : CAMPOS) {</span>
+<span class="fc" id="L105">            List&lt;FieldError&gt; delCampo = result.getFieldErrors(campo);</span>
+<span class="fc" id="L106">            delCampo.stream()</span>
+<span class="fc" id="L107">                    .filter(e -&gt; &quot;NotBlank&quot;.equals(e.getCode()))</span>
+<span class="fc" id="L108">                    .findFirst()</span>
+<span class="fc" id="L109">                    .or(() -&gt; delCampo.stream().findFirst())</span>
+<span class="fc" id="L110">                    .ifPresent(e -&gt; mensajes.add(e.getDefaultMessage()));</span>
+<span class="fc" id="L111">        }</span>
+<span class="fc" id="L112">        return mensajes;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,7 +1,7 @@
 # Licencias de las fuentes
 
 Copias sin modificar de los archivos que sirve Google Fonts, alojadas en la app por DEC-10. Solo el
-subconjunto «latin» de cada familia, y Material Symbols Rounded completo.
+subconjunto «latin» de cada familia, y de Material Symbols Rounded solo los 47 iconos que usa AXON (archivo `axon-iconos.woff2`, Sprint 10).
 
 | Carpeta | Familia | Licencia |
 |---|---|---|

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EmergencyAccessService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.domain</a> &gt; <span class="el_source">EmergencyAccessService.java</span></div><h1>EmergencyAccessService.java</h1><pre class="source lang-java linenums">package pa.axon.domain;
+
+import java.sql.Timestamp;
+import java.time.Clock;
+import java.time.Duration;
+import java.util.List;
+import java.util.Set;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import pa.axon.domain.CartillaService.LineaUrgencias;
+import pa.axon.domain.EmergencyDetailsService.Datos;
+
+/**
+ * PB-18 / HU-12: una apertura autorizada de urgencias, nunca una búsqueda de pacientes.
+ * Cada POST queda registrado. El mismo commit de BD guarda la auditoría del paciente.
+ */
+@Service
+public class EmergencyAccessService {
+
+    private static final int MAX_PROFESIONAL = 10;
+    private static final int MAX_ORIGEN = 30;
+<span class="fc" id="L23">    private static final Duration VENTANA = Duration.ofMinutes(15);</span>
+<span class="fc" id="L24">    private static final Set&lt;String&gt; MOTIVOS = Set.of(&quot;Paciente inconsciente&quot;,</span>
+            &quot;Paciente no puede comunicarse&quot;, &quot;Emergencia con riesgo vital&quot;, &quot;Otro&quot;);
+    private static final String RESPUESTA_NEUTRA =
+            &quot;No fue posible abrir una ficha con los datos proporcionados.&quot;;
+    private static final String RESPUESTA_LIMITE =
+            &quot;Demasiados intentos de emergencia. Intenta nuevamente más tarde.&quot;;
+
+    private final PatientRepository patients;
+    private final CartillaService cartilla;
+    private final EmergencyDetailsService details;
+    private final AuditRepository audit;
+    private final JdbcTemplate jdbc;
+    private final Clock clock;
+
+    public EmergencyAccessService(PatientRepository patients, CartillaService cartilla,
+                                  EmergencyDetailsService details, AuditRepository audit,
+<span class="fc" id="L40">                                  JdbcTemplate jdbc, Clock clock) {</span>
+<span class="fc" id="L41">        this.patients = patients;</span>
+<span class="fc" id="L42">        this.cartilla = cartilla;</span>
+<span class="fc" id="L43">        this.details = details;</span>
+<span class="fc" id="L44">        this.audit = audit;</span>
+<span class="fc" id="L45">        this.jdbc = jdbc;</span>
+<span class="fc" id="L46">        this.clock = clock;</span>
+<span class="fc" id="L47">    }</span>
+
+    /** Solo contiene datos elegidos para urgencias; nunca documentos ni resto de la cartilla. */
+<span class="fc" id="L50">    public record Ficha(String paciente, String motivo, List&lt;LineaUrgencias&gt; registros,</span>
+                        String grupoSanguineo, String contactoNombre,
+                        String contactoRelacion, String contactoTelefono) {
+    }
+
+<span class="fc" id="L55">    public record Respuesta(Ficha ficha, String error) {</span>
+        public boolean autorizada() {
+<span class="fc bfc" id="L57" title="All 2 branches covered.">            return ficha != null;</span>
+        }
+    }
+
+    /**
+     * Con bloqueo transaccional por profesional y origen para evitar ráfagas paralelas.
+     * No se guarda la cédula de un intento fallido ni se distingue inexistente de ficha vacía.
+     * Si falla el guardado de intentos o bitácora, la transacción falla cerrada.
+     */
+    @Transactional
+    public Respuesta abrir(Long profesionalId, String cedulaIngresada, String motivoIngresado,
+                            String otroIngresado, String origenIngresado) {
+<span class="pc bpc" id="L69" title="1 of 2 branches missed.">        String origen = origenIngresado == null ? &quot;&quot; : origenIngresado.strip();</span>
+<span class="pc bpc" id="L70" title="1 of 2 branches missed.">        if (origen.length() &gt; 45) origen = origen.substring(0, 45);</span>
+
+        // Dos candados: una misma cuenta o dirección no puede hacer consultas concurrentes
+        // para eludir los recuentos persistentes. Colisiones solo retrasan otras solicitudes.
+<span class="fc" id="L74">        int origenClave = origen.hashCode();</span>
+<span class="fc" id="L75">        int profesionalClave = Long.hashCode(profesionalId);</span>
+<span class="fc" id="L76">        jdbc.queryForList(&quot;select pg_advisory_xact_lock(8192, ?)&quot;, origenClave);</span>
+<span class="fc" id="L77">        jdbc.queryForList(&quot;select pg_advisory_xact_lock(8193, ?)&quot;, profesionalClave);</span>
+
+<span class="fc" id="L79">        Timestamp desde = Timestamp.from(clock.instant().minus(VENTANA));</span>
+<span class="fc" id="L80">        Long porProfesional = jdbc.queryForObject(</span>
+                &quot;select count(*) from emergencia_solicitud where profesional_id = ? and creado_en &gt; ?&quot;,
+                Long.class, profesionalId, desde);
+<span class="fc" id="L83">        Long porOrigen = jdbc.queryForObject(</span>
+                &quot;select count(*) from emergencia_solicitud where origen = ? and creado_en &gt; ?&quot;,
+                Long.class, origen, desde);
+<span class="pc bpc" id="L86" title="2 of 4 branches missed.">        if (porProfesional == null || porOrigen == null</span>
+<span class="pc bpc" id="L87" title="1 of 4 branches missed.">                || porProfesional &gt;= MAX_PROFESIONAL || porOrigen &gt;= MAX_ORIGEN) {</span>
+<span class="fc" id="L88">            registrar(profesionalId, origen, false);</span>
+<span class="fc" id="L89">            return new Respuesta(null, RESPUESTA_LIMITE);</span>
+        }
+
+<span class="fc" id="L92">        String cedula = Cedula.normalizar(cedulaIngresada);</span>
+<span class="pc bpc" id="L93" title="1 of 2 branches missed.">        String motivo = motivoIngresado == null ? &quot;&quot; : motivoIngresado.strip();</span>
+<span class="pc bpc" id="L94" title="1 of 2 branches missed.">        String detalle = otroIngresado == null ? &quot;&quot; : otroIngresado.strip().replaceAll(&quot;\\p{Cntrl}&quot;, &quot; &quot;);</span>
+<span class="pc bpc" id="L95" title="2 of 4 branches missed.">        boolean identificacionValida = cedula != null &amp;&amp; cedula.length() &lt;= 20</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">                &amp;&amp; cedula.matches(Cedula.PATTERN);</span>
+<span class="pc bpc" id="L97" title="1 of 4 branches missed.">        boolean motivoValido = MOTIVOS.contains(motivo) &amp;&amp; (!&quot;Otro&quot;.equals(motivo)</span>
+<span class="pc bpc" id="L98" title="3 of 4 branches missed.">                || (!detalle.isBlank() &amp;&amp; detalle.length() &lt;= 160));</span>
+<span class="fc bfc" id="L99" title="All 4 branches covered.">        if (!identificacionValida || !motivoValido) {</span>
+<span class="fc" id="L100">            registrar(profesionalId, origen, false);</span>
+<span class="fc" id="L101">            return new Respuesta(null, RESPUESTA_NEUTRA);</span>
+        }
+
+<span class="fc" id="L104">        Patient paciente = patients.findByCedula(cedula).orElse(null);</span>
+<span class="fc bfc" id="L105" title="All 2 branches covered.">        if (paciente == null) {</span>
+<span class="fc" id="L106">            registrar(profesionalId, origen, false);</span>
+<span class="fc" id="L107">            return new Respuesta(null, RESPUESTA_NEUTRA);</span>
+        }
+
+<span class="fc" id="L110">        Long pacienteId = paciente.getId();</span>
+<span class="fc" id="L111">        List&lt;LineaUrgencias&gt; registros = cartilla.fichaParaUrgencias(pacienteId);</span>
+<span class="fc" id="L112">        Datos adicionales = details.datos(pacienteId);</span>
+<span class="pc bpc" id="L113" title="2 of 4 branches missed.">        String grupo = adicionales != null &amp;&amp; adicionales.mostrarGrupo() ? adicionales.grupo() : null;</span>
+<span class="pc bpc" id="L114" title="1 of 4 branches missed.">        String nombre = adicionales != null &amp;&amp; adicionales.mostrarContacto() ? adicionales.nombre() : null;</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">        String relacion = nombre == null ? null : adicionales.relacion();</span>
+<span class="fc bfc" id="L116" title="All 2 branches covered.">        String telefono = nombre == null ? null : adicionales.telefono();</span>
+
+        // Una ficha sin nada expresamente autorizado no confirma que existe la paciente.
+<span class="pc bpc" id="L119" title="2 of 6 branches missed.">        if (registros.isEmpty() &amp;&amp; grupo == null &amp;&amp; nombre == null) {</span>
+<span class="fc" id="L120">            registrar(profesionalId, origen, false);</span>
+<span class="fc" id="L121">            return new Respuesta(null, RESPUESTA_NEUTRA);</span>
+        }
+
+<span class="pc bpc" id="L124" title="1 of 2 branches missed.">        String motivoCompleto = &quot;Otro&quot;.equals(motivo) ? &quot;Otro: &quot; + detalle : motivo;</span>
+        // El acceso se registra y notifica en Actividad antes de entregar la ficha.
+        // Nunca se incluye en la auditoría información clínica ni el teléfono.
+<span class="fc" id="L127">        registrar(profesionalId, origen, true);</span>
+<span class="fc" id="L128">        audit.save(new AuditEntry(pacienteId, AuditEntry.Type.EMERGENCIA, profesionalId,</span>
+<span class="fc" id="L129">                null, null, motivoCompleto, clock.instant()));</span>
+<span class="fc" id="L130">        return new Respuesta(new Ficha(paciente.getNombre(), motivoCompleto, List.copyOf(registros),</span>
+                grupo, nombre, relacion, telefono), null);
+    }
+
+    private void registrar(Long profesionalId, String origen, boolean aceptada) {
+<span class="fc" id="L135">        jdbc.update(&quot;insert into emergencia_solicitud(profesional_id, origen, resultado) values (?, ?, ?)&quot;,</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">                profesionalId, origen, aceptada ? &quot;ACEPTADA&quot; : &quot;RECHAZADA&quot;);</span>
+<span class="fc" id="L137">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

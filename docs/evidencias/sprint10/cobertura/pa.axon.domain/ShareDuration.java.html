@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ShareDuration.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">axon</a> &gt; <a href="index.source.html" class="el_package">pa.axon.domain</a> &gt; <span class="el_source">ShareDuration.java</span></div><h1>ShareDuration.java</h1><pre class="source lang-java linenums">package pa.axon.domain;
+
+import java.time.Duration;
+import java.util.Arrays;
+import java.util.Optional;
+
+/** Las tres vigencias de la pantalla de compartir (UI.md 09). No hay permiso sin vencimiento (RS-06). */
+<span class="fc" id="L8">public enum ShareDuration {</span>
+<span class="fc" id="L9">    MIN_15(15, &quot;15 min&quot;, &quot;15 minutos&quot;),</span>
+<span class="fc" id="L10">    HORAS_2(120, &quot;2 horas&quot;, &quot;2 horas&quot;),</span>
+<span class="fc" id="L11">    HORAS_24(1440, &quot;24 horas&quot;, &quot;24 horas&quot;);</span>
+
+<span class="fc" id="L13">    public static final ShareDuration DEFAULT = HORAS_2;</span>
+
+    private final int minutes;
+    private final String label;
+    private final String longLabel;
+
+<span class="fc" id="L19">    ShareDuration(int minutes, String label, String longLabel) {</span>
+<span class="fc" id="L20">        this.minutes = minutes;</span>
+<span class="fc" id="L21">        this.label = label;</span>
+<span class="fc" id="L22">        this.longLabel = longLabel;</span>
+<span class="fc" id="L23">    }</span>
+
+    /** Solo valen las tres de la lista: cualquier otro número que llegue en la solicitud es vacío. */
+    public static Optional&lt;ShareDuration&gt; ofMinutes(String minutes) {
+<span class="fc" id="L27">        return Arrays.stream(values()).filter(d -&gt; String.valueOf(d.minutes).equals(minutes)).findFirst();</span>
+    }
+
+    public int getMinutes() {
+<span class="fc" id="L31">        return minutes;</span>
+    }
+
+    public Duration toDuration() {
+<span class="fc" id="L35">        return Duration.ofMinutes(minutes);</span>
+    }
+
+    /** En el botón: «15 min». */
+    public String getLabel() {
+<span class="fc" id="L40">        return label;</span>
+    }
+
+    /** En el resumen: «Vence solo en 15 minutos». */
+    public String getLongLabel() {
+<span class="fc" id="L45">        return longLabel;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
