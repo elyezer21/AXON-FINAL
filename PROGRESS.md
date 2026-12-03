@@ -8,7 +8,10 @@ línea cada uno. Las decisiones van en `docs/DECISIONES.md`, no aquí.
 
 ## Estado
 
-**Último sprint con trabajo integrado** · [Sprint 8](docs/sprints/SPRINT-8.md). H9 incorporó a `main` la apertura profesional y los datos opcionales de emergencia. H10 verificó los ajustes de CSP y del diálogo profesional con ZAP. La regresión aislada de Selenium también se integró con PR #7 y pasó en Windows CI. El equipo tiene por confirmar la revisión cruzada, las ceremonias y las horas del sprint.
+**Último sprint con trabajo integrado** · [Sprint 10](docs/sprints/SPRINT-10.md) (cierre del proyecto). Versión 1.1.0 en
+`main` de `elyezer21/AXON-FINAL`: backlog cerrado (30 de 30 PB hechos), 307 JUnit + 38 Selenium en verde, ZAP 0 altas, 0 medias
+y 0 bajas, cobertura JaCoCo 93.6 % de líneas, Lighthouse 100 en las cuatro categorías y GitHub Actions en verde en cada push a
+`main`. Release `v1.1.0` con el ZIP portable (doble clic en `INICIAR AXON.bat`).
 
 | Hito | Estado | Commit |
 |---|---|---|

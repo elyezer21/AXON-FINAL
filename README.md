@@ -3,8 +3,13 @@
 **Cartilla médica digital controlada por el paciente.** Proyecto de Tópicos Especiales I,
 Universidad Tecnológica de Panamá, II semestre 2026. Grupo 1SF142.
 
-> Este es el repo **privado** del equipo (`axon-team`). El público (`hernansolano/axon`) se genera
-> con `scripts/publicar.sh` y usa `README.publico.md` en lugar de este archivo.
+> **Repositorio oficial desde el Sprint 9:** `elyezer21/AXON-FINAL` (privado). Versión final **1.1.0**
+> (Sprint 10, diciembre de 2026). Para abrirla sin instalar nada, descarga `AXON-Portable.zip` de la
+> release `v1.1.0`, descomprímelo y haz doble clic en `INICIAR AXON.bat`.
+>
+> Historia: el proyecto nació en `hernansolano/axon-team` (Sprints 0 a 6, equipo original con la PO
+> María Ferrer), pasó a `mariaafferrerv/AXON` con el nuevo equipo (Sprints 7 y 8) y se cerró aquí con el
+> PO Amir Acevedo (Sprints 9 y 10). Documentación final y resumen ejecutivo: `docs/entregas/final/`.
 
 > Tener cuenta profesional no da acceso a nada. Solo hay acceso cuando coinciden: profesional
 > autenticado, permiso válido, categoría dentro del alcance y vigencia activa.
